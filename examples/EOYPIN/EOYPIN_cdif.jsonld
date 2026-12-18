@@ -1,0 +1,6232 @@
+{
+  "@context": {
+    "schema": "http://schema.org/",
+    "dcterms": "http://purl.org/dc/terms/",
+    "dcat": "http://www.w3.org/ns/dcat#",
+    "spdx": "http://spdx.org/rdf/terms#",
+    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+    "cdif": "https://w3id.org/cdif/",
+    "csvw": "http://www.w3.org/ns/csvw#",
+    "prov": "http://www.w3.org/ns/prov#",
+    "dqv": "http://www.w3.org/ns/dqv#",
+    "cr": "http://mlcommons.org/croissant/",
+    "rai": "http://mlcommons.org/croissant/RAI/",
+    "dct": "http://purl.org/dc/terms/",
+    "sc": "https://schema.org/",
+    "wd": "https://www.wikidata.org/wiki/"
+  },
+  "@type": [
+    "schema:Dataset"
+  ],
+  "@id": "https://ai.codata.org/export?ds=https%3A%2F%2Fdoi.org%2F10.17026%2FPT%2FEOYPIN&format=cdif",
+  "schema:name": "Data from Future scenarios for river exports of multiple pollutants by sources and sub-basins worldwide: rising pollution for the Indian Ocean",
+  "schema:description": "In the future, rivers may export more pollutants to coastal waters, driven by socio-economic development, increased material consumption, and climate change. However, existing scenarios often ignore multi-pollutant problems. Here, we aim to explore future trends in river exports of nutrients (N and P), plastics (macro and micro), and emerging contaminants (triclosan and diclofenac) at the sub-basin scale in the world by developing and applying the process-based MARINA-Multi model for diverging scenarios. In our MARINA-Multi (Model to Assess River Inputs of pollutaNts to the seAs) model, we implemented two new multi-pollutant scenarios: \u201cSustainability-driven Future\u201d (SD) and \u201cEconomy-driven Future\u201d (ED). In ED, river exports of nutrients and microplastics will double by 2100 globally. For SD, a decrease of up to 83% is projected for all pollutants by 2100. Diffuse sources such as fertilizers are largely responsible for increasing nutrient pollution in the two scenarios. Point sources namely sewage systems are largely responsible for increasing microplastic pollution in the ED scenario. In both scenarios, the Indian Ocean will receive up to 400% more pollutants from rivers by 2100 because of growing population, urbanization, and poor waste management in the African and Asian basins. The situation is different for the Mediterranean Sea and the Pacific Ocean (mainly less future pollution) and the Atlantic Ocean and Arctic Ocean (more or less future pollution depending on sub-basin and scenario). Globally, 56-78% of people are expected to live in more polluted river basins in the future, challenging sustainable development goals for clean waters. Project funded by: Marie Sk\u0142odowska-Curie Actions, inventWater \u2014 Grant Agreement No. 956623",
+  "schema:url": "https://doi.org/10.17026/PT/EOYPIN",
+  "schema:license": [
+    {
+      "@id": "http://creativecommons.org/licenses/by/4.0"
+    }
+  ],
+  "schema:datePublished": "2024-09-12",
+  "schema:dateModified": "2025-12-19",
+  "schema:creator": {
+    "@list": [
+      {
+        "@type": "schema:Person",
+        "@id": "https://orcid.org/0000-0003-0442-5121",
+        "schema:name": "I. Micella",
+        "schema:affiliation": {
+          "@type": "schema:Organization",
+          "schema:name": "Earth Systems and Global Change Group, Wageningen University & Research"
+        },
+        "schema:identifier": "https://orcid.org/0000-0003-0442-5121"
+      },
+      {
+        "@type": "schema:Person",
+        "@id": "https://orcid.org/0000-0002-8954-6629",
+        "schema:name": "C. Kroeze",
+        "schema:affiliation": {
+          "@type": "schema:Organization",
+          "schema:name": "Earth Systems and Global Change Group, Wageningen University & Research"
+        },
+        "schema:identifier": "https://orcid.org/0000-0002-8954-6629"
+      },
+      {
+        "@type": "schema:Person",
+        "schema:name": "P. M. Bak",
+        "schema:affiliation": {
+          "@type": "schema:Organization",
+          "schema:name": "Earth Systems and Global Change Group, Wageningen University & Research"
+        }
+      },
+      {
+        "@type": "schema:Person",
+        "schema:name": "Tang, Ting",
+        "schema:affiliation": {
+          "@type": "schema:Organization",
+          "schema:name": "Biological and Environmental Science and Engineering Division, King Abdullah University of Science and Technology"
+        }
+      },
+      {
+        "@type": "schema:Person",
+        "@id": "https://orcid.org/0000-0003-4770-2539",
+        "schema:name": "Y. Wada",
+        "schema:affiliation": {
+          "@type": "schema:Organization",
+          "schema:name": "Biological and Environmental Science and Engineering Division, King Abdullah University of Science and Technology"
+        },
+        "schema:identifier": "https://orcid.org/0000-0003-4770-2539"
+      },
+      {
+        "@type": "schema:Person",
+        "@id": "https://orcid.org/0000-0002-8063-7743",
+        "schema:name": "M. Strokal",
+        "schema:affiliation": {
+          "@type": "schema:Organization",
+          "schema:name": "Earth Systems and Global Change Group, Wageningen University & Research"
+        },
+        "schema:identifier": "https://orcid.org/0000-0002-8063-7743"
+      }
+    ]
+  },
+  "schema:publisher": {
+    "@type": "schema:Organization",
+    "schema:name": "DANS Data Station Physical and Technical Sciences"
+  },
+  "schema:keywords": [
+    "Earth and Environmental Sciences",
+    "Coastal waters pollution",
+    "Modeling",
+    "Global",
+    "Future Scenarios",
+    "Climate Change"
+  ],
+  "schema:version": "3.1",
+  "dcterms:bibliographicCitation": "@data{PT/EOYPIN_2024,author = {I. Micella and C. Kroeze and P. M. Bak and Tang, Ting and Y. Wada and M. Strokal},publisher = {DANS Data Station Physical and Technical Sciences},title = {Data from Future scenarios for river exports of multiple pollutants by sources and sub-basins worldwide: rising pollution for the Indian Ocean},year = {2024},url = {https://doi.org/10.17026/PT/EOYPIN}}",
+  "schema:identifier": {
+    "@type": [
+      "schema:PropertyValue"
+    ],
+    "schema:propertyID": {
+      "@id": "https://registry.identifiers.org/registry/doi"
+    },
+    "schema:value": "10.17026/PT/EOYPIN",
+    "schema:url": "https://doi.org/10.17026/PT/EOYPIN"
+  },
+  "schema:distribution": [
+    {
+      "@id": "Mdif_MultPoll_21_s1.csv",
+      "schema:name": "Mdif_MultPoll_21_s1.csv",
+      "schema:encodingFormat": [
+        "text/csv"
+      ],
+      "schema:contentUrl": "https://phys-techsciences.datastations.nl/api/access/datafile/102483?format=original",
+      "schema:size": {
+        "@type": [
+          "schema:QuantitativeValue"
+        ],
+        "schema:value": 1993777,
+        "schema:unitText": "byte"
+      },
+      "@type": [
+        "schema:DataDownload",
+        "cdi:TabularTextDataSet"
+      ],
+      "cdi:isDelimited": true,
+      "csvw:delimiter": ",",
+      "cdif:hasPhysicalMapping": [
+        {
+          "cdif:index": 1,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#subbasin"
+          },
+          "cdif:physicalDataType": "xsd:integer"
+        },
+        {
+          "cdif:index": 2,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mdifdindiffe21s1"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 3,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mdifdondiffe21s1"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 4,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mdifdipdiffe21s1"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 5,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mdifdopdiffe21s1"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 6,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mdifdindifma21s1"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 7,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mdifdondifma21s1"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 8,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mdifdipdifma21s1"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 9,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mdifdopdifma21s1"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 10,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mdifdindifdpag21s1"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 11,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mdifdindiffxag21s1"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 12,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mdifdindifdpna21s1"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 13,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mdifdindiffxna21s1"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 14,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mdifdondiflchna21s1"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 15,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mdifdopdiflchna21s1"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 16,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mdifdondiflchag21s1"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 17,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mdifdopdiflchag21s1"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 18,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mdifdipwthag21s1"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 19,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mdifdipwthna21s1"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 20,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mdifmip21s1"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 21,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mdifmap21s1"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        }
+      ]
+    },
+    {
+      "@id": "Mdif_MultPoll_21_s5.csv",
+      "schema:name": "Mdif_MultPoll_21_s5.csv",
+      "schema:encodingFormat": [
+        "text/csv"
+      ],
+      "schema:contentUrl": "https://phys-techsciences.datastations.nl/api/access/datafile/102480?format=original",
+      "schema:size": {
+        "@type": [
+          "schema:QuantitativeValue"
+        ],
+        "schema:value": 2055425,
+        "schema:unitText": "byte"
+      },
+      "@type": [
+        "schema:DataDownload",
+        "cdi:TabularTextDataSet"
+      ],
+      "cdi:isDelimited": true,
+      "csvw:delimiter": ",",
+      "cdif:hasPhysicalMapping": [
+        {
+          "cdif:index": 1,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#subbasin_1"
+          },
+          "cdif:physicalDataType": "xsd:integer"
+        },
+        {
+          "cdif:index": 2,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mdifdindiffe21s5"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 3,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mdifdondiffe21s5"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 4,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mdifdipdiffe21s5"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 5,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mdifdopdiffe21s5"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 6,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mdifdindifma21s5"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 7,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mdifdondifma21s5"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 8,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mdifdipdifma21s5"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 9,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mdifdopdifma21s5"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 10,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mdifdindifdpag21s5"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 11,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mdifdindiffxag21s5"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 12,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mdifdindifdpna21s5"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 13,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mdifdindiffxna21s5"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 14,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mdifdondiflchna21s5"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 15,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mdifdopdiflchna21s5"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 16,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mdifdondiflchag21s5"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 17,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mdifdopdiflchag21s5"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 18,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mdifdipwthag21s5"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 19,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mdifdipwthna21s5"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 20,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mdifmip21s5"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 21,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mdifmap21s5"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        }
+      ]
+    },
+    {
+      "@id": "Mdif_MultPoll_50_s1.csv",
+      "schema:name": "Mdif_MultPoll_50_s1.csv",
+      "schema:encodingFormat": [
+        "text/csv"
+      ],
+      "schema:contentUrl": "https://phys-techsciences.datastations.nl/api/access/datafile/102490?format=original",
+      "schema:size": {
+        "@type": [
+          "schema:QuantitativeValue"
+        ],
+        "schema:value": 2001229,
+        "schema:unitText": "byte"
+      },
+      "@type": [
+        "schema:DataDownload",
+        "cdi:TabularTextDataSet"
+      ],
+      "cdi:isDelimited": true,
+      "csvw:delimiter": ",",
+      "cdif:hasPhysicalMapping": [
+        {
+          "cdif:index": 1,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#subbasin_1"
+          },
+          "cdif:physicalDataType": "xsd:integer"
+        },
+        {
+          "cdif:index": 2,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mdifdindiffe50s1"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 3,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mdifdondiffe50s1"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 4,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mdifdipdiffe50s1"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 5,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mdifdopdiffe50s1"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 6,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mdifdindifma50s1"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 7,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mdifdondifma50s1"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 8,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mdifdipdifma50s1"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 9,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mdifdopdifma50s1"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 10,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mdifdindifdpag50s1"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 11,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mdifdindiffxag50s1"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 12,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mdifdindifdpna50s1"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 13,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mdifdindiffxna50s1"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 14,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mdifdondiflchna50s1"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 15,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mdifdopdiflchna50s1"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 16,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mdifdondiflchag50s1"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 17,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mdifdopdiflchag50s1"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 18,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mdifdipwthag50s1"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 19,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mdifdipwthna50s1"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 20,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mdifmip50s1"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 21,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mdifmap50s1"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        }
+      ]
+    },
+    {
+      "@id": "Mdif_MultPoll_50_s5.csv",
+      "schema:name": "Mdif_MultPoll_50_s5.csv",
+      "schema:encodingFormat": [
+        "text/csv"
+      ],
+      "schema:contentUrl": "https://phys-techsciences.datastations.nl/api/access/datafile/102489?format=original",
+      "schema:size": {
+        "@type": [
+          "schema:QuantitativeValue"
+        ],
+        "schema:value": 2048939,
+        "schema:unitText": "byte"
+      },
+      "@type": [
+        "schema:DataDownload",
+        "cdi:TabularTextDataSet"
+      ],
+      "cdi:isDelimited": true,
+      "csvw:delimiter": ",",
+      "cdif:hasPhysicalMapping": [
+        {
+          "cdif:index": 1,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#subbasin_1"
+          },
+          "cdif:physicalDataType": "xsd:integer"
+        },
+        {
+          "cdif:index": 2,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mdifdindiffe50s5"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 3,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mdifdondiffe50s5"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 4,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mdifdipdiffe50s5"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 5,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mdifdopdiffe50s5"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 6,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mdifdindifma50s5"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 7,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mdifdondifma50s5"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 8,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mdifdipdifma50s5"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 9,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mdifdopdifma50s5"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 10,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mdifdindifdpag50s5"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 11,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mdifdindiffxag50s5"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 12,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mdifdindifdpna50s5"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 13,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mdifdindiffxna50s5"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 14,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mdifdondiflchna50s5"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 15,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mdifdopdiflchna50s5"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 16,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mdifdondiflchag50s5"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 17,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mdifdopdiflchag50s5"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 18,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mdifdipwthag50s5"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 19,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mdifdipwthna50s5"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 20,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mdifmip50s5"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 21,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mdifmap50s5"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        }
+      ]
+    },
+    {
+      "@id": "Mpnt_MultPoll_21_s1.csv",
+      "schema:name": "Mpnt_MultPoll_21_s1.csv",
+      "schema:encodingFormat": [
+        "text/csv"
+      ],
+      "schema:contentUrl": "https://phys-techsciences.datastations.nl/api/access/datafile/102484?format=original",
+      "schema:size": {
+        "@type": [
+          "schema:QuantitativeValue"
+        ],
+        "schema:value": 3818010,
+        "schema:unitText": "byte"
+      },
+      "@type": [
+        "schema:DataDownload",
+        "cdi:TabularTextDataSet"
+      ],
+      "cdi:isDelimited": true,
+      "csvw:delimiter": ",",
+      "cdif:hasPhysicalMapping": [
+        {
+          "cdif:index": 1,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#subbasin_1"
+          },
+          "cdif:physicalDataType": "xsd:integer"
+        },
+        {
+          "cdif:index": 2,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntdinsewu21s1"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 3,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntdinsewr21s1"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 4,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntdinsewt21s1"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 5,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntdindiru21s1"
+          },
+          "cdif:physicalDataType": "xsd:integer"
+        },
+        {
+          "cdif:index": 6,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntdindirr21s1"
+          },
+          "cdif:physicalDataType": "xsd:integer"
+        },
+        {
+          "cdif:index": 7,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntdindirt21s1"
+          },
+          "cdif:physicalDataType": "xsd:integer"
+        },
+        {
+          "cdif:index": 8,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntdonsewu21s1"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 9,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntdonsewr21s1"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 10,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntdonsewt21s1"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 11,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntdondiru21s1"
+          },
+          "cdif:physicalDataType": "xsd:integer"
+        },
+        {
+          "cdif:index": 12,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntdondirr21s1"
+          },
+          "cdif:physicalDataType": "xsd:integer"
+        },
+        {
+          "cdif:index": 13,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntdondirt21s1"
+          },
+          "cdif:physicalDataType": "xsd:integer"
+        },
+        {
+          "cdif:index": 14,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntdipsewu21s1"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 15,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntdipsewr21s1"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 16,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntdipsewt21s1"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 17,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntdipdiru21s1"
+          },
+          "cdif:physicalDataType": "xsd:integer"
+        },
+        {
+          "cdif:index": 18,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntdipdirr21s1"
+          },
+          "cdif:physicalDataType": "xsd:integer"
+        },
+        {
+          "cdif:index": 19,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntdipdirt21s1"
+          },
+          "cdif:physicalDataType": "xsd:integer"
+        },
+        {
+          "cdif:index": 20,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntdopsewu21s1"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 21,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntdopsewr21s1"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 22,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntdopsewt21s1"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 23,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntdopdiru21s1"
+          },
+          "cdif:physicalDataType": "xsd:integer"
+        },
+        {
+          "cdif:index": 24,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntdopdirr21s1"
+          },
+          "cdif:physicalDataType": "xsd:integer"
+        },
+        {
+          "cdif:index": 25,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntdopdirt21s1"
+          },
+          "cdif:physicalDataType": "xsd:integer"
+        },
+        {
+          "cdif:index": 26,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntdinpntma21s1"
+          },
+          "cdif:physicalDataType": "xsd:integer"
+        },
+        {
+          "cdif:index": 27,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntdonpntma21s1"
+          },
+          "cdif:physicalDataType": "xsd:integer"
+        },
+        {
+          "cdif:index": 28,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntdippntma21s1"
+          },
+          "cdif:physicalDataType": "xsd:integer"
+        },
+        {
+          "cdif:index": 29,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntdoppntma21s1"
+          },
+          "cdif:physicalDataType": "xsd:integer"
+        },
+        {
+          "cdif:index": 30,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntmiptrssewu21s1"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 31,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntmiptrssewr21s1"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 32,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntmiptrssewt21s1"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 33,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntmippcpsewu21s1"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 34,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntmippcpsewr21s1"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 35,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntmippcpsewt21s1"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 36,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntmipdstsewu21s1"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 37,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntmipdstsewr21s1"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 38,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntmipdstsewt21s1"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 39,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntmipldrysewu21s1"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 40,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntmipldrysewr21s1"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 41,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntmipldrysewt21s1"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 42,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpnttcssewu21s1"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 43,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpnttcssewr21s1"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 44,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpnttcssewt21s1"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 45,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntdclsewu21s1"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 46,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntdclsewr21s1"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 47,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntdclsewt21s1"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        }
+      ]
+    },
+    {
+      "@id": "Mpnt_MultPoll_21_s5.csv",
+      "schema:name": "Mpnt_MultPoll_21_s5.csv",
+      "schema:encodingFormat": [
+        "text/csv"
+      ],
+      "schema:contentUrl": "https://phys-techsciences.datastations.nl/api/access/datafile/102481?format=original",
+      "schema:size": {
+        "@type": [
+          "schema:QuantitativeValue"
+        ],
+        "schema:value": 3811797,
+        "schema:unitText": "byte"
+      },
+      "@type": [
+        "schema:DataDownload",
+        "cdi:TabularTextDataSet"
+      ],
+      "cdi:isDelimited": true,
+      "csvw:delimiter": ",",
+      "cdif:hasPhysicalMapping": [
+        {
+          "cdif:index": 1,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#subbasin_1"
+          },
+          "cdif:physicalDataType": "xsd:integer"
+        },
+        {
+          "cdif:index": 2,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntdinsewu21s5"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 3,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntdinsewr21s5"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 4,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntdinsewt21s5"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 5,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntdindiru21s5"
+          },
+          "cdif:physicalDataType": "xsd:integer"
+        },
+        {
+          "cdif:index": 6,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntdindirr21s5"
+          },
+          "cdif:physicalDataType": "xsd:integer"
+        },
+        {
+          "cdif:index": 7,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntdindirt21s5"
+          },
+          "cdif:physicalDataType": "xsd:integer"
+        },
+        {
+          "cdif:index": 8,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntdonsewu21s5"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 9,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntdonsewr21s5"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 10,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntdonsewt21s5"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 11,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntdondiru21s5"
+          },
+          "cdif:physicalDataType": "xsd:integer"
+        },
+        {
+          "cdif:index": 12,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntdondirr21s5"
+          },
+          "cdif:physicalDataType": "xsd:integer"
+        },
+        {
+          "cdif:index": 13,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntdondirt21s5"
+          },
+          "cdif:physicalDataType": "xsd:integer"
+        },
+        {
+          "cdif:index": 14,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntdipsewu21s5"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 15,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntdipsewr21s5"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 16,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntdipsewt21s5"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 17,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntdipdiru21s5"
+          },
+          "cdif:physicalDataType": "xsd:integer"
+        },
+        {
+          "cdif:index": 18,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntdipdirr21s5"
+          },
+          "cdif:physicalDataType": "xsd:integer"
+        },
+        {
+          "cdif:index": 19,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntdipdirt21s5"
+          },
+          "cdif:physicalDataType": "xsd:integer"
+        },
+        {
+          "cdif:index": 20,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntdopsewu21s5"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 21,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntdopsewr21s5"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 22,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntdopsewt21s5"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 23,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntdopdiru21s5"
+          },
+          "cdif:physicalDataType": "xsd:integer"
+        },
+        {
+          "cdif:index": 24,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntdopdirr21s5"
+          },
+          "cdif:physicalDataType": "xsd:integer"
+        },
+        {
+          "cdif:index": 25,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntdopdirt21s5"
+          },
+          "cdif:physicalDataType": "xsd:integer"
+        },
+        {
+          "cdif:index": 26,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntdinpntma21s5"
+          },
+          "cdif:physicalDataType": "xsd:integer"
+        },
+        {
+          "cdif:index": 27,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntdonpntma21s5"
+          },
+          "cdif:physicalDataType": "xsd:integer"
+        },
+        {
+          "cdif:index": 28,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntdippntma21s5"
+          },
+          "cdif:physicalDataType": "xsd:integer"
+        },
+        {
+          "cdif:index": 29,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntdoppntma21s5"
+          },
+          "cdif:physicalDataType": "xsd:integer"
+        },
+        {
+          "cdif:index": 30,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntmiptrssewu21s5"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 31,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntmiptrssewr21s5"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 32,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntmiptrssewt21s5"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 33,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntmippcpsewu21s5"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 34,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntmippcpsewr21s5"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 35,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntmippcpsewt21s5"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 36,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntmipdstsewu21s5"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 37,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntmipdstsewr21s5"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 38,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntmipdstsewt21s5"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 39,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntmipldrysewu21s5"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 40,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntmipldrysewr21s5"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 41,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntmipldrysewt21s5"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 42,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpnttcssewu21s5"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 43,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpnttcssewr21s5"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 44,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpnttcssewt21s5"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 45,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntdclsewu21s5"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 46,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntdclsewr21s5"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 47,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntdclsewt21s5"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        }
+      ]
+    },
+    {
+      "@id": "Mpnt_MultPoll_50_s1.csv",
+      "schema:name": "Mpnt_MultPoll_50_s1.csv",
+      "schema:encodingFormat": [
+        "text/csv"
+      ],
+      "schema:contentUrl": "https://phys-techsciences.datastations.nl/api/access/datafile/102485?format=original",
+      "schema:size": {
+        "@type": [
+          "schema:QuantitativeValue"
+        ],
+        "schema:value": 3754110,
+        "schema:unitText": "byte"
+      },
+      "@type": [
+        "schema:DataDownload",
+        "cdi:TabularTextDataSet"
+      ],
+      "cdi:isDelimited": true,
+      "csvw:delimiter": ",",
+      "cdif:hasPhysicalMapping": [
+        {
+          "cdif:index": 1,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#subbasin_1"
+          },
+          "cdif:physicalDataType": "xsd:integer"
+        },
+        {
+          "cdif:index": 2,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntdinsewu50s1"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 3,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntdinsewr50s1"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 4,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntdinsewt50s1"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 5,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntdindiru50s1"
+          },
+          "cdif:physicalDataType": "xsd:integer"
+        },
+        {
+          "cdif:index": 6,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntdindirr50s1"
+          },
+          "cdif:physicalDataType": "xsd:integer"
+        },
+        {
+          "cdif:index": 7,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntdindirt50s1"
+          },
+          "cdif:physicalDataType": "xsd:integer"
+        },
+        {
+          "cdif:index": 8,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntdonsewu50s1"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 9,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntdonsewr50s1"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 10,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntdonsewt50s1"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 11,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntdondiru50s1"
+          },
+          "cdif:physicalDataType": "xsd:integer"
+        },
+        {
+          "cdif:index": 12,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntdondirr50s1"
+          },
+          "cdif:physicalDataType": "xsd:integer"
+        },
+        {
+          "cdif:index": 13,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntdondirt50s1"
+          },
+          "cdif:physicalDataType": "xsd:integer"
+        },
+        {
+          "cdif:index": 14,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntdipsewu50s1"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 15,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntdipsewr50s1"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 16,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntdipsewt50s1"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 17,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntdipdiru50s1"
+          },
+          "cdif:physicalDataType": "xsd:integer"
+        },
+        {
+          "cdif:index": 18,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntdipdirr50s1"
+          },
+          "cdif:physicalDataType": "xsd:integer"
+        },
+        {
+          "cdif:index": 19,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntdipdirt50s1"
+          },
+          "cdif:physicalDataType": "xsd:integer"
+        },
+        {
+          "cdif:index": 20,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntdopsewu50s1"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 21,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntdopsewr50s1"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 22,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntdopsewt50s1"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 23,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntdopdiru50s1"
+          },
+          "cdif:physicalDataType": "xsd:integer"
+        },
+        {
+          "cdif:index": 24,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntdopdirr50s1"
+          },
+          "cdif:physicalDataType": "xsd:integer"
+        },
+        {
+          "cdif:index": 25,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntdopdirt50s1"
+          },
+          "cdif:physicalDataType": "xsd:integer"
+        },
+        {
+          "cdif:index": 26,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntdinpntma50s1"
+          },
+          "cdif:physicalDataType": "xsd:integer"
+        },
+        {
+          "cdif:index": 27,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntdonpntma50s1"
+          },
+          "cdif:physicalDataType": "xsd:integer"
+        },
+        {
+          "cdif:index": 28,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntdippntma50s1"
+          },
+          "cdif:physicalDataType": "xsd:integer"
+        },
+        {
+          "cdif:index": 29,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntdoppntma50s1"
+          },
+          "cdif:physicalDataType": "xsd:integer"
+        },
+        {
+          "cdif:index": 30,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntmiptrssewu50s1"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 31,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntmiptrssewr50s1"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 32,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntmiptrssewt50s1"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 33,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntmippcpsewu50s1"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 34,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntmippcpsewr50s1"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 35,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntmippcpsewt50s1"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 36,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntmipdstsewu50s1"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 37,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntmipdstsewr50s1"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 38,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntmipdstsewt50s1"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 39,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntmipldrysewu50s1"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 40,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntmipldrysewr50s1"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 41,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntmipldrysewt50s1"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 42,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpnttcssewu50s1"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 43,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpnttcssewr50s1"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 44,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpnttcssewt50s1"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 45,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntdclsewu50s1"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 46,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntdclsewr50s1"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 47,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntdclsewt50s1"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        }
+      ]
+    },
+    {
+      "@id": "Mpnt_MultPoll_50_s5.csv",
+      "schema:name": "Mpnt_MultPoll_50_s5.csv",
+      "schema:encodingFormat": [
+        "text/csv"
+      ],
+      "schema:contentUrl": "https://phys-techsciences.datastations.nl/api/access/datafile/102486?format=original",
+      "schema:size": {
+        "@type": [
+          "schema:QuantitativeValue"
+        ],
+        "schema:value": 3754790,
+        "schema:unitText": "byte"
+      },
+      "@type": [
+        "schema:DataDownload",
+        "cdi:TabularTextDataSet"
+      ],
+      "cdi:isDelimited": true,
+      "csvw:delimiter": ",",
+      "cdif:hasPhysicalMapping": [
+        {
+          "cdif:index": 1,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#subbasin_1"
+          },
+          "cdif:physicalDataType": "xsd:integer"
+        },
+        {
+          "cdif:index": 2,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntdinsewu50s5"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 3,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntdinsewr50s5"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 4,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntdinsewt50s5"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 5,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntdindiru50s5"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 6,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntdindirr50s5"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 7,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntdindirt50s5"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 8,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntdonsewu50s5"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 9,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntdonsewr50s5"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 10,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntdonsewt50s5"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 11,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntdondiru50s5"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 12,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntdondirr50s5"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 13,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntdondirt50s5"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 14,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntdipsewu50s5"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 15,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntdipsewr50s5"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 16,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntdipsewt50s5"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 17,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntdipdiru50s5"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 18,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntdipdirr50s5"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 19,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntdipdirt50s5"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 20,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntdopsewu50s5"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 21,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntdopsewr50s5"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 22,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntdopsewt50s5"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 23,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntdopdiru50s5"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 24,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntdopdirr50s5"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 25,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntdopdirt50s5"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 26,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntdinpntma50s5"
+          },
+          "cdif:physicalDataType": "xsd:integer"
+        },
+        {
+          "cdif:index": 27,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntdonpntma50s5"
+          },
+          "cdif:physicalDataType": "xsd:integer"
+        },
+        {
+          "cdif:index": 28,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntdippntma50s5"
+          },
+          "cdif:physicalDataType": "xsd:integer"
+        },
+        {
+          "cdif:index": 29,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntdoppntma50s5"
+          },
+          "cdif:physicalDataType": "xsd:integer"
+        },
+        {
+          "cdif:index": 30,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntmiptrssewu50s5"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 31,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntmiptrssewr50s5"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 32,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntmiptrssewt50s5"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 33,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntmippcpsewu50s5"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 34,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntmippcpsewr50s5"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 35,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntmippcpsewt50s5"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 36,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntmipdstsewu50s5"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 37,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntmipdstsewr50s5"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 38,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntmipdstsewt50s5"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 39,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntmipldrysewu50s5"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 40,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntmipldrysewr50s5"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 41,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntmipldrysewt50s5"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 42,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpnttcssewu50s5"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 43,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpnttcssewr50s5"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 44,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpnttcssewt50s5"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 45,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntdclsewu50s5"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 46,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntdclsewr50s5"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 47,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#mpntdclsewt50s5"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        }
+      ]
+    },
+    {
+      "@id": "readme_Mdif.xlsx",
+      "schema:name": "readme_Mdif.xlsx",
+      "schema:encodingFormat": [
+        "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+      ],
+      "schema:contentUrl": "https://phys-techsciences.datastations.nl/api/access/datafile/102482?format=original",
+      "schema:size": {
+        "@type": [
+          "schema:QuantitativeValue"
+        ],
+        "schema:value": 17518,
+        "schema:unitText": "byte"
+      },
+      "@type": [
+        "schema:DataDownload",
+        "cdi:TabularTextDataSet"
+      ],
+      "cdi:isDelimited": true,
+      "csvw:delimiter": ",",
+      "cdif:hasPhysicalMapping": [
+        {
+          "cdif:index": 1,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#a"
+          },
+          "cdif:physicalDataType": "xsd:string"
+        },
+        {
+          "cdif:index": 2,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#b"
+          },
+          "cdif:physicalDataType": "xsd:string"
+        },
+        {
+          "cdif:index": 3,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#c"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 4,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#d"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 5,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#e"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 6,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#f"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 7,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#g"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 8,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#h"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 9,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#i"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        }
+      ]
+    },
+    {
+      "@id": "readme_Mpnt.xlsx",
+      "schema:name": "readme_Mpnt.xlsx",
+      "schema:encodingFormat": [
+        "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+      ],
+      "schema:contentUrl": "https://phys-techsciences.datastations.nl/api/access/datafile/102487?format=original",
+      "schema:size": {
+        "@type": [
+          "schema:QuantitativeValue"
+        ],
+        "schema:value": 18183,
+        "schema:unitText": "byte"
+      },
+      "@type": [
+        "schema:DataDownload",
+        "cdi:TabularTextDataSet"
+      ],
+      "cdi:isDelimited": true,
+      "csvw:delimiter": ",",
+      "cdif:hasPhysicalMapping": [
+        {
+          "cdif:index": 1,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#a_1"
+          },
+          "cdif:physicalDataType": "xsd:string"
+        },
+        {
+          "cdif:index": 2,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#b_2"
+          },
+          "cdif:physicalDataType": "xsd:string"
+        },
+        {
+          "cdif:index": 3,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#c_3"
+          },
+          "cdif:physicalDataType": "xsd:string"
+        },
+        {
+          "cdif:index": 4,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#d_4"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 5,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#e_5"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 6,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#f_6"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        },
+        {
+          "cdif:index": 7,
+          "cdif:formats_InstanceVariable": {
+            "@id": "#g_7"
+          },
+          "cdif:physicalDataType": "xsd:decimal"
+        }
+      ]
+    }
+  ],
+  "schema:hasPart": [
+    {
+      "@type": [
+        "schema:CreativeWork"
+      ],
+      "@id": "inputDataSources.docx",
+      "schema:name": "inputDataSources.docx",
+      "schema:distribution": [
+        {
+          "@type": [
+            "schema:DataDownload"
+          ],
+          "schema:contentUrl": "https://phys-techsciences.datastations.nl/api/access/datafile/102523",
+          "schema:encodingFormat": [
+            "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+          ],
+          "schema:size": {
+            "@type": [
+              "schema:QuantitativeValue"
+            ],
+            "schema:value": 32763,
+            "schema:unitText": "byte"
+          }
+        }
+      ],
+      "schema:url": "https://phys-techsciences.datastations.nl/api/access/datafile/102523"
+    },
+    {
+      "@type": [
+        "schema:CreativeWork"
+      ],
+      "@id": "MARINA-Multi_description_per_subbasin.csv",
+      "schema:name": "MARINA-Multi_description_per_subbasin.csv",
+      "schema:distribution": [
+        {
+          "@type": [
+            "schema:DataDownload"
+          ],
+          "schema:contentUrl": "https://phys-techsciences.datastations.nl/api/access/datafile/102491",
+          "schema:encodingFormat": [
+            "text/csv"
+          ],
+          "schema:size": {
+            "@type": [
+              "schema:QuantitativeValue"
+            ],
+            "schema:value": 1696437,
+            "schema:unitText": "byte"
+          }
+        }
+      ],
+      "schema:url": "https://phys-techsciences.datastations.nl/api/access/datafile/102491"
+    },
+    {
+      "@type": [
+        "schema:CreativeWork"
+      ],
+      "@id": "readme_MARINA-Multi_model_results.txt",
+      "schema:name": "readme_MARINA-Multi_model_results.txt",
+      "schema:distribution": [
+        {
+          "@type": [
+            "schema:DataDownload"
+          ],
+          "schema:contentUrl": "https://phys-techsciences.datastations.nl/api/access/datafile/102524",
+          "schema:encodingFormat": [
+            "text/plain"
+          ],
+          "schema:size": {
+            "@type": [
+              "schema:QuantitativeValue"
+            ],
+            "schema:value": 6177,
+            "schema:unitText": "byte"
+          }
+        }
+      ],
+      "schema:url": "https://phys-techsciences.datastations.nl/api/access/datafile/102524"
+    }
+  ],
+  "schema:variableMeasured": [
+    {
+      "@id": "#subbasin",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "subbasin",
+      "schema:description": "subbasin",
+      "cdif:physicalDataType": "xsd:integer",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#integer"
+      }
+    },
+    {
+      "@id": "#mdifdindiffe21s1",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mdif_DIN_diffe_21_s1",
+      "schema:description": "Mdif_DIN_diffe_21_s1",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mdifdondiffe21s1",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mdif_DON_diffe_21_s1",
+      "schema:description": "Mdif_DON_diffe_21_s1",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mdifdipdiffe21s1",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mdif_DIP_diffe_21_s1",
+      "schema:description": "Mdif_DIP_diffe_21_s1",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mdifdopdiffe21s1",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mdif_DOP_diffe_21_s1",
+      "schema:description": "Mdif_DOP_diffe_21_s1",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mdifdindifma21s1",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mdif_DIN_difma_21_s1",
+      "schema:description": "Mdif_DIN_difma_21_s1",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mdifdondifma21s1",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mdif_DON_difma_21_s1",
+      "schema:description": "Mdif_DON_difma_21_s1",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mdifdipdifma21s1",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mdif_DIP_difma_21_s1",
+      "schema:description": "Mdif_DIP_difma_21_s1",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mdifdopdifma21s1",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mdif_DOP_difma_21_s1",
+      "schema:description": "Mdif_DOP_difma_21_s1",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mdifdindifdpag21s1",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mdif_DIN_difdpag_21_s1",
+      "schema:description": "Mdif_DIN_difdpag_21_s1",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mdifdindiffxag21s1",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mdif_DIN_diffxag_21_s1",
+      "schema:description": "Mdif_DIN_diffxag_21_s1",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mdifdindifdpna21s1",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mdif_DIN_difdpna_21_s1",
+      "schema:description": "Mdif_DIN_difdpna_21_s1",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mdifdindiffxna21s1",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mdif_DIN_diffxna_21_s1",
+      "schema:description": "Mdif_DIN_diffxna_21_s1",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mdifdondiflchna21s1",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mdif_DON_diflchna_21_s1",
+      "schema:description": "Mdif_DON_diflchna_21_s1",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mdifdopdiflchna21s1",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mdif_DOP_diflchna_21_s1",
+      "schema:description": "Mdif_DOP_diflchna_21_s1",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mdifdondiflchag21s1",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mdif_DON_diflchag_21_s1",
+      "schema:description": "Mdif_DON_diflchag_21_s1",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mdifdopdiflchag21s1",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mdif_DOP_diflchag_21_s1",
+      "schema:description": "Mdif_DOP_diflchag_21_s1",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mdifdipwthag21s1",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mdif_DIP_wthag_21_s1",
+      "schema:description": "Mdif_DIP_wthag_21_s1",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mdifdipwthna21s1",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mdif_DIP_wthna_21_s1",
+      "schema:description": "Mdif_DIP_wthna_21_s1",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mdifmip21s1",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mdif_MIP_21_s1",
+      "schema:description": "Mdif_MIP_21_s1",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mdifmap21s1",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mdif_MAP_21_s1",
+      "schema:description": "Mdif_MAP_21_s1",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#subbasin_1",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "subbasin",
+      "schema:description": "subbasin",
+      "cdif:physicalDataType": "xsd:integer",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#integer"
+      }
+    },
+    {
+      "@id": "#mdifdindiffe21s5",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mdif_DIN_diffe_21_s5",
+      "schema:description": "Mdif_DIN_diffe_21_s5",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mdifdondiffe21s5",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mdif_DON_diffe_21_s5",
+      "schema:description": "Mdif_DON_diffe_21_s5",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mdifdipdiffe21s5",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mdif_DIP_diffe_21_s5",
+      "schema:description": "Mdif_DIP_diffe_21_s5",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mdifdopdiffe21s5",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mdif_DOP_diffe_21_s5",
+      "schema:description": "Mdif_DOP_diffe_21_s5",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mdifdindifma21s5",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mdif_DIN_difma_21_s5",
+      "schema:description": "Mdif_DIN_difma_21_s5",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mdifdondifma21s5",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mdif_DON_difma_21_s5",
+      "schema:description": "Mdif_DON_difma_21_s5",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mdifdipdifma21s5",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mdif_DIP_difma_21_s5",
+      "schema:description": "Mdif_DIP_difma_21_s5",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mdifdopdifma21s5",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mdif_DOP_difma_21_s5",
+      "schema:description": "Mdif_DOP_difma_21_s5",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mdifdindifdpag21s5",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mdif_DIN_difdpag_21_s5",
+      "schema:description": "Mdif_DIN_difdpag_21_s5",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mdifdindiffxag21s5",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mdif_DIN_diffxag_21_s5",
+      "schema:description": "Mdif_DIN_diffxag_21_s5",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mdifdindifdpna21s5",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mdif_DIN_difdpna_21_s5",
+      "schema:description": "Mdif_DIN_difdpna_21_s5",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mdifdindiffxna21s5",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mdif_DIN_diffxna_21_s5",
+      "schema:description": "Mdif_DIN_diffxna_21_s5",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mdifdondiflchna21s5",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mdif_DON_diflchna_21_s5",
+      "schema:description": "Mdif_DON_diflchna_21_s5",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mdifdopdiflchna21s5",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mdif_DOP_diflchna_21_s5",
+      "schema:description": "Mdif_DOP_diflchna_21_s5",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mdifdondiflchag21s5",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mdif_DON_diflchag_21_s5",
+      "schema:description": "Mdif_DON_diflchag_21_s5",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mdifdopdiflchag21s5",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mdif_DOP_diflchag_21_s5",
+      "schema:description": "Mdif_DOP_diflchag_21_s5",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mdifdipwthag21s5",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mdif_DIP_wthag_21_s5",
+      "schema:description": "Mdif_DIP_wthag_21_s5",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mdifdipwthna21s5",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mdif_DIP_wthna_21_s5",
+      "schema:description": "Mdif_DIP_wthna_21_s5",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mdifmip21s5",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mdif_MIP_21_s5",
+      "schema:description": "Mdif_MIP_21_s5",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mdifmap21s5",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mdif_MAP_21_s5",
+      "schema:description": "Mdif_MAP_21_s5",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#subbasin_1",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "subbasin",
+      "schema:description": "subbasin",
+      "cdif:physicalDataType": "xsd:integer",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#integer"
+      }
+    },
+    {
+      "@id": "#mdifdindiffe50s1",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mdif_DIN_diffe_50_s1",
+      "schema:description": "Mdif_DIN_diffe_50_s1",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mdifdondiffe50s1",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mdif_DON_diffe_50_s1",
+      "schema:description": "Mdif_DON_diffe_50_s1",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mdifdipdiffe50s1",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mdif_DIP_diffe_50_s1",
+      "schema:description": "Mdif_DIP_diffe_50_s1",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mdifdopdiffe50s1",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mdif_DOP_diffe_50_s1",
+      "schema:description": "Mdif_DOP_diffe_50_s1",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mdifdindifma50s1",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mdif_DIN_difma_50_s1",
+      "schema:description": "Mdif_DIN_difma_50_s1",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mdifdondifma50s1",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mdif_DON_difma_50_s1",
+      "schema:description": "Mdif_DON_difma_50_s1",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mdifdipdifma50s1",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mdif_DIP_difma_50_s1",
+      "schema:description": "Mdif_DIP_difma_50_s1",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mdifdopdifma50s1",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mdif_DOP_difma_50_s1",
+      "schema:description": "Mdif_DOP_difma_50_s1",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mdifdindifdpag50s1",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mdif_DIN_difdpag_50_s1",
+      "schema:description": "Mdif_DIN_difdpag_50_s1",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mdifdindiffxag50s1",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mdif_DIN_diffxag_50_s1",
+      "schema:description": "Mdif_DIN_diffxag_50_s1",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mdifdindifdpna50s1",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mdif_DIN_difdpna_50_s1",
+      "schema:description": "Mdif_DIN_difdpna_50_s1",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mdifdindiffxna50s1",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mdif_DIN_diffxna_50_s1",
+      "schema:description": "Mdif_DIN_diffxna_50_s1",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mdifdondiflchna50s1",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mdif_DON_diflchna_50_s1",
+      "schema:description": "Mdif_DON_diflchna_50_s1",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mdifdopdiflchna50s1",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mdif_DOP_diflchna_50_s1",
+      "schema:description": "Mdif_DOP_diflchna_50_s1",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mdifdondiflchag50s1",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mdif_DON_diflchag_50_s1",
+      "schema:description": "Mdif_DON_diflchag_50_s1",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mdifdopdiflchag50s1",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mdif_DOP_diflchag_50_s1",
+      "schema:description": "Mdif_DOP_diflchag_50_s1",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mdifdipwthag50s1",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mdif_DIP_wthag_50_s1",
+      "schema:description": "Mdif_DIP_wthag_50_s1",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mdifdipwthna50s1",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mdif_DIP_wthna_50_s1",
+      "schema:description": "Mdif_DIP_wthna_50_s1",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mdifmip50s1",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mdif_MIP_50_s1",
+      "schema:description": "Mdif_MIP_50_s1",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mdifmap50s1",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mdif_MAP_50_s1",
+      "schema:description": "Mdif_MAP_50_s1",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#subbasin_1",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "subbasin",
+      "schema:description": "subbasin",
+      "cdif:physicalDataType": "xsd:integer",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#integer"
+      }
+    },
+    {
+      "@id": "#mdifdindiffe50s5",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mdif_DIN_diffe_50_s5",
+      "schema:description": "Mdif_DIN_diffe_50_s5",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mdifdondiffe50s5",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mdif_DON_diffe_50_s5",
+      "schema:description": "Mdif_DON_diffe_50_s5",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mdifdipdiffe50s5",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mdif_DIP_diffe_50_s5",
+      "schema:description": "Mdif_DIP_diffe_50_s5",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mdifdopdiffe50s5",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mdif_DOP_diffe_50_s5",
+      "schema:description": "Mdif_DOP_diffe_50_s5",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mdifdindifma50s5",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mdif_DIN_difma_50_s5",
+      "schema:description": "Mdif_DIN_difma_50_s5",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mdifdondifma50s5",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mdif_DON_difma_50_s5",
+      "schema:description": "Mdif_DON_difma_50_s5",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mdifdipdifma50s5",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mdif_DIP_difma_50_s5",
+      "schema:description": "Mdif_DIP_difma_50_s5",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mdifdopdifma50s5",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mdif_DOP_difma_50_s5",
+      "schema:description": "Mdif_DOP_difma_50_s5",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mdifdindifdpag50s5",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mdif_DIN_difdpag_50_s5",
+      "schema:description": "Mdif_DIN_difdpag_50_s5",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mdifdindiffxag50s5",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mdif_DIN_diffxag_50_s5",
+      "schema:description": "Mdif_DIN_diffxag_50_s5",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mdifdindifdpna50s5",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mdif_DIN_difdpna_50_s5",
+      "schema:description": "Mdif_DIN_difdpna_50_s5",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mdifdindiffxna50s5",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mdif_DIN_diffxna_50_s5",
+      "schema:description": "Mdif_DIN_diffxna_50_s5",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mdifdondiflchna50s5",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mdif_DON_diflchna_50_s5",
+      "schema:description": "Mdif_DON_diflchna_50_s5",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mdifdopdiflchna50s5",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mdif_DOP_diflchna_50_s5",
+      "schema:description": "Mdif_DOP_diflchna_50_s5",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mdifdondiflchag50s5",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mdif_DON_diflchag_50_s5",
+      "schema:description": "Mdif_DON_diflchag_50_s5",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mdifdopdiflchag50s5",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mdif_DOP_diflchag_50_s5",
+      "schema:description": "Mdif_DOP_diflchag_50_s5",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mdifdipwthag50s5",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mdif_DIP_wthag_50_s5",
+      "schema:description": "Mdif_DIP_wthag_50_s5",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mdifdipwthna50s5",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mdif_DIP_wthna_50_s5",
+      "schema:description": "Mdif_DIP_wthna_50_s5",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mdifmip50s5",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mdif_MIP_50_s5",
+      "schema:description": "Mdif_MIP_50_s5",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mdifmap50s5",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mdif_MAP_50_s5",
+      "schema:description": "Mdif_MAP_50_s5",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#subbasin_1",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "subbasin",
+      "schema:description": "subbasin",
+      "cdif:physicalDataType": "xsd:integer",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#integer"
+      }
+    },
+    {
+      "@id": "#mpntdinsewu21s1",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_DIN_sewu_21_s1",
+      "schema:description": "Mpnt_DIN_sewu_21_s1",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mpntdinsewr21s1",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_DIN_sewr_21_s1",
+      "schema:description": "Mpnt_DIN_sewr_21_s1",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mpntdinsewt21s1",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_DIN_sewt_21_s1",
+      "schema:description": "Mpnt_DIN_sewt_21_s1",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mpntdindiru21s1",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_DIN_diru_21_s1",
+      "schema:description": "Mpnt_DIN_diru_21_s1",
+      "cdif:physicalDataType": "xsd:integer",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#integer"
+      }
+    },
+    {
+      "@id": "#mpntdindirr21s1",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_DIN_dirr_21_s1",
+      "schema:description": "Mpnt_DIN_dirr_21_s1",
+      "cdif:physicalDataType": "xsd:integer",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#integer"
+      }
+    },
+    {
+      "@id": "#mpntdindirt21s1",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_DIN_dirt_21_s1",
+      "schema:description": "Mpnt_DIN_dirt_21_s1",
+      "cdif:physicalDataType": "xsd:integer",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#integer"
+      }
+    },
+    {
+      "@id": "#mpntdonsewu21s1",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_DON_sewu_21_s1",
+      "schema:description": "Mpnt_DON_sewu_21_s1",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mpntdonsewr21s1",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_DON_sewr_21_s1",
+      "schema:description": "Mpnt_DON_sewr_21_s1",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mpntdonsewt21s1",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_DON_sewt_21_s1",
+      "schema:description": "Mpnt_DON_sewt_21_s1",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mpntdondiru21s1",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_DON_diru_21_s1",
+      "schema:description": "Mpnt_DON_diru_21_s1",
+      "cdif:physicalDataType": "xsd:integer",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#integer"
+      }
+    },
+    {
+      "@id": "#mpntdondirr21s1",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_DON_dirr_21_s1",
+      "schema:description": "Mpnt_DON_dirr_21_s1",
+      "cdif:physicalDataType": "xsd:integer",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#integer"
+      }
+    },
+    {
+      "@id": "#mpntdondirt21s1",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_DON_dirt_21_s1",
+      "schema:description": "Mpnt_DON_dirt_21_s1",
+      "cdif:physicalDataType": "xsd:integer",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#integer"
+      }
+    },
+    {
+      "@id": "#mpntdipsewu21s1",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_DIP_sewu_21_s1",
+      "schema:description": "Mpnt_DIP_sewu_21_s1",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mpntdipsewr21s1",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_DIP_sewr_21_s1",
+      "schema:description": "Mpnt_DIP_sewr_21_s1",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mpntdipsewt21s1",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_DIP_sewt_21_s1",
+      "schema:description": "Mpnt_DIP_sewt_21_s1",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mpntdipdiru21s1",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_DIP_diru_21_s1",
+      "schema:description": "Mpnt_DIP_diru_21_s1",
+      "cdif:physicalDataType": "xsd:integer",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#integer"
+      }
+    },
+    {
+      "@id": "#mpntdipdirr21s1",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_DIP_dirr_21_s1",
+      "schema:description": "Mpnt_DIP_dirr_21_s1",
+      "cdif:physicalDataType": "xsd:integer",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#integer"
+      }
+    },
+    {
+      "@id": "#mpntdipdirt21s1",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_DIP_dirt_21_s1",
+      "schema:description": "Mpnt_DIP_dirt_21_s1",
+      "cdif:physicalDataType": "xsd:integer",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#integer"
+      }
+    },
+    {
+      "@id": "#mpntdopsewu21s1",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_DOP_sewu_21_s1",
+      "schema:description": "Mpnt_DOP_sewu_21_s1",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mpntdopsewr21s1",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_DOP_sewr_21_s1",
+      "schema:description": "Mpnt_DOP_sewr_21_s1",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mpntdopsewt21s1",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_DOP_sewt_21_s1",
+      "schema:description": "Mpnt_DOP_sewt_21_s1",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mpntdopdiru21s1",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_DOP_diru_21_s1",
+      "schema:description": "Mpnt_DOP_diru_21_s1",
+      "cdif:physicalDataType": "xsd:integer",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#integer"
+      }
+    },
+    {
+      "@id": "#mpntdopdirr21s1",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_DOP_dirr_21_s1",
+      "schema:description": "Mpnt_DOP_dirr_21_s1",
+      "cdif:physicalDataType": "xsd:integer",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#integer"
+      }
+    },
+    {
+      "@id": "#mpntdopdirt21s1",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_DOP_dirt_21_s1",
+      "schema:description": "Mpnt_DOP_dirt_21_s1",
+      "cdif:physicalDataType": "xsd:integer",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#integer"
+      }
+    },
+    {
+      "@id": "#mpntdinpntma21s1",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_DINpntma_21_s1",
+      "schema:description": "Mpnt_DINpntma_21_s1",
+      "cdif:physicalDataType": "xsd:integer",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#integer"
+      }
+    },
+    {
+      "@id": "#mpntdonpntma21s1",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_DONpntma_21_s1",
+      "schema:description": "Mpnt_DONpntma_21_s1",
+      "cdif:physicalDataType": "xsd:integer",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#integer"
+      }
+    },
+    {
+      "@id": "#mpntdippntma21s1",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_DIPpntma_21_s1",
+      "schema:description": "Mpnt_DIPpntma_21_s1",
+      "cdif:physicalDataType": "xsd:integer",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#integer"
+      }
+    },
+    {
+      "@id": "#mpntdoppntma21s1",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_DOPpntma_21_s1",
+      "schema:description": "Mpnt_DOPpntma_21_s1",
+      "cdif:physicalDataType": "xsd:integer",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#integer"
+      }
+    },
+    {
+      "@id": "#mpntmiptrssewu21s1",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_MIP_trs_sewu_21_s1",
+      "schema:description": "Mpnt_MIP_trs_sewu_21_s1",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mpntmiptrssewr21s1",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_MIP_trs_sewr_21_s1",
+      "schema:description": "Mpnt_MIP_trs_sewr_21_s1",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mpntmiptrssewt21s1",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_MIP_trs_sewt_21_s1",
+      "schema:description": "Mpnt_MIP_trs_sewt_21_s1",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mpntmippcpsewu21s1",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_MIP_pcp_sewu_21_s1",
+      "schema:description": "Mpnt_MIP_pcp_sewu_21_s1",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mpntmippcpsewr21s1",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_MIP_pcp_sewr_21_s1",
+      "schema:description": "Mpnt_MIP_pcp_sewr_21_s1",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mpntmippcpsewt21s1",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_MIP_pcp_sewt_21_s1",
+      "schema:description": "Mpnt_MIP_pcp_sewt_21_s1",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mpntmipdstsewu21s1",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_MIP_dst_sewu_21_s1",
+      "schema:description": "Mpnt_MIP_dst_sewu_21_s1",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mpntmipdstsewr21s1",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_MIP_dst_sewr_21_s1",
+      "schema:description": "Mpnt_MIP_dst_sewr_21_s1",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mpntmipdstsewt21s1",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_MIP_dst_sewt_21_s1",
+      "schema:description": "Mpnt_MIP_dst_sewt_21_s1",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mpntmipldrysewu21s1",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_MIP_ldry_sewu_21_s1",
+      "schema:description": "Mpnt_MIP_ldry_sewu_21_s1",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mpntmipldrysewr21s1",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_MIP_ldry_sewr_21_s1",
+      "schema:description": "Mpnt_MIP_ldry_sewr_21_s1",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mpntmipldrysewt21s1",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_MIP_ldry_sewt_21_s1",
+      "schema:description": "Mpnt_MIP_ldry_sewt_21_s1",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mpnttcssewu21s1",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_TCS_sewu_21_s1",
+      "schema:description": "Mpnt_TCS_sewu_21_s1",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mpnttcssewr21s1",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_TCS_sewr_21_s1",
+      "schema:description": "Mpnt_TCS_sewr_21_s1",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mpnttcssewt21s1",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_TCS_sewt_21_s1",
+      "schema:description": "Mpnt_TCS_sewt_21_s1",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mpntdclsewu21s1",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_DCL_sewu_21_s1",
+      "schema:description": "Mpnt_DCL_sewu_21_s1",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mpntdclsewr21s1",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_DCL_sewr_21_s1",
+      "schema:description": "Mpnt_DCL_sewr_21_s1",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mpntdclsewt21s1",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_DCL_sewt_21_s1",
+      "schema:description": "Mpnt_DCL_sewt_21_s1",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#subbasin_1",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "subbasin",
+      "schema:description": "subbasin",
+      "cdif:physicalDataType": "xsd:integer",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#integer"
+      }
+    },
+    {
+      "@id": "#mpntdinsewu21s5",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_DIN_sewu_21_s5",
+      "schema:description": "Mpnt_DIN_sewu_21_s5",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mpntdinsewr21s5",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_DIN_sewr_21_s5",
+      "schema:description": "Mpnt_DIN_sewr_21_s5",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mpntdinsewt21s5",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_DIN_sewt_21_s5",
+      "schema:description": "Mpnt_DIN_sewt_21_s5",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mpntdindiru21s5",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_DIN_diru_21_s5",
+      "schema:description": "Mpnt_DIN_diru_21_s5",
+      "cdif:physicalDataType": "xsd:integer",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#integer"
+      }
+    },
+    {
+      "@id": "#mpntdindirr21s5",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_DIN_dirr_21_s5",
+      "schema:description": "Mpnt_DIN_dirr_21_s5",
+      "cdif:physicalDataType": "xsd:integer",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#integer"
+      }
+    },
+    {
+      "@id": "#mpntdindirt21s5",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_DIN_dirt_21_s5",
+      "schema:description": "Mpnt_DIN_dirt_21_s5",
+      "cdif:physicalDataType": "xsd:integer",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#integer"
+      }
+    },
+    {
+      "@id": "#mpntdonsewu21s5",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_DON_sewu_21_s5",
+      "schema:description": "Mpnt_DON_sewu_21_s5",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mpntdonsewr21s5",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_DON_sewr_21_s5",
+      "schema:description": "Mpnt_DON_sewr_21_s5",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mpntdonsewt21s5",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_DON_sewt_21_s5",
+      "schema:description": "Mpnt_DON_sewt_21_s5",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mpntdondiru21s5",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_DON_diru_21_s5",
+      "schema:description": "Mpnt_DON_diru_21_s5",
+      "cdif:physicalDataType": "xsd:integer",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#integer"
+      }
+    },
+    {
+      "@id": "#mpntdondirr21s5",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_DON_dirr_21_s5",
+      "schema:description": "Mpnt_DON_dirr_21_s5",
+      "cdif:physicalDataType": "xsd:integer",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#integer"
+      }
+    },
+    {
+      "@id": "#mpntdondirt21s5",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_DON_dirt_21_s5",
+      "schema:description": "Mpnt_DON_dirt_21_s5",
+      "cdif:physicalDataType": "xsd:integer",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#integer"
+      }
+    },
+    {
+      "@id": "#mpntdipsewu21s5",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_DIP_sewu_21_s5",
+      "schema:description": "Mpnt_DIP_sewu_21_s5",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mpntdipsewr21s5",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_DIP_sewr_21_s5",
+      "schema:description": "Mpnt_DIP_sewr_21_s5",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mpntdipsewt21s5",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_DIP_sewt_21_s5",
+      "schema:description": "Mpnt_DIP_sewt_21_s5",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mpntdipdiru21s5",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_DIP_diru_21_s5",
+      "schema:description": "Mpnt_DIP_diru_21_s5",
+      "cdif:physicalDataType": "xsd:integer",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#integer"
+      }
+    },
+    {
+      "@id": "#mpntdipdirr21s5",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_DIP_dirr_21_s5",
+      "schema:description": "Mpnt_DIP_dirr_21_s5",
+      "cdif:physicalDataType": "xsd:integer",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#integer"
+      }
+    },
+    {
+      "@id": "#mpntdipdirt21s5",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_DIP_dirt_21_s5",
+      "schema:description": "Mpnt_DIP_dirt_21_s5",
+      "cdif:physicalDataType": "xsd:integer",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#integer"
+      }
+    },
+    {
+      "@id": "#mpntdopsewu21s5",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_DOP_sewu_21_s5",
+      "schema:description": "Mpnt_DOP_sewu_21_s5",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mpntdopsewr21s5",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_DOP_sewr_21_s5",
+      "schema:description": "Mpnt_DOP_sewr_21_s5",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mpntdopsewt21s5",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_DOP_sewt_21_s5",
+      "schema:description": "Mpnt_DOP_sewt_21_s5",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mpntdopdiru21s5",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_DOP_diru_21_s5",
+      "schema:description": "Mpnt_DOP_diru_21_s5",
+      "cdif:physicalDataType": "xsd:integer",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#integer"
+      }
+    },
+    {
+      "@id": "#mpntdopdirr21s5",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_DOP_dirr_21_s5",
+      "schema:description": "Mpnt_DOP_dirr_21_s5",
+      "cdif:physicalDataType": "xsd:integer",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#integer"
+      }
+    },
+    {
+      "@id": "#mpntdopdirt21s5",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_DOP_dirt_21_s5",
+      "schema:description": "Mpnt_DOP_dirt_21_s5",
+      "cdif:physicalDataType": "xsd:integer",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#integer"
+      }
+    },
+    {
+      "@id": "#mpntdinpntma21s5",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_DINpntma_21_s5",
+      "schema:description": "Mpnt_DINpntma_21_s5",
+      "cdif:physicalDataType": "xsd:integer",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#integer"
+      }
+    },
+    {
+      "@id": "#mpntdonpntma21s5",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_DONpntma_21_s5",
+      "schema:description": "Mpnt_DONpntma_21_s5",
+      "cdif:physicalDataType": "xsd:integer",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#integer"
+      }
+    },
+    {
+      "@id": "#mpntdippntma21s5",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_DIPpntma_21_s5",
+      "schema:description": "Mpnt_DIPpntma_21_s5",
+      "cdif:physicalDataType": "xsd:integer",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#integer"
+      }
+    },
+    {
+      "@id": "#mpntdoppntma21s5",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_DOPpntma_21_s5",
+      "schema:description": "Mpnt_DOPpntma_21_s5",
+      "cdif:physicalDataType": "xsd:integer",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#integer"
+      }
+    },
+    {
+      "@id": "#mpntmiptrssewu21s5",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_MIP_trs_sewu_21_s5",
+      "schema:description": "Mpnt_MIP_trs_sewu_21_s5",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mpntmiptrssewr21s5",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_MIP_trs_sewr_21_s5",
+      "schema:description": "Mpnt_MIP_trs_sewr_21_s5",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mpntmiptrssewt21s5",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_MIP_trs_sewt_21_s5",
+      "schema:description": "Mpnt_MIP_trs_sewt_21_s5",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mpntmippcpsewu21s5",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_MIP_pcp_sewu_21_s5",
+      "schema:description": "Mpnt_MIP_pcp_sewu_21_s5",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mpntmippcpsewr21s5",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_MIP_pcp_sewr_21_s5",
+      "schema:description": "Mpnt_MIP_pcp_sewr_21_s5",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mpntmippcpsewt21s5",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_MIP_pcp_sewt_21_s5",
+      "schema:description": "Mpnt_MIP_pcp_sewt_21_s5",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mpntmipdstsewu21s5",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_MIP_dst_sewu_21_s5",
+      "schema:description": "Mpnt_MIP_dst_sewu_21_s5",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mpntmipdstsewr21s5",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_MIP_dst_sewr_21_s5",
+      "schema:description": "Mpnt_MIP_dst_sewr_21_s5",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mpntmipdstsewt21s5",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_MIP_dst_sewt_21_s5",
+      "schema:description": "Mpnt_MIP_dst_sewt_21_s5",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mpntmipldrysewu21s5",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_MIP_ldry_sewu_21_s5",
+      "schema:description": "Mpnt_MIP_ldry_sewu_21_s5",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mpntmipldrysewr21s5",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_MIP_ldry_sewr_21_s5",
+      "schema:description": "Mpnt_MIP_ldry_sewr_21_s5",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mpntmipldrysewt21s5",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_MIP_ldry_sewt_21_s5",
+      "schema:description": "Mpnt_MIP_ldry_sewt_21_s5",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mpnttcssewu21s5",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_TCS_sewu_21_s5",
+      "schema:description": "Mpnt_TCS_sewu_21_s5",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mpnttcssewr21s5",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_TCS_sewr_21_s5",
+      "schema:description": "Mpnt_TCS_sewr_21_s5",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mpnttcssewt21s5",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_TCS_sewt_21_s5",
+      "schema:description": "Mpnt_TCS_sewt_21_s5",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mpntdclsewu21s5",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_DCL_sewu_21_s5",
+      "schema:description": "Mpnt_DCL_sewu_21_s5",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mpntdclsewr21s5",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_DCL_sewr_21_s5",
+      "schema:description": "Mpnt_DCL_sewr_21_s5",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mpntdclsewt21s5",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_DCL_sewt_21_s5",
+      "schema:description": "Mpnt_DCL_sewt_21_s5",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#subbasin_1",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "subbasin",
+      "schema:description": "subbasin",
+      "cdif:physicalDataType": "xsd:integer",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#integer"
+      }
+    },
+    {
+      "@id": "#mpntdinsewu50s1",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_DIN_sewu_50_s1",
+      "schema:description": "Mpnt_DIN_sewu_50_s1",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mpntdinsewr50s1",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_DIN_sewr_50_s1",
+      "schema:description": "Mpnt_DIN_sewr_50_s1",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mpntdinsewt50s1",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_DIN_sewt_50_s1",
+      "schema:description": "Mpnt_DIN_sewt_50_s1",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mpntdindiru50s1",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_DIN_diru_50_s1",
+      "schema:description": "Mpnt_DIN_diru_50_s1",
+      "cdif:physicalDataType": "xsd:integer",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#integer"
+      }
+    },
+    {
+      "@id": "#mpntdindirr50s1",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_DIN_dirr_50_s1",
+      "schema:description": "Mpnt_DIN_dirr_50_s1",
+      "cdif:physicalDataType": "xsd:integer",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#integer"
+      }
+    },
+    {
+      "@id": "#mpntdindirt50s1",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_DIN_dirt_50_s1",
+      "schema:description": "Mpnt_DIN_dirt_50_s1",
+      "cdif:physicalDataType": "xsd:integer",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#integer"
+      }
+    },
+    {
+      "@id": "#mpntdonsewu50s1",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_DON_sewu_50_s1",
+      "schema:description": "Mpnt_DON_sewu_50_s1",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mpntdonsewr50s1",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_DON_sewr_50_s1",
+      "schema:description": "Mpnt_DON_sewr_50_s1",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mpntdonsewt50s1",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_DON_sewt_50_s1",
+      "schema:description": "Mpnt_DON_sewt_50_s1",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mpntdondiru50s1",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_DON_diru_50_s1",
+      "schema:description": "Mpnt_DON_diru_50_s1",
+      "cdif:physicalDataType": "xsd:integer",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#integer"
+      }
+    },
+    {
+      "@id": "#mpntdondirr50s1",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_DON_dirr_50_s1",
+      "schema:description": "Mpnt_DON_dirr_50_s1",
+      "cdif:physicalDataType": "xsd:integer",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#integer"
+      }
+    },
+    {
+      "@id": "#mpntdondirt50s1",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_DON_dirt_50_s1",
+      "schema:description": "Mpnt_DON_dirt_50_s1",
+      "cdif:physicalDataType": "xsd:integer",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#integer"
+      }
+    },
+    {
+      "@id": "#mpntdipsewu50s1",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_DIP_sewu_50_s1",
+      "schema:description": "Mpnt_DIP_sewu_50_s1",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mpntdipsewr50s1",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_DIP_sewr_50_s1",
+      "schema:description": "Mpnt_DIP_sewr_50_s1",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mpntdipsewt50s1",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_DIP_sewt_50_s1",
+      "schema:description": "Mpnt_DIP_sewt_50_s1",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mpntdipdiru50s1",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_DIP_diru_50_s1",
+      "schema:description": "Mpnt_DIP_diru_50_s1",
+      "cdif:physicalDataType": "xsd:integer",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#integer"
+      }
+    },
+    {
+      "@id": "#mpntdipdirr50s1",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_DIP_dirr_50_s1",
+      "schema:description": "Mpnt_DIP_dirr_50_s1",
+      "cdif:physicalDataType": "xsd:integer",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#integer"
+      }
+    },
+    {
+      "@id": "#mpntdipdirt50s1",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_DIP_dirt_50_s1",
+      "schema:description": "Mpnt_DIP_dirt_50_s1",
+      "cdif:physicalDataType": "xsd:integer",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#integer"
+      }
+    },
+    {
+      "@id": "#mpntdopsewu50s1",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_DOP_sewu_50_s1",
+      "schema:description": "Mpnt_DOP_sewu_50_s1",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mpntdopsewr50s1",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_DOP_sewr_50_s1",
+      "schema:description": "Mpnt_DOP_sewr_50_s1",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mpntdopsewt50s1",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_DOP_sewt_50_s1",
+      "schema:description": "Mpnt_DOP_sewt_50_s1",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mpntdopdiru50s1",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_DOP_diru_50_s1",
+      "schema:description": "Mpnt_DOP_diru_50_s1",
+      "cdif:physicalDataType": "xsd:integer",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#integer"
+      }
+    },
+    {
+      "@id": "#mpntdopdirr50s1",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_DOP_dirr_50_s1",
+      "schema:description": "Mpnt_DOP_dirr_50_s1",
+      "cdif:physicalDataType": "xsd:integer",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#integer"
+      }
+    },
+    {
+      "@id": "#mpntdopdirt50s1",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_DOP_dirt_50_s1",
+      "schema:description": "Mpnt_DOP_dirt_50_s1",
+      "cdif:physicalDataType": "xsd:integer",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#integer"
+      }
+    },
+    {
+      "@id": "#mpntdinpntma50s1",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_DINpntma_50_s1",
+      "schema:description": "Mpnt_DINpntma_50_s1",
+      "cdif:physicalDataType": "xsd:integer",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#integer"
+      }
+    },
+    {
+      "@id": "#mpntdonpntma50s1",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_DONpntma_50_s1",
+      "schema:description": "Mpnt_DONpntma_50_s1",
+      "cdif:physicalDataType": "xsd:integer",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#integer"
+      }
+    },
+    {
+      "@id": "#mpntdippntma50s1",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_DIPpntma_50_s1",
+      "schema:description": "Mpnt_DIPpntma_50_s1",
+      "cdif:physicalDataType": "xsd:integer",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#integer"
+      }
+    },
+    {
+      "@id": "#mpntdoppntma50s1",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_DOPpntma_50_s1",
+      "schema:description": "Mpnt_DOPpntma_50_s1",
+      "cdif:physicalDataType": "xsd:integer",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#integer"
+      }
+    },
+    {
+      "@id": "#mpntmiptrssewu50s1",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_MIP_trs_sewu_50_s1",
+      "schema:description": "Mpnt_MIP_trs_sewu_50_s1",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mpntmiptrssewr50s1",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_MIP_trs_sewr_50_s1",
+      "schema:description": "Mpnt_MIP_trs_sewr_50_s1",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mpntmiptrssewt50s1",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_MIP_trs_sewt_50_s1",
+      "schema:description": "Mpnt_MIP_trs_sewt_50_s1",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mpntmippcpsewu50s1",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_MIP_pcp_sewu_50_s1",
+      "schema:description": "Mpnt_MIP_pcp_sewu_50_s1",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mpntmippcpsewr50s1",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_MIP_pcp_sewr_50_s1",
+      "schema:description": "Mpnt_MIP_pcp_sewr_50_s1",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mpntmippcpsewt50s1",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_MIP_pcp_sewt_50_s1",
+      "schema:description": "Mpnt_MIP_pcp_sewt_50_s1",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mpntmipdstsewu50s1",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_MIP_dst_sewu_50_s1",
+      "schema:description": "Mpnt_MIP_dst_sewu_50_s1",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mpntmipdstsewr50s1",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_MIP_dst_sewr_50_s1",
+      "schema:description": "Mpnt_MIP_dst_sewr_50_s1",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mpntmipdstsewt50s1",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_MIP_dst_sewt_50_s1",
+      "schema:description": "Mpnt_MIP_dst_sewt_50_s1",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mpntmipldrysewu50s1",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_MIP_ldry_sewu_50_s1",
+      "schema:description": "Mpnt_MIP_ldry_sewu_50_s1",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mpntmipldrysewr50s1",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_MIP_ldry_sewr_50_s1",
+      "schema:description": "Mpnt_MIP_ldry_sewr_50_s1",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mpntmipldrysewt50s1",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_MIP_ldry_sewt_50_s1",
+      "schema:description": "Mpnt_MIP_ldry_sewt_50_s1",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mpnttcssewu50s1",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_TCS_sewu_50_s1",
+      "schema:description": "Mpnt_TCS_sewu_50_s1",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mpnttcssewr50s1",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_TCS_sewr_50_s1",
+      "schema:description": "Mpnt_TCS_sewr_50_s1",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mpnttcssewt50s1",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_TCS_sewt_50_s1",
+      "schema:description": "Mpnt_TCS_sewt_50_s1",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mpntdclsewu50s1",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_DCL_sewu_50_s1",
+      "schema:description": "Mpnt_DCL_sewu_50_s1",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mpntdclsewr50s1",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_DCL_sewr_50_s1",
+      "schema:description": "Mpnt_DCL_sewr_50_s1",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mpntdclsewt50s1",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_DCL_sewt_50_s1",
+      "schema:description": "Mpnt_DCL_sewt_50_s1",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#subbasin_1",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "subbasin",
+      "schema:description": "subbasin",
+      "cdif:physicalDataType": "xsd:integer",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#integer"
+      }
+    },
+    {
+      "@id": "#mpntdinsewu50s5",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_DIN_sewu_50_s5",
+      "schema:description": "Mpnt_DIN_sewu_50_s5",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mpntdinsewr50s5",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_DIN_sewr_50_s5",
+      "schema:description": "Mpnt_DIN_sewr_50_s5",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mpntdinsewt50s5",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_DIN_sewt_50_s5",
+      "schema:description": "Mpnt_DIN_sewt_50_s5",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mpntdindiru50s5",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_DIN_diru_50_s5",
+      "schema:description": "Mpnt_DIN_diru_50_s5",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mpntdindirr50s5",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_DIN_dirr_50_s5",
+      "schema:description": "Mpnt_DIN_dirr_50_s5",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mpntdindirt50s5",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_DIN_dirt_50_s5",
+      "schema:description": "Mpnt_DIN_dirt_50_s5",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mpntdonsewu50s5",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_DON_sewu_50_s5",
+      "schema:description": "Mpnt_DON_sewu_50_s5",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mpntdonsewr50s5",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_DON_sewr_50_s5",
+      "schema:description": "Mpnt_DON_sewr_50_s5",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mpntdonsewt50s5",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_DON_sewt_50_s5",
+      "schema:description": "Mpnt_DON_sewt_50_s5",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mpntdondiru50s5",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_DON_diru_50_s5",
+      "schema:description": "Mpnt_DON_diru_50_s5",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mpntdondirr50s5",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_DON_dirr_50_s5",
+      "schema:description": "Mpnt_DON_dirr_50_s5",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mpntdondirt50s5",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_DON_dirt_50_s5",
+      "schema:description": "Mpnt_DON_dirt_50_s5",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mpntdipsewu50s5",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_DIP_sewu_50_s5",
+      "schema:description": "Mpnt_DIP_sewu_50_s5",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mpntdipsewr50s5",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_DIP_sewr_50_s5",
+      "schema:description": "Mpnt_DIP_sewr_50_s5",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mpntdipsewt50s5",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_DIP_sewt_50_s5",
+      "schema:description": "Mpnt_DIP_sewt_50_s5",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mpntdipdiru50s5",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_DIP_diru_50_s5",
+      "schema:description": "Mpnt_DIP_diru_50_s5",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mpntdipdirr50s5",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_DIP_dirr_50_s5",
+      "schema:description": "Mpnt_DIP_dirr_50_s5",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mpntdipdirt50s5",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_DIP_dirt_50_s5",
+      "schema:description": "Mpnt_DIP_dirt_50_s5",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mpntdopsewu50s5",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_DOP_sewu_50_s5",
+      "schema:description": "Mpnt_DOP_sewu_50_s5",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mpntdopsewr50s5",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_DOP_sewr_50_s5",
+      "schema:description": "Mpnt_DOP_sewr_50_s5",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mpntdopsewt50s5",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_DOP_sewt_50_s5",
+      "schema:description": "Mpnt_DOP_sewt_50_s5",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mpntdopdiru50s5",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_DOP_diru_50_s5",
+      "schema:description": "Mpnt_DOP_diru_50_s5",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mpntdopdirr50s5",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_DOP_dirr_50_s5",
+      "schema:description": "Mpnt_DOP_dirr_50_s5",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mpntdopdirt50s5",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_DOP_dirt_50_s5",
+      "schema:description": "Mpnt_DOP_dirt_50_s5",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mpntdinpntma50s5",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_DINpntma_50_s5",
+      "schema:description": "Mpnt_DINpntma_50_s5",
+      "cdif:physicalDataType": "xsd:integer",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#integer"
+      }
+    },
+    {
+      "@id": "#mpntdonpntma50s5",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_DONpntma_50_s5",
+      "schema:description": "Mpnt_DONpntma_50_s5",
+      "cdif:physicalDataType": "xsd:integer",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#integer"
+      }
+    },
+    {
+      "@id": "#mpntdippntma50s5",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_DIPpntma_50_s5",
+      "schema:description": "Mpnt_DIPpntma_50_s5",
+      "cdif:physicalDataType": "xsd:integer",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#integer"
+      }
+    },
+    {
+      "@id": "#mpntdoppntma50s5",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_DOPpntma_50_s5",
+      "schema:description": "Mpnt_DOPpntma_50_s5",
+      "cdif:physicalDataType": "xsd:integer",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#integer"
+      }
+    },
+    {
+      "@id": "#mpntmiptrssewu50s5",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_MIP_trs_sewu_50_s5",
+      "schema:description": "Mpnt_MIP_trs_sewu_50_s5",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mpntmiptrssewr50s5",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_MIP_trs_sewr_50_s5",
+      "schema:description": "Mpnt_MIP_trs_sewr_50_s5",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mpntmiptrssewt50s5",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_MIP_trs_sewt_50_s5",
+      "schema:description": "Mpnt_MIP_trs_sewt_50_s5",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mpntmippcpsewu50s5",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_MIP_pcp_sewu_50_s5",
+      "schema:description": "Mpnt_MIP_pcp_sewu_50_s5",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mpntmippcpsewr50s5",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_MIP_pcp_sewr_50_s5",
+      "schema:description": "Mpnt_MIP_pcp_sewr_50_s5",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mpntmippcpsewt50s5",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_MIP_pcp_sewt_50_s5",
+      "schema:description": "Mpnt_MIP_pcp_sewt_50_s5",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mpntmipdstsewu50s5",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_MIP_dst_sewu_50_s5",
+      "schema:description": "Mpnt_MIP_dst_sewu_50_s5",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mpntmipdstsewr50s5",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_MIP_dst_sewr_50_s5",
+      "schema:description": "Mpnt_MIP_dst_sewr_50_s5",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mpntmipdstsewt50s5",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_MIP_dst_sewt_50_s5",
+      "schema:description": "Mpnt_MIP_dst_sewt_50_s5",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mpntmipldrysewu50s5",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_MIP_ldry_sewu_50_s5",
+      "schema:description": "Mpnt_MIP_ldry_sewu_50_s5",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mpntmipldrysewr50s5",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_MIP_ldry_sewr_50_s5",
+      "schema:description": "Mpnt_MIP_ldry_sewr_50_s5",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mpntmipldrysewt50s5",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_MIP_ldry_sewt_50_s5",
+      "schema:description": "Mpnt_MIP_ldry_sewt_50_s5",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mpnttcssewu50s5",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_TCS_sewu_50_s5",
+      "schema:description": "Mpnt_TCS_sewu_50_s5",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mpnttcssewr50s5",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_TCS_sewr_50_s5",
+      "schema:description": "Mpnt_TCS_sewr_50_s5",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mpnttcssewt50s5",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_TCS_sewt_50_s5",
+      "schema:description": "Mpnt_TCS_sewt_50_s5",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mpntdclsewu50s5",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_DCL_sewu_50_s5",
+      "schema:description": "Mpnt_DCL_sewu_50_s5",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mpntdclsewr50s5",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_DCL_sewr_50_s5",
+      "schema:description": "Mpnt_DCL_sewr_50_s5",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#mpntdclsewt50s5",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "Mpnt_DCL_sewt_50_s5",
+      "schema:description": "Mpnt_DCL_sewt_50_s5",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#a",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "A",
+      "schema:description": "A",
+      "cdif:physicalDataType": "xsd:string",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#string"
+      }
+    },
+    {
+      "@id": "#b",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "B",
+      "schema:description": "B",
+      "cdif:physicalDataType": "xsd:string",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#string"
+      }
+    },
+    {
+      "@id": "#c",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "C",
+      "schema:description": "C",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#d",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "D",
+      "schema:description": "D",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#e",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "E",
+      "schema:description": "E",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#f",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "F",
+      "schema:description": "F",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#g",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "G",
+      "schema:description": "G",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#h",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "H",
+      "schema:description": "H",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#i",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "I",
+      "schema:description": "I",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#a_1",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "A",
+      "schema:description": "A",
+      "cdif:physicalDataType": "xsd:string",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#string"
+      }
+    },
+    {
+      "@id": "#b_2",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "B",
+      "schema:description": "B",
+      "cdif:physicalDataType": "xsd:string",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#string"
+      }
+    },
+    {
+      "@id": "#c_3",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "C",
+      "schema:description": "C",
+      "cdif:physicalDataType": "xsd:string",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#string"
+      }
+    },
+    {
+      "@id": "#d_4",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "D",
+      "schema:description": "D",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#e_5",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "E",
+      "schema:description": "E",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#f_6",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "F",
+      "schema:description": "F",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    },
+    {
+      "@id": "#g_7",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "G",
+      "schema:description": "G",
+      "cdif:physicalDataType": "xsd:decimal",
+      "cdi:hasIntendedDataType": {
+        "@id": "https://www.w3.org/TR/xmlschema-2/#decimal"
+      }
+    }
+  ],
+  "schema:subjectOf": {
+    "@type": [
+      "schema:Dataset"
+    ],
+    "schema:additionalType": [
+      {
+        "@id": "dcat:CatalogRecord"
+      }
+    ],
+    "schema:about": {
+      "@id": "https://doi.org/10.17026/PT/EOYPIN"
+    },
+    "@id": "https://doi.org/10.17026/PT/EOYPIN/metadata",
+    "schema:sdDatePublished": "2025-12-19",
+    "schema:includedInDataCatalog": {
+      "@type": [
+        "schema:DataCatalog"
+      ],
+      "schema:name": "DANS Data Station Physical and Technical Sciences",
+      "schema:url": "https://phys-techsciences.datastations.nl"
+    },
+    "dcterms:conformsTo": [
+      {
+        "@id": "https://w3id.org/cdif/core/1.1"
+      },
+      {
+        "@id": "https://w3id.org/cdif/discovery/1.1"
+      },
+      {
+        "@id": "https://w3id.org/cdif/data_description/1.1"
+      },
+      {
+        "@id": "https://w3id.org/cdif/manifest/1.1"
+      }
+    ]
+  },
+  "prov:wasDerivedFrom": [
+    {
+      "@id": "http://mlcommons.org/croissant/1.1",
+      "schema:description": "Converted from Croissant 1.0 JSON-LD"
+    }
+  ]
+}
