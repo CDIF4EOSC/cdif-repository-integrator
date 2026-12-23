@@ -1,0 +1,1444 @@
+{
+  "@context": {
+    "schema": "http://schema.org/",
+    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+    "cdif": "https://w3id.org/cdif/core/1.1/",
+    "dct": "http://purl.org/dc/terms/",
+    "dcat": "http://www.w3.org/ns/dcat#",
+    "prov": "http://www.w3.org/ns/prov#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#"
+  },
+  "@type": [
+    "schema:Dataset",
+    "dcat:Dataset"
+  ],
+  "dct:conformsTo": "https://w3id.org/cdif/core/1.1",
+  "schema:name": "Curated CDIF Study Variables: Data underlying the publication:  ‘Wang et al (2022) Accounting for interactions between Sustainable Development Goals is essential for water pollution control in China. Nature Communications’",
+  "schema:description": "GNN-clustered and LLM-curated CDIF 1.1 variable schema for 'Data underlying the publication:  ‘Wang et al (2022) Accounting for interactions between Sustainable Development Goals is essential for water pollution control in China. Nature Communications’' (57 variables).",
+  "schema:dateModified": "2026-12-23T14:47:36.983580+00:00",
+  "schema:keywords": [
+    "Data underlying the publication:  ‘Wang et al (2022) Accounting for interactions between Sustainable Development Goals is essential for water pollution control in China. Nature Communications’",
+    "CDIF",
+    "GNN",
+    "study-design"
+  ],
+  "schema:variableMeasured": [
+    {
+      "@id": "#id.subbasin",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "Sub-basin Identifier",
+      "schema:alternateName": [
+        "id.subbasin",
+        "basin_id",
+        "Subdomain",
+        "basin_mouth",
+        "﻿subbasin_id",
+        "subbasin_id"
+      ],
+      "schema:description": "Unique identification code for the specific sub-basin.",
+      "cdif:physicalDataType": "xsd:string",
+      "schema:unitText": "string",
+      "schema:isPartOf": "1. Hydrology & Geography",
+      "prov:wasDerivedFrom": {
+        "@id": "https://doi.org/10.17026/DANS-X5W-M3Q3",
+        "column": "id.subbasin",
+        "transformation": "None"
+      },
+      "schema:sameAs": [
+        {
+          "@id": "https://doi.org/10.17026/PT/AWTUAM#2050baseline_kg_yr.csv:basin_id",
+          "name": "basin_id",
+          "source": "https://doi.org/10.17026/PT/AWTUAM",
+          "index_name": "es_water_pollution",
+          "score": 0.752
+        },
+        {
+          "@id": "https://ai.now.museum/export?ds=https%3A%2F%2Fdoi.org%2F10.17026%2FSS%2FM7APRJ&file=https%3A%2F%2Fssh.datastations.nl%2Fapi%2Faccess%2Fdatafile%2F200553%3Fformat%3Doriginal#subdomain",
+          "name": "Subdomain",
+          "source": "https://ai.now.museum/export?ds=https%3A%2F%2Fdoi.org%2F10.17026%2FSS%2FM7APRJ&file=https%3A%2F%2Fssh.datastations.nl%2Fapi%2Faccess%2Fdatafile%2F200553%3Fformat%3Doriginal",
+          "index_name": "cdif",
+          "score": 0.735
+        },
+        {
+          "@id": "https://doi.org/10.17026/PT/AWTUAM#2050baseline_kg_yr.csv:basin_mouth",
+          "name": "basin_mouth",
+          "source": "https://doi.org/10.17026/PT/AWTUAM",
+          "index_name": "es_water_pollution",
+          "score": 0.732
+        },
+        {
+          "@id": "https://doi.org/10.17026/PT/3ICWZM#Data/Data/data/4.Results_clean_water_scarcity/Output_CWS_assessent_2010.csv:﻿subbasin_id",
+          "name": "﻿subbasin_id",
+          "source": "https://doi.org/10.17026/PT/3ICWZM",
+          "index_name": "es_water_pollution",
+          "score": 0.721
+        },
+        {
+          "@id": "https://doi.org/10.17026/PT/W6BFUZ#Fig1_MARINA-Multi_model_results_2010_2100_per_subbasin.csv:subbasin_id",
+          "name": "subbasin_id",
+          "source": "https://doi.org/10.17026/PT/W6BFUZ",
+          "index_name": "es_water_pollution",
+          "score": 0.721
+        }
+      ]
+    },
+    {
+      "@id": "#areacell",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "Cell Area",
+      "schema:alternateName": "areacell",
+      "schema:description": "The spatial area of the grid cell within the basin.",
+      "cdif:physicalDataType": "xsd:decimal",
+      "schema:unitText": "$km^2$",
+      "schema:isPartOf": "1. Hydrology & Geography",
+      "prov:wasDerivedFrom": {
+        "@id": "https://doi.org/10.17026/DANS-X5W-M3Q3",
+        "column": "areacell",
+        "transformation": "None"
+      }
+    },
+    {
+      "@id": "#Rnat",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "Natural River Ratio",
+      "schema:alternateName": "Rnat",
+      "schema:description": "Ratio of natural river length to total drainage length.",
+      "cdif:physicalDataType": "xsd:decimal",
+      "schema:unitText": "dimensionless",
+      "schema:isPartOf": "1. Hydrology & Geography",
+      "prov:wasDerivedFrom": {
+        "@id": "https://doi.org/10.17026/DANS-X5W-M3Q3",
+        "column": "Rnat",
+        "transformation": "None"
+      }
+    },
+    {
+      "@id": "#FQrem",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "Remaining Water Flow",
+      "schema:alternateName": "FQrem",
+      "schema:description": "The volume of water remaining in the system after consumption.",
+      "cdif:physicalDataType": "xsd:decimal",
+      "schema:unitText": "$m^3/s$",
+      "schema:isPartOf": "2. Water Flow & Quality",
+      "prov:wasDerivedFrom": {
+        "@id": "https://doi.org/10.17026/DANS-X5W-M3Q3",
+        "column": "FQrem",
+        "transformation": "None"
+      }
+    },
+    {
+      "@id": "#FQrem.jmC1",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "Remaining Water Flow (jmC1)",
+      "schema:alternateName": "FQrem.jmC1",
+      "schema:description": "Remaining flow measured at monitoring point jmC1.",
+      "cdif:physicalDataType": "xsd:decimal",
+      "schema:unitText": "$m^3/s$",
+      "schema:isPartOf": "2. Water Flow & Quality",
+      "prov:wasDerivedFrom": {
+        "@id": "https://doi.org/10.17026/DANS-X5W-M3Q3",
+        "column": "FQrem.jmC1",
+        "transformation": "None"
+      }
+    },
+    {
+      "@id": "#FQrem.jmC2",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "Remaining Water Flow (jmC2)",
+      "schema:alternateName": "FQrem.jmC2",
+      "schema:description": "Remaining flow measured at monitoring point jmC2.",
+      "cdif:physicalDataType": "xsd:decimal",
+      "schema:unitText": "$m^3/s$",
+      "schema:isPartOf": "2. Water Flow & Quality",
+      "prov:wasDerivedFrom": {
+        "@id": "https://doi.org/10.17026/DANS-X5W-M3Q3",
+        "column": "FQrem.jmC2",
+        "transformation": "None"
+      }
+    },
+    {
+      "@id": "#FQrem.juC1",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "Remaining Water Flow (juC1)",
+      "schema:alternateName": "FQrem.juC1",
+      "schema:description": "Remaining flow measured at monitoring point juC1.",
+      "cdif:physicalDataType": "xsd:decimal",
+      "schema:unitText": "$m^3/s$",
+      "schema:isPartOf": "2. Water Flow & Quality",
+      "prov:wasDerivedFrom": {
+        "@id": "https://doi.org/10.17026/DANS-X5W-M3Q3",
+        "column": "FQrem.juC1",
+        "transformation": "None"
+      }
+    },
+    {
+      "@id": "#AjmC2",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "Area of jmC2",
+      "schema:alternateName": "AjmC2",
+      "schema:description": "Catchment area associated with monitoring point jmC2.",
+      "cdif:physicalDataType": "xsd:decimal",
+      "schema:unitText": "$km^2$",
+      "schema:isPartOf": "2. Water Flow & Quality",
+      "prov:wasDerivedFrom": {
+        "@id": "https://doi.org/10.17026/DANS-X5W-M3Q3",
+        "column": "AjmC2",
+        "transformation": "None"
+      }
+    },
+    {
+      "@id": "#AjuC1",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "Area of juC1",
+      "schema:alternateName": "AjuC1",
+      "schema:description": "Catchment area associated with monitoring point juC1.",
+      "cdif:physicalDataType": "xsd:decimal",
+      "schema:unitText": "$km^2$",
+      "schema:isPartOf": "2. Water Flow & Quality",
+      "prov:wasDerivedFrom": {
+        "@id": "https://doi.org/10.17026/DANS-X5W-M3Q3",
+        "column": "AjuC1",
+        "transformation": "None"
+      }
+    },
+    {
+      "@id": "#Npnthumcon",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "Nitrogen Point Source (Human Controlled)",
+      "schema:alternateName": "Npnthumcon",
+      "schema:description": "Nitrogen load from human-controlled point sources.",
+      "cdif:physicalDataType": "xsd:decimal",
+      "schema:unitText": "$kg/year$",
+      "schema:isPartOf": "3. Nitrogen Pollution",
+      "prov:wasDerivedFrom": {
+        "@id": "https://doi.org/10.17026/DANS-X5W-M3Q3",
+        "column": "Npnthumcon",
+        "transformation": "None"
+      }
+    },
+    {
+      "@id": "#Npnthumuncon",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "Nitrogen Point Source (Human Uncontrolled)",
+      "schema:alternateName": "Npnthumuncon",
+      "schema:description": "Nitrogen load from human-uncontrolled point sources.",
+      "cdif:physicalDataType": "xsd:decimal",
+      "schema:unitText": "$kg/year$",
+      "schema:isPartOf": "3. Nitrogen Pollution",
+      "prov:wasDerivedFrom": {
+        "@id": "https://doi.org/10.17026/DANS-X5W-M3Q3",
+        "column": "Npnthumuncon",
+        "transformation": "None"
+      }
+    },
+    {
+      "@id": "#Npntma",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "Nitrogen Point Source (Mining/Industrial)",
+      "schema:alternateName": [
+        "Npntma",
+        "ReCiPe2016v1.03,endpoint(H)|naturalresources|materialresources:metals/minerals"
+      ],
+      "schema:description": "Nitrogen load from mining or industrial point sources.",
+      "cdif:physicalDataType": "xsd:decimal",
+      "schema:unitText": "$kg/year$",
+      "schema:isPartOf": "3. Nitrogen Pollution",
+      "prov:wasDerivedFrom": {
+        "@id": "https://doi.org/10.17026/DANS-X5W-M3Q3",
+        "column": "Npntma",
+        "transformation": "None"
+      },
+      "schema:sameAs": [
+        {
+          "@id": "https://doi.org/10.17026/PT/LMABM6#recipe2016v103endpointhnaturalresourcesmaterialresourcesmetalsminerals",
+          "name": "ReCiPe2016v1.03,endpoint(H)|naturalresources|materialresources:metals/minerals",
+          "source": "https://doi.org/10.17026/PT/LMABM6",
+          "index_name": "cdif",
+          "score": 0.727
+        }
+      ]
+    },
+    {
+      "@id": "#Ndpag",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "Nitrogen Diffuse Source (Agriculture)",
+      "schema:alternateName": "Ndpag",
+      "schema:description": "Nitrogen load from diffuse agricultural sources.",
+      "cdif:physicalDataType": "xsd:decimal",
+      "schema:unitText": "$kg/year$",
+      "schema:isPartOf": "3. Nitrogen Pollution",
+      "prov:wasDerivedFrom": {
+        "@id": "https://doi.org/10.17026/DANS-X5W-M3Q3",
+        "column": "Ndpag",
+        "transformation": "None"
+      }
+    },
+    {
+      "@id": "#Ndpna",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "Nitrogen Diffuse Source (Natural)",
+      "schema:alternateName": "Ndpna",
+      "schema:description": "Nitrogen load from diffuse natural sources.",
+      "cdif:physicalDataType": "xsd:decimal",
+      "schema:unitText": "$kg/year$",
+      "schema:isPartOf": "3. Nitrogen Pollution",
+      "prov:wasDerivedFrom": {
+        "@id": "https://doi.org/10.17026/DANS-X5W-M3Q3",
+        "column": "Ndpna",
+        "transformation": "None"
+      }
+    },
+    {
+      "@id": "#Nfxna",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "Nitrogen Fixation (Natural)",
+      "schema:alternateName": "Nfxna",
+      "schema:description": "Nitrogen input via natural biological nitrogen fixation.",
+      "cdif:physicalDataType": "xsd:decimal",
+      "schema:unitText": "$kg/year$",
+      "schema:isPartOf": "3. Nitrogen Pollution",
+      "prov:wasDerivedFrom": {
+        "@id": "https://doi.org/10.17026/DANS-X5W-M3Q3",
+        "column": "Nfxna",
+        "transformation": "None"
+      }
+    },
+    {
+      "@id": "#Nfxag",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "Nitrogen Fixation (Agricultural)",
+      "schema:alternateName": "Nfxag",
+      "schema:description": "Nitrogen input via agricultural biological nitrogen fixation.",
+      "cdif:physicalDataType": "xsd:decimal",
+      "schema:unitText": "$kg/year$",
+      "schema:isPartOf": "3. Nitrogen Pollution",
+      "prov:wasDerivedFrom": {
+        "@id": "https://doi.org/10.17026/DANS-X5W-M3Q3",
+        "column": "Nfxag",
+        "transformation": "None"
+      }
+    },
+    {
+      "@id": "#Nhum",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "Total Human-Induced Nitrogen",
+      "schema:alternateName": "Nhum",
+      "schema:description": "Total nitrogen load attributed to human activities.",
+      "cdif:physicalDataType": "xsd:decimal",
+      "schema:unitText": "$kg/year$",
+      "schema:isPartOf": "3. Nitrogen Pollution",
+      "prov:wasDerivedFrom": {
+        "@id": "https://doi.org/10.17026/DANS-X5W-M3Q3",
+        "column": "Nhum",
+        "transformation": "None"
+      }
+    },
+    {
+      "@id": "#Nma",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "Total Mining/Industrial Nitrogen",
+      "schema:alternateName": "Nma",
+      "schema:description": "Total nitrogen load from mining and industrial sectors.",
+      "cdif:physicalDataType": "xsd:decimal",
+      "schema:unitText": "$kg/year$",
+      "schema:isPartOf": "3. Nitrogen Pollution",
+      "prov:wasDerivedFrom": {
+        "@id": "https://doi.org/10.17026/DANS-X5W-M3Q3",
+        "column": "Nma",
+        "transformation": "None"
+      }
+    },
+    {
+      "@id": "#Nfe",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "Nitrogen Flux (Environmental)",
+      "schema:alternateName": "Nfe",
+      "schema:description": "Total nitrogen flux within the environmental system.",
+      "cdif:physicalDataType": "xsd:decimal",
+      "schema:unitText": "$kg/year$",
+      "schema:isPartOf": "3. Nitrogen Pollution",
+      "prov:wasDerivedFrom": {
+        "@id": "https://doi.org/10.17026/DANS-X5W-M3Q3",
+        "column": "Nfe",
+        "transformation": "None"
+      }
+    },
+    {
+      "@id": "#Ppnthumcon",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "Phosphorus Point Source (Human Controlled)",
+      "schema:alternateName": "Ppnthumcon",
+      "schema:description": "Phosphorus load from human-controlled point sources.",
+      "cdif:physicalDataType": "xsd:decimal",
+      "schema:unitText": "$kg/year$",
+      "schema:isPartOf": "4. Phosphorus Pollution",
+      "prov:wasDerivedFrom": {
+        "@id": "https://doi.org/10.17026/DANS-X5W-M3Q3",
+        "column": "Ppnthumcon",
+        "transformation": "None"
+      }
+    },
+    {
+      "@id": "#Ppnthumuncon",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "Phosphorus Point Source (Human Uncontrolled)",
+      "schema:alternateName": "Ppnthumuncon",
+      "schema:description": "Phosphorus load from human-uncontrolled point sources.",
+      "cdif:physicalDataType": "xsd:decimal",
+      "schema:unitText": "$kg/year$",
+      "schema:isPartOf": "4. Phosphorus Pollution",
+      "prov:wasDerivedFrom": {
+        "@id": "https://doi.org/10.17026/DANS-X5W-M3Q3",
+        "column": "Ppnthumuncon",
+        "transformation": "None"
+      }
+    },
+    {
+      "@id": "#Ppntdetcon",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "Phosphorus Point Source (Detergent Controlled)",
+      "schema:alternateName": "Ppntdetcon",
+      "schema:description": "Phosphorus load from detergent-related controlled sources.",
+      "cdif:physicalDataType": "xsd:decimal",
+      "schema:unitText": "$kg/year$",
+      "schema:isPartOf": "4. Phosphorus Pollution",
+      "prov:wasDerivedFrom": {
+        "@id": "https://doi.org/10.17026/DANS-X5W-M3Q3",
+        "column": "Ppntdetcon",
+        "transformation": "None"
+      }
+    },
+    {
+      "@id": "#Ppntma",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "Phosphorus Point Source (Mining/Industrial)",
+      "schema:alternateName": "Ppntma",
+      "schema:description": "Phosphorus load from mining or industrial point sources.",
+      "cdif:physicalDataType": "xsd:decimal",
+      "schema:unitText": "$kg/year$",
+      "schema:isPartOf": "4. Phosphorus Pollution",
+      "prov:wasDerivedFrom": {
+        "@id": "https://doi.org/10.17026/DANS-X5W-M3Q3",
+        "column": "Ppntma",
+        "transformation": "None"
+      }
+    },
+    {
+      "@id": "#Pma",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "Total Mining/Industrial Phosphorus",
+      "schema:alternateName": "Pma",
+      "schema:description": "Total phosphorus load from mining and industrial sectors.",
+      "cdif:physicalDataType": "xsd:decimal",
+      "schema:unitText": "$kg/year$",
+      "schema:isPartOf": "4. Phosphorus Pollution",
+      "prov:wasDerivedFrom": {
+        "@id": "https://doi.org/10.17026/DANS-X5W-M3Q3",
+        "column": "Pma",
+        "transformation": "None"
+      }
+    },
+    {
+      "@id": "#Pfe",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "Phosphorus Flux (Environmental)",
+      "schema:alternateName": "Pfe",
+      "schema:description": "Total phosphorus flux within the environmental system.",
+      "cdif:physicalDataType": "xsd:decimal",
+      "schema:unitText": "$kg/year$",
+      "schema:isPartOf": "4. Phosphorus Pollution",
+      "prov:wasDerivedFrom": {
+        "@id": "https://doi.org/10.17026/DANS-X5W-M3Q3",
+        "column": "Pfe",
+        "transformation": "None"
+      }
+    },
+    {
+      "@id": "#Pex",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "External Phosphorus Input",
+      "schema:alternateName": "Pex",
+      "schema:description": "Total phosphorus input from external sources.",
+      "cdif:physicalDataType": "xsd:decimal",
+      "schema:unitText": "$kg/year$",
+      "schema:isPartOf": "4. Phosphorus Pollution",
+      "prov:wasDerivedFrom": {
+        "@id": "https://doi.org/10.17026/DANS-X5W-M3Q3",
+        "column": "Pex",
+        "transformation": "None"
+      }
+    },
+    {
+      "@id": "#FEpntDOPhumcon",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "P-Point Source Dissolved Oxygen (Human Controlled)",
+      "schema:alternateName": "FEpntDOPhumcon",
+      "schema:description": "Impact of phosphorus point sources on dissolved oxygen.",
+      "cdif:physicalDataType": "xsd:decimal",
+      "schema:unitText": "$mg/L$",
+      "schema:isPartOf": "4. Phosphorus Pollution",
+      "prov:wasDerivedFrom": {
+        "@id": "https://doi.org/10.17026/DANS-X5W-M3Q3",
+        "column": "FEpntDOPhumcon",
+        "transformation": "None"
+      }
+    },
+    {
+      "@id": "#FEpntDIPhumcon",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "P-Point Source Index (Human Controlled)",
+      "schema:alternateName": "FEpntDIPhumcon",
+      "schema:description": "Pollution index for phosphorus from human controlled sources.",
+      "cdif:physicalDataType": "xsd:integer",
+      "schema:unitText": "dimensionless",
+      "schema:isPartOf": "4. Phosphorus Pollution",
+      "prov:wasDerivedFrom": {
+        "@id": "https://doi.org/10.17026/DANS-X5W-M3Q3",
+        "column": "FEpntDIPhumcon",
+        "transformation": "None"
+      }
+    },
+    {
+      "@id": "#FEpntDINhumcon",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "P-Point Source Index (Non-Human Controlled)",
+      "schema:alternateName": "FEpntDINhumcon",
+      "schema:description": "Pollution index for phosphorus from non-human sources.",
+      "cdif:physicalDataType": "xsd:decimal",
+      "schema:unitText": "dimensionless",
+      "schema:isPartOf": "4. Phosphorus Pollution",
+      "prov:wasDerivedFrom": {
+        "@id": "https://doi.org/10.17026/DANS-X5W-M3Q3",
+        "column": "FEpntDINhumcon",
+        "transformation": "None"
+      }
+    },
+    {
+      "@id": "#FEpntDONhumcon",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "P-Point Source Dissolved Oxygen (Non-Human Controlled)",
+      "schema:alternateName": "FEpntDONhumcon",
+      "schema:description": "Impact of phosphorus non-human sources on dissolved oxygen.",
+      "cdif:physicalDataType": "xsd:decimal",
+      "schema:unitText": "$mg/L$",
+      "schema:isPartOf": "4. Phosphorus Pollution",
+      "prov:wasDerivedFrom": {
+        "@id": "https://doi.org/10.17026/DANS-X5W-M3Q3",
+        "column": "FEpntDONhumcon",
+        "transformation": "None"
+      }
+    },
+    {
+      "@id": "#Phum",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "Human Population Density",
+      "schema:alternateName": [
+        "Phum",
+        "popdense"
+      ],
+      "schema:description": "Number of people per unit area in the basin.",
+      "cdif:physicalDataType": "xsd:decimal",
+      "schema:unitText": "$persons/km^2$",
+      "schema:isPartOf": "5. Socio-Economic & Land Use",
+      "prov:wasDerivedFrom": {
+        "@id": "https://doi.org/10.17026/DANS-X5W-M3Q3",
+        "column": "Phum",
+        "transformation": "None"
+      },
+      "schema:sameAs": [
+        {
+          "@id": "https://doi.org/10.7910/DVN/IG1WQN#co2_water.dta:popdense",
+          "name": "popdense",
+          "source": "https://doi.org/10.7910/DVN/IG1WQN",
+          "index_name": "es_water_pollution",
+          "score": 0.759
+        }
+      ]
+    },
+    {
+      "@id": "#frAgr",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "Agricultural Land Fraction",
+      "schema:alternateName": [
+        "frAgr",
+        "q_8total",
+        "Land_arable"
+      ],
+      "schema:description": "Fraction of the total area used for agricultural purposes.",
+      "cdif:physicalDataType": "xsd:decimal",
+      "schema:unitText": "dimensionless",
+      "schema:isPartOf": "5. Socio-Economic & Land Use",
+      "prov:wasDerivedFrom": {
+        "@id": "https://doi.org/10.17026/DANS-X5W-M3Q3",
+        "column": "frAgr",
+        "transformation": "None"
+      },
+      "schema:sameAs": [
+        {
+          "@id": "https://doi.org/10.7910/DVN/K6JQXC#02.01 Question 1_8.dta:q_8total",
+          "name": "q_8total",
+          "source": "https://doi.org/10.7910/DVN/K6JQXC",
+          "index_name": "es_water_pollution",
+          "score": 0.73
+        },
+        {
+          "@id": "https://ai.now.museum/export?ds=https%3A%2F%2Fdoi.org%2F10.17026%2FDANS-ZB3-PP6F&file=https%3A%2F%2Fssh.datastations.nl%2Fapi%2Faccess%2Fdatafile%2F11050%3Fformat%3Doriginal#landarable",
+          "name": "Land_arable",
+          "source": "https://ai.now.museum/export?ds=https%3A%2F%2Fdoi.org%2F10.17026%2FDANS-ZB3-PP6F&file=https%3A%2F%2Fssh.datastations.nl%2Fapi%2Faccess%2Fdatafile%2F11050%3Fformat%3Doriginal",
+          "index_name": "cdif",
+          "score": 0.72
+        }
+      ]
+    },
+    {
+      "@id": "#Ldin.jmC2",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "Land Use Index (Natural - jmC2)",
+      "schema:alternateName": "Ldin.jmC2",
+      "schema:description": "Natural land use index at monitoring point jmC2.",
+      "cdif:physicalDataType": "xsd:decimal",
+      "schema:unitText": "dimensionless",
+      "schema:isPartOf": "5. Socio-Economic & Land Use",
+      "prov:wasDerivedFrom": {
+        "@id": "https://doi.org/10.17026/DANS-X5W-M3Q3",
+        "column": "Ldin.jmC2",
+        "transformation": "None"
+      }
+    },
+    {
+      "@id": "#Ldip.jmC2",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "Land Use Index (Industrial - jmC2)",
+      "schema:alternateName": "Ldip.jmC2",
+      "schema:description": "Industrial land use index at monitoring point jmC2.",
+      "cdif:physicalDataType": "xsd:decimal",
+      "schema:unitText": "dimensionless",
+      "schema:isPartOf": "5. Socio-Economic & Land Use",
+      "prov:wasDerivedFrom": {
+        "@id": "https://doi.org/10.17026/DANS-X5W-M3Q3",
+        "column": "Ldip.jmC2",
+        "transformation": "None"
+      }
+    },
+    {
+      "@id": "#Ldip.jmC1",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "Land Use Index (Industrial - jmC1)",
+      "schema:alternateName": "Ldip.jmC1",
+      "schema:description": "Industrial land use index at monitoring point jmC1.",
+      "cdif:physicalDataType": "xsd:decimal",
+      "schema:unitText": "dimensionless",
+      "schema:isPartOf": "5. Socio-Economic & Land Use",
+      "prov:wasDerivedFrom": {
+        "@id": "https://doi.org/10.17026/DANS-X5W-M3Q3",
+        "column": "Ldip.jmC1",
+        "transformation": "None"
+      }
+    },
+    {
+      "@id": "#Ldip.juC1",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "Land Use Index (Industrial - juC1)",
+      "schema:alternateName": "Ldip.juC1",
+      "schema:description": "Industrial land use index at monitoring point juC1.",
+      "cdif:physicalDataType": "xsd:decimal",
+      "schema:unitText": "dimensionless",
+      "schema:isPartOf": "5. Socio-Economic & Land Use",
+      "prov:wasDerivedFrom": {
+        "@id": "https://doi.org/10.17026/DANS-X5W-M3Q3",
+        "column": "Ldip.juC1",
+        "transformation": "None"
+      }
+    },
+    {
+      "@id": "#Ddin.jmC2",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "Density Index (Natural - jmC2)",
+      "schema:alternateName": "Ddin.jmC2",
+      "schema:description": "Natural land density index at monitoring point jmC2.",
+      "cdif:physicalDataType": "xsd:decimal",
+      "schema:unitText": "dimensionless",
+      "schema:isPartOf": "5. Socio-Economic & Land Use",
+      "prov:wasDerivedFrom": {
+        "@id": "https://doi.org/10.17026/DANS-X5W-M3Q3",
+        "column": "Ddin.jmC2",
+        "transformation": "None"
+      }
+    },
+    {
+      "@id": "#Ddip.jmC2",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "Density Index (Industrial - jmC2)",
+      "schema:alternateName": "Ddip.jmC2",
+      "schema:description": "Industrial land density index at monitoring point jmC2.",
+      "cdif:physicalDataType": "xsd:decimal",
+      "schema:unitText": "dimensionless",
+      "schema:isPartOf": "5. Socio-Economic & Land Use",
+      "prov:wasDerivedFrom": {
+        "@id": "https://doi.org/10.17026/DANS-X5W-M3Q3",
+        "column": "Ddip.jmC2",
+        "transformation": "None"
+      }
+    },
+    {
+      "@id": "#Ddip.juC1",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "Density Index (Industrial - juC1)",
+      "schema:alternateName": "Ddip.juC1",
+      "schema:description": "Industrial land density index at monitoring point juC1.",
+      "cdif:physicalDataType": "xsd:decimal",
+      "schema:unitText": "dimensionless",
+      "schema:isPartOf": "5. Socio-Economic & Land Use",
+      "prov:wasDerivedFrom": {
+        "@id": "https://doi.org/10.17026/DANS-X5W-M3Q3",
+        "column": "Ddip.juC1",
+        "transformation": "None"
+      }
+    },
+    {
+      "@id": "#code",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "Location Code",
+      "schema:alternateName": [
+        "code",
+        "NUM_expenses;year;locatie;GIS_ID_lines;GIS_ID_points;CODE_type_structure",
+        "TW11_04",
+        "candidate_place_code",
+        "location_id",
+        "Year;GIS_ID_lines;GIS_ID_points;Location in the original source"
+      ],
+      "schema:description": "Unique numerical identifier for the geographic monitoring site.",
+      "cdif:physicalDataType": "xsd:integer",
+      "schema:unitText": "dimensionless",
+      "schema:isPartOf": "Group 1: Hydrology & Geographic Identification",
+      "prov:wasDerivedFrom": {
+        "@id": "https://doi.org/10.17026/DANS-X5W-M3Q3",
+        "column": "code",
+        "transformation": "None"
+      },
+      "schema:sameAs": [
+        {
+          "@id": "https://ai.now.museum/export?ds=https%3A%2F%2Fdoi.org%2F10.17026%2FDANS-XV6-CZZJ&file=https%3A%2F%2Fssh.datastations.nl%2Fapi%2Faccess%2Fdatafile%2F217302%3Fformat%3Doriginal#numexpensesyearlocatiegisidlinesgisidpointscodetypestructure",
+          "name": "NUM_expenses;year;locatie;GIS_ID_lines;GIS_ID_points;CODE_type_structure",
+          "source": "https://ai.now.museum/export?ds=https%3A%2F%2Fdoi.org%2F10.17026%2FDANS-XV6-CZZJ&file=https%3A%2F%2Fssh.datastations.nl%2Fapi%2Faccess%2Fdatafile%2F217302%3Fformat%3Doriginal",
+          "index_name": "cdif",
+          "score": 0.753
+        },
+        {
+          "@id": "https://doi.org/10.11587/QPZME2#tw1104",
+          "name": "TW11_04",
+          "source": "https://doi.org/10.11587/QPZME2",
+          "index_name": "cdif_vars",
+          "score": 0.745
+        },
+        {
+          "@id": "https://doi.org/10.14473/CSDA/MDZC3F#candidateplacecode",
+          "name": "candidate_place_code",
+          "source": "https://doi.org/10.14473/CSDA/MDZC3F",
+          "index_name": "cdif_vars",
+          "score": 0.737
+        },
+        {
+          "@id": "https://www.openml.org/d/42333#data-file:location_id",
+          "name": "location_id",
+          "source": "https://www.openml.org/d/42333",
+          "index_name": "es_soil",
+          "score": 0.729
+        },
+        {
+          "@id": "https://ai.now.museum/export?ds=https%3A%2F%2Fdoi.org%2F10.17026%2FDANS-XST-JDKZ&file=https%3A%2F%2Fssh.datastations.nl%2Fapi%2Faccess%2Fdatafile%2F217316%3Fformat%3Doriginal#yeargisidlinesgisidpointslocationintheoriginalsource",
+          "name": "Year;GIS_ID_lines;GIS_ID_points;Location in the original source",
+          "source": "https://ai.now.museum/export?ds=https%3A%2F%2Fdoi.org%2F10.17026%2FDANS-XST-JDKZ&file=https%3A%2F%2Fssh.datastations.nl%2Fapi%2Faccess%2Fdatafile%2F217316%3Fformat%3Doriginal",
+          "index_name": "cdif",
+          "score": 0.728
+        }
+      ]
+    },
+    {
+      "@id": "#name",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "Location Name",
+      "schema:alternateName": [
+        "name",
+        "Location",
+        "Location ( City)",
+        "Location (City)"
+      ],
+      "schema:description": "Descriptive name of the geographic monitoring site or watershed.",
+      "cdif:physicalDataType": "xsd:string",
+      "schema:unitText": "string",
+      "schema:isPartOf": "Group 1: Hydrology & Geographic Identification",
+      "prov:wasDerivedFrom": {
+        "@id": "https://doi.org/10.17026/DANS-X5W-M3Q3",
+        "column": "name",
+        "transformation": "None"
+      },
+      "schema:sameAs": [
+        {
+          "@id": "https://doi.org/10.17026/LS/SRKUUD#data_FOOTSTEPS_DANS/processed/AboveGroundBiomass.csv:Location",
+          "name": "Location",
+          "source": "https://doi.org/10.17026/LS/SRKUUD",
+          "index_name": "es_soil",
+          "score": 0.758
+        },
+        {
+          "@id": "https://doi.org/10.18419/DARUS-6284#locationcity_11",
+          "name": "Location ( City)",
+          "source": "https://doi.org/10.18419/DARUS-6284",
+          "index_name": "cdif",
+          "score": 0.723
+        },
+        {
+          "@id": "https://doi.org/10.18419/DARUS-6284#locationcity",
+          "name": "Location (City)",
+          "source": "https://doi.org/10.18419/DARUS-6284",
+          "index_name": "cdif",
+          "score": 0.723
+        }
+      ]
+    },
+    {
+      "@id": "#Ddin",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "DIN Concentration",
+      "schema:alternateName": [
+        "Ddin",
+        "NAD+ concentration (umol NAD+ / g CDW)",
+        "Average DGT Concentration in ng/L (n=2)"
+      ],
+      "schema:description": "The general concentration of dissolved inorganic nitrogen in the water.",
+      "cdif:physicalDataType": "xsd:decimal",
+      "schema:unitText": "mg/L",
+      "schema:unitCode": "http://qudt.org/vocab/unit/MilliGM-PER-L",
+      "schema:additionalProperty": [
+        {
+          "@type": "schema:PropertyValue",
+          "schema:name": "Nanograms per liter",
+          "schema:unitText": "ng/L",
+          "schema:unitCode": "http://qudt.org/vocab/unit/NanoGM-PER-L"
+        },
+        {
+          "@type": "schema:PropertyValue",
+          "schema:name": "Micrograms per liter",
+          "schema:unitText": "µg/L",
+          "schema:unitCode": "http://qudt.org/vocab/unit/MicroGM-PER-L"
+        },
+        {
+          "@type": "schema:PropertyValue",
+          "schema:name": "Grams per liter",
+          "schema:unitText": "g/L",
+          "schema:unitCode": "http://qudt.org/vocab/unit/GM-PER-L"
+        }
+      ],
+      "schema:isPartOf": "Group 2: Nitrogen Pollutants (DIN)",
+      "prov:wasDerivedFrom": {
+        "@id": "https://doi.org/10.17026/DANS-X5W-M3Q3",
+        "column": "Ddin",
+        "transformation": "None"
+      },
+      "schema:sameAs": [
+        {
+          "@id": "https://doi.org/10.18419/DARUS-4552#nadconcentrationumolnadgcdw",
+          "name": "NAD+ concentration (umol NAD+ / g CDW)",
+          "source": "https://doi.org/10.18419/DARUS-4552",
+          "index_name": "cdif",
+          "score": 0.726
+        },
+        {
+          "@id": "https://doi.org/10.7910/DVN/V9PKJN#labatory_deployment.csv:Average DGT Concentration in ng/L (n=2)",
+          "name": "Average DGT Concentration in ng/L (n=2)",
+          "source": "https://doi.org/10.7910/DVN/V9PKJN",
+          "index_name": "es_water_pollution",
+          "score": 0.721
+        }
+      ]
+    },
+    {
+      "@id": "#Ldin",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "DIN Load",
+      "schema:alternateName": "Ldin",
+      "schema:description": "The total mass flux of dissolved inorganic nitrogen passing through a point.",
+      "cdif:physicalDataType": "xsd:decimal",
+      "schema:unitText": "kg/year",
+      "schema:additionalProperty": [
+        {
+          "@type": "schema:PropertyValue",
+          "schema:name": "SI base (kg/s)",
+          "schema:unitText": "kg/s",
+          "schema:unitCode": "http://qudt.org/vocab/unit/KiloGM-PER-SEC"
+        }
+      ],
+      "schema:isPartOf": "Group 2: Nitrogen Pollutants (DIN)",
+      "prov:wasDerivedFrom": {
+        "@id": "https://doi.org/10.17026/DANS-X5W-M3Q3",
+        "column": "Ldin",
+        "transformation": "None"
+      }
+    },
+    {
+      "@id": "#Ddin.jdC1",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "DIN Concentration (Point JD-C1)",
+      "schema:alternateName": "Ddin.jdC1",
+      "schema:description": "Concentration of dissolved inorganic nitrogen at specific monitoring point JD-C1.",
+      "cdif:physicalDataType": "xsd:decimal",
+      "schema:unitText": "mg/L",
+      "schema:unitCode": "http://qudt.org/vocab/unit/MilliGM-PER-L",
+      "schema:additionalProperty": [
+        {
+          "@type": "schema:PropertyValue",
+          "schema:name": "Nanograms per liter",
+          "schema:unitText": "ng/L",
+          "schema:unitCode": "http://qudt.org/vocab/unit/NanoGM-PER-L"
+        },
+        {
+          "@type": "schema:PropertyValue",
+          "schema:name": "Micrograms per liter",
+          "schema:unitText": "µg/L",
+          "schema:unitCode": "http://qudt.org/vocab/unit/MicroGM-PER-L"
+        },
+        {
+          "@type": "schema:PropertyValue",
+          "schema:name": "Grams per liter",
+          "schema:unitText": "g/L",
+          "schema:unitCode": "http://qudt.org/vocab/unit/GM-PER-L"
+        }
+      ],
+      "schema:isPartOf": "Group 2: Nitrogen Pollutants (DIN)",
+      "prov:wasDerivedFrom": {
+        "@id": "https://doi.org/10.17026/DANS-X5W-M3Q3",
+        "column": "Ddin.jdC1",
+        "transformation": "None"
+      }
+    },
+    {
+      "@id": "#Ddin.jmC1",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "DIN Concentration (Point JM-C1)",
+      "schema:alternateName": "Ddin.jmC1",
+      "schema:description": "Concentration of dissolved inorganic nitrogen at specific monitoring point JM-C1.",
+      "cdif:physicalDataType": "xsd:decimal",
+      "schema:unitText": "mg/L",
+      "schema:unitCode": "http://qudt.org/vocab/unit/MilliGM-PER-L",
+      "schema:additionalProperty": [
+        {
+          "@type": "schema:PropertyValue",
+          "schema:name": "Nanograms per liter",
+          "schema:unitText": "ng/L",
+          "schema:unitCode": "http://qudt.org/vocab/unit/NanoGM-PER-L"
+        },
+        {
+          "@type": "schema:PropertyValue",
+          "schema:name": "Micrograms per liter",
+          "schema:unitText": "µg/L",
+          "schema:unitCode": "http://qudt.org/vocab/unit/MicroGM-PER-L"
+        },
+        {
+          "@type": "schema:PropertyValue",
+          "schema:name": "Grams per liter",
+          "schema:unitText": "g/L",
+          "schema:unitCode": "http://qudt.org/vocab/unit/GM-PER-L"
+        }
+      ],
+      "schema:isPartOf": "Group 2: Nitrogen Pollutants (DIN)",
+      "prov:wasDerivedFrom": {
+        "@id": "https://doi.org/10.17026/DANS-X5W-M3Q3",
+        "column": "Ddin.jmC1",
+        "transformation": "None"
+      }
+    },
+    {
+      "@id": "#Ddin.juC1",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "DIN Concentration (Point JU-C1)",
+      "schema:alternateName": "Ddin.juC1",
+      "schema:description": "Concentration of dissolved inorganic nitrogen at specific monitoring point JU-C1.",
+      "cdif:physicalDataType": "xsd:decimal",
+      "schema:unitText": "mg/L",
+      "schema:unitCode": "http://qudt.org/vocab/unit/MilliGM-PER-L",
+      "schema:additionalProperty": [
+        {
+          "@type": "schema:PropertyValue",
+          "schema:name": "Nanograms per liter",
+          "schema:unitText": "ng/L",
+          "schema:unitCode": "http://qudt.org/vocab/unit/NanoGM-PER-L"
+        },
+        {
+          "@type": "schema:PropertyValue",
+          "schema:name": "Micrograms per liter",
+          "schema:unitText": "µg/L",
+          "schema:unitCode": "http://qudt.org/vocab/unit/MicroGM-PER-L"
+        },
+        {
+          "@type": "schema:PropertyValue",
+          "schema:name": "Grams per liter",
+          "schema:unitText": "g/L",
+          "schema:unitCode": "http://qudt.org/vocab/unit/GM-PER-L"
+        }
+      ],
+      "schema:isPartOf": "Group 2: Nitrogen Pollutants (DIN)",
+      "prov:wasDerivedFrom": {
+        "@id": "https://doi.org/10.17026/DANS-X5W-M3Q3",
+        "column": "Ddin.juC1",
+        "transformation": "None"
+      }
+    },
+    {
+      "@id": "#Ldin.jdC1",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "DIN Load (Point JD-C1)",
+      "schema:alternateName": "Ldin.jdC1",
+      "schema:description": "Mass flux of dissolved inorganic nitrogen at specific monitoring point JD-C1.",
+      "cdif:physicalDataType": "xsd:decimal",
+      "schema:unitText": "kg/year",
+      "schema:additionalProperty": [
+        {
+          "@type": "schema:PropertyValue",
+          "schema:name": "SI base (kg/s)",
+          "schema:unitText": "kg/s",
+          "schema:unitCode": "http://qudt.org/vocab/unit/KiloGM-PER-SEC"
+        }
+      ],
+      "schema:isPartOf": "Group 2: Nitrogen Pollutants (DIN)",
+      "prov:wasDerivedFrom": {
+        "@id": "https://doi.org/10.17026/DANS-X5W-M3Q3",
+        "column": "Ldin.jdC1",
+        "transformation": "None"
+      }
+    },
+    {
+      "@id": "#Ldin.jmC1",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "DIN Load (Point JM-C1)",
+      "schema:alternateName": "Ldin.jmC1",
+      "schema:description": "Mass flux of dissolved inorganic nitrogen at specific monitoring point JM-C1.",
+      "cdif:physicalDataType": "xsd:decimal",
+      "schema:unitText": "kg/year",
+      "schema:additionalProperty": [
+        {
+          "@type": "schema:PropertyValue",
+          "schema:name": "SI base (kg/s)",
+          "schema:unitText": "kg/s",
+          "schema:unitCode": "http://qudt.org/vocab/unit/KiloGM-PER-SEC"
+        }
+      ],
+      "schema:isPartOf": "Group 2: Nitrogen Pollutants (DIN)",
+      "prov:wasDerivedFrom": {
+        "@id": "https://doi.org/10.17026/DANS-X5W-M3Q3",
+        "column": "Ldin.jmC1",
+        "transformation": "None"
+      }
+    },
+    {
+      "@id": "#Ldin.juC1",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "DIN Load (Point JU-C1)",
+      "schema:alternateName": "Ldin.juC1",
+      "schema:description": "Mass flux of dissolved inorganic nitrogen at specific monitoring point JU-C1.",
+      "cdif:physicalDataType": "xsd:decimal",
+      "schema:unitText": "kg/year",
+      "schema:additionalProperty": [
+        {
+          "@type": "schema:PropertyValue",
+          "schema:name": "SI base (kg/s)",
+          "schema:unitText": "kg/s",
+          "schema:unitCode": "http://qudt.org/vocab/unit/KiloGM-PER-SEC"
+        }
+      ],
+      "schema:isPartOf": "Group 2: Nitrogen Pollutants (DIN)",
+      "prov:wasDerivedFrom": {
+        "@id": "https://doi.org/10.17026/DANS-X5W-M3Q3",
+        "column": "Ldin.juC1",
+        "transformation": "None"
+      }
+    },
+    {
+      "@id": "#Ddip",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "DIP Concentration",
+      "schema:alternateName": "Ddip",
+      "schema:description": "The general concentration of dissolved inorganic phosphorus in the water.",
+      "cdif:physicalDataType": "xsd:decimal",
+      "schema:unitText": "mg/L",
+      "schema:unitCode": "http://qudt.org/vocab/unit/MilliGM-PER-L",
+      "schema:additionalProperty": [
+        {
+          "@type": "schema:PropertyValue",
+          "schema:name": "Nanograms per liter",
+          "schema:unitText": "ng/L",
+          "schema:unitCode": "http://qudt.org/vocab/unit/NanoGM-PER-L"
+        },
+        {
+          "@type": "schema:PropertyValue",
+          "schema:name": "Micrograms per liter",
+          "schema:unitText": "µg/L",
+          "schema:unitCode": "http://qudt.org/vocab/unit/MicroGM-PER-L"
+        },
+        {
+          "@type": "schema:PropertyValue",
+          "schema:name": "Grams per liter",
+          "schema:unitText": "g/L",
+          "schema:unitCode": "http://qudt.org/vocab/unit/GM-PER-L"
+        }
+      ],
+      "schema:isPartOf": "Group 3: Phosphorus Pollutants (DIP)",
+      "prov:wasDerivedFrom": {
+        "@id": "https://doi.org/10.17026/DANS-X5W-M3Q3",
+        "column": "Ddip",
+        "transformation": "None"
+      }
+    },
+    {
+      "@id": "#Ldip",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "DIP Load",
+      "schema:alternateName": "Ldip",
+      "schema:description": "The total mass flux of dissolved inorganic phosphorus passing through a point.",
+      "cdif:physicalDataType": "xsd:decimal",
+      "schema:unitText": "kg/year",
+      "schema:additionalProperty": [
+        {
+          "@type": "schema:PropertyValue",
+          "schema:name": "SI base (kg/s)",
+          "schema:unitText": "kg/s",
+          "schema:unitCode": "http://qudt.org/vocab/unit/KiloGM-PER-SEC"
+        }
+      ],
+      "schema:isPartOf": "Group 3: Phosphorus Pollutants (DIP)",
+      "prov:wasDerivedFrom": {
+        "@id": "https://doi.org/10.17026/DANS-X5W-M3Q3",
+        "column": "Ldip",
+        "transformation": "None"
+      }
+    },
+    {
+      "@id": "#Ddip.jdC1",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "DIP Concentration (Point JD-C1)",
+      "schema:alternateName": "Ddip.jdC1",
+      "schema:description": "Concentration of dissolved inorganic phosphorus at specific monitoring point JD-C1.",
+      "cdif:physicalDataType": "xsd:decimal",
+      "schema:unitText": "mg/L",
+      "schema:unitCode": "http://qudt.org/vocab/unit/MilliGM-PER-L",
+      "schema:additionalProperty": [
+        {
+          "@type": "schema:PropertyValue",
+          "schema:name": "Nanograms per liter",
+          "schema:unitText": "ng/L",
+          "schema:unitCode": "http://qudt.org/vocab/unit/NanoGM-PER-L"
+        },
+        {
+          "@type": "schema:PropertyValue",
+          "schema:name": "Micrograms per liter",
+          "schema:unitText": "µg/L",
+          "schema:unitCode": "http://qudt.org/vocab/unit/MicroGM-PER-L"
+        },
+        {
+          "@type": "schema:PropertyValue",
+          "schema:name": "Grams per liter",
+          "schema:unitText": "g/L",
+          "schema:unitCode": "http://qudt.org/vocab/unit/GM-PER-L"
+        }
+      ],
+      "schema:isPartOf": "Group 3: Phosphorus Pollutants (DIP)",
+      "prov:wasDerivedFrom": {
+        "@id": "https://doi.org/10.17026/DANS-X5W-M3Q3",
+        "column": "Ddip.jdC1",
+        "transformation": "None"
+      }
+    },
+    {
+      "@id": "#Ddip.jmC1",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "DIP Concentration (Point JM-C1)",
+      "schema:alternateName": "Ddip.jmC1",
+      "schema:description": "Concentration of dissolved inorganic phosphorus at specific monitoring point JM-C1.",
+      "cdif:physicalDataType": "xsd:decimal",
+      "schema:unitText": "mg/L",
+      "schema:unitCode": "http://qudt.org/vocab/unit/MilliGM-PER-L",
+      "schema:additionalProperty": [
+        {
+          "@type": "schema:PropertyValue",
+          "schema:name": "Nanograms per liter",
+          "schema:unitText": "ng/L",
+          "schema:unitCode": "http://qudt.org/vocab/unit/NanoGM-PER-L"
+        },
+        {
+          "@type": "schema:PropertyValue",
+          "schema:name": "Micrograms per liter",
+          "schema:unitText": "µg/L",
+          "schema:unitCode": "http://qudt.org/vocab/unit/MicroGM-PER-L"
+        },
+        {
+          "@type": "schema:PropertyValue",
+          "schema:name": "Grams per liter",
+          "schema:unitText": "g/L",
+          "schema:unitCode": "http://qudt.org/vocab/unit/GM-PER-L"
+        }
+      ],
+      "schema:isPartOf": "Group 3: Phosphorus Pollutants (DIP)",
+      "prov:wasDerivedFrom": {
+        "@id": "https://doi.org/10.17026/DANS-X5W-M3Q3",
+        "column": "Ddip.jmC1",
+        "transformation": "None"
+      }
+    },
+    {
+      "@id": "#Ldip.jdC1",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "DIP Load (Point JD-C1)",
+      "schema:alternateName": "Ldip.jdC1",
+      "schema:description": "Mass flux of dissolved inorganic phosphorus at specific monitoring point JD-C1.",
+      "cdif:physicalDataType": "xsd:decimal",
+      "schema:unitText": "kg/year",
+      "schema:additionalProperty": [
+        {
+          "@type": "schema:PropertyValue",
+          "schema:name": "SI base (kg/s)",
+          "schema:unitText": "kg/s",
+          "schema:unitCode": "http://qudt.org/vocab/unit/KiloGM-PER-SEC"
+        }
+      ],
+      "schema:isPartOf": "Group 3: Phosphorus Pollutants (DIP)",
+      "prov:wasDerivedFrom": {
+        "@id": "https://doi.org/10.17026/DANS-X5W-M3Q3",
+        "column": "Ldip.jdC1",
+        "transformation": "None"
+      }
+    },
+    {
+      "@id": "#AjdC1",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "Adjusted Quality Index (JD-C1)",
+      "schema:alternateName": "AjdC1",
+      "schema:description": "An adjusted water quality metric for monitoring point JD-C1.",
+      "cdif:physicalDataType": "xsd:decimal",
+      "schema:unitText": "dimensionless",
+      "schema:isPartOf": "Group 4: General Water Quality Indices",
+      "prov:wasDerivedFrom": {
+        "@id": "https://doi.org/10.17026/DANS-X5W-M3Q3",
+        "column": "AjdC1",
+        "transformation": "None"
+      }
+    },
+    {
+      "@id": "#AjmC1",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "Adjusted Quality Index (JM-C1)",
+      "schema:alternateName": "AjmC1",
+      "schema:description": "An adjusted water quality metric for monitoring point JM-C1.",
+      "cdif:physicalDataType": "xsd:decimal",
+      "schema:unitText": "dimensionless",
+      "schema:isPartOf": "Group 4: General Water Quality Indices",
+      "prov:wasDerivedFrom": {
+        "@id": "https://doi.org/10.17026/DANS-X5W-M3Q3",
+        "column": "AjmC1",
+        "transformation": "None"
+      }
+    },
+    {
+      "@id": "#FQrem.jdC1",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "Flux Reduction Remainder (JD-C1)",
+      "schema:alternateName": "FQrem.jdC1",
+      "schema:description": "The remaining pollutant flux after accounting for reduction measures at point JD-C1.",
+      "cdif:physicalDataType": "xsd:decimal",
+      "schema:unitText": "kg/year",
+      "schema:additionalProperty": [
+        {
+          "@type": "schema:PropertyValue",
+          "schema:name": "SI base (kg/s)",
+          "schema:unitText": "kg/s",
+          "schema:unitCode": "http://qudt.org/vocab/unit/KiloGM-PER-SEC"
+        }
+      ],
+      "schema:isPartOf": "Group 4: General Water Quality Indices",
+      "prov:wasDerivedFrom": {
+        "@id": "https://doi.org/10.17026/DANS-X5W-M3Q3",
+        "column": "FQrem.jdC1",
+        "transformation": "None"
+      }
+    }
+  ],
+  "schema:distribution": [
+    {
+      "@type": "schema:DataDownload",
+      "@id": "https://doi.org/10.17026/DANS-X5W-M3Q3",
+      "schema:name": "DANS-X5W-M3Q3",
+      "schema:contentUrl": "https://doi.org/10.17026/DANS-X5W-M3Q3"
+    }
+  ]
+}

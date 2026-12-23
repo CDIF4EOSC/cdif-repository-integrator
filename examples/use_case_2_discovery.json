@@ -1,0 +1,450 @@
+{
+  "query_dataset": "water temperature, dissolved oxygen, pH, turbidity, nitrate",
+  "scoring": "maxsim",
+  "query_variables": [
+    "water temperature",
+    "dissolved oxygen",
+    "pH",
+    "turbidity",
+    "nitrate"
+  ],
+  "candidate_datasets_searched": 3202,
+  "matches": [
+    {
+      "rank": 1,
+      "similarity": 0.8288,
+      "dataset_id": "https://doi.org/10.17026/DANS-ZAU-KXJW",
+      "dataset_name": "Data of \"Seasonal and diel variation in greenhouse gas emissions from an urban pond and its major drivers\"",
+      "variable_count": 41,
+      "sample_variables": [
+        "Average of diffusive CH4 flux (mgCH4/m2/d)",
+        "SD of diffusive CH4 flux (mgCH4/m2/d)",
+        "average methane oxidation (mg/m2/d)",
+        "Methanotrophs",
+        "month",
+        "Rs",
+        "Time",
+        "Phytplankton"
+      ],
+      "matched_variables": [
+        {
+          "query_var": "water temperature",
+          "matched_var": "Average water temperature",
+          "score": 0.91
+        },
+        {
+          "query_var": "dissolved oxygen",
+          "matched_var": "oxygen concentration",
+          "score": 0.807
+        },
+        {
+          "query_var": "pH",
+          "matched_var": "pH",
+          "score": 1.0
+        },
+        {
+          "query_var": "turbidity",
+          "matched_var": "Sediment",
+          "score": 0.69
+        },
+        {
+          "query_var": "nitrate",
+          "matched_var": "NEP",
+          "score": 0.737
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "similarity": 0.7843,
+      "dataset_id": "https://doi.org/10.7910/DVN/SNQZTT",
+      "dataset_name": "Replication data for: Depth of soil compaction predominantly affects rice yield reduction by reproductive-stage drought at varietal screening sites in Bangladesh, India, and Nepal",
+      "variable_count": 34,
+      "sample_variables": [
+        "15bar5-10cm",
+        "bd5-10cm",
+        "%Sand",
+        "pH",
+        "Water table",
+        "Rainfall",
+        "3bar5-10cm",
+        "CLAY"
+      ],
+      "matched_variables": [
+        {
+          "query_var": "water temperature",
+          "matched_var": "Water table",
+          "score": 0.791
+        },
+        {
+          "query_var": "dissolved oxygen",
+          "matched_var": "pH",
+          "score": 0.708
+        },
+        {
+          "query_var": "pH",
+          "matched_var": "pH",
+          "score": 1.0
+        },
+        {
+          "query_var": "turbidity",
+          "matched_var": "SAND",
+          "score": 0.687
+        },
+        {
+          "query_var": "nitrate",
+          "matched_var": "SAND",
+          "score": 0.736
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "similarity": 0.7772,
+      "dataset_id": "https://doi.org/10.17026/DANS-25B-FDC3",
+      "dataset_name": "Data underlying the publication: Soil resistance and recovery during Neotropical forest succession",
+      "variable_count": 33,
+      "sample_variables": [
+        "Land_use_history",
+        "Soil_depth",
+        "Pvol",
+        "Plot",
+        "Clay",
+        "Site",
+        "Nvol",
+        "Clay_activity"
+      ],
+      "matched_variables": [
+        {
+          "query_var": "water temperature",
+          "matched_var": "Precipitation",
+          "score": 0.76
+        },
+        {
+          "query_var": "dissolved oxygen",
+          "matched_var": "pH",
+          "score": 0.708
+        },
+        {
+          "query_var": "pH",
+          "matched_var": "pH",
+          "score": 1.0
+        },
+        {
+          "query_var": "turbidity",
+          "matched_var": "Precipitation",
+          "score": 0.681
+        },
+        {
+          "query_var": "nitrate",
+          "matched_var": "Precipitation",
+          "score": 0.737
+        }
+      ]
+    },
+    {
+      "rank": 4,
+      "similarity": 0.7714,
+      "dataset_id": "https://doi.org/10.7910/DVN/3UN3N1",
+      "dataset_name": "Replication data: Shallow rooting as a means of increased Zn-uptake by Zn-deficiency tolerant rice genotypes",
+      "variable_count": 25,
+      "sample_variables": [
+        "W",
+        "C",
+        "N",
+        "G",
+        "E",
+        "M",
+        "A",
+        "K"
+      ],
+      "matched_variables": [
+        {
+          "query_var": "water temperature",
+          "matched_var": "T",
+          "score": 0.762
+        },
+        {
+          "query_var": "dissolved oxygen",
+          "matched_var": "O",
+          "score": 0.748
+        },
+        {
+          "query_var": "pH",
+          "matched_var": "P",
+          "score": 0.894
+        },
+        {
+          "query_var": "turbidity",
+          "matched_var": "T",
+          "score": 0.66
+        },
+        {
+          "query_var": "nitrate",
+          "matched_var": "N",
+          "score": 0.793
+        }
+      ]
+    },
+    {
+      "rank": 5,
+      "similarity": 0.7713,
+      "dataset_id": "https://doi.org/10.7910/DVN/QNMIZR",
+      "dataset_name": "Polygon map of soil units with functional properties for Mexico (1:250000)",
+      "variable_count": 12,
+      "sample_variables": [
+        "Arena_prc",
+        "CIC",
+        "PH",
+        "CE",
+        "x",
+        "CLAVE_WRB",
+        "Limo_prc",
+        "MO"
+      ],
+      "matched_variables": [
+        {
+          "query_var": "water temperature",
+          "matched_var": "PH",
+          "score": 0.751
+        },
+        {
+          "query_var": "dissolved oxygen",
+          "matched_var": "PH",
+          "score": 0.708
+        },
+        {
+          "query_var": "pH",
+          "matched_var": "PH",
+          "score": 1.0
+        },
+        {
+          "query_var": "turbidity",
+          "matched_var": "PH",
+          "score": 0.665
+        },
+        {
+          "query_var": "nitrate",
+          "matched_var": "PH",
+          "score": 0.733
+        }
+      ]
+    },
+    {
+      "rank": 6,
+      "similarity": 0.7546,
+      "dataset_id": "https://doi.org/10.17026/LS/SRKUUD",
+      "dataset_name": "Data for FOOTSTEPS project",
+      "variable_count": 131,
+      "sample_variables": [
+        "Heightcm",
+        "Equisetum",
+        "Node",
+        "start",
+        "Graminoids_g",
+        "PAR",
+        "Total_g",
+        "n_factor"
+      ],
+      "matched_variables": [
+        {
+          "query_var": "water temperature",
+          "matched_var": "Type",
+          "score": 0.757
+        },
+        {
+          "query_var": "dissolved oxygen",
+          "matched_var": "U",
+          "score": 0.729
+        },
+        {
+          "query_var": "pH",
+          "matched_var": "Q",
+          "score": 0.818
+        },
+        {
+          "query_var": "turbidity",
+          "matched_var": "shading",
+          "score": 0.685
+        },
+        {
+          "query_var": "nitrate",
+          "matched_var": "NEE",
+          "score": 0.785
+        }
+      ]
+    },
+    {
+      "rank": 7,
+      "similarity": 0.7347,
+      "dataset_id": "https://doi.org/10.7910/DVN/JT9VQM",
+      "dataset_name": "Mapping of zones for modeling of perennial forages in mixed-crop livestock systems in Kenya",
+      "variable_count": 4,
+      "sample_variables": [
+        "ID",
+        "Longitude",
+        "FID",
+        "Latitude"
+      ],
+      "matched_variables": [
+        {
+          "query_var": "water temperature",
+          "matched_var": "Latitude",
+          "score": 0.744
+        },
+        {
+          "query_var": "dissolved oxygen",
+          "matched_var": "FID",
+          "score": 0.728
+        },
+        {
+          "query_var": "pH",
+          "matched_var": "ID",
+          "score": 0.802
+        },
+        {
+          "query_var": "turbidity",
+          "matched_var": "FID",
+          "score": 0.66
+        },
+        {
+          "query_var": "nitrate",
+          "matched_var": "Longitude",
+          "score": 0.738
+        }
+      ]
+    },
+    {
+      "rank": 8,
+      "similarity": 0.7341,
+      "dataset_id": "https://doi.org/10.7910/DVN/OQIPRW",
+      "dataset_name": "AReNA’s DHS-GIS Database",
+      "variable_count": 200,
+      "sample_variables": [
+        "h_smil",
+        "NL1999",
+        "p_bana",
+        "h_plnt",
+        "pfir_2017",
+        "h_oilp",
+        "sndppt_1",
+        "alt"
+      ],
+      "matched_variables": [
+        {
+          "query_var": "water temperature",
+          "matched_var": "temp_avg",
+          "score": 0.776
+        },
+        {
+          "query_var": "dissolved oxygen",
+          "matched_var": "h_ooil",
+          "score": 0.697
+        },
+        {
+          "query_var": "pH",
+          "matched_var": "country",
+          "score": 0.77
+        },
+        {
+          "query_var": "turbidity",
+          "matched_var": "cattle",
+          "score": 0.683
+        },
+        {
+          "query_var": "nitrate",
+          "matched_var": "cattle",
+          "score": 0.745
+        }
+      ]
+    },
+    {
+      "rank": 9,
+      "similarity": 0.7207,
+      "dataset_id": "https://ai.codata.org/export?ds=https%3A%2F%2Fdoi.org%2F10.17026%2FDANS-XY8-MYCD&file=https%3A%2F%2Flifesciences.datastations.nl%2Fapi%2Faccess%2Fdatafile%2F14642%3Fformat%3Doriginal",
+      "dataset_name": "",
+      "variable_count": 20,
+      "sample_variables": [
+        "total.extraction.method",
+        "info.on.organisms",
+        "TP.SD",
+        "TN.load.unit",
+        "SOM.SD",
+        "O2",
+        "N-NH4",
+        "nuts.extraction.method"
+      ],
+      "matched_variables": [
+        {
+          "query_var": "water temperature",
+          "matched_var": "Temperature",
+          "score": 0.781
+        },
+        {
+          "query_var": "dissolved oxygen",
+          "matched_var": "O2",
+          "score": 0.704
+        },
+        {
+          "query_var": "pH",
+          "matched_var": "pH",
+          "score": 0.817
+        },
+        {
+          "query_var": "turbidity",
+          "matched_var": "SD.denitrification",
+          "score": 0.623
+        },
+        {
+          "query_var": "nitrate",
+          "matched_var": "N-Nox.sed.SD",
+          "score": 0.679
+        }
+      ]
+    },
+    {
+      "rank": 10,
+      "similarity": 0.7186,
+      "dataset_id": "https://doi.org/10.7910/DVN/1JQXYE",
+      "dataset_name": "Microbial Community Structure in Disease-Suppressive Soils as Revealed by Metabarcoding",
+      "variable_count": 13,
+      "sample_variables": [
+        "Country(ISO3)",
+        "Samplelabcode",
+        "Samplesource",
+        "Descriptionsample",
+        "Cultivarname",
+        "LocationLevel4",
+        "LocationLevel2",
+        "Altitude"
+      ],
+      "matched_variables": [
+        {
+          "query_var": "water temperature",
+          "matched_var": "Altitude",
+          "score": 0.746
+        },
+        {
+          "query_var": "dissolved oxygen",
+          "matched_var": "Altitude",
+          "score": 0.698
+        },
+        {
+          "query_var": "pH",
+          "matched_var": "Longitude",
+          "score": 0.786
+        },
+        {
+          "query_var": "turbidity",
+          "matched_var": "Altitude",
+          "score": 0.624
+        },
+        {
+          "query_var": "nitrate",
+          "matched_var": "Longitude",
+          "score": 0.738
+        }
+      ]
+    }
+  ]
+}

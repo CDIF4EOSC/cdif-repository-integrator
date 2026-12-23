@@ -1,0 +1,362 @@
+{
+  "dataset": "Life Expectancy Data",
+  "total_variables": 22,
+  "pass": 0,
+  "warn": 22,
+  "error": 0,
+  "fair_health_score": 50.0,
+  "findings": [
+    {
+      "variable": "Country",
+      "status": "WARN",
+      "declared_type": "xsd:string",
+      "declared_unit": null,
+      "neighbor_count": 25,
+      "neighbor_consensus_type": "string",
+      "neighbor_consensus_unit": null,
+      "issues": [
+        {
+          "severity": "WARN",
+          "code": "DESCRIPTION_MISSING",
+          "message": "Missing human-readable scientific description"
+        }
+      ]
+    },
+    {
+      "variable": "Year",
+      "status": "WARN",
+      "declared_type": "xsd:integer",
+      "declared_unit": null,
+      "neighbor_count": 25,
+      "neighbor_consensus_type": "numeric",
+      "neighbor_consensus_unit": null,
+      "issues": [
+        {
+          "severity": "WARN",
+          "code": "DESCRIPTION_MISSING",
+          "message": "Missing human-readable scientific description"
+        }
+      ]
+    },
+    {
+      "variable": "Status",
+      "status": "WARN",
+      "declared_type": "xsd:string",
+      "declared_unit": null,
+      "neighbor_count": 25,
+      "neighbor_consensus_type": "string",
+      "neighbor_consensus_unit": null,
+      "issues": [
+        {
+          "severity": "WARN",
+          "code": "DESCRIPTION_MISSING",
+          "message": "Missing human-readable scientific description"
+        }
+      ]
+    },
+    {
+      "variable": "Life expectancy",
+      "status": "WARN",
+      "declared_type": "xsd:double",
+      "declared_unit": null,
+      "neighbor_count": 25,
+      "neighbor_consensus_type": "numeric",
+      "neighbor_consensus_unit": null,
+      "issues": [
+        {
+          "severity": "WARN",
+          "code": "DESCRIPTION_MISSING",
+          "message": "Missing human-readable scientific description"
+        }
+      ]
+    },
+    {
+      "variable": "Adult Mortality",
+      "status": "WARN",
+      "declared_type": "xsd:integer",
+      "declared_unit": null,
+      "neighbor_count": 25,
+      "neighbor_consensus_type": "numeric",
+      "neighbor_consensus_unit": null,
+      "issues": [
+        {
+          "severity": "WARN",
+          "code": "DESCRIPTION_MISSING",
+          "message": "Missing human-readable scientific description"
+        }
+      ]
+    },
+    {
+      "variable": "infant deaths",
+      "status": "WARN",
+      "declared_type": "xsd:integer",
+      "declared_unit": null,
+      "neighbor_count": 25,
+      "neighbor_consensus_type": "numeric",
+      "neighbor_consensus_unit": null,
+      "issues": [
+        {
+          "severity": "WARN",
+          "code": "DESCRIPTION_MISSING",
+          "message": "Missing human-readable scientific description"
+        }
+      ]
+    },
+    {
+      "variable": "Alcohol",
+      "status": "WARN",
+      "declared_type": "xsd:double",
+      "declared_unit": null,
+      "neighbor_count": 25,
+      "neighbor_consensus_type": "numeric",
+      "neighbor_consensus_unit": null,
+      "issues": [
+        {
+          "severity": "WARN",
+          "code": "DESCRIPTION_MISSING",
+          "message": "Missing human-readable scientific description"
+        }
+      ]
+    },
+    {
+      "variable": "percentage expenditure",
+      "status": "WARN",
+      "declared_type": "xsd:double",
+      "declared_unit": null,
+      "neighbor_count": 25,
+      "neighbor_consensus_type": "numeric",
+      "neighbor_consensus_unit": null,
+      "issues": [
+        {
+          "severity": "WARN",
+          "code": "DESCRIPTION_MISSING",
+          "message": "Missing human-readable scientific description"
+        }
+      ]
+    },
+    {
+      "variable": "Hepatitis B",
+      "status": "WARN",
+      "declared_type": "xsd:integer",
+      "declared_unit": null,
+      "neighbor_count": 25,
+      "neighbor_consensus_type": "numeric",
+      "neighbor_consensus_unit": null,
+      "issues": [
+        {
+          "severity": "WARN",
+          "code": "DESCRIPTION_MISSING",
+          "message": "Missing human-readable scientific description"
+        }
+      ]
+    },
+    {
+      "variable": "Measles",
+      "status": "WARN",
+      "declared_type": "xsd:integer",
+      "declared_unit": null,
+      "neighbor_count": 25,
+      "neighbor_consensus_type": "numeric",
+      "neighbor_consensus_unit": null,
+      "issues": [
+        {
+          "severity": "WARN",
+          "code": "DESCRIPTION_MISSING",
+          "message": "Missing human-readable scientific description"
+        }
+      ]
+    },
+    {
+      "variable": "BMI",
+      "status": "WARN",
+      "declared_type": "xsd:double",
+      "declared_unit": null,
+      "neighbor_count": 25,
+      "neighbor_consensus_type": "numeric",
+      "neighbor_consensus_unit": null,
+      "issues": [
+        {
+          "severity": "WARN",
+          "code": "DESCRIPTION_MISSING",
+          "message": "Missing human-readable scientific description"
+        }
+      ]
+    },
+    {
+      "variable": "under-five deaths",
+      "status": "WARN",
+      "declared_type": "xsd:integer",
+      "declared_unit": null,
+      "neighbor_count": 25,
+      "neighbor_consensus_type": "numeric",
+      "neighbor_consensus_unit": null,
+      "issues": [
+        {
+          "severity": "WARN",
+          "code": "DESCRIPTION_MISSING",
+          "message": "Missing human-readable scientific description"
+        }
+      ]
+    },
+    {
+      "variable": "Polio",
+      "status": "WARN",
+      "declared_type": "xsd:integer",
+      "declared_unit": null,
+      "neighbor_count": 25,
+      "neighbor_consensus_type": "numeric",
+      "neighbor_consensus_unit": null,
+      "issues": [
+        {
+          "severity": "WARN",
+          "code": "DESCRIPTION_MISSING",
+          "message": "Missing human-readable scientific description"
+        }
+      ]
+    },
+    {
+      "variable": "Total expenditure",
+      "status": "WARN",
+      "declared_type": "xsd:double",
+      "declared_unit": null,
+      "neighbor_count": 25,
+      "neighbor_consensus_type": "numeric",
+      "neighbor_consensus_unit": null,
+      "issues": [
+        {
+          "severity": "WARN",
+          "code": "DESCRIPTION_MISSING",
+          "message": "Missing human-readable scientific description"
+        }
+      ]
+    },
+    {
+      "variable": "Diphtheria",
+      "status": "WARN",
+      "declared_type": "xsd:integer",
+      "declared_unit": null,
+      "neighbor_count": 25,
+      "neighbor_consensus_type": "numeric",
+      "neighbor_consensus_unit": null,
+      "issues": [
+        {
+          "severity": "WARN",
+          "code": "DESCRIPTION_MISSING",
+          "message": "Missing human-readable scientific description"
+        }
+      ]
+    },
+    {
+      "variable": "HIV/AIDS",
+      "status": "WARN",
+      "declared_type": "xsd:double",
+      "declared_unit": null,
+      "neighbor_count": 25,
+      "neighbor_consensus_type": "numeric",
+      "neighbor_consensus_unit": null,
+      "issues": [
+        {
+          "severity": "WARN",
+          "code": "DESCRIPTION_MISSING",
+          "message": "Missing human-readable scientific description"
+        }
+      ]
+    },
+    {
+      "variable": "GDP",
+      "status": "WARN",
+      "declared_type": "xsd:double",
+      "declared_unit": null,
+      "neighbor_count": 25,
+      "neighbor_consensus_type": "numeric",
+      "neighbor_consensus_unit": null,
+      "issues": [
+        {
+          "severity": "WARN",
+          "code": "DESCRIPTION_MISSING",
+          "message": "Missing human-readable scientific description"
+        }
+      ]
+    },
+    {
+      "variable": "Population",
+      "status": "WARN",
+      "declared_type": "xsd:integer",
+      "declared_unit": null,
+      "neighbor_count": 25,
+      "neighbor_consensus_type": "numeric",
+      "neighbor_consensus_unit": null,
+      "issues": [
+        {
+          "severity": "WARN",
+          "code": "DESCRIPTION_MISSING",
+          "message": "Missing human-readable scientific description"
+        }
+      ]
+    },
+    {
+      "variable": "thinness  1-19 years",
+      "status": "WARN",
+      "declared_type": "xsd:double",
+      "declared_unit": null,
+      "neighbor_count": 25,
+      "neighbor_consensus_type": "numeric",
+      "neighbor_consensus_unit": null,
+      "issues": [
+        {
+          "severity": "WARN",
+          "code": "DESCRIPTION_MISSING",
+          "message": "Missing human-readable scientific description"
+        }
+      ]
+    },
+    {
+      "variable": "thinness 5-9 years",
+      "status": "WARN",
+      "declared_type": "xsd:double",
+      "declared_unit": null,
+      "neighbor_count": 25,
+      "neighbor_consensus_type": "numeric",
+      "neighbor_consensus_unit": null,
+      "issues": [
+        {
+          "severity": "WARN",
+          "code": "DESCRIPTION_MISSING",
+          "message": "Missing human-readable scientific description"
+        }
+      ]
+    },
+    {
+      "variable": "Income composition of resources",
+      "status": "WARN",
+      "declared_type": "xsd:double",
+      "declared_unit": null,
+      "neighbor_count": 25,
+      "neighbor_consensus_type": "numeric",
+      "neighbor_consensus_unit": null,
+      "issues": [
+        {
+          "severity": "WARN",
+          "code": "DESCRIPTION_MISSING",
+          "message": "Missing human-readable scientific description"
+        }
+      ]
+    },
+    {
+      "variable": "Schooling",
+      "status": "WARN",
+      "declared_type": "xsd:double",
+      "declared_unit": null,
+      "neighbor_count": 25,
+      "neighbor_consensus_type": "numeric",
+      "neighbor_consensus_unit": null,
+      "issues": [
+        {
+          "severity": "WARN",
+          "code": "DESCRIPTION_MISSING",
+          "message": "Missing human-readable scientific description"
+        }
+      ]
+    }
+  ]
+}

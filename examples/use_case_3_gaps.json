@@ -1,0 +1,213 @@
+{
+  "input_dataset": "pH, dissolved oxygen",
+  "input_variables": [
+    "pH",
+    "dissolved oxygen"
+  ],
+  "peer_datasets_analyzed": 20,
+  "recommended_missing_variables": [
+    {
+      "rank": 1,
+      "variable": "NDVI",
+      "description": "Normalized Difference Vegetation Index used to estimate photosynthetic activity and biomass.",
+      "unit": "dimensionless",
+      "unit_code": null,
+      "peer_dataset_count": 3,
+      "gnn_relevance": 0.7653,
+      "example_datasets": [
+        "https://doi.org/10.17026/LS/SRKUUD",
+        "https://www.openml.org/d/47075",
+        "https://www.openml.org/d/47077"
+      ]
+    },
+    {
+      "rank": 2,
+      "variable": "Altitude",
+      "description": "The vertical distance of a location above a specified reference datum, typically sea level.",
+      "unit": "m",
+      "unit_code": "http://qudt.org/vocab/unit/M",
+      "peer_dataset_count": 3,
+      "gnn_relevance": 0.7673,
+      "example_datasets": [
+        "https://www.openml.org/d/47075",
+        "https://www.openml.org/d/47077",
+        "https://www.openml.org/d/47083"
+      ]
+    },
+    {
+      "rank": 3,
+      "variable": "Slope",
+      "description": "The degree of inclination of the land surface relative to the horizontal plane.",
+      "unit": "°",
+      "unit_code": "http://qudt.org/vocab/unit/DEG",
+      "peer_dataset_count": 3,
+      "gnn_relevance": 0.7478,
+      "example_datasets": [
+        "https://www.openml.org/d/47075",
+        "https://www.openml.org/d/47077",
+        "https://www.openml.org/d/47083"
+      ]
+    },
+    {
+      "rank": 4,
+      "variable": "B11",
+      "description": "Spectral reflectance data from a specific short-wave infrared satellite band.",
+      "unit": "dimensionless",
+      "unit_code": null,
+      "peer_dataset_count": 3,
+      "gnn_relevance": 0.7092,
+      "example_datasets": [
+        "https://www.openml.org/d/47075",
+        "https://www.openml.org/d/47077",
+        "https://www.openml.org/d/47083"
+      ]
+    },
+    {
+      "rank": 5,
+      "variable": "B02",
+      "description": "Spectral reflectance data from a specific blue visible satellite band.",
+      "unit": "dimensionless",
+      "unit_code": null,
+      "peer_dataset_count": 3,
+      "gnn_relevance": 0.703,
+      "example_datasets": [
+        "https://www.openml.org/d/47075",
+        "https://www.openml.org/d/47077",
+        "https://www.openml.org/d/47083"
+      ]
+    },
+    {
+      "rank": 6,
+      "variable": "Clay_target",
+      "description": "The measured or reference value of clay content used for model validation.",
+      "unit": "g/kg",
+      "unit_code": "http://qudt.org/vocab/unit/GM-PER-KiloGM",
+      "peer_dataset_count": 3,
+      "gnn_relevance": 0.6962,
+      "example_datasets": [
+        "https://www.openml.org/d/47075",
+        "https://www.openml.org/d/47077",
+        "https://www.openml.org/d/47083"
+      ]
+    },
+    {
+      "rank": 7,
+      "variable": "B8A",
+      "description": "Spectral reflectance data from a narrow near-infrared satellite band.",
+      "unit": "dimensionless",
+      "unit_code": null,
+      "peer_dataset_count": 3,
+      "gnn_relevance": 0.6792,
+      "example_datasets": [
+        "https://www.openml.org/d/47075",
+        "https://www.openml.org/d/47077",
+        "https://www.openml.org/d/47083"
+      ]
+    },
+    {
+      "rank": 8,
+      "variable": "SOC_target",
+      "description": "The measured or reference value of soil organic carbon content.",
+      "unit": "g/kg",
+      "unit_code": "http://qudt.org/vocab/unit/GM-PER-KiloGM",
+      "peer_dataset_count": 3,
+      "gnn_relevance": 0.6713,
+      "example_datasets": [
+        "https://www.openml.org/d/47075",
+        "https://www.openml.org/d/47077",
+        "https://www.openml.org/d/47083"
+      ]
+    },
+    {
+      "rank": 9,
+      "variable": "ER",
+      "description": "Ecosystem Respiration, the total amount of carbon dioxide released by an ecosystem.",
+      "unit": "g C m-2 d-1",
+      "unit_code": null,
+      "peer_dataset_count": 2,
+      "gnn_relevance": 0.8668,
+      "example_datasets": [
+        "https://doi.org/10.17026/DANS-ZAU-KXJW",
+        "https://doi.org/10.17026/LS/SRKUUD"
+      ]
+    },
+    {
+      "rank": 10,
+      "variable": "GPP",
+      "description": "Gross Primary Production, the total amount of carbon fixed by plants through photosynthesis.",
+      "unit": "g C m-2 d-1",
+      "unit_code": null,
+      "peer_dataset_count": 2,
+      "gnn_relevance": 0.8462,
+      "example_datasets": [
+        "https://doi.org/10.17026/DANS-ZAU-KXJW",
+        "https://doi.org/10.17026/LS/SRKUUD"
+      ]
+    },
+    {
+      "rank": 11,
+      "variable": "Clay",
+      "description": "The proportion of soil particles with a diameter of less than 0.002 mm.",
+      "unit": "g/kg",
+      "unit_code": "http://qudt.org/vocab/unit/GM-PER-KiloGM",
+      "peer_dataset_count": 2,
+      "gnn_relevance": 0.8221,
+      "example_datasets": [
+        "https://doi.org/10.17026/DANS-25B-FDC3",
+        "https://doi.org/10.7910/DVN/SNQZTT"
+      ]
+    },
+    {
+      "rank": 12,
+      "variable": "season",
+      "description": "The division of the year based on climatic conditions or phenological stages.",
+      "unit": "dimensionless",
+      "unit_code": null,
+      "peer_dataset_count": 2,
+      "gnn_relevance": 0.8216,
+      "example_datasets": [
+        "https://doi.org/10.17026/DANS-ZAU-KXJW",
+        "https://doi.org/10.17026/LS/SRKUUD"
+      ]
+    },
+    {
+      "rank": 13,
+      "variable": "ph_h2o",
+      "description": "Soil pH measured in a suspension of water.",
+      "unit": "dimensionless",
+      "unit_code": null,
+      "peer_dataset_count": 2,
+      "gnn_relevance": 0.8446,
+      "example_datasets": [
+        "https://www.openml.org/d/42332",
+        "https://www.openml.org/d/42333"
+      ]
+    },
+    {
+      "rank": 14,
+      "variable": "treatment",
+      "description": "The specific experimental condition or intervention applied to a sample.",
+      "unit": "dimensionless",
+      "unit_code": null,
+      "peer_dataset_count": 2,
+      "gnn_relevance": 0.82,
+      "example_datasets": [
+        "https://ai.codata.org/export?ds=https%3A%2F%2Fdoi.org%2F10.17026%2FDANS-ZQJ-DYRC&file=https%3A%2F%2Flifesciences.datastations.nl%2Fapi%2Faccess%2Fdatafile%2F15433%3Fformat%3Doriginal",
+        "https://doi.org/10.17026/LS/SRKUUD"
+      ]
+    },
+    {
+      "rank": 15,
+      "variable": "ph_kcl",
+      "description": "Soil pH measured in a potassium chloride (KCl) solution to account for exchangeable acidity.",
+      "unit": "dimensionless",
+      "unit_code": null,
+      "peer_dataset_count": 2,
+      "gnn_relevance": 0.8058,
+      "example_datasets": [
+        "https://www.openml.org/d/42332",
+        "https://www.openml.org/d/42333"
+      ]
+    }
+  ]
+}

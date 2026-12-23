@@ -1,0 +1,176 @@
+{
+  "@context": {
+    "schema": "http://schema.org/",
+    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+    "cdif": "https://w3id.org/cdif/core/1.1/",
+    "dct": "http://purl.org/dc/terms/",
+    "dcat": "http://www.w3.org/ns/dcat#",
+    "prov": "http://www.w3.org/ns/prov#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#"
+  },
+  "@type": [
+    "schema:Dataset",
+    "dcat:Dataset"
+  ],
+  "dct:conformsTo": "https://w3id.org/cdif/core/1.1",
+  "schema:name": "Curated CDIF Study Variables: 1. Boiling Water in a Paper Cup (Heat Transfer)\n\n• Ignition prevention. Dry paper ignites at roughly 232°C (451°F), while water boils at 100°C (212°F).\n• Thermal sink. When you heat a paper cup filled with water over an open flame, the water absorbs the heat energy so quickly that the paper stays near 100°C and will not burn until the water completely boils away.\n\n2. Water Absorption & Paper Strength\n\n• Faster absorption. Warmer water lowers liquid viscosity and increases vapor pressure, allowing water to soak into paper fibers much faster than cold water.\n• Fiber weakening. Hot water disrupts the hydrogen bonds holding cellulose fibers together more rapidly than cold water, causing paper to lose its wet strength and tear easily.\n\n3. Room-Temperature Water on Dry Paper (Hydration Heat)\n\n• Brief warming spike. When a room-temperature drop of water hits dry paper, it creates a tiny, brief burst of heat as water forms new hydrogen bonds with the cellulose fibers.\n• Evaporative cooling. Once the fibers are saturated, the paper quickly cools down below room temperature as the water begins to evaporate.\n\n4. Papermaking & Arts/Crafts\n\n• Papermaking pulp. Warm water (typically 30°C–50°C) helps soften and disperse fibers evenly when creating handmade paper, whereas cold water slows down drainage on the mold.\n• Watercolor painting. Cold water keeps sizing intact longer on watercolor paper, while warm water relaxes the paper fibers faster and allows pigments to bleed more freely.",
+  "schema:description": "GNN-clustered and LLM-curated CDIF 1.1 variable schema for '1. Boiling Water in a Paper Cup (Heat Transfer)\n\n• Ignition prevention. Dry paper ignites at roughly 232°C (451°F), while water boils at 100°C (212°F).\n• Thermal sink. When you heat a paper cup filled with water over an open flame, the water absorbs the heat energy so quickly that the paper stays near 100°C and will not burn until the water completely boils away.\n\n2. Water Absorption & Paper Strength\n\n• Faster absorption. Warmer water lowers liquid viscosity and increases vapor pressure, allowing water to soak into paper fibers much faster than cold water.\n• Fiber weakening. Hot water disrupts the hydrogen bonds holding cellulose fibers together more rapidly than cold water, causing paper to lose its wet strength and tear easily.\n\n3. Room-Temperature Water on Dry Paper (Hydration Heat)\n\n• Brief warming spike. When a room-temperature drop of water hits dry paper, it creates a tiny, brief burst of heat as water forms new hydrogen bonds with the cellulose fibers.\n• Evaporative cooling. Once the fibers are saturated, the paper quickly cools down below room temperature as the water begins to evaporate.\n\n4. Papermaking & Arts/Crafts\n\n• Papermaking pulp. Warm water (typically 30°C–50°C) helps soften and disperse fibers evenly when creating handmade paper, whereas cold water slows down drainage on the mold.\n• Watercolor painting. Cold water keeps sizing intact longer on watercolor paper, while warm water relaxes the paper fibers faster and allows pigments to bleed more freely.' (6 variables).",
+  "schema:dateModified": "2026-12-23T14:46:59.790875+00:00",
+  "schema:keywords": [
+    "1. Boiling Water in a Paper Cup (Heat Transfer)\n\n• Ignition prevention. Dry paper ignites at roughly 232°C (451°F), while water boils at 100°C (212°F).\n• Thermal sink. When you heat a paper cup filled with water over an open flame, the water absorbs the heat energy so quickly that the paper stays near 100°C and will not burn until the water completely boils away.\n\n2. Water Absorption & Paper Strength\n\n• Faster absorption. Warmer water lowers liquid viscosity and increases vapor pressure, allowing water to soak into paper fibers much faster than cold water.\n• Fiber weakening. Hot water disrupts the hydrogen bonds holding cellulose fibers together more rapidly than cold water, causing paper to lose its wet strength and tear easily.\n\n3. Room-Temperature Water on Dry Paper (Hydration Heat)\n\n• Brief warming spike. When a room-temperature drop of water hits dry paper, it creates a tiny, brief burst of heat as water forms new hydrogen bonds with the cellulose fibers.\n• Evaporative cooling. Once the fibers are saturated, the paper quickly cools down below room temperature as the water begins to evaporate.\n\n4. Papermaking & Arts/Crafts\n\n• Papermaking pulp. Warm water (typically 30°C–50°C) helps soften and disperse fibers evenly when creating handmade paper, whereas cold water slows down drainage on the mold.\n• Watercolor painting. Cold water keeps sizing intact longer on watercolor paper, while warm water relaxes the paper fibers faster and allows pigments to bleed more freely.",
+    "CDIF",
+    "GNN",
+    "study-design"
+  ],
+  "schema:variableMeasured": [
+    {
+      "@id": "#Paper_ignition_temperature",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "Paper ignition temperature",
+      "schema:alternateName": "Paper ignition temperature",
+      "schema:description": "The temperature at which dry paper ignites.",
+      "cdif:physicalDataType": "xsd:double",
+      "schema:value": 232,
+      "schema:unitText": "°C",
+      "schema:unitCode": "http://qudt.org/vocab/unit/DEG_C",
+      "schema:additionalProperty": [
+        {
+          "@type": "schema:PropertyValue",
+          "schema:name": "Kelvin",
+          "schema:unitText": "K",
+          "schema:unitCode": "http://qudt.org/vocab/unit/K",
+          "schema:value": 505.15
+        },
+        {
+          "@type": "schema:PropertyValue",
+          "schema:name": "Fahrenheit",
+          "schema:unitText": "°F",
+          "schema:unitCode": "http://qudt.org/vocab/unit/DEG_F",
+          "schema:value": 449.6
+        }
+      ]
+    },
+    {
+      "@id": "#Water_boiling_point",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "Water boiling point",
+      "schema:alternateName": [
+        "Water boiling point",
+        "Water temperature (°C)",
+        "water temp [degrees C]",
+        "average water temperature (�C)"
+      ],
+      "schema:description": "The temperature at which water boils.",
+      "cdif:physicalDataType": "xsd:double",
+      "schema:value": 100,
+      "schema:unitText": "°C",
+      "schema:unitCode": "http://qudt.org/vocab/unit/DEG_C",
+      "schema:additionalProperty": [
+        {
+          "@type": "schema:PropertyValue",
+          "schema:name": "Kelvin",
+          "schema:unitText": "K",
+          "schema:unitCode": "http://qudt.org/vocab/unit/K",
+          "schema:value": 373.15
+        },
+        {
+          "@type": "schema:PropertyValue",
+          "schema:name": "Fahrenheit",
+          "schema:unitText": "°F",
+          "schema:unitCode": "http://qudt.org/vocab/unit/DEG_F",
+          "schema:value": 212.0
+        }
+      ],
+      "schema:sameAs": [
+        {
+          "@id": "https://doi.org/10.17026/DANS-ZAU-KXJW#Water_temperature_C_",
+          "name": "Water temperature (°C)",
+          "source": "https://doi.org/10.17026/DANS-ZAU-KXJW",
+          "index_name": "es_data_of_seasonal_and_diel_variation_in_greenhous",
+          "score": 0.749
+        },
+        {
+          "@id": "https://doi.org/10.17026/DANS-ZMD-STSG#watertempdegreesc",
+          "name": "water temp [degrees C]",
+          "source": "https://doi.org/10.17026/DANS-ZMD-STSG",
+          "index_name": "cdif",
+          "score": 0.748
+        },
+        {
+          "@id": "https://ai.codata.org/export?ds=https%3A%2F%2Fdoi.org%2F10.17026%2FDANS-ZQJ-DYRC&file=https%3A%2F%2Flifesciences.datastations.nl%2Fapi%2Faccess%2Fdatafile%2F15448%3Fformat%3Doriginal#averagewatertemperaturec_7",
+          "name": "average water temperature (�C)",
+          "source": "https://ai.codata.org/export?ds=https%3A%2F%2Fdoi.org%2F10.17026%2FDANS-ZQJ-DYRC&file=https%3A%2F%2Flifesciences.datastations.nl%2Fapi%2Faccess%2Fdatafile%2F15448%3Fformat%3Doriginal",
+          "index_name": "cdif",
+          "score": 0.73
+        }
+      ]
+    },
+    {
+      "@id": "#Liquid_viscosity",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "Liquid viscosity",
+      "schema:alternateName": "Liquid viscosity",
+      "schema:description": "The measure of a fluid's resistance to flow, which lowers as water temperature increases.",
+      "cdif:physicalDataType": "xsd:double"
+    },
+    {
+      "@id": "#Vapor_pressure",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "Vapor pressure",
+      "schema:alternateName": "Vapor pressure",
+      "schema:description": "The pressure exerted by a vapor in thermodynamic equilibrium with its condensed phases.",
+      "cdif:physicalDataType": "xsd:double"
+    },
+    {
+      "@id": "#Wet_strength",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "Wet strength",
+      "schema:alternateName": "Wet strength",
+      "schema:description": "The strength of paper when wet, which is lost as hot water disrupts hydrogen bonds.",
+      "cdif:physicalDataType": "xsd:double"
+    },
+    {
+      "@id": "#Papermaking_pulp_water_temperature",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "Papermaking pulp water temperature",
+      "schema:alternateName": "Papermaking pulp water temperature",
+      "schema:description": "The temperature of water used to soften and disperse fibers during handmade papermaking.",
+      "cdif:physicalDataType": "xsd:double",
+      "schema:unitText": "°C",
+      "schema:unitCode": "http://qudt.org/vocab/unit/DEG_C",
+      "schema:additionalProperty": [
+        {
+          "@type": "schema:PropertyValue",
+          "schema:name": "Kelvin",
+          "schema:unitText": "K",
+          "schema:unitCode": "http://qudt.org/vocab/unit/K"
+        },
+        {
+          "@type": "schema:PropertyValue",
+          "schema:name": "Fahrenheit",
+          "schema:unitText": "°F",
+          "schema:unitCode": "http://qudt.org/vocab/unit/DEG_F"
+        }
+      ]
+    }
+  ],
+  "schema:distribution": []
+}

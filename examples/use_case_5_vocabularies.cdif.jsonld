@@ -1,0 +1,269 @@
+{
+  "@context": {
+    "schema": "http://schema.org/",
+    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+    "cdif": "https://w3id.org/cdif/core/1.1/",
+    "dct": "http://purl.org/dc/terms/",
+    "dcat": "http://www.w3.org/ns/dcat#",
+    "prov": "http://www.w3.org/ns/prov#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#"
+  },
+  "@type": [
+    "schema:Dataset",
+    "dcat:Dataset"
+  ],
+  "dct:conformsTo": "https://w3id.org/cdif/core/1.1",
+  "schema:name": "Curated CDIF Study Variables: water temperature, dissolved oxygen, salinity, species name, latitude, longitude",
+  "schema:description": "GNN-clustered and LLM-curated CDIF 1.1 variable schema for 'water temperature, dissolved oxygen, salinity, species name, latitude, longitude' (6 variables).",
+  "schema:dateModified": "2026-12-23T14:46:32.955751+00:00",
+  "schema:keywords": [
+    "water temperature, dissolved oxygen, salinity, species name, latitude, longitude",
+    "CDIF",
+    "GNN",
+    "study-design"
+  ],
+  "schema:variableMeasured": [
+    {
+      "@id": "#water_temperature",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "sea water temperature",
+      "schema:alternateName": "water temperature",
+      "schema:description": "sea water temperature",
+      "cdif:physicalDataType": "xsd:double",
+      "schema:unitText": "K",
+      "schema:unitCode": "http://qudt.org/vocab/unit/K",
+      "schema:additionalProperty": [
+        {
+          "@type": "schema:PropertyValue",
+          "schema:name": "Celsius",
+          "schema:unitText": "°C",
+          "schema:unitCode": "http://qudt.org/vocab/unit/DEG_C"
+        },
+        {
+          "@type": "schema:PropertyValue",
+          "schema:name": "Fahrenheit",
+          "schema:unitText": "°F",
+          "schema:unitCode": "http://qudt.org/vocab/unit/DEG_F"
+        }
+      ],
+      "schema:sameAs": [
+        {
+          "@id": "https://vocab.nerc.ac.uk/standard_name/sea_water_temperature/",
+          "name": "sea water temperature",
+          "vocab": "CF-StandardName",
+          "score": 0.816,
+          "unit": "K"
+        },
+        {
+          "@id": "https://vocab.nerc.ac.uk/standard_name/sea_water_temperature_at_sea_floor/",
+          "name": "sea water temperature at sea floor",
+          "vocab": "CF-StandardName",
+          "score": 0.807,
+          "unit": "K"
+        },
+        {
+          "@id": "https://vocab.nerc.ac.uk/standard_name/sea_water_temperature_difference/",
+          "name": "sea water temperature difference",
+          "vocab": "CF-StandardName",
+          "score": 0.803,
+          "unit": "K"
+        }
+      ],
+      "schema:propertyID": "https://vocab.nerc.ac.uk/standard_name/sea_water_temperature/"
+    },
+    {
+      "@id": "#dissolved_oxygen",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "apparent oxygen utilization",
+      "schema:alternateName": "dissolved oxygen",
+      "schema:description": "apparent oxygen utilization",
+      "cdif:physicalDataType": "xsd:double",
+      "schema:unitText": "mol kg-1",
+      "schema:sameAs": [
+        {
+          "@id": "https://vocab.nerc.ac.uk/standard_name/apparent_oxygen_utilization/",
+          "name": "apparent oxygen utilization",
+          "vocab": "CF-StandardName",
+          "score": 0.725,
+          "unit": "mol kg-1"
+        },
+        {
+          "@id": "https://vocab.nerc.ac.uk/standard_name/virtual_mole_flux_of_dissolved_molecular_oxygen_into_sea_water/",
+          "name": "virtual mole flux of dissolved molecular oxygen into sea water",
+          "vocab": "CF-StandardName",
+          "score": 0.717,
+          "unit": "mol m-2 s-1"
+        },
+        {
+          "@id": "https://vocab.nerc.ac.uk/standard_name/surface_molecular_oxygen_partial_pressure_difference_between_sea_water_and_air/",
+          "name": "surface molecular oxygen partial pressure difference between sea water and air",
+          "vocab": "CF-StandardName",
+          "score": 0.711,
+          "unit": "Pa"
+        }
+      ],
+      "schema:propertyID": "https://vocab.nerc.ac.uk/standard_name/apparent_oxygen_utilization/"
+    },
+    {
+      "@id": "#salinity",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "sea surface salinity",
+      "schema:alternateName": "salinity",
+      "schema:description": "sea surface salinity",
+      "cdif:physicalDataType": "xsd:double",
+      "schema:unitText": "1e-3",
+      "schema:sameAs": [
+        {
+          "@id": "https://vocab.nerc.ac.uk/standard_name/sea_surface_salinity/",
+          "name": "sea surface salinity",
+          "vocab": "CF-StandardName",
+          "score": 0.86,
+          "unit": "1e-3"
+        },
+        {
+          "@id": "https://vocab.nerc.ac.uk/standard_name/sea_water_salinity/",
+          "name": "sea water salinity",
+          "vocab": "CF-StandardName",
+          "score": 0.86,
+          "unit": "1e-3"
+        },
+        {
+          "@id": "https://vocab.nerc.ac.uk/standard_name/square_of_sea_surface_salinity/",
+          "name": "square of sea surface salinity",
+          "vocab": "CF-StandardName",
+          "score": 0.839,
+          "unit": "1e-6"
+        }
+      ],
+      "schema:propertyID": "https://vocab.nerc.ac.uk/standard_name/sea_surface_salinity/"
+    },
+    {
+      "@id": "#species_name",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "Genus",
+      "schema:alternateName": "species name",
+      "schema:description": "Genus",
+      "cdif:physicalDataType": "xsd:double",
+      "schema:unitText": "m-2",
+      "schema:unitCode": "http://qudt.org/vocab/unit/PER-M2",
+      "schema:sameAs": [
+        {
+          "@id": "http://rs.tdwg.org/dwc/terms/genus",
+          "name": "Genus",
+          "vocab": "DarwinCore",
+          "score": 0.745,
+          "unit": "m-2"
+        },
+        {
+          "@id": "https://vocab.nerc.ac.uk/standard_name/biological_taxon_name/",
+          "name": "biological taxon name",
+          "vocab": "CF-StandardName",
+          "score": 0.736,
+          "unit": "m-2"
+        },
+        {
+          "@id": "http://rs.tdwg.org/dwc/terms/subfamily",
+          "name": "Subfamily",
+          "vocab": "DarwinCore",
+          "score": 0.735,
+          "unit": "m-2"
+        }
+      ],
+      "schema:propertyID": "http://rs.tdwg.org/dwc/terms/genus"
+    },
+    {
+      "@id": "#latitude",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "latitude",
+      "schema:alternateName": "latitude",
+      "schema:description": "latitude",
+      "cdif:physicalDataType": "xsd:double",
+      "schema:unitText": "degree_north",
+      "schema:sameAs": [
+        {
+          "@id": "https://vocab.nerc.ac.uk/standard_name/latitude/",
+          "name": "latitude",
+          "vocab": "CF-StandardName",
+          "score": 0.823,
+          "unit": "degree_north"
+        },
+        {
+          "@id": "https://vocab.nerc.ac.uk/standard_name/grid_latitude/",
+          "name": "grid latitude",
+          "vocab": "CF-StandardName",
+          "score": 0.822,
+          "unit": "degree"
+        },
+        {
+          "@id": "https://vocab.nerc.ac.uk/standard_name/latitude_on_time_dependent_rotated_grid/",
+          "name": "latitude on time dependent rotated grid",
+          "vocab": "CF-StandardName",
+          "score": 0.809,
+          "unit": "degree"
+        }
+      ],
+      "schema:propertyID": "https://vocab.nerc.ac.uk/standard_name/latitude/"
+    },
+    {
+      "@id": "#longitude",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "grid longitude",
+      "schema:alternateName": "longitude",
+      "schema:description": "grid longitude",
+      "cdif:physicalDataType": "xsd:double",
+      "schema:unitText": "degree",
+      "schema:unitCode": "http://qudt.org/vocab/unit/DEG",
+      "schema:additionalProperty": [
+        {
+          "@type": "schema:PropertyValue",
+          "schema:name": "SI base (rad)",
+          "schema:unitText": "rad",
+          "schema:unitCode": "http://qudt.org/vocab/unit/RAD"
+        }
+      ],
+      "schema:sameAs": [
+        {
+          "@id": "https://vocab.nerc.ac.uk/standard_name/grid_longitude/",
+          "name": "grid longitude",
+          "vocab": "CF-StandardName",
+          "score": 0.802,
+          "unit": "degree"
+        },
+        {
+          "@id": "https://vocab.nerc.ac.uk/standard_name/longitude/",
+          "name": "longitude",
+          "vocab": "CF-StandardName",
+          "score": 0.799,
+          "unit": "degree_east"
+        },
+        {
+          "@id": "https://vocab.nerc.ac.uk/standard_name/longitude_on_time_dependent_rotated_grid/",
+          "name": "longitude on time dependent rotated grid",
+          "vocab": "CF-StandardName",
+          "score": 0.793,
+          "unit": "degree"
+        }
+      ],
+      "schema:propertyID": "https://vocab.nerc.ac.uk/standard_name/grid_longitude/"
+    }
+  ],
+  "schema:distribution": []
+}

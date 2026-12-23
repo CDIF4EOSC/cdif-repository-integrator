@@ -1,0 +1,689 @@
+{
+  "@context": {
+    "schema": "http://schema.org/",
+    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+    "cdif": "https://w3id.org/cdif/core/1.1/",
+    "dct": "http://purl.org/dc/terms/",
+    "dcat": "http://www.w3.org/ns/dcat#",
+    "prov": "http://www.w3.org/ns/prov#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#"
+  },
+  "@type": [
+    "schema:Dataset",
+    "dcat:Dataset"
+  ],
+  "dct:conformsTo": "https://w3id.org/cdif/core/1.1",
+  "schema:name": "Curated CDIF Study Variables: Water pollution - Wikipedia",
+  "schema:description": "GNN-clustered and LLM-curated CDIF 1.1 variable schema for 'Water pollution - Wikipedia' (15 variables).",
+  "schema:dateModified": "2026-12-23T14:46:40.714124+00:00",
+  "schema:keywords": [
+    "Water pollution - Wikipedia",
+    "CDIF",
+    "GNN",
+    "study-design"
+  ],
+  "schema:variableMeasured": [
+    {
+      "@id": "#pH",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "sea water ph natural analogue reported on total scale",
+      "schema:alternateName": "pH",
+      "schema:description": "A measure of how acidic or basic water is, where changes can create stressful conditions for aquatic life.",
+      "cdif:physicalDataType": "xsd:double",
+      "schema:unitText": "1",
+      "schema:unitCode": "http://qudt.org/vocab/unit/UNITLESS",
+      "prov:wasDerivedFrom": {
+        "@id": "https://en.wikipedia.org/wiki/Water_pollution",
+        "column": "pH",
+        "transformation": "None"
+      },
+      "schema:sameAs": [
+        {
+          "@id": "https://vocab.nerc.ac.uk/standard_name/sea_water_ph_natural_analogue_reported_on_total_scale/",
+          "name": "sea water ph natural analogue reported on total scale",
+          "vocab": "CF-StandardName",
+          "score": 0.832,
+          "unit": "1"
+        },
+        {
+          "@id": "https://vocab.nerc.ac.uk/standard_name/soil_water_ph/",
+          "name": "soil water ph",
+          "vocab": "CF-StandardName",
+          "score": 0.831,
+          "unit": "1"
+        },
+        {
+          "@id": "https://vocab.nerc.ac.uk/standard_name/sea_water_ph_abiotic_analogue_reported_on_total_scale/",
+          "name": "sea water ph abiotic analogue reported on total scale",
+          "vocab": "CF-StandardName",
+          "score": 0.827,
+          "unit": "1"
+        }
+      ],
+      "schema:propertyID": "https://vocab.nerc.ac.uk/standard_name/sea_water_ph_natural_analogue_reported_on_total_scale/"
+    },
+    {
+      "@id": "#Dissolved_oxygen",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "surface molecular oxygen partial pressure difference between sea water and air",
+      "schema:alternateName": "Dissolved oxygen",
+      "schema:description": "The amount of oxygen available in water, where low levels lead to hypoxia or anoxia.",
+      "cdif:physicalDataType": "xsd:double",
+      "schema:unitText": "Pa",
+      "schema:unitCode": "http://qudt.org/vocab/unit/PA",
+      "schema:additionalProperty": [
+        {
+          "@type": "schema:PropertyValue",
+          "schema:name": "Hectopascal",
+          "schema:unitText": "hPa",
+          "schema:unitCode": "http://qudt.org/vocab/unit/HectoPA"
+        },
+        {
+          "@type": "schema:PropertyValue",
+          "schema:name": "Kilopascal",
+          "schema:unitText": "kPa",
+          "schema:unitCode": "http://qudt.org/vocab/unit/KiloPA"
+        },
+        {
+          "@type": "schema:PropertyValue",
+          "schema:name": "Bar",
+          "schema:unitText": "bar",
+          "schema:unitCode": "http://qudt.org/vocab/unit/BAR"
+        },
+        {
+          "@type": "schema:PropertyValue",
+          "schema:name": "Standard atmosphere",
+          "schema:unitText": "atm",
+          "schema:unitCode": "http://qudt.org/vocab/unit/ATM"
+        },
+        {
+          "@type": "schema:PropertyValue",
+          "schema:name": "Millimeter of mercury",
+          "schema:unitText": "mmHg",
+          "schema:unitCode": "http://qudt.org/vocab/unit/MilliM_HG"
+        }
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "https://en.wikipedia.org/wiki/Water_pollution",
+        "column": "Dissolved oxygen",
+        "transformation": "None"
+      },
+      "schema:sameAs": [
+        {
+          "@id": "https://vocab.nerc.ac.uk/standard_name/surface_molecular_oxygen_partial_pressure_difference_between_sea_water_and_air/",
+          "name": "surface molecular oxygen partial pressure difference between sea water and air",
+          "vocab": "CF-StandardName",
+          "score": 0.797,
+          "unit": "Pa"
+        },
+        {
+          "@id": "https://vocab.nerc.ac.uk/standard_name/mole_concentration_of_dissolved_molecular_oxygen_in_sea_water_at_shallowest_local_minimum_in_vertical_profile/",
+          "name": "mole concentration of dissolved molecular oxygen in sea water at shallowest local minimum in vertical profile",
+          "vocab": "CF-StandardName",
+          "score": 0.791,
+          "unit": "mol m-3"
+        },
+        {
+          "@id": "https://vocab.nerc.ac.uk/standard_name/mole_concentration_of_dissolved_molecular_oxygen_in_sea_water/",
+          "name": "mole concentration of dissolved molecular oxygen in sea water",
+          "vocab": "CF-StandardName",
+          "score": 0.785,
+          "unit": "mol m-3"
+        }
+      ],
+      "schema:propertyID": "https://vocab.nerc.ac.uk/standard_name/surface_molecular_oxygen_partial_pressure_difference_between_sea_water_and_air/"
+    },
+    {
+      "@id": "#Water_temperature",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "sea water added potential temperature",
+      "schema:alternateName": "Water temperature",
+      "schema:description": "The thermal state of the water, which can be increased by power plants and industrial manufacturers.",
+      "cdif:physicalDataType": "xsd:double",
+      "schema:unitText": "degree_C",
+      "prov:wasDerivedFrom": {
+        "@id": "https://en.wikipedia.org/wiki/Water_pollution",
+        "column": "Water temperature",
+        "transformation": "None"
+      },
+      "schema:sameAs": [
+        {
+          "@id": "https://vocab.nerc.ac.uk/standard_name/sea_water_added_potential_temperature/",
+          "name": "sea water added potential temperature",
+          "vocab": "CF-StandardName",
+          "score": 0.793,
+          "unit": "degree_C"
+        },
+        {
+          "@id": "https://vocab.nerc.ac.uk/standard_name/sea_water_temperature_difference/",
+          "name": "sea water temperature difference",
+          "vocab": "CF-StandardName",
+          "score": 0.787,
+          "unit": "K"
+        },
+        {
+          "@id": "https://vocab.nerc.ac.uk/standard_name/temperature_of_analysis_of_sea_water/",
+          "name": "temperature of analysis of sea water",
+          "vocab": "CF-StandardName",
+          "score": 0.786,
+          "unit": "K"
+        }
+      ],
+      "schema:propertyID": "https://vocab.nerc.ac.uk/standard_name/sea_water_added_potential_temperature/"
+    },
+    {
+      "@id": "#Turbidity",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "sea water turbidity",
+      "schema:alternateName": "Turbidity",
+      "schema:description": "The cloudiness or haziness of a fluid caused by individual particles.",
+      "cdif:physicalDataType": "xsd:double",
+      "schema:unitText": "1",
+      "schema:unitCode": "http://qudt.org/vocab/unit/UNITLESS",
+      "prov:wasDerivedFrom": {
+        "@id": "https://en.wikipedia.org/wiki/Water_pollution",
+        "column": "Turbidity",
+        "transformation": "None"
+      },
+      "schema:sameAs": [
+        {
+          "@id": "https://vocab.nerc.ac.uk/standard_name/sea_water_turbidity/",
+          "name": "sea water turbidity",
+          "vocab": "CF-StandardName",
+          "score": 0.807,
+          "unit": "1"
+        },
+        {
+          "@id": "https://vocab.nerc.ac.uk/standard_name/tendency_of_mass_content_of_water_vapor_in_atmosphere_layer_due_to_turbulence/",
+          "name": "tendency of mass content of water vapor in atmosphere layer due to turbulence",
+          "vocab": "CF-StandardName",
+          "score": 0.722,
+          "unit": "kg m-2 s-1"
+        },
+        {
+          "@id": "http://qudt.org/vocab/quantitykind/Turbidity",
+          "name": "Turbidity",
+          "vocab": "QUDT-QuantityKind",
+          "score": 0.721,
+          "unit": "NTU"
+        }
+      ],
+      "schema:propertyID": "https://vocab.nerc.ac.uk/standard_name/sea_water_turbidity/"
+    },
+    {
+      "@id": "#Salinity",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "sea water salinity",
+      "schema:alternateName": "Salinity",
+      "schema:description": "The saltiness or dissolved salt content of a body of water.",
+      "cdif:physicalDataType": "xsd:double",
+      "schema:unitText": "1e-3",
+      "prov:wasDerivedFrom": {
+        "@id": "https://en.wikipedia.org/wiki/Water_pollution",
+        "column": "Salinity",
+        "transformation": "None"
+      },
+      "schema:sameAs": [
+        {
+          "@id": "https://vocab.nerc.ac.uk/standard_name/sea_water_salinity/",
+          "name": "sea water salinity",
+          "vocab": "CF-StandardName",
+          "score": 0.875,
+          "unit": "1e-3"
+        },
+        {
+          "@id": "https://vocab.nerc.ac.uk/standard_name/sea_surface_salinity/",
+          "name": "sea surface salinity",
+          "vocab": "CF-StandardName",
+          "score": 0.874,
+          "unit": "1e-3"
+        },
+        {
+          "@id": "https://vocab.nerc.ac.uk/standard_name/square_of_sea_surface_salinity/",
+          "name": "square of sea surface salinity",
+          "vocab": "CF-StandardName",
+          "score": 0.854,
+          "unit": "1e-6"
+        }
+      ],
+      "schema:propertyID": "https://vocab.nerc.ac.uk/standard_name/sea_water_salinity/"
+    },
+    {
+      "@id": "#Total_suspended_solids",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "mass concentration of suspended matter in sea water",
+      "schema:alternateName": "Total suspended solids",
+      "schema:description": "The dry weight of particles trapped by a filter, contributing to sludge deposits and pollutant adsorption.",
+      "cdif:physicalDataType": "xsd:double",
+      "schema:unitText": "kg m-3",
+      "prov:wasDerivedFrom": {
+        "@id": "https://en.wikipedia.org/wiki/Water_pollution",
+        "column": "Total suspended solids",
+        "transformation": "None"
+      },
+      "schema:sameAs": [
+        {
+          "@id": "https://vocab.nerc.ac.uk/standard_name/mass_concentration_of_suspended_matter_in_sea_water/",
+          "name": "mass concentration of suspended matter in sea water",
+          "vocab": "CF-StandardName",
+          "score": 0.725,
+          "unit": "kg m-3"
+        },
+        {
+          "@id": "https://vocab.nerc.ac.uk/standard_name/mass_concentration_of_suspended_matter_in_sea_water_at_sea_water_surface/",
+          "name": "mass concentration of suspended matter in sea water at sea water surface",
+          "vocab": "CF-StandardName",
+          "score": 0.718,
+          "unit": "kg m-3"
+        },
+        {
+          "@id": "https://vocab.nerc.ac.uk/standard_name/mass_concentration_of_suspended_matter_in_sea_water_at_sea_floor/",
+          "name": "mass concentration of suspended matter in sea water at sea floor",
+          "vocab": "CF-StandardName",
+          "score": 0.716,
+          "unit": "kg m-3"
+        }
+      ],
+      "schema:propertyID": "https://vocab.nerc.ac.uk/standard_name/mass_concentration_of_suspended_matter_in_sea_water/"
+    },
+    {
+      "@id": "#Biological_oxygen_demand_BOD",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "mass concentration of biological taxon expressed as wet weight in sea water",
+      "schema:alternateName": "Biological oxygen demand (BOD)",
+      "schema:description": "The amount of dissolved oxygen needed by aerobic biological organisms to break down organic material.",
+      "cdif:physicalDataType": "xsd:double",
+      "schema:unitText": "kg m-3",
+      "prov:wasDerivedFrom": {
+        "@id": "https://en.wikipedia.org/wiki/Water_pollution",
+        "column": "Biological oxygen demand (BOD)",
+        "transformation": "None"
+      },
+      "schema:sameAs": [
+        {
+          "@id": "https://vocab.nerc.ac.uk/standard_name/mass_concentration_of_biological_taxon_expressed_as_wet_weight_in_sea_water/",
+          "name": "mass concentration of biological taxon expressed as wet weight in sea water",
+          "vocab": "CF-StandardName",
+          "score": 0.737,
+          "unit": "kg m-3"
+        },
+        {
+          "@id": "https://vocab.nerc.ac.uk/standard_name/moles_of_dissolved_organic_carbon_per_unit_mass_in_sea_water/",
+          "name": "moles of dissolved organic carbon per unit mass in sea water",
+          "vocab": "CF-StandardName",
+          "score": 0.734,
+          "unit": "mol kg-1"
+        },
+        {
+          "@id": "https://vocab.nerc.ac.uk/standard_name/mole_fraction_of_inorganic_bromine_in_air/",
+          "name": "mole fraction of inorganic bromine in air",
+          "vocab": "CF-StandardName",
+          "score": 0.734,
+          "unit": "1"
+        }
+      ],
+      "schema:propertyID": "https://vocab.nerc.ac.uk/standard_name/mass_concentration_of_biological_taxon_expressed_as_wet_weight_in_sea_water/"
+    },
+    {
+      "@id": "#Nitrogen",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "nitrogen growth limitation of diatoms",
+      "schema:alternateName": "Nitrogen",
+      "schema:description": "A nutrient that can cause excessive algae growth and contribute to blue baby syndrome as nitrate.",
+      "cdif:physicalDataType": "xsd:double",
+      "schema:unitText": "1",
+      "schema:unitCode": "http://qudt.org/vocab/unit/UNITLESS",
+      "prov:wasDerivedFrom": {
+        "@id": "https://en.wikipedia.org/wiki/Water_pollution",
+        "column": "Nitrogen",
+        "transformation": "None"
+      },
+      "schema:sameAs": [
+        {
+          "@id": "https://vocab.nerc.ac.uk/standard_name/nitrogen_growth_limitation_of_diatoms/",
+          "name": "nitrogen growth limitation of diatoms",
+          "vocab": "CF-StandardName",
+          "score": 0.758,
+          "unit": "1"
+        },
+        {
+          "@id": "https://vocab.nerc.ac.uk/standard_name/nitrogen_growth_limitation_of_diazotrophic_phytoplankton/",
+          "name": "nitrogen growth limitation of diazotrophic phytoplankton",
+          "vocab": "CF-StandardName",
+          "score": 0.749,
+          "unit": "1"
+        },
+        {
+          "@id": "https://vocab.nerc.ac.uk/standard_name/nitrogen_growth_limitation_of_calcareous_phytoplankton/",
+          "name": "nitrogen growth limitation of calcareous phytoplankton",
+          "vocab": "CF-StandardName",
+          "score": 0.742,
+          "unit": "1"
+        }
+      ],
+      "schema:propertyID": "https://vocab.nerc.ac.uk/standard_name/nitrogen_growth_limitation_of_diatoms/"
+    },
+    {
+      "@id": "#Phosphorus",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "growth limitation of diatoms due to solar irradiance",
+      "schema:alternateName": "Phosphorus",
+      "schema:description": "A nutrient that can lead to excessive algae growth in water bodies.",
+      "cdif:physicalDataType": "xsd:double",
+      "schema:unitText": "1",
+      "schema:unitCode": "http://qudt.org/vocab/unit/UNITLESS",
+      "prov:wasDerivedFrom": {
+        "@id": "https://en.wikipedia.org/wiki/Water_pollution",
+        "column": "Phosphorus",
+        "transformation": "None"
+      },
+      "schema:sameAs": [
+        {
+          "@id": "https://vocab.nerc.ac.uk/standard_name/growth_limitation_of_diatoms_due_to_solar_irradiance/",
+          "name": "growth limitation of diatoms due to solar irradiance",
+          "vocab": "CF-StandardName",
+          "score": 0.803,
+          "unit": "1"
+        },
+        {
+          "@id": "https://vocab.nerc.ac.uk/standard_name/growth_limitation_of_picophytoplankton_due_to_solar_irradiance/",
+          "name": "growth limitation of picophytoplankton due to solar irradiance",
+          "vocab": "CF-StandardName",
+          "score": 0.796,
+          "unit": "1"
+        },
+        {
+          "@id": "https://vocab.nerc.ac.uk/standard_name/iron_growth_limitation_of_miscellaneous_phytoplankton/",
+          "name": "iron growth limitation of miscellaneous phytoplankton",
+          "vocab": "CF-StandardName",
+          "score": 0.795,
+          "unit": "1"
+        }
+      ],
+      "schema:propertyID": "https://vocab.nerc.ac.uk/standard_name/growth_limitation_of_diatoms_due_to_solar_irradiance/"
+    },
+    {
+      "@id": "#Coliforms",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "colony forming unit number concentration of biological taxon in sea water",
+      "schema:alternateName": "Coliforms",
+      "schema:description": "Indicator organisms, such as E. coli, used to detect the presence of pathogens in water.",
+      "cdif:physicalDataType": "xsd:integer",
+      "schema:unitText": "m-3",
+      "schema:unitCode": "http://qudt.org/vocab/unit/PER-M3",
+      "prov:wasDerivedFrom": {
+        "@id": "https://en.wikipedia.org/wiki/Water_pollution",
+        "column": "Coliforms",
+        "transformation": "None"
+      },
+      "schema:sameAs": [
+        {
+          "@id": "https://vocab.nerc.ac.uk/standard_name/colony_forming_unit_number_concentration_of_biological_taxon_in_sea_water/",
+          "name": "colony forming unit number concentration of biological taxon in sea water",
+          "vocab": "CF-StandardName",
+          "score": 0.741,
+          "unit": "m-3"
+        },
+        {
+          "@id": "https://vocab.nerc.ac.uk/standard_name/number_concentration_of_immature_individuals_of_biological_taxon_in_sea_water/",
+          "name": "number concentration of immature individuals of biological taxon in sea water",
+          "vocab": "CF-StandardName",
+          "score": 0.725,
+          "unit": "m-3"
+        },
+        {
+          "@id": "https://vocab.nerc.ac.uk/standard_name/mass_concentration_of_biological_taxon_expressed_as_wet_weight_in_sea_water/",
+          "name": "mass concentration of biological taxon expressed as wet weight in sea water",
+          "vocab": "CF-StandardName",
+          "score": 0.721,
+          "unit": "kg m-3"
+        }
+      ],
+      "schema:propertyID": "https://vocab.nerc.ac.uk/standard_name/colony_forming_unit_number_concentration_of_biological_taxon_in_sea_water/"
+    },
+    {
+      "@id": "#Heavy_metals",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "mass concentration of cadmium in sea floor sediment",
+      "schema:alternateName": "Heavy metals",
+      "schema:description": "Toxic metallic elements that act as pollutants in water bodies.",
+      "cdif:physicalDataType": "xsd:string",
+      "schema:unitText": "kg m-3",
+      "prov:wasDerivedFrom": {
+        "@id": "https://en.wikipedia.org/wiki/Water_pollution",
+        "column": "Heavy metals",
+        "transformation": "None"
+      },
+      "schema:sameAs": [
+        {
+          "@id": "https://vocab.nerc.ac.uk/standard_name/mass_concentration_of_cadmium_in_sea_floor_sediment/",
+          "name": "mass concentration of cadmium in sea floor sediment",
+          "vocab": "CF-StandardName",
+          "score": 0.748,
+          "unit": "kg m-3"
+        },
+        {
+          "@id": "https://vocab.nerc.ac.uk/standard_name/mass_concentration_of_lead_in_sea_floor_sediment/",
+          "name": "mass concentration of lead in sea floor sediment",
+          "vocab": "CF-StandardName",
+          "score": 0.743,
+          "unit": "kg m-3"
+        },
+        {
+          "@id": "https://vocab.nerc.ac.uk/standard_name/mass_concentration_of_dissolved_ope_in_sea_water/",
+          "name": "mass concentration of dissolved ope in sea water",
+          "vocab": "CF-StandardName",
+          "score": 0.739,
+          "unit": "kg m-3"
+        }
+      ],
+      "schema:propertyID": "https://vocab.nerc.ac.uk/standard_name/mass_concentration_of_cadmium_in_sea_floor_sediment/"
+    },
+    {
+      "@id": "#Persistent_organic_pollutants",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "tendency of ocean mole content of organic carbon due to runoff and sediment dissolution",
+      "schema:alternateName": "Persistent organic pollutants",
+      "schema:description": "Organic compounds that are resistant to environmental degradation.",
+      "cdif:physicalDataType": "xsd:string",
+      "schema:unitText": "mol m-2 s-1",
+      "prov:wasDerivedFrom": {
+        "@id": "https://en.wikipedia.org/wiki/Water_pollution",
+        "column": "Persistent organic pollutants",
+        "transformation": "None"
+      },
+      "schema:sameAs": [
+        {
+          "@id": "https://vocab.nerc.ac.uk/standard_name/tendency_of_ocean_mole_content_of_organic_carbon_due_to_runoff_and_sediment_dissolution/",
+          "name": "tendency of ocean mole content of organic carbon due to runoff and sediment dissolution",
+          "vocab": "CF-StandardName",
+          "score": 0.735,
+          "unit": "mol m-2 s-1"
+        },
+        {
+          "@id": "https://vocab.nerc.ac.uk/standard_name/tendency_of_ocean_mole_content_of_organic_carbon_due_to_sedimentation/",
+          "name": "tendency of ocean mole content of organic carbon due to sedimentation",
+          "vocab": "CF-StandardName",
+          "score": 0.727,
+          "unit": "mol m-2 s-1"
+        },
+        {
+          "@id": "https://vocab.nerc.ac.uk/standard_name/mole_content_of_organic_carbon_in_sea_floor_sediment/",
+          "name": "mole content of organic carbon in sea floor sediment",
+          "vocab": "CF-StandardName",
+          "score": 0.721,
+          "unit": "mol m-2"
+        }
+      ],
+      "schema:propertyID": "https://vocab.nerc.ac.uk/standard_name/tendency_of_ocean_mole_content_of_organic_carbon_due_to_runoff_and_sediment_dissolution/"
+    },
+    {
+      "@id": "#Pesticides",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "mole fraction of perchloroethene in air",
+      "schema:alternateName": "Pesticides",
+      "schema:description": "Chemical substances used for destroying insects or harmful organisms, often entering water via agricultural runoff.",
+      "cdif:physicalDataType": "xsd:string",
+      "schema:unitText": "1",
+      "schema:unitCode": "http://qudt.org/vocab/unit/UNITLESS",
+      "prov:wasDerivedFrom": {
+        "@id": "https://en.wikipedia.org/wiki/Water_pollution",
+        "column": "Pesticides",
+        "transformation": "None"
+      },
+      "schema:sameAs": [
+        {
+          "@id": "https://vocab.nerc.ac.uk/standard_name/mole_fraction_of_perchloroethene_in_air/",
+          "name": "mole fraction of perchloroethene in air",
+          "vocab": "CF-StandardName",
+          "score": 0.713,
+          "unit": "1"
+        },
+        {
+          "@id": "https://vocab.nerc.ac.uk/standard_name/nitrogen_mass_flux_into_forestry_and_agricultural_products_due_to_anthropogenic_land_use_or_land_cover_change/",
+          "name": "nitrogen mass flux into forestry and agricultural products due to anthropogenic land use or land cover change",
+          "vocab": "CF-StandardName",
+          "score": 0.705,
+          "unit": "kg m-2 s-1"
+        },
+        {
+          "@id": "https://vocab.nerc.ac.uk/standard_name/mole_concentration_of_zooplankton_expressed_as_nitrogen_in_sea_water/",
+          "name": "mole concentration of zooplankton expressed as nitrogen in sea water",
+          "vocab": "CF-StandardName",
+          "score": 0.702,
+          "unit": "mol m-3"
+        }
+      ],
+      "schema:propertyID": "https://vocab.nerc.ac.uk/standard_name/mole_fraction_of_perchloroethene_in_air/"
+    },
+    {
+      "@id": "#Phthalates",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "moles of organic mercury per unit mass of phytoplankton expressed as carbon",
+      "schema:alternateName": "Phthalates",
+      "schema:description": "Synthetic materials that mimic hormones and can impact biota even at low concentrations.",
+      "cdif:physicalDataType": "xsd:string",
+      "schema:unitText": "mol kg-1",
+      "prov:wasDerivedFrom": {
+        "@id": "https://en.wikipedia.org/wiki/Water_pollution",
+        "column": "Phthalates",
+        "transformation": "None"
+      },
+      "schema:sameAs": [
+        {
+          "@id": "https://vocab.nerc.ac.uk/standard_name/moles_of_organic_mercury_per_unit_mass_of_phytoplankton_expressed_as_carbon/",
+          "name": "moles of organic mercury per unit mass of phytoplankton expressed as carbon",
+          "vocab": "CF-StandardName",
+          "score": 0.674,
+          "unit": "mol kg-1"
+        },
+        {
+          "@id": "https://vocab.nerc.ac.uk/standard_name/moles_of_organic_mercury_per_unit_mass_of_zooplankton_expressed_as_carbon/",
+          "name": "moles of organic mercury per unit mass of zooplankton expressed as carbon",
+          "vocab": "CF-StandardName",
+          "score": 0.674,
+          "unit": "mol kg-1"
+        },
+        {
+          "@id": "https://vocab.nerc.ac.uk/standard_name/growth_limitation_of_diatoms_due_to_solar_irradiance/",
+          "name": "growth limitation of diatoms due to solar irradiance",
+          "vocab": "CF-StandardName",
+          "score": 0.668,
+          "unit": "1"
+        }
+      ],
+      "schema:propertyID": "https://vocab.nerc.ac.uk/standard_name/moles_of_organic_mercury_per_unit_mass_of_phytoplankton_expressed_as_carbon/"
+    },
+    {
+      "@id": "#Ammonia",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "moles of dissolved nitrogen per unit mass in sea water",
+      "schema:alternateName": "Ammonia",
+      "schema:description": "A form of nitrogen that can be toxic to fish.",
+      "cdif:physicalDataType": "xsd:double",
+      "schema:unitText": "mol kg-1",
+      "prov:wasDerivedFrom": {
+        "@id": "https://en.wikipedia.org/wiki/Water_pollution",
+        "column": "Ammonia",
+        "transformation": "None"
+      },
+      "schema:sameAs": [
+        {
+          "@id": "https://vocab.nerc.ac.uk/standard_name/moles_of_dissolved_nitrogen_per_unit_mass_in_sea_water/",
+          "name": "moles of dissolved nitrogen per unit mass in sea water",
+          "vocab": "CF-StandardName",
+          "score": 0.768,
+          "unit": "mol kg-1"
+        },
+        {
+          "@id": "https://vocab.nerc.ac.uk/standard_name/mass_concentration_of_inorganic_nitrogen_in_sea_water/",
+          "name": "mass concentration of inorganic nitrogen in sea water",
+          "vocab": "CF-StandardName",
+          "score": 0.767,
+          "unit": "kg m-3"
+        },
+        {
+          "@id": "https://vocab.nerc.ac.uk/standard_name/mass_concentration_of_diatoms_expressed_as_nitrogen_in_sea_water/",
+          "name": "mass concentration of diatoms expressed as nitrogen in sea water",
+          "vocab": "CF-StandardName",
+          "score": 0.766,
+          "unit": "kg m-3"
+        }
+      ],
+      "schema:propertyID": "https://vocab.nerc.ac.uk/standard_name/moles_of_dissolved_nitrogen_per_unit_mass_in_sea_water/"
+    }
+  ],
+  "schema:distribution": [
+    {
+      "@type": "schema:DataDownload",
+      "@id": "https://en.wikipedia.org/wiki/Water_pollution",
+      "schema:name": "Water_pollution",
+      "schema:contentUrl": "https://en.wikipedia.org/wiki/Water_pollution"
+    }
+  ]
+}
