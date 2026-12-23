@@ -597,7 +597,7 @@ def main():
     p.add_argument("--max-shards", type=int, default=0, help="Stop after N shards in this run (0 = until EOF)")
     p.add_argument("--only-variables", action="store_true", help="Index only variable nodes (InstanceVariable, PropertyValue, etc.)")
     p.add_argument("--embed-backend", choices=("fastembed", "ollama"), default="fastembed", help="Embedding backend (default: fastembed on local GPU)")
-    p.add_argument("--ollama-url", default=os.environ.get("OLLAMA_EMBED_URL", "http://10.147.18.24:11434"))
+    p.add_argument("--ollama-url", default=os.environ.get("OLLAMA_HOST") or os.environ.get("OLLAMA_EMBED_URL", "http://10.147.18.24:11434"), help="Ollama base URL (or set OLLAMA_HOST env var)")
     p.add_argument("--embed-model", default=os.environ.get("GNN_EMBED_MODEL", "nomic-ai/nomic-embed-text-v1.5"))
     p.add_argument("--batch-size", type=int, default=256)
     p.add_argument("--workers", type=int, default=24, help="Parallel embedding/upsert streams (default: 24)")

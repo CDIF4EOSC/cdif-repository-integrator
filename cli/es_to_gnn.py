@@ -1430,7 +1430,7 @@ def main():
     p.add_argument("--max-datasets", type=int, default=30)
     p.add_argument("--qdrant-url", default="http://localhost:6333")
     p.add_argument("--palefire-url", default="http://localhost:8008")
-    p.add_argument("--ollama-url", default="http://10.147.18.24:11434")
+    p.add_argument("--ollama-url", default=os.environ.get("OLLAMA_HOST", "http://10.147.18.24:11434"), help="Ollama base URL (or set OLLAMA_HOST env var)")
     p.add_argument("--top-k", type=int, default=15)
     p.add_argument("--min-score", type=float, default=0.5)
     p.add_argument("--use-llm", action="store_true")

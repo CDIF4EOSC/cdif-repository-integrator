@@ -429,7 +429,8 @@ def main() -> None:
     p.add_argument("--repo-type", default="model", choices=["model", "dataset"], help="HF repo type when using --hf-repo")
     p.add_argument("--cdif", default="", help="Optional CDIF JSON-LD URL or local file path (if omitted, searches --hf-repo / --weights-dir directly with --query)")
     p.add_argument("--dataset-url", default="", help="Optional tabular dataset URL (CSV/TSV) to inspect columns and describe as CDIF")
-    p.add_argument("--query", default="", help="Search query or topic (required if --cdif and --dataset-url are omitted)")
+    p.add_argument("--file", default="", help="Optional local text file path (e.g. tests/water.txt) to read text/query from")
+    p.add_argument("--query", default="", help="Search query or topic (required if --cdif, --dataset-url, and --file are omitted)")
     p.add_argument("--ollama-url", default=os.environ.get("OLLAMA_HOST", "http://10.147.18.24:11434"))
     p.add_argument("--top-k", type=int, default=0, help="Top-k results to retrieve (default: 1000 with --cdif, 30 with --query only)")
     p.add_argument("--min-score", type=float, default=0.0)
@@ -448,9 +449,18 @@ def main() -> None:
     p.add_argument("--croissant-output", default="", help="Optional Croissant 1.0 JSON-LD output path")
     p.add_argument("--cdif-output", default="", help="Optional CDIF 1.1 JSON-LD output path")
     args = p.parse_args()
+    if args.file:
+        fpath = Path(args.file)
+        if not fpath.exists():
+            p.error(f"File not found: {args.file}")
+        file_text = fpath.read_text(encoding="utf-8", errors="replace").strip()
+        if not file_text:
+            p.error(f"File is empty: {args.file}")
+        if not args.query:
+            args.query = file_text
     if not args.cdif and not args.dataset_url and not args.query:
-        p.error("Provide at least one of --cdif, --dataset-url, or --query")
-    if args.describe_only:
+        p.error("Provide at least one of --cdif, --dataset-url, --file, or --query")
+    if args.describe_only and not args.link_weights:
         args.link_weights = False
     if args.top_k <= 0:
         args.top_k = 1000 if (args.cdif or args.dataset_url) else 30
@@ -458,10 +468,12 @@ def main() -> None:
     session = make_session()
     t0 = time.perf_counter()
 
+    extract_text_mode = bool((args.describe_only or args.file) and not args.cdif and not args.dataset_url)
+
     H_ref_gnn = np.zeros((0, 0), dtype=np.float32)
     H_ref_raw = np.zeros((0, 0), dtype=np.float32)
     ref_meta: Any = []
-    if not (args.describe_only and not args.cdif and not args.dataset_url):
+    if not extract_text_mode:
         if args.link_weights or (not args.cdif and not args.dataset_url):
             print(f"[1/4] Loading HF weights from {args.hf_repo or args.weights_dir}...", flush=True)
             H_ref_gnn, H_ref_raw, ref_meta, ref_cfg = load_hf_weights(
@@ -542,7 +554,7 @@ def main() -> None:
             H_gnn, g_stats = build_gnn(H_raw, nodes)
             results = local_gnn_query(session, H_gnn, nodes, args.query, args.ollama_url, top_k=args.top_k, min_score=args.min_score)
             print(f"[3/3] GNN done in {time.perf_counter()-t2:.2f}s | stats={g_stats}", flush=True)
-    elif args.describe_only and not args.cdif:
+    elif extract_text_mode:
         t1 = time.perf_counter()
         index_name = slugify(args.query)
         print(f"[1/2] Describing variables from text via {args.model} (no linking)...", flush=True)
@@ -635,9 +647,13 @@ def main() -> None:
     else:
         t1 = time.perf_counter()
         index_name = slugify(args.query)
-        print(f"[2/4] Searching {len(ref_meta):,} HF GNN vectors for '{args.query}' (top_k={args.top_k})...", flush=True)
+        print(f"[2/4] Searching {len(ref_meta):,} HF GNN vectors for '{args.query[:80]}' (top_k={args.top_k})...", flush=True)
         q_vec = embed_texts_local(session, [f"search_query: {args.query}"], args.ollama_url)[0]
+        nt_col = ref_meta.col_list("node_types") if hasattr(ref_meta, "col_list") else [m.get("node_types") for m in ref_meta]
+        var_mask = np.array([bool(nt and "InstanceVariable" in nt) for nt in nt_col], dtype=bool)
         sims = H_ref_gnn @ q_vec
+        if var_mask.any():
+            sims = np.where(var_mask, sims, -1.0)
         k = min(args.top_k, len(sims))
         top_idx = np.argpartition(sims, -k)[-k:]
         top_idx = top_idx[np.argsort(-sims[top_idx])]
@@ -750,6 +766,17 @@ def main() -> None:
             )
             print(f"  GNN unit discovery complete ({n_units} missing unit(s) predicted; compatible neighbor units converted via pint)")
         if args.link_weights and design_vars:
+            if H_ref_raw.size == 0:
+                t_l = time.perf_counter()
+                print(f"  Lazy-loading HF weights for cross-dataset linking...", flush=True)
+                _, H_ref_raw, ref_meta, _ = load_hf_weights(
+                    weights_dir=None if args.hf_repo else args.weights_dir,
+                    hf_repo=args.hf_repo or None,
+                    repo_type=args.repo_type,
+                    need_gnn=False,
+                    need_raw=True,
+                )
+                print(f"  Loaded {len(ref_meta):,} vectors in {time.perf_counter()-t_l:.2f}s", flush=True)
             n_linked = enrich_variables_from_hf_weights(
                 session, H_ref_raw, ref_meta, design_vars,
                 ollama_url=args.ollama_url,

@@ -1,12 +1,19 @@
-# sci-cdif
+# cdif-repository-integrator
 
 Graph Neural Network (GNN) tools for **CDIF 1.1 (Cross-Domain Interoperability Framework)** variable discovery, schema harmonization, unit normalization (QUDT + `pint`), and cross-dataset linking powered by [`codata/cdif-leppard`](https://huggingface.co/codata/cdif-leppard).
+
+This tool also allows ingesting detailed CDIF graphs with linked vocabularies and ontologies into a target data store (e.g., **CKAN**, **Dataverse**, or dedicated **triple stores**).
 
 ## Tools
 
 | Script | Description |
 | :--- | :--- |
 | **`cli/cdif-explorer.py`** | Standalone CLI powered by Hugging Face weights (`codata/cdif-leppard`, zero-copy `safetensors` + `parquet`). Supports `--dataset-url` (CSV/TSV), `--cdif` (CDIF JSON-LD), and `--query` (text/search), with `--describe-only`, `--predict-units`, `--cluster`, `--design-study`, and `--link-weights`. |
+| **`cli/cdif-explorer.py`** | Standalone CLI powered by Hugging Face weights (`codata/cdif-leppard`, zero-copy `safetensors` + `parquet`). Supports `--dataset-url` (CSV/TSV), `--cdif` (CDIF JSON-LD), `--file`, and `--query`, with `--describe-only`, `--predict-units`, `--cluster`, `--design-study`, and `--link-weights`. |
+| **`cli/cdif-discovery.py`** | Dataset Discovery by Variable Profile ("Find Similar Datasets") using ColBERT-style MaxSim or mean-pooled `H_gnn` fingerprints across `codata/cdif-leppard`. |
+| **`cli/cdif-gaps.py`** | Co-Measured Variable Recommendation ("Gap Analysis") — mines peer datasets in `codata/cdif-leppard` to recommend missing variables with descriptions, units, and QUDT URIs. |
+| **`cli/cdif-audit.py`** | FAIR Metadata & Unit Auditing (Anomaly Detection) — compares declared types, units, and descriptions against `codata/cdif-leppard` neighbors + `pint` + QUDT. |
+| **`cli/cdif-vocabularies.py`** | Controlled Vocabulary & Ontology Grounding — grounds CSV/CDIF/URL variables to QUDT QuantityKinds, CF Standard Names, and Darwin Core (`schema:propertyID` / `schema:sameAs`) with 2-layer APPNP GNN context propagation. |
 | **`cli/es_to_gnn.py`** | Elasticsearch (`dataverse`) + QLever → 2-layer APPNP GNN → Qdrant → study-design & CDIF 1.1 / Croissant 1.0 export pipeline. |
 | **`cli/build_cdif_gnn.py`** | Resumable streaming/sharded GNN index builder for large RDF N-Triples dumps (e.g. `cdif.nt`), supporting `--ram`, `--only-variables`, and Qdrant upserts. |
 | **`cli/qudt_units_cache.json`** | Bundled offline cache of the official QUDT units vocabulary (2,951 units, case-sensitive symbol/UCUM + label lookup). |
@@ -15,6 +22,9 @@ Graph Neural Network (GNN) tools for **CDIF 1.1 (Cross-Domain Interoperability F
 
 ```bash
 pip install numpy requests safetensors pyarrow huggingface_hub pint fastembed
+
+# Optional: configure Ollama endpoint (default: http://10.147.18.24:11434)
+export OLLAMA_HOST=http://10.147.18.24:11434
 
 # 1. Describe a CSV dataset as CDIF 1.1 JSON-LD
 python3 cli/cdif-explorer.py \
@@ -47,17 +57,85 @@ python3 cli/cdif-explorer.py \
 ### 1. Automated Schema Harmonization & Join Discovery
 Given two or more CSV/CDIF datasets with different column names (`T_air`, `temp_2m`, `AirTemp_C`), match equivalent variables via `H_gnn` + `H_raw` and auto-generate a merged CDIF schema + `pint` unit-conversion script.
 
+```bash
+python3 cli/cdif-explorer.py \
+  --hf-repo codata/cdif-leppard \
+  --cdif "https://ai.codata.org/export?ds=https%3A%2F%2Fdoi.org%2F10.17026%2FDANS-X5W-M3Q3&format=cdif" \
+  --cluster \
+  --design-study \
+  --link-weights \
+  --predict-units \
+  --cdif-output /tmp/harmonized.cdif.jsonld \
+  --model gemma4:31b
+```
+
 ### 2. Dataset Discovery by Variable Profile ("Find Similar Datasets")
-Pool the `H_gnn` vectors of all columns in a dataset into a single dataset fingerprint to find other datasets in `codata/cdif-leppard` that measure the same phenomena—even when their titles and abstracts use completely different wording.
+Pool the `H_gnn` vectors of all columns in a dataset into a single dataset fingerprint (or use per-variable MaxSim) to find other datasets in `codata/cdif-leppard` that measure the same phenomena—even when their titles and abstracts use completely different wording.
+
+```bash
+# By variable list
+python3 cli/cdif-discovery.py \
+  --hf-repo codata/cdif-leppard \
+  --query "water temperature, dissolved oxygen, pH, turbidity, nitrate" \
+  --top-k 10
+
+# By CSV dataset URL or CDIF JSON-LD
+python3 cli/cdif-discovery.py \
+  --hf-repo codata/cdif-leppard \
+  --dataset-url "https://raw.githubusercontent.com/EvidenceN/DataSets/refs/heads/master/Life%20Expectancy%20Data.csv" \
+  --top-k 10
+```
 
 ### 3. Co-Measured Variable Recommendation ("Gap Analysis")
 Because `H_gnn` encodes dataset co-occurrence edges, querying a partial dataset's columns surfaces commonly co-measured variables you may be missing (e.g., `pH` + `dissolved oxygen` → suggests `turbidity`, `conductivity`, `water temperature`, `nitrate`).
 
+```bash
+python3 cli/cdif-gaps.py \
+  --hf-repo codata/cdif-leppard \
+  --query "pH, dissolved oxygen" \
+  --top-k 15 \
+  --describe \
+  --model gemma4:e2b
+```
+
 ### 4. FAIR Metadata & Unit Auditing (Anomaly Detection)
 Compare each column's declared unit or `cdif:physicalDataType` against its top-k `H_gnn` neighbors to flag likely metadata errors (e.g., a temperature column tagged as `xsd:string` or an incompatible unit).
+
+```bash
+python3 cli/cdif-audit.py \
+  --hf-repo codata/cdif-leppard \
+  --dataset-url "https://raw.githubusercontent.com/EvidenceN/DataSets/refs/heads/master/Life%20Expectancy%20Data.csv" \
+  --output /tmp/audit_report.json
+```
 
 ### 5. Controlled Vocabulary & Ontology Grounding
 Add standard vocabularies (CF Standard Names, NERC P01, QUDT QuantityKinds, Darwin Core) as nodes in the same graph so any raw CSV column is automatically grounded to standard `schema:propertyID` / `schema:sameAs` URIs.
 
+```bash
+# From a variable list or CSV dataset
+python3 cli/cdif-vocabularies.py \
+  --query "water temperature, dissolved oxygen, salinity, species name, latitude, longitude" \
+  --top-k 3 \
+  --cdif-output /tmp/grounded.cdif.jsonld
+
+# From a webpage (e.g. Wikipedia article)
+python3 cli/cdif-vocabularies.py \
+  --url "https://en.wikipedia.org/wiki/Water_pollution" \
+  --model gemma4:e2b \
+  --top-k 3 \
+  --cdif-output /tmp/water_pollution_wiki.cdif.jsonld
+```
+
 ### 6. Literature / Methods-to-Dataset Linking
-Feed a paper's Methods section into `POST /graph/deeplearning` (`text` mode) to extract the measured variables and retrieve real datasets from `codata/cdif-leppard` that contain matching observations.
+Feed a paper's Methods section into `cli/cdif-explorer.py --file` (or `POST /graph/deeplearning` in `text` mode) to extract the measured variables and retrieve real datasets from `codata/cdif-leppard` that contain matching observations.
+
+```bash
+python3 cli/cdif-explorer.py \
+  --file tests/water.txt \
+  --link-weights \
+  --predict-units \
+  --hf-repo codata/cdif-leppard \
+  --link-top-k 10 \
+  --cdif-output /tmp/water_linked.cdif.jsonld \
+  --model gemma4:e2b
+```
