@@ -14,6 +14,8 @@ This tool also allows ingesting detailed CDIF graphs with linked vocabularies an
 | **`cli/cdif-gaps.py`** | Co-Measured Variable Recommendation ("Gap Analysis") — mines peer datasets in `codata/cdif-leppard` to recommend missing variables with descriptions, units, and QUDT URIs. |
 | **`cli/cdif-audit.py`** | FAIR Metadata & Unit Auditing (Anomaly Detection) — compares declared types, units, and descriptions against `codata/cdif-leppard` neighbors + `pint` + QUDT. |
 | **`cli/cdif-vocabularies.py`** | Controlled Vocabulary & Ontology Grounding — grounds CSV/CDIF/URL variables to QUDT QuantityKinds, CF Standard Names, and Darwin Core (`schema:propertyID` / `schema:sameAs`) with 2-layer APPNP GNN context propagation. |
+| **`cli/cdif-hypothesis.py`** | Interactive Study & Data-Collection Designer — decomposes a research question via LLM, retrieves real DOIs and co-measured covariates from `codata/cdif-leppard`, and drafts a Markdown sampling protocol + CDIF 1.1 schema. |
+| **`cli/cdif-multilingual.py`** | Cross-Lingual Scientific Variable Harmonization — harmonizes non-English headers (`Wassertemperatur`, `Température de l'eau`, `Температура воды`) into English CDIF 1.1 definitions with multilingual `schema:alternateName` labels and GNN `schema:sameAs` links. |
 | **`cli/es_to_gnn.py`** | Elasticsearch (`dataverse`) + QLever → 2-layer APPNP GNN → Qdrant → study-design & CDIF 1.1 / Croissant 1.0 export pipeline. |
 | **`cli/build_cdif_gnn.py`** | Resumable streaming/sharded GNN index builder for large RDF N-Triples dumps (e.g. `cdif.nt`), supporting `--ram`, `--only-variables`, and Qdrant upserts. |
 | **`cli/qudt_units_cache.json`** | Bundled offline cache of the official QUDT units vocabulary (2,951 units, case-sensitive symbol/UCUM + label lookup). |
@@ -160,4 +162,27 @@ python3 cli/cdif-explorer.py \
   --link-top-k 10 \
   --cdif-output /tmp/water_linked.cdif.jsonld \
   --model gemma4:e2b
+```
+
+### 7. Interactive Study & Data-Collection Designer
+Given a research question (*"How does urban heat affect freshwater dissolved oxygen?"*), GNN retrieves core variables, co-measured covariates, and real DOIs from `codata/cdif-leppard`; LLM drafts a ready-to-use CDIF 1.1 schema and sampling protocol.
+
+```bash
+python3 cli/cdif-hypothesis.py \
+  --hf-repo codata/cdif-leppard \
+  --question "How does urban heat affect freshwater dissolved oxygen?" \
+  --model gemma4:e2b \
+  --cdif-output /tmp/urban_heat_study.cdif.jsonld \
+  --protocol-output /tmp/urban_heat_protocol.md
+```
+
+### 8. Cross-Lingual Scientific Variable Harmonization
+Harmonizes non-English or mixed-language column headers (`Wassertemperatur`, `Température de l'eau`, `Температура воды`) into standardized English scientific definitions with multilingual `schema:alternateName` labels and `codata/cdif-leppard` GNN `schema:sameAs` links.
+
+```bash
+python3 cli/cdif-multilingual.py \
+  --hf-repo codata/cdif-leppard \
+  --query "Wassertemperatur, Température de l'eau, Температура воды, Sauerstoffgehalt, Leitfähigkeit" \
+  --model gemma4:e2b \
+  --cdif-output /tmp/multilingual.cdif.jsonld
 ```

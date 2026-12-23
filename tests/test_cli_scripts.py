@@ -103,6 +103,8 @@ class TestCLISmokeHelp(unittest.TestCase):
         "cdif-gaps.py",
         "cdif-audit.py",
         "cdif-vocabularies.py",
+        "cdif-hypothesis.py",
+        "cdif-multilingual.py",
         "es_to_gnn.py",
         "build_cdif_gnn.py",
     ]
