@@ -105,6 +105,8 @@ class TestCLISmokeHelp(unittest.TestCase):
         "cdif-vocabularies.py",
         "cdif-hypothesis.py",
         "cdif-multilingual.py",
+        "cdif-bridge.py",
+        "cdif-hf-restore.py",
         "es_to_gnn.py",
         "build_cdif_gnn.py",
     ]

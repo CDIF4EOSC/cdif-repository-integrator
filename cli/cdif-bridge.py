@@ -1,0 +1,247 @@
+#!/usr/bin/env python3
+"""
+Cross-Domain Hypothesis & Confounder Discovery (`cdif-bridge.py`).
+
+Uses `H_gnn` in `codata/cdif-leppard` to discover multi-hop bridging variables
+connecting 2+ separate scientific domains (e.g. "climate, hydrology, public health")
+by scoring variables that simultaneously sit close to ALL target domains in the
+GNN graph. Then uses an Ollama LLM to synthesize testable cross-domain hypotheses
+and flag likely confounders or missing covariates.
+
+Examples:
+  OLLAMA_HOST=http://10.147.18.19:11435 python3 cli/cdif-bridge.py \
+    --hf-repo codata/cdif-leppard \
+    --domains "climate, hydrology, public health" \
+    --top-bridges 15 \
+    --model gemma4:31b-cloud \
+    --output /tmp/bridges.json \
+    --report-output /tmp/bridge_hypotheses.md
+"""
+
+import argparse
+import importlib.util
+import json
+import os
+import sys
+import time
+from pathlib import Path
+from typing import Any, Dict, List
+
+import numpy as np
+
+_CLI_DIR = Path(__file__).resolve().parent
+sys.path.insert(0, str(_CLI_DIR))
+
+from es_to_gnn import _lookup_qudt_uri, make_session
+
+
+def _load_sibling(name: str, filename: str):
+    spec = importlib.util.spec_from_file_location(name, _CLI_DIR / filename)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+_exp = _load_sibling("cdif_explorer", "cdif-explorer.py")
+_gaps = _load_sibling("cdif_gaps", "cdif-gaps.py")
+
+load_hf_weights = _exp.load_hf_weights
+embed_texts_local = _exp.embed_texts_local
+_norm_label = _gaps._norm_label
+_GENERIC_COLS = _gaps._GENERIC_COLS
+
+
+def find_bridging_variables(
+    H_ref_gnn: np.ndarray,
+    ref_meta: Any,
+    domain_vecs: np.ndarray,
+    domains: List[str],
+    top_bridges: int = 15,
+) -> List[Dict[str, Any]]:
+    """
+    Find InstanceVariables in H_gnn that maximize simultaneous similarity across ALL
+    target domains: bridge_score = 0.6 * min_k(s_k) + 0.4 * geom_mean(s_k).
+    """
+    node_types = ref_meta.col_list("node_types")
+    var_names = ref_meta.col_list("variable_name")
+    ds_ids = ref_meta.col_list("dataset_id")
+    units_col = ref_meta.col_list("unit")
+
+    valid_idxs = [
+        i for i, (nt, did) in enumerate(zip(node_types, ds_ids))
+        if (not nt or "InstanceVariable" in nt) and isinstance(did, str) and did.startswith(("http://", "https://"))
+    ]
+    if not valid_idxs:
+        return []
+
+    valid_arr = np.asarray(valid_idxs, dtype=np.int64)
+    n_dom = domain_vecs.shape[0]
+
+    # Collect top candidate rows across chunks
+    cand_k = min(top_bridges * 25, len(valid_arr))
+    best_scores = np.full(cand_k, -1.0, dtype=np.float32)
+    best_rows = np.full(cand_k, -1, dtype=np.int64)
+    best_dom_sims = np.zeros((cand_k, n_dom), dtype=np.float32)
+
+    for start in range(0, len(valid_arr), 100_000):
+        sl = valid_arr[start : start + 100_000]
+        sims = H_ref_gnn[sl] @ domain_vecs.T  # (chunk, n_dom)
+        min_s = sims.min(axis=1)
+        pos_s = np.clip(sims, 1e-6, None)
+        geo_s = np.exp(np.log(pos_s).mean(axis=1))
+        b_score = 0.60 * min_s + 0.40 * geo_s
+
+        ck = min(cand_k, len(b_score))
+        part_idx = np.argpartition(b_score, -ck)[-ck:]
+        comb_scores = np.concatenate([best_scores, b_score[part_idx]])
+        comb_rows = np.concatenate([best_rows, sl[part_idx]])
+        comb_dsims = np.vstack([best_dom_sims, sims[part_idx]])
+
+        top_loc = np.argpartition(comb_scores, -cand_k)[-cand_k:]
+        best_scores = comb_scores[top_loc]
+        best_rows = comb_rows[top_loc]
+        best_dom_sims = comb_dsims[top_loc]
+
+    order = np.argsort(-best_scores)
+    bridges: List[Dict[str, Any]] = []
+    seen = set()
+
+    for idx in order:
+        r_i = int(best_rows[idx])
+        if r_i < 0:
+            continue
+        lbl = (var_names[r_i] or "").strip()
+        if not lbl or len(lbl) > 65 or ";" in lbl:
+            continue
+        n_lbl = _norm_label(lbl)
+        if not n_lbl or len(n_lbl) <= 2 or n_lbl in _GENERIC_COLS or n_lbl in seen:
+            continue
+        seen.add(n_lbl)
+        u_str = (units_col[r_i] or "").strip()
+        bridges.append({
+            "rank": len(bridges) + 1,
+            "variable": lbl,
+            "bridge_score": round(float(best_scores[idx]), 4),
+            "domain_scores": {d: round(float(best_dom_sims[idx, di]), 3) for di, d in enumerate(domains)},
+            "unit": u_str or None,
+            "unit_code": _lookup_qudt_uri(u_str) if u_str else None,
+            "dataset_id": ds_ids[r_i],
+        })
+        if len(bridges) >= top_bridges:
+            break
+    return bridges
+
+
+def synthesize_hypotheses(
+    session: Any,
+    ollama_url: str,
+    model: str,
+    domains: List[str],
+    bridges: List[Dict[str, Any]],
+) -> str:
+    """Use Ollama to synthesize cross-domain causal pathways, hypotheses, and confounders."""
+    chain = " -> ".join(domains)
+    bridge_lines = "\n".join(
+        f"- {b['variable']}"
+        + (f" [{b['unit']}]" if b.get("unit") else "")
+        + f" (bridge={b['bridge_score']:.3f}, scores={b['domain_scores']}, DOI: {b['dataset_id']})"
+        for b in bridges
+    )
+    prompt = (
+        f"You are an interdisciplinary research scientist analyzing cross-domain links across: {chain}.\n\n"
+        f"A Graph Neural Network (codata/cdif-leppard) identified these top bridging variables connecting all domains:\n"
+        f"{bridge_lines}\n\n"
+        "Output a clear Markdown report with 4 sections:\n"
+        f"1. **Multi-Hop Pathways ({chain})**: How these bridging variables mechanically link the domains.\n"
+        "2. **Testable Cross-Domain Hypotheses**: 3–4 concrete, falsifiable scientific hypotheses.\n"
+        "3. **Likely Confounders & Missing Covariates**: Key confounding variables or collider biases to control for.\n"
+        "4. **Reusable Datasets**: Cite the exact DOIs/URLs from the bridging variables above."
+    )
+    r = session.post(
+        f"{ollama_url.rstrip('/')}/api/chat",
+        json={
+            "model": model,
+            "think": False,
+            "stream": False,
+            "messages": [{"role": "user", "content": prompt}],
+        },
+        timeout=(10, 240),
+    )
+    r.raise_for_status()
+    return r.json().get("message", {}).get("content", "").strip()
+
+
+def main() -> None:
+    p = argparse.ArgumentParser(
+        description="Discover multi-hop bridging variables across scientific domains using GNN (codata/cdif-leppard) and synthesize hypotheses & confounders."
+    )
+    p.add_argument("--domains", "-d", required=True, help="Comma-separated scientific domains (e.g. 'climate, hydrology, public health')")
+    p.add_argument("--weights-dir", default="./hf_export/cdif-gnn", help="Local HF weights directory")
+    p.add_argument("--hf-repo", default="", help="Hugging Face repo ID (e.g. codata/cdif-leppard)")
+    p.add_argument("--repo-type", default="model", choices=["model", "dataset"])
+    p.add_argument("--ollama-url", default=os.environ.get("OLLAMA_HOST", "http://10.147.18.24:11434"))
+    p.add_argument("--model", default="gemma4:e2b", help="Ollama chat model (default: gemma4:e2b)")
+    p.add_argument("--top-bridges", type=int, default=15, help="Number of bridging variables to discover (default: 15)")
+    p.add_argument("--no-llm", action="store_true", help="Skip LLM hypothesis synthesis and print bridging variables only")
+    p.add_argument("--output", default="", help="Optional JSON output path")
+    p.add_argument("--report-output", default="", help="Optional Markdown hypothesis report path")
+    args = p.parse_args()
+
+    domains = [d.strip() for d in args.domains.split(",") if d.strip()]
+    if len(domains) < 2:
+        p.error("Provide at least 2 comma-separated domains (e.g. --domains 'climate, hydrology, public health')")
+
+    session = make_session()
+    t0 = time.perf_counter()
+
+    print(f"[1/3] Loading H_gnn weights from {args.hf_repo or args.weights_dir}...", flush=True)
+    H_ref_gnn, _, ref_meta, _ = load_hf_weights(
+        weights_dir=None if args.hf_repo else args.weights_dir,
+        hf_repo=args.hf_repo or None,
+        repo_type=args.repo_type,
+        need_gnn=True,
+        need_raw=False,
+    )
+    print(f"  Loaded {len(ref_meta):,} vectors in {time.perf_counter()-t0:.2f}s", flush=True)
+
+    t1 = time.perf_counter()
+    print(f"[2/3] Discovering GNN bridging variables across {' -> '.join(domains)}...", flush=True)
+    d_texts = [f"search_query: {d} scientific variables measurements observations" for d in domains]
+    D_vecs = embed_texts_local(session, d_texts, args.ollama_url)
+    bridges = find_bridging_variables(H_ref_gnn, ref_meta, D_vecs, domains, top_bridges=args.top_bridges)
+    print(f"  Found {len(bridges)} bridging variables in {time.perf_counter()-t1:.2f}s:\n", flush=True)
+
+    for b in bridges:
+        u_tag = f" [{b['unit']}]" if b.get("unit") else ""
+        d_str = " | ".join(f"{k}={v:.2f}" for k, v in b["domain_scores"].items())
+        print(f"  [{b['rank']:2d}] {b['variable']}{u_tag} (bridge={b['bridge_score']:.3f} | {d_str})")
+        print(f"       DOI: {b['dataset_id']}")
+
+    report_md = None
+    if not args.no_llm and bridges:
+        t2 = time.perf_counter()
+        print(f"\n[3/3] Synthesizing cross-domain hypotheses & confounders via {args.model}...", flush=True)
+        report_md = synthesize_hypotheses(session, args.ollama_url, args.model, domains, bridges)
+        print(f"\n{report_md}\n\n(Synthesized in {time.perf_counter()-t2:.2f}s)")
+        if args.report_output:
+            r_path = Path(args.report_output)
+            r_path.parent.mkdir(parents=True, exist_ok=True)
+            r_path.write_text(report_md, encoding="utf-8")
+            print(f"Saved Markdown report to {r_path}")
+
+    if args.output:
+        o_path = Path(args.output)
+        o_path.parent.mkdir(parents=True, exist_ok=True)
+        o_path.write_text(
+            json.dumps(
+                {"domains": domains, "bridging_variables": bridges, "hypotheses_markdown": report_md},
+                indent=2,
+                ensure_ascii=False,
+            ),
+            encoding="utf-8",
+        )
+        print(f"Saved JSON results to {o_path}")
+
+
+if __name__ == "__main__":
+    main()

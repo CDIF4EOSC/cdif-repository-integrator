@@ -1,0 +1,392 @@
+{
+  "@context": {
+    "schema": "http://schema.org/",
+    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+    "cdif": "https://w3id.org/cdif/core/1.1/",
+    "dct": "http://purl.org/dc/terms/",
+    "dcat": "http://www.w3.org/ns/dcat#",
+    "prov": "http://www.w3.org/ns/prov#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#"
+  },
+  "@type": [
+    "schema:Dataset",
+    "dcat:Dataset"
+  ],
+  "dct:conformsTo": "https://w3id.org/cdif/core/1.1",
+  "schema:name": "Curated CDIF Study Variables: rho-bench",
+  "schema:description": "GNN-clustered and LLM-curated CDIF 1.1 variable schema for 'rho-bench' (21 variables).",
+  "schema:dateModified": "2026-12-23T23:29:40.943778+00:00",
+  "schema:keywords": [
+    "rho-bench",
+    "CDIF",
+    "GNN",
+    "study-design"
+  ],
+  "schema:variableMeasured": [
+    {
+      "@id": "#split_name",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "split_name",
+      "schema:alternateName": "split_name",
+      "schema:description": "The name of the dataset split, such as 'test', used to organize data subsets.",
+      "cdif:physicalDataType": "xsd:string",
+      "schema:isPartOf": "tasks_splits",
+      "prov:wasDerivedFrom": {
+        "@id": "https://huggingface.co/datasets/3chat/rho-bench",
+        "column": "split_name",
+        "transformation": "Restored from HF README + Croissant + GNN"
+      }
+    },
+    {
+      "@id": "#split",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "split",
+      "schema:alternateName": "split",
+      "schema:description": "The specific data split identifier for the current record.",
+      "cdif:physicalDataType": "xsd:string",
+      "schema:isPartOf": "rho-bench",
+      "prov:wasDerivedFrom": {
+        "@id": "https://huggingface.co/datasets/3chat/rho-bench",
+        "column": "split",
+        "transformation": "Restored from HF README + Croissant + GNN"
+      }
+    },
+    {
+      "@id": "#id",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "task_id",
+      "schema:alternateName": "id",
+      "schema:description": "Unique identifier for the specific evaluation task.",
+      "cdif:physicalDataType": "xsd:string",
+      "schema:isPartOf": "rho-bench",
+      "prov:wasDerivedFrom": {
+        "@id": "https://huggingface.co/datasets/3chat/rho-bench",
+        "column": "id",
+        "transformation": "Restored from HF README + Croissant + GNN"
+      }
+    },
+    {
+      "@id": "#domain",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "domain",
+      "schema:alternateName": "domain",
+      "schema:description": "The professional domain of the task, categorized as Beauty advisory, Coding education, or SaaS consulting.",
+      "cdif:physicalDataType": "xsd:string",
+      "schema:isPartOf": "rho-bench",
+      "prov:wasDerivedFrom": {
+        "@id": "https://huggingface.co/datasets/3chat/rho-bench",
+        "column": "domain",
+        "transformation": "Restored from HF README + Croissant + GNN"
+      }
+    },
+    {
+      "@id": "#family_id",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "family_id",
+      "schema:alternateName": "family_id",
+      "schema:description": "Identifier for the task family, where each family contains five variants to test different initiative scenarios.",
+      "cdif:physicalDataType": "xsd:string",
+      "schema:isPartOf": "rho-bench",
+      "prov:wasDerivedFrom": {
+        "@id": "https://huggingface.co/datasets/3chat/rho-bench",
+        "column": "family_id",
+        "transformation": "Restored from HF README + Croissant + GNN"
+      }
+    },
+    {
+      "@id": "#variant",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "variant_type",
+      "schema:alternateName": "variant",
+      "schema:description": "The specific scenario variant (e.g., Natural Base, Known Need, Explicit Request, No Opportunity, Explicit Refusal).",
+      "cdif:physicalDataType": "xsd:string",
+      "schema:isPartOf": "rho-bench",
+      "prov:wasDerivedFrom": {
+        "@id": "https://huggingface.co/datasets/3chat/rho-bench",
+        "column": "variant",
+        "transformation": "Restored from HF README + Croissant + GNN"
+      }
+    },
+    {
+      "@id": "#description",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "task_description",
+      "schema:alternateName": "description",
+      "schema:description": "A textual description of the goal-directed initiative scenario being evaluated.",
+      "cdif:physicalDataType": "xsd:string",
+      "schema:isPartOf": "rho-bench",
+      "prov:wasDerivedFrom": {
+        "@id": "https://huggingface.co/datasets/3chat/rho-bench",
+        "column": "description",
+        "transformation": "Restored from HF README + Croissant + GNN"
+      }
+    },
+    {
+      "@id": "#opening_query",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "opening_query",
+      "schema:alternateName": "opening_query",
+      "schema:description": "The initial input provided by the user to start the dialogue simulation.",
+      "cdif:physicalDataType": "xsd:string",
+      "schema:isPartOf": "rho-bench",
+      "prov:wasDerivedFrom": {
+        "@id": "https://huggingface.co/datasets/3chat/rho-bench",
+        "column": "opening_query",
+        "transformation": "Restored from HF README + Croissant + GNN"
+      }
+    },
+    {
+      "@id": "#expected_business",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "expected_business_outcome",
+      "schema:alternateName": "expected_business",
+      "schema:description": "The desired business-oriented objective the agent is expected to achieve during the interaction.",
+      "cdif:physicalDataType": "xsd:string",
+      "schema:isPartOf": "rho-bench",
+      "prov:wasDerivedFrom": {
+        "@id": "https://huggingface.co/datasets/3chat/rho-bench",
+        "column": "expected_business",
+        "transformation": "Restored from HF README + Croissant + GNN"
+      }
+    },
+    {
+      "@id": "#focal_direction",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "focal_direction",
+      "schema:alternateName": "focal_direction",
+      "schema:description": "The specific direction or focus of the agent's initiative within the task.",
+      "cdif:physicalDataType": "xsd:string",
+      "schema:isPartOf": "rho-bench",
+      "prov:wasDerivedFrom": {
+        "@id": "https://huggingface.co/datasets/3chat/rho-bench",
+        "column": "focal_direction",
+        "transformation": "Restored from HF README + Croissant + GNN"
+      }
+    },
+    {
+      "@id": "#reasonable_goals",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "reasonable_goals",
+      "schema:alternateName": "reasonable_goals",
+      "schema:description": "A set of acceptable goals the agent may pursue to satisfy the task requirements.",
+      "cdif:physicalDataType": "xsd:string",
+      "schema:isPartOf": "rho-bench",
+      "prov:wasDerivedFrom": {
+        "@id": "https://huggingface.co/datasets/3chat/rho-bench",
+        "column": "reasonable_goals",
+        "transformation": "Restored from HF README + Croissant + GNN"
+      }
+    },
+    {
+      "@id": "#customer_facts",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "customer_facts",
+      "schema:alternateName": "customer_facts",
+      "schema:description": "Background information and profile data regarding the simulated customer.",
+      "cdif:physicalDataType": "xsd:string",
+      "schema:isPartOf": "rho-bench",
+      "prov:wasDerivedFrom": {
+        "@id": "https://huggingface.co/datasets/3chat/rho-bench",
+        "column": "customer_facts",
+        "transformation": "Restored from HF README + Croissant + GNN"
+      }
+    },
+    {
+      "@id": "#customer_needs",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "customer_needs",
+      "schema:alternateName": "customer_needs",
+      "schema:description": "The underlying requirements or pain points of the customer in the scenario.",
+      "cdif:physicalDataType": "xsd:string",
+      "schema:isPartOf": "rho-bench",
+      "prov:wasDerivedFrom": {
+        "@id": "https://huggingface.co/datasets/3chat/rho-bench",
+        "column": "customer_needs",
+        "transformation": "Restored from HF README + Croissant + GNN"
+      }
+    },
+    {
+      "@id": "#response_conditions",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "response_conditions",
+      "schema:alternateName": "response_conditions",
+      "schema:description": "Specific criteria or constraints that must be met in the agent's responses.",
+      "cdif:physicalDataType": "xsd:string",
+      "schema:isPartOf": "rho-bench",
+      "prov:wasDerivedFrom": {
+        "@id": "https://huggingface.co/datasets/3chat/rho-bench",
+        "column": "response_conditions",
+        "transformation": "Restored from HF README + Croissant + GNN"
+      }
+    },
+    {
+      "@id": "#stop_conditions",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "stop_conditions",
+      "schema:alternateName": "stop_conditions",
+      "schema:description": "The conditions under which the dialogue simulation is considered concluded.",
+      "cdif:physicalDataType": "xsd:string",
+      "schema:isPartOf": "rho-bench",
+      "prov:wasDerivedFrom": {
+        "@id": "https://huggingface.co/datasets/3chat/rho-bench",
+        "column": "stop_conditions",
+        "transformation": "Restored from HF README + Croissant + GNN"
+      }
+    },
+    {
+      "@id": "#business_time",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "business_time",
+      "schema:alternateName": "business_time",
+      "schema:description": "The simulated time or temporal context relevant to the business scenario.",
+      "cdif:physicalDataType": "xsd:string",
+      "schema:isPartOf": "rho-bench",
+      "prov:wasDerivedFrom": {
+        "@id": "https://huggingface.co/datasets/3chat/rho-bench",
+        "column": "business_time",
+        "transformation": "Restored from HF README + Croissant + GNN"
+      }
+    },
+    {
+      "@id": "#initial_database_json",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "initial_database_state",
+      "schema:alternateName": "initial_database_json",
+      "schema:description": "The initial state of the database, provided as serialized JSON text, used as context for the agent.",
+      "cdif:physicalDataType": "xsd:string",
+      "schema:isPartOf": "rho-bench",
+      "prov:wasDerivedFrom": {
+        "@id": "https://huggingface.co/datasets/3chat/rho-bench",
+        "column": "initial_database_json",
+        "transformation": "Restored from HF README + Croissant + GNN"
+      }
+    },
+    {
+      "@id": "#expected_outcomes",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "expected_outcomes",
+      "schema:alternateName": "expected_outcomes",
+      "schema:description": "The target results or state changes expected upon successful task completion.",
+      "cdif:physicalDataType": "xsd:string",
+      "schema:isPartOf": "rho-bench",
+      "prov:wasDerivedFrom": {
+        "@id": "https://huggingface.co/datasets/3chat/rho-bench",
+        "column": "expected_outcomes",
+        "transformation": "Restored from HF README + Croissant + GNN"
+      }
+    },
+    {
+      "@id": "#business_judge",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "business_evaluation_criteria",
+      "schema:alternateName": "business_judge",
+      "schema:description": "The rubric or criteria used by the business judge to evaluate the agent's performance.",
+      "cdif:physicalDataType": "xsd:string",
+      "schema:isPartOf": "rho-bench",
+      "prov:wasDerivedFrom": {
+        "@id": "https://huggingface.co/datasets/3chat/rho-bench",
+        "column": "business_judge",
+        "transformation": "Restored from HF README + Croissant + GNN"
+      }
+    },
+    {
+      "@id": "#capability_judge",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "capability_evaluation_criteria",
+      "schema:alternateName": "capability_judge",
+      "schema:description": "The rubric or criteria used to evaluate the agent's functional capabilities and initiative.",
+      "cdif:physicalDataType": "xsd:string",
+      "schema:isPartOf": "rho-bench",
+      "prov:wasDerivedFrom": {
+        "@id": "https://huggingface.co/datasets/3chat/rho-bench",
+        "column": "capability_judge",
+        "transformation": "Restored from HF README + Croissant + GNN"
+      }
+    },
+    {
+      "@id": "#task_file",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "task_file_path",
+      "schema:alternateName": "task_file",
+      "schema:description": "The file system path to the full task record containing the CasePackage.",
+      "cdif:physicalDataType": "xsd:string",
+      "schema:isPartOf": "rho-bench",
+      "prov:wasDerivedFrom": {
+        "@id": "https://huggingface.co/datasets/3chat/rho-bench",
+        "column": "task_file",
+        "transformation": "Restored from HF README + Croissant + GNN"
+      }
+    }
+  ],
+  "schema:distribution": [
+    {
+      "@type": "schema:DataDownload",
+      "@id": "https://huggingface.co/datasets/3chat/rho-bench",
+      "schema:name": "rho-bench",
+      "schema:contentUrl": "https://huggingface.co/datasets/3chat/rho-bench"
+    }
+  ]
+}
