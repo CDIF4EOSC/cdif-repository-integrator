@@ -18,11 +18,33 @@ This tool also allows ingesting detailed CDIF graphs with linked vocabularies an
 | **`cli/build_cdif_gnn.py`** | Resumable streaming/sharded GNN index builder for large RDF N-Triples dumps (e.g. `cdif.nt`), supporting `--ram`, `--only-variables`, and Qdrant upserts. |
 | **`cli/qudt_units_cache.json`** | Bundled offline cache of the official QUDT units vocabulary (2,951 units, case-sensitive symbol/UCUM + label lookup). |
 
+## Installation
+
+```bash
+pip install -r requirements.txt
+
+# Run offline unit tests
+python3 -m unittest discover -s tests -v
+```
+
+### Docker
+```bash
+docker build -t cdif-repository-integrator .
+
+# Run any CLI tool (mount cache to persist Hugging Face weights & vocabularies)
+docker run --rm \
+  -e OLLAMA_HOST=http://10.147.18.24:11434 \
+  -v ~/.cache/huggingface:/cache/huggingface \
+  -v ~/.cache/sci-cdif:/root/.cache/sci-cdif \
+  cdif-repository-integrator cli/cdif-discovery.py \
+    --hf-repo codata/cdif-leppard \
+    --query "water temperature, dissolved oxygen, pH, turbidity, nitrate" \
+    --top-k 10
+```
+
 ## Quick Start
 
 ```bash
-pip install numpy requests safetensors pyarrow huggingface_hub pint fastembed
-
 # Optional: configure Ollama endpoint (default: http://10.147.18.24:11434)
 export OLLAMA_HOST=http://10.147.18.24:11434
 
