@@ -16,6 +16,8 @@ This tool also allows ingesting detailed CDIF graphs with linked vocabularies an
 | **`cli/cdif-vocabularies.py`** | Controlled Vocabulary & Ontology Grounding — grounds CSV/CDIF/URL variables to QUDT QuantityKinds, CF Standard Names, and Darwin Core (`schema:propertyID` / `schema:sameAs`) with 2-layer APPNP GNN context propagation. |
 | **`cli/cdif-hypothesis.py`** | Interactive Study & Data-Collection Designer — decomposes a research question via LLM, retrieves real DOIs and co-measured covariates from `codata/cdif-leppard`, and drafts a Markdown sampling protocol + CDIF 1.1 schema. |
 | **`cli/cdif-multilingual.py`** | Cross-Lingual Scientific Variable Harmonization — harmonizes non-English headers (`Wassertemperatur`, `Température de l'eau`, `Температура воды`) into English CDIF 1.1 definitions with multilingual `schema:alternateName` labels and GNN `schema:sameAs` links. |
+| **`cli/cdif-bridge.py`** | Cross-Domain Hypothesis & Confounder Discovery — uses `H_gnn` in `codata/cdif-leppard` to find multi-hop bridging variables across 2+ scientific domains (`climate, hydrology, public health`) and synthesizes hypotheses & confounders via LLM. |
+| **`cli/cdif-hf-restore.py`** | Hugging Face Dataset Restoration — combines a dataset's Hub metadata (downloads, rows, size, linked arXiv papers), README Markdown card, and official Croissant JSON-LD API with LLM descriptions and GNN unit prediction to emit CDIF 1.1 JSON-LD. |
 | **`cli/es_to_gnn.py`** | Elasticsearch (`dataverse`) + QLever → 2-layer APPNP GNN → Qdrant → study-design & CDIF 1.1 / Croissant 1.0 export pipeline. |
 | **`cli/build_cdif_gnn.py`** | Resumable streaming/sharded GNN index builder for large RDF N-Triples dumps (e.g. `cdif.nt`), supporting `--ram`, `--only-variables`, and Qdrant upserts. |
 | **`cli/qudt_units_cache.json`** | Bundled offline cache of the official QUDT units vocabulary (2,951 units, case-sensitive symbol/UCUM + label lookup). |
@@ -185,4 +187,29 @@ python3 cli/cdif-multilingual.py \
   --query "Wassertemperatur, Température de l'eau, Температура воды, Sauerstoffgehalt, Leitfähigkeit" \
   --model gemma4:e2b \
   --cdif-output /tmp/multilingual.cdif.jsonld
+```
+
+### 9. Cross-Domain Hypothesis & Confounder Discovery
+Uses `H_gnn` in `codata/cdif-leppard` to find multi-hop bridging variables connecting separate domains (`climate → hydrology → public health`), then synthesizes testable scientific hypotheses and flags likely confounders or missing covariates.
+
+```bash
+python3 cli/cdif-bridge.py \
+  --hf-repo codata/cdif-leppard \
+  --domains "climate, hydrology, public health" \
+  --top-bridges 15 \
+  --model gemma4:e2b \
+  --output /tmp/bridges.json \
+  --report-output /tmp/bridge_hypotheses.md
+```
+
+### 10. Hugging Face Dataset Restoration
+Fetches a Hugging Face dataset's Hub metadata (downloads, rows, file size, linked arXiv papers), README Markdown card, and official Croissant JSON-LD (`/api/datasets/<id>/croissant`), uses the Markdown context for LLM column description restoration, and uses the GNN (`codata/cdif-leppard`) for unit prediction.
+
+```bash
+python3 cli/cdif-hf-restore.py \
+  --dataset "https://huggingface.co/datasets/3chat/rho-bench" \
+  --hf-repo codata/cdif-leppard \
+  --model gemma4:e2b \
+  --markdown-output /tmp/rho_bench.md \
+  --cdif-output /tmp/rho_bench.cdif.jsonld
 ```
