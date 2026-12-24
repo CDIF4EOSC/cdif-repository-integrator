@@ -215,6 +215,70 @@ def find_bridging_variables(
     return bridges, cov_stats
 
 
+def enrich_bridges_with_llm(
+    session: Any,
+    ollama_url: str,
+    model: str,
+    domains: List[str],
+    bridges: List[Dict[str, Any]],
+) -> None:
+    """Call Ollama to produce precise canonical names, 1-sentence descriptions, units, and XSD types for each bridging variable."""
+    if not bridges:
+        return
+    chain = " -> ".join(domains)
+    lines = [
+        f"- `{b['variable']}`"
+        + (f" (dataset: {b['dataset_name'][:120]})" if b.get("dataset_name") else "")
+        + (f" [existing unit: {b['unit']}]" if b.get("unit") else "")
+        for b in bridges
+    ]
+    prompt = (
+        f"You are a scientific data curator preparing CDIF 1.1 variable metadata for a cross-domain study ({chain}).\n"
+        "For EVERY variable below, return ONLY a valid JSON array of objects with keys:\n"
+        '  - "original_field": exact variable string as given\n'
+        '  - "canonical_variable": clean, human-readable scientific variable name (add spaces/fix concatenation if needed)\n'
+        '  - "description": precise 1-sentence scientific definition of what this variable measures\n'
+        '  - "unit": standard scientific unit of measure (e.g. "°C", "mm", "g", "mg/L", "m/s", "%"), or "" if dimensionless/categorical\n'
+        '  - "data_type": XSD data type ("xsd:double", "xsd:integer", or "xsd:string")\n\n'
+        "Variables:\n" + "\n".join(lines) + "\n\nJSON array:"
+    )
+    try:
+        r = session.post(
+            f"{ollama_url.rstrip('/')}/api/chat",
+            json={
+                "model": model,
+                "think": False,
+                "stream": False,
+                "messages": [{"role": "user", "content": prompt}],
+            },
+            timeout=(10, 240),
+        )
+        r.raise_for_status()
+        raw = r.json().get("message", {}).get("content", "").strip()
+        m = re.search(r"\[.*\]", raw, re.DOTALL)
+        if not m:
+            return
+        items = json.loads(m.group(0))
+        by_orig = {str(it.get("original_field") or "").strip().lower(): it for it in items if isinstance(it, dict)}
+        for b in bridges:
+            it = by_orig.get(b["variable"].lower())
+            if not it:
+                continue
+            if it.get("canonical_variable"):
+                b["canonical_variable"] = str(it["canonical_variable"]).strip()
+            if it.get("description"):
+                b["description"] = str(it["description"]).strip()
+            if not b.get("unit") and it.get("unit"):
+                u = str(it["unit"]).strip()
+                if u.lower() not in ("none", "n/a", "dimensionless", ""):
+                    b["unit"] = u
+                    b["unit_code"] = _lookup_qudt_uri(u)
+            if it.get("data_type"):
+                b["data_type"] = str(it["data_type"]).strip()
+    except Exception as exc:
+        print(f"  [WARN] LLM variable description enrichment failed: {exc}", file=sys.stderr)
+
+
 def synthesize_hypotheses(
     session: Any,
     ollama_url: str,
@@ -351,8 +415,13 @@ def main() -> None:
 
     report_md = None
     if not args.no_llm and bridges:
+        t_v = time.perf_counter()
+        print(f"\n[3/4] Enriching {len(bridges)} bridging variable descriptions & units via {args.model}...", flush=True)
+        enrich_bridges_with_llm(session, args.ollama_url, args.model, domains, bridges)
+        print(f"  Enriched variable metadata in {time.perf_counter()-t_v:.2f}s", flush=True)
+
         t2 = time.perf_counter()
-        print(f"\n[3/3] Synthesizing cross-domain hypotheses & confounders via {args.model}...", flush=True)
+        print(f"[4/4] Synthesizing cross-domain hypotheses & confounders via {args.model}...", flush=True)
         report_md = synthesize_hypotheses(session, args.ollama_url, args.model, domains, bridges)
         print(f"\n{report_md}\n\n(Synthesized in {time.perf_counter()-t2:.2f}s)")
         if args.report_output:
@@ -388,10 +457,10 @@ def main() -> None:
             design_vars.append({
                 "group": f"Cross-Domain Bridge ({chain})",
                 "original_field": b["variable"],
-                "canonical_variable": b["variable"],
+                "canonical_variable": b.get("canonical_variable") or b["variable"],
                 "definition": f"{base_desc} [GNN bridge={b['bridge_score']:.3f}; {d_str}]",
                 "unit": b.get("unit") or "",
-                "data_type": "xsd:double",
+                "data_type": b.get("data_type") or "xsd:double",
                 "source_dataset": b["dataset_id"],
                 "transformation": "None",
             })
