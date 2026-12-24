@@ -65,6 +65,10 @@ _GENERIC_BRIDGE_RE = re.compile(
 )
 
 
+def _norm_url(url: str) -> str:
+    return (url or "").replace("ai.now.museum", "ai.codata.org")
+
+
 def _extract_year(ts: str) -> Optional[int]:
     m = re.search(r"\b(19\d{2}|20\d{2})\b", ts or "")
     return int(m.group(1)) if m else None
@@ -199,7 +203,7 @@ def find_bridging_variables(
             "domain_scores": {d: round(float(best_dom_sims[idx, di]), 3) for di, d in enumerate(domains)},
             "unit": u_str or None,
             "unit_code": _lookup_qudt_uri(u_str) if u_str else None,
-            "dataset_id": ds_ids[r_i],
+            "dataset_id": _norm_url(ds_ids[r_i]),
         })
         if len(bridges) >= top_bridges:
             break
@@ -235,13 +239,13 @@ def find_bridging_variables(
             "schema:name": e["name"],
             "cdif:structuralRole": e["role"],
             "cdif:datasetCount": len(e["datasets"]),
-            "prov:wasDerivedFrom": sorted(e["datasets"])[:20],
+            "prov:wasDerivedFrom": [_norm_url(u) for u in sorted(e["datasets"])[:20]],
         }
         for e in sorted(struct_map.values(), key=lambda x: (x["role"], -len(x["datasets"]), x["name"]))
     ]
 
     suitable_ds_list = [
-        {"dataset_id": did, "dataset_name": scope_datasets.get(did) or did}
+        {"dataset_id": _norm_url(did), "dataset_name": _norm_url(scope_datasets.get(did) or did)}
         for did in sorted(suitable_datasets)
     ]
     cov_stats = {
@@ -438,12 +442,13 @@ def verify_triz_variables_in_gnn(
             if not lbl or len(lbl) > 80 or lbl.lower() in seen_lbl:
                 continue
             seen_lbl.add(lbl.lower())
+            src_url = _norm_url(ds_ids[r_i])
             matches.append({
-                "@id": f"{ds_ids[r_i].split('#')[0]}#{re.sub(r'[^a-zA-Z0-9_.-]+', '_', lbl)}",
+                "@id": f"{src_url.split('#')[0]}#{re.sub(r'[^a-zA-Z0-9_.-]+', '_', lbl)}",
                 "name": lbl,
                 "unit": (units_col[r_i] or "").strip() or None,
-                "source": ds_ids[r_i],
-                "dataset_name": (ds_names[r_i] or "").strip(),
+                "source": src_url,
+                "dataset_name": _norm_url((ds_names[r_i] or "").strip()),
                 "score": round(float(top_sims[qi, loc]), 3),
             })
             if len(matches) >= top_k:
