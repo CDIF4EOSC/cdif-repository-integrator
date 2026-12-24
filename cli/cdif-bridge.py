@@ -211,6 +211,33 @@ def synthesize_hypotheses(
     return r.json().get("message", {}).get("content", "").strip()
 
 
+_VARIABLE_INTEGRATION_GUIDE_MD = """
+---
+
+## Variable Integration Guide (CDIF 1.1 + QUDT + GNN)
+
+### 1. Best-Fit Scientific Variables (Full GNN + Unit + Ontology Support)
+
+| Category | Example Variables | Supported Standards / Units |
+| :--- | :--- | :--- |
+| **Climate & Meteorology** | Air temperature, precipitation, atmospheric pressure, wind speed, solar irradiance, humidity | `°C`/`K`/`°F`, `mm`, `hPa`/`Pa`/`bar`, `m/s`/`km/h`, `W/m²`, `%` · **CF Standard Names**, **QUDT** |
+| **Hydrology & Water Quality** | Water temperature, dissolved oxygen, pH, turbidity, conductivity, river discharge, nitrate/phosphate, CH₄/CO₂ flux | `°C`, `mg/L`/`µg/L`/`ng/L`, `NTU`, `µS/cm`/`mS/cm`, `m³/s`/`L/s` · **CF**, **QUDT** |
+| **Soil & Earth Observation** | Soil organic carbon (SOC), clay/sand fraction, bulk density, soil pH, NDVI, elevation, slope | `%`, `g/kg`, `m`, `°` · **QUDT**, **CF** |
+| **Biodiversity & Ecology** | Chlorophyll-a, biomass, species richness, abundance, taxon/species name, habitat type | `µg/L`, `g/m²`, counts · **Darwin Core (DwC)**, **CF** |
+| **Public Health & Socio-Economic** | Life expectancy, mortality rate, BMI, GDP, schooling years, population, expenditure | `yr`, `kg/m²`, `USD`, `%`, `per 1000` · **QUDT**, **CDIF 1.1** |
+| **ML / Benchmark & Tabular Fields** | Any structured CSV/TSV, Croissant 1.0 (`recordSet.field`), or Hugging Face dataset column | `xsd:double`, `xsd:integer`, `xsd:boolean`, `xsd:string` |
+
+### 2. Structural / Index Columns (Filtered Out of Scientific Bridges)
+- **Identifiers:** `ID`, `FID`, `UUID`, `Sample_ID`, `Station_Code`
+- **Coordinates & Time:** `Latitude`, `Longitude`, `Date`, `Year`, `Timestamp` *(represented as `schema:spatialCoverage` and `schema:temporalCoverage`)*
+- **Admin / Free-text:** `Country`, `Region`, `Site`, `Observer`, `Notes`
+
+### 3. Minimum Requirements for CDIF 1.1 Integration
+- **Required:** Column/variable name (`schema:name`) + source dataset URL/DOI (`prov:wasDerivedFrom`).
+- **Auto-restored if missing:** `cdif:physicalDataType`, `schema:description`, `schema:unitText`, QUDT `schema:unitCode`, `pint` unit equivalents (`schema:additionalProperty`), `schema:propertyID` (CF / QUDT QuantityKind / Darwin Core), and `schema:sameAs` (`codata/cdif-leppard`).
+"""
+
+
 def main() -> None:
     p = argparse.ArgumentParser(
         description="Discover multi-hop bridging variables across scientific domains using GNN (codata/cdif-leppard) and synthesize hypotheses & confounders."
@@ -282,7 +309,7 @@ def main() -> None:
         if args.report_output:
             r_path = Path(args.report_output)
             r_path.parent.mkdir(parents=True, exist_ok=True)
-            r_path.write_text(report_md, encoding="utf-8")
+            r_path.write_text(report_md + "\n" + _VARIABLE_INTEGRATION_GUIDE_MD.strip() + "\n", encoding="utf-8")
             print(f"Saved Markdown report to {r_path}")
 
     if args.cdif_output:
