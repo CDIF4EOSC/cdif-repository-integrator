@@ -52,6 +52,9 @@ _norm_label = _gaps._norm_label
 _GENERIC_COLS = _gaps._GENERIC_COLS
 
 
+_SPATIAL_RE = re.compile(r"\b(lat|lon|long|latitude|longitude|coord|coordinate|easting|northing|utm|country|region|county|municipality|city|village|site|station|location|place)\b", re.IGNORECASE)
+_TEMPORAL_RE = re.compile(r"\b(date|time|timestamp|year|month|day|hour|minute|second|season)\b", re.IGNORECASE)
+
 _GENERIC_BRIDGE_RE = re.compile(
     r"\b(lat|lon|long|latitude|longitude|coord|coordinate|easting|northing|utm|"
     r"date|time|timestamp|year|month|day|hour|minute|second|season|"
@@ -123,6 +126,7 @@ def find_bridging_variables(
         "suitable_threshold": suitable_threshold,
         "per_domain_datasets": {d: 0 for d in domains},
         "suitable_datasets": [],
+        "structural_variables": [],
     }
     if not valid_idxs:
         return [], empty_stats
@@ -200,6 +204,42 @@ def find_bridging_variables(
         if len(bridges) >= top_bridges:
             break
 
+    # Collect structural integration variables (spatial, temporal, identifier) from suitable datasets
+    struct_map: Dict[str, Dict[str, Any]] = {}
+    for r_i in valid_idxs:
+        did = ds_ids[r_i]
+        if did not in suitable_datasets:
+            continue
+        lbl = (var_names[r_i] or "").strip()
+        if not lbl or len(lbl) > 65 or ";" in lbl:
+            continue
+        n_lbl = _norm_label(lbl)
+        if not (n_lbl in _GENERIC_COLS or _GENERIC_BRIDGE_RE.search(n_lbl)):
+            continue
+        if _SPATIAL_RE.search(n_lbl):
+            role = "spatial"
+        elif _TEMPORAL_RE.search(n_lbl):
+            role = "temporal"
+        else:
+            role = "identifier"
+        key = f"{role}:{n_lbl}"
+        e = struct_map.get(key)
+        if e is None:
+            e = {"name": lbl, "role": role, "datasets": set()}
+            struct_map[key] = e
+        e["datasets"].add(did)
+
+    structural_vars = [
+        {
+            "@type": ["cdi:IdentifierComponent" if e["role"] == "identifier" else "cdi:DimensionComponent", "schema:PropertyValue"],
+            "schema:name": e["name"],
+            "cdif:structuralRole": e["role"],
+            "cdif:datasetCount": len(e["datasets"]),
+            "prov:wasDerivedFrom": sorted(e["datasets"])[:20],
+        }
+        for e in sorted(struct_map.values(), key=lambda x: (x["role"], -len(x["datasets"]), x["name"]))
+    ]
+
     suitable_ds_list = [
         {"dataset_id": did, "dataset_name": scope_datasets.get(did) or did}
         for did in sorted(suitable_datasets)
@@ -211,6 +251,7 @@ def find_bridging_variables(
         "suitable_threshold": suitable_threshold,
         "per_domain_datasets": {d: len(per_domain_ds[di]) for di, d in enumerate(domains)},
         "suitable_datasets": suitable_ds_list,
+        "structural_variables": structural_vars,
     }
     return bridges, cov_stats
 
@@ -486,6 +527,8 @@ def main() -> None:
             cdif_doc["schema:spatialCoverage"] = {"@type": "schema:Place", "schema:name": args.region}
         if args.start_date or args.end_date:
             cdif_doc["schema:temporalCoverage"] = f"{args.start_date or '..'}/{args.end_date or '..'}"
+        if cov_stats.get("structural_variables"):
+            cdif_doc["cdif:structuralVariables"] = cov_stats["structural_variables"]
         c_path = Path(args.cdif_output)
         c_path.parent.mkdir(parents=True, exist_ok=True)
         c_path.write_text(json.dumps(cdif_doc, indent=2, ensure_ascii=False), encoding="utf-8")
