@@ -22,10 +22,11 @@ import argparse
 import importlib.util
 import json
 import os
+import re
 import sys
 import time
 from pathlib import Path
-from typing import Any, Dict, List
+from typing import Any, Dict, List, Optional
 
 import numpy as np
 
@@ -51,26 +52,55 @@ _norm_label = _gaps._norm_label
 _GENERIC_COLS = _gaps._GENERIC_COLS
 
 
+def _extract_year(ts: str) -> Optional[int]:
+    m = re.search(r"\b(19\d{2}|20\d{2})\b", ts or "")
+    return int(m.group(1)) if m else None
+
+
 def find_bridging_variables(
     H_ref_gnn: np.ndarray,
     ref_meta: Any,
     domain_vecs: np.ndarray,
     domains: List[str],
     top_bridges: int = 15,
+    region: str = "",
+    start_date: str = "",
+    end_date: str = "",
 ) -> List[Dict[str, Any]]:
     """
     Find InstanceVariables in H_gnn that maximize simultaneous similarity across ALL
-    target domains: bridge_score = 0.6 * min_k(s_k) + 0.4 * geom_mean(s_k).
+    target domains (with optional spatial region & temporal window filters):
+      bridge_score = 0.6 * min_k(s_k) + 0.4 * geom_mean(s_k).
     """
     node_types = ref_meta.col_list("node_types")
     var_names = ref_meta.col_list("variable_name")
     ds_ids = ref_meta.col_list("dataset_id")
+    ds_names = ref_meta.col_list("dataset_name")
     units_col = ref_meta.col_list("unit")
+    valid_at_col = ref_meta.col_list("valid_at")
+    texts_col = ref_meta.col_list("text")
 
-    valid_idxs = [
-        i for i, (nt, did) in enumerate(zip(node_types, ds_ids))
-        if (not nt or "InstanceVariable" in nt) and isinstance(did, str) and did.startswith(("http://", "https://"))
-    ]
+    reg_terms = [t.strip().lower() for t in region.split(",") if t.strip()] if region else []
+    start_yr = _extract_year(start_date) if start_date else None
+    end_yr = _extract_year(end_date) if end_date else None
+
+    valid_idxs = []
+    for i, (nt, did, dname, vat, txt) in enumerate(zip(node_types, ds_ids, ds_names, valid_at_col, texts_col)):
+        if (nt and "InstanceVariable" not in nt) or not (isinstance(did, str) and did.startswith(("http://", "https://"))):
+            continue
+        if reg_terms:
+            hay = f"{dname or ''} {txt or ''}".lower()
+            if not any(rt in hay for rt in reg_terms):
+                continue
+        if start_yr is not None or end_yr is not None:
+            yr = _extract_year(vat or "") or _extract_year(dname or "")
+            if yr is None:
+                continue
+            if start_yr is not None and yr < start_yr:
+                continue
+            if end_yr is not None and yr > end_yr:
+                continue
+        valid_idxs.append(i)
     if not valid_idxs:
         return []
 
@@ -176,6 +206,9 @@ def main() -> None:
         description="Discover multi-hop bridging variables across scientific domains using GNN (codata/cdif-leppard) and synthesize hypotheses & confounders."
     )
     p.add_argument("--domains", "-d", required=True, help="Comma-separated scientific domains (e.g. 'climate, hydrology, public health')")
+    p.add_argument("--region", "--spatial", dest="region", default="", help="Optional spatial/geographic filter (e.g. 'Norway' or 'Norway,Nordic')")
+    p.add_argument("--start-date", default="", help="Optional temporal window start year/ISO date (e.g. '2018' or '2018-01-01')")
+    p.add_argument("--end-date", default="", help="Optional temporal window end year/ISO date (e.g. '2026' or '2026-12-31')")
     p.add_argument("--weights-dir", default="./hf_export/cdif-gnn", help="Local HF weights directory")
     p.add_argument("--hf-repo", default="", help="Hugging Face repo ID (e.g. codata/cdif-leppard)")
     p.add_argument("--repo-type", default="model", choices=["model", "dataset"])
@@ -206,10 +239,22 @@ def main() -> None:
     print(f"  Loaded {len(ref_meta):,} vectors in {time.perf_counter()-t0:.2f}s", flush=True)
 
     t1 = time.perf_counter()
-    print(f"[2/3] Discovering GNN bridging variables across {' -> '.join(domains)}...", flush=True)
-    d_texts = [f"search_query: {d} scientific variables measurements observations" for d in domains]
+    scope_parts = []
+    if args.region:
+        scope_parts.append(f"region={args.region}")
+    if args.start_date or args.end_date:
+        scope_parts.append(f"time={args.start_date or '..'}/{args.end_date or '..'}")
+    scope_tag = f" ({', '.join(scope_parts)})" if scope_parts else ""
+    print(f"[2/3] Discovering GNN bridging variables across {' -> '.join(domains)}{scope_tag}...", flush=True)
+    d_texts = [f"search_query: {d} {args.region} scientific variables measurements observations".strip() for d in domains]
     D_vecs = embed_texts_local(session, d_texts, args.ollama_url)
-    bridges = find_bridging_variables(H_ref_gnn, ref_meta, D_vecs, domains, top_bridges=args.top_bridges)
+    bridges = find_bridging_variables(
+        H_ref_gnn, ref_meta, D_vecs, domains,
+        top_bridges=args.top_bridges,
+        region=args.region,
+        start_date=args.start_date,
+        end_date=args.end_date,
+    )
     print(f"  Found {len(bridges)} bridging variables in {time.perf_counter()-t1:.2f}s:\n", flush=True)
 
     for b in bridges:
@@ -246,6 +291,10 @@ def main() -> None:
                 "transformation": "None",
             })
         cdif_doc = build_cdif_jsonld({"query": f"Cross-Domain Bridges: {chain}", "study_design_variables": design_vars})
+        if args.region:
+            cdif_doc["schema:spatialCoverage"] = {"@type": "schema:Place", "schema:name": args.region}
+        if args.start_date or args.end_date:
+            cdif_doc["schema:temporalCoverage"] = f"{args.start_date or '..'}/{args.end_date or '..'}"
         c_path = Path(args.cdif_output)
         c_path.parent.mkdir(parents=True, exist_ok=True)
         c_path.write_text(json.dumps(cdif_doc, indent=2, ensure_ascii=False), encoding="utf-8")
