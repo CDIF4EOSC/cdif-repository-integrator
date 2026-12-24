@@ -558,6 +558,16 @@ def main() -> None:
     if len(domains) < 2:
         p.error("Provide at least 2 comma-separated domains (e.g. --domains 'climate, hydrology, public health')")
 
+    # Default output bundle into ./research/<domains>/ when output paths are omitted
+    safe_dir_name = re.sub(r"[/\\:*?\"<>|]+", "_", ", ".join(domains)).strip() or "study"
+    default_dir = Path("research") / safe_dir_name
+    if not args.report_output:
+        args.report_output = str(default_dir / "report.md")
+    if not args.cdif_output:
+        args.cdif_output = str(default_dir / "schema.cdif.jsonld")
+    if not args.croissant_output:
+        args.croissant_output = str(default_dir / "dataset.croissant.jsonld")
+
     session = make_session()
     t0 = time.perf_counter()
 
@@ -734,26 +744,29 @@ def main() -> None:
             print(f"Saved CDIF 1.1 JSON-LD ({len(design_vars)} variables) to {c_path}")
 
         if args.croissant_output:
+            cr_path = Path(args.croissant_output)
             cr_doc = build_croissant_jsonld(payload_for_export)
             dist = cr_doc.setdefault("distribution", [])
             if args.report_output:
                 rp = Path(args.report_output)
+                rel_rp = rp.name if rp.parent.resolve() == cr_path.parent.resolve() else str(rp)
                 dist.append({
                     "@type": "cr:FileObject",
                     "@id": "triz-hypotheses-report-md",
                     "name": rp.name,
                     "description": f"TRIZ & GNN Cross-Domain Hypothesis Report ({chain})",
-                    "contentUrl": str(rp),
+                    "contentUrl": rel_rp,
                     "encodingFormat": "text/markdown",
                 })
             if args.cdif_output:
                 cp = Path(args.cdif_output)
+                rel_cp = cp.name if cp.parent.resolve() == cr_path.parent.resolve() else str(cp)
                 dist.append({
                     "@type": "cr:FileObject",
                     "@id": "cdif-bridge-schema-jsonld",
                     "name": cp.name,
                     "description": f"CDIF 1.1 JSON-LD Variable Schema ({len(design_vars)} variables)",
-                    "contentUrl": str(cp),
+                    "contentUrl": rel_cp,
                     "encodingFormat": "application/ld+json",
                     "conformsTo": "https://w3id.org/cdif/core/1.1",
                 })
@@ -763,7 +776,6 @@ def main() -> None:
                 cr_doc["temporalCoverage"] = f"{args.start_date or '..'}/{args.end_date or '..'}"
             if cov_stats.get("structural_variables"):
                 cr_doc["cdif:structuralVariables"] = cov_stats["structural_variables"]
-            cr_path = Path(args.croissant_output)
             cr_path.parent.mkdir(parents=True, exist_ok=True)
             cr_path.write_text(json.dumps(cr_doc, indent=2, ensure_ascii=False), encoding="utf-8")
             print(f"Saved Semantic Croissant 1.0 JSON-LD ({len(cr_doc.get('recordSet', []))} recordSets, {len(dist)} distributions) to {cr_path}")
