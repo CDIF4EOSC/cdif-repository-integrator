@@ -435,8 +435,14 @@ def main() -> None:
                 )
                 suit_list_md = f"\n- **All suitable datasets ({len(cov_stats['suitable_datasets'])}):**\n{items_md}\n"
             cov_header = (
+                f"## What This Analysis Checks\n\n"
+                f"- **Target Domains:** `{chain}`\n"
+                f"- **Spatial Filter (`--region`):** `{args.region or 'Global (all regions)'}` (matched against dataset title & variable metadata)\n"
+                f"- **Temporal Window (`--start-date` / `--end-date`):** `{args.start_date or '..'} / {args.end_date or '..'}` (matched against `valid_at` / dataset year)\n"
+                f"- **GNN Scoring:** 2-layer APPNP `H_gnn` embeddings from `{args.hf_repo or args.weights_dir}` — ranks `InstanceVariable`s that simultaneously sit close to **all** target domains (`0.60 * min_k(s_k) + 0.40 * geom_mean(s_k)`, suitability threshold `>= {cov_stats['suitable_threshold']}`)\n"
+                f"- **Noise Filtering:** Excludes generic coordinate, timestamp, ID, and administrative columns (`Latitude`, `Longitude`, `Date`, `ID`, `Country`, etc.)\n"
+                f"- **LLM Enrichment (`{args.model}`):** Generates clean scientific variable names, 1-sentence descriptions, QUDT units, testable hypotheses, and confounder analysis\n\n"
                 f"## GNN Network Dataset Availability (`{args.hf_repo or args.weights_dir}`)\n\n"
-                f"- **Domains:** `{chain}`{scope_tag}\n"
                 f"- **Total datasets in scope:** {cov_stats['total_datasets_in_scope']:,} ({cov_stats['total_variables_in_scope']:,} variables)\n"
                 f"- **Suitable cross-domain datasets** (bridge score >= {cov_stats['suitable_threshold']}): **{cov_stats['suitable_datasets_count']:,}**\n"
                 f"- **Per-domain dataset coverage:**\n{per_dom_md}{suit_list_md}\n---\n\n"
