@@ -278,11 +278,16 @@ def enrich_bridges_with_llm(
         for b in bridges
     ]
     prompt = (
-        f"You are a scientific data curator preparing CDIF 1.1 variable metadata for a cross-domain study ({chain}).\n"
+        f"You are a strict scientific data curator auditing candidate variables for a cross-domain study ({chain}).\n"
+        "CRITICAL RULES:\n"
+        "1. Determine each variable's TRUE meaning strictly from its column name and its dataset title (do NOT force-fit unrelated psychology, survey, or biomedical variables into ecology/climate!).\n"
+        "2. Set \"is_relevant\": true ONLY if the variable genuinely measures a phenomenon relevant to at least one of the target domains (" + chain + "); set \"is_relevant\": false for off-topic variables (e.g., infant temperament, child eating behavior, survey items when studying glaciers/hydrology).\n"
+        "3. Never invent meanings for abbreviations if uncertain—state the true domain meaning from the dataset context.\n\n"
         "For EVERY variable below, return ONLY a valid JSON array of objects with keys:\n"
         '  - "original_field": exact variable string as given\n'
-        '  - "canonical_variable": clean, human-readable scientific variable name (add spaces/fix concatenation if needed)\n'
-        '  - "description": precise 1-sentence scientific definition of what this variable measures\n'
+        '  - "is_relevant": boolean (true only if genuinely relevant to the target domains)\n'
+        '  - "canonical_variable": clean, accurate scientific variable name\n'
+        '  - "description": accurate 1-sentence definition grounded strictly in the dataset context\n'
         '  - "unit": standard scientific unit of measure (e.g. "°C", "mm", "g", "mg/L", "m/s", "%"), or "" if dimensionless/categorical\n'
         '  - "data_type": XSD data type ("xsd:double", "xsd:integer", or "xsd:string")\n\n'
         "Variables:\n" + "\n".join(lines) + "\n\nJSON array:"
@@ -309,6 +314,7 @@ def enrich_bridges_with_llm(
             it = by_orig.get(b["variable"].lower())
             if not it:
                 continue
+            b["is_relevant"] = bool(it.get("is_relevant", True))
             if it.get("canonical_variable"):
                 b["canonical_variable"] = str(it["canonical_variable"]).strip()
             if it.get("description"):
@@ -380,16 +386,17 @@ def propose_triz_variables(
 
 def verify_triz_variables_in_gnn(
     session: Any,
-    H_ref_gnn: np.ndarray,
+    H_ref_raw: np.ndarray,
     ref_meta: Any,
     triz_vars: List[Dict[str, Any]],
     ollama_url: str,
-    validate_threshold: float = 0.72,
+    validate_threshold: float = 0.80,
     top_k: int = 3,
 ) -> List[Dict[str, Any]]:
     """
-    Query H_gnn in codata/cdif-leppard for EVERY newly proposed TRIZ variable to check
-    whether someone already measured it (or a strongly correlated variable) in real data.
+    Query H_raw (pure concept embeddings) in codata/cdif-leppard for EVERY newly proposed
+    TRIZ variable to check whether someone already measured it. Only attaches matches
+    above `validate_threshold` (0.80) as schema:sameAs to prevent false equivalences.
     """
     if not triz_vars or H_ref_gnn.size == 0:
         return triz_vars
@@ -418,7 +425,7 @@ def verify_triz_variables_in_gnn(
 
     for start in range(0, len(valid_arr), 100_000):
         sl = valid_arr[start : start + 100_000]
-        sims = Q_vecs @ H_ref_gnn[sl].T
+        sims = Q_vecs @ H_ref_raw[sl].T
         ck = min(k, sims.shape[1])
         part_idx = np.argpartition(sims, -ck, axis=1)[:, -ck:]
         part_sims = np.take_along_axis(sims, part_idx, axis=1)
@@ -436,7 +443,8 @@ def verify_triz_variables_in_gnn(
         seen_lbl = set()
         for loc in order:
             r_i = int(top_rows[qi, loc])
-            if r_i < 0:
+            sc = float(top_sims[qi, loc])
+            if r_i < 0 or sc < validate_threshold:
                 continue
             lbl = (var_names[r_i] or "").strip()
             if not lbl or len(lbl) > 80 or lbl.lower() in seen_lbl:
@@ -449,12 +457,12 @@ def verify_triz_variables_in_gnn(
                 "unit": (units_col[r_i] or "").strip() or None,
                 "source": src_url,
                 "dataset_name": _norm_url((ds_names[r_i] or "").strip()),
-                "score": round(float(top_sims[qi, loc]), 3),
+                "score": round(sc, 3),
             })
             if len(matches) >= top_k:
                 break
-        best_sc = matches[0]["score"] if matches else 0.0
-        tv["gnn_status"] = "VALIDATED" if best_sc >= validate_threshold else "NOVEL_GAP"
+        best_sc = round(float(top_sims[qi, order[0]]), 3) if len(order) > 0 and top_rows[qi, order[0]] >= 0 else 0.0
+        tv["gnn_status"] = "VALIDATED" if matches else "NOVEL_GAP"
         tv["best_gnn_score"] = best_sc
         tv["gnn_matches"] = matches
     return triz_vars
@@ -576,13 +584,13 @@ def main() -> None:
     session = make_session()
     t0 = time.perf_counter()
 
-    print(f"[1/3] Loading H_gnn weights from {args.hf_repo or args.weights_dir}...", flush=True)
-    H_ref_gnn, _, ref_meta, _ = load_hf_weights(
+    print(f"[1/3] Loading H_gnn & H_raw weights from {args.hf_repo or args.weights_dir}...", flush=True)
+    H_ref_gnn, H_ref_raw, ref_meta, _ = load_hf_weights(
         weights_dir=None if args.hf_repo else args.weights_dir,
         hf_repo=args.hf_repo or None,
         repo_type=args.repo_type,
         need_gnn=True,
-        need_raw=False,
+        need_raw=True,
     )
     print(f"  Loaded {len(ref_meta):,} vectors in {time.perf_counter()-t0:.2f}s", flush=True)
 
@@ -621,15 +629,17 @@ def main() -> None:
     triz_vars: List[Dict[str, Any]] = []
     if not args.no_llm and bridges:
         t_v = time.perf_counter()
-        print(f"\n[3/4] Enriching {len(bridges)} bridging variable descriptions & units via {args.model}...", flush=True)
+        print(f"\n[3/4] Enriching & relevance-filtering {len(bridges)} bridging variables via {args.model}...", flush=True)
         enrich_bridges_with_llm(session, args.ollama_url, args.model, domains, bridges)
-        print(f"  Enriched variable metadata in {time.perf_counter()-t_v:.2f}s", flush=True)
+        before_n = len(bridges)
+        bridges = [b for b in bridges if b.get("is_relevant", True)]
+        print(f"  Kept {len(bridges)}/{before_n} on-topic variables in {time.perf_counter()-t_v:.2f}s", flush=True)
 
         if args.triz:
             t_tz = time.perf_counter()
             print(f"[3b/4] TRIZ Invent -> GNN Verify loop ({args.model} + {args.hf_repo or args.weights_dir})...", flush=True)
             triz_vars = propose_triz_variables(session, args.ollama_url, args.model, domains, bridges)
-            triz_vars = verify_triz_variables_in_gnn(session, H_ref_gnn, ref_meta, triz_vars, args.ollama_url)
+            triz_vars = verify_triz_variables_in_gnn(session, H_ref_raw, ref_meta, triz_vars, args.ollama_url)
             print(f"  Proposed & GNN-verified {len(triz_vars)} TRIZ variables in {time.perf_counter()-t_tz:.2f}s:", flush=True)
             for tv in triz_vars:
                 top_m = tv["gnn_matches"][0] if tv.get("gnn_matches") else None
@@ -707,16 +717,20 @@ def main() -> None:
                 "transformation": "None",
             })
         for tv in triz_vars:
+            # Proposed TRIZ variables are conceptual/unmeasured: do NOT set source_dataset
+            # (so prov:wasDerivedFrom is not falsely emitted as an existing dataset column).
+            # Only attach schema:sameAs when H_raw similarity >= 0.80 (true equivalence).
             design_vars.append({
                 "group": f"TRIZ {tv['gnn_status']} ({tv.get('triz_principle', 'TRIZ')})",
                 "original_field": tv["name"],
                 "canonical_variable": tv["name"],
-                "definition": f"{tv.get('description', '')} [TRIZ {tv['gnn_status']}; best_gnn_sim={tv['best_gnn_score']:.3f}]",
+                "definition": f"[PROPOSED / UNMEASURED] {tv.get('description', '')} (TRIZ: {tv.get('triz_principle', '')}; best H_raw sim={tv['best_gnn_score']:.3f})",
                 "unit": tv.get("unit") or "",
                 "data_type": tv.get("data_type") or "xsd:double",
-                "source_dataset": tv["gnn_matches"][0]["source"] if tv.get("gnn_matches") else "",
+                "source_dataset": "",
                 "transformation": tv.get("triz_principle") or "TRIZ",
                 "qdrant_matches": tv.get("gnn_matches") or [],
+                "is_proposed": True,
             })
 
         payload_for_export = {
@@ -727,6 +741,10 @@ def main() -> None:
 
         if args.cdif_output:
             cdif_doc = build_cdif_jsonld(payload_for_export)
+            for v_obj, dv in zip(cdif_doc.get("schema:variableMeasured", []), design_vars):
+                if dv.get("is_proposed"):
+                    v_obj["@type"] = ["cdi:ConceptualVariable", "schema:PropertyValue"]
+                    v_obj["cdif:variableStatus"] = "proposed_unmeasured"
             existing_dist_ids = {d.get("@id") for d in cdif_doc.get("schema:distribution", [])}
             for sd in cov_stats.get("suitable_datasets", []):
                 if sd["dataset_id"] not in existing_dist_ids:
