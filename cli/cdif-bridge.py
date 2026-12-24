@@ -180,9 +180,17 @@ def find_bridging_variables(
             continue
         seen.add(n_lbl)
         u_str = (units_col[r_i] or "").strip()
+        raw_txt = texts_col[r_i] or ""
+        desc_str = ""
+        m_d = re.search(r"Description:\s*([^\n]+)", raw_txt)
+        if m_d and m_d.group(1).strip().lower() != lbl.lower():
+            desc_str = m_d.group(1).strip()[:280]
+        ds_title = (ds_names[r_i] or "").strip()
         bridges.append({
             "rank": len(bridges) + 1,
             "variable": lbl,
+            "description": desc_str,
+            "dataset_name": ds_title,
             "bridge_score": round(float(best_scores[idx]), 4),
             "domain_scores": {d: round(float(best_dom_sims[idx, di]), 3) for di, d in enumerate(domains)},
             "unit": u_str or None,
@@ -374,11 +382,14 @@ def main() -> None:
         design_vars = []
         for b in bridges:
             d_str = ", ".join(f"{k}={v:.2f}" for k, v in b["domain_scores"].items())
+            base_desc = b.get("description") or (
+                f"Variable '{b['variable']}' from dataset '{b['dataset_name']}'." if b.get("dataset_name") else f"Variable '{b['variable']}'."
+            )
             design_vars.append({
                 "group": f"Cross-Domain Bridge ({chain})",
                 "original_field": b["variable"],
                 "canonical_variable": b["variable"],
-                "definition": f"GNN bridging variable connecting {chain} (bridge_score={b['bridge_score']:.3f}; {d_str}).",
+                "definition": f"{base_desc} [GNN bridge={b['bridge_score']:.3f}; {d_str}]",
                 "unit": b.get("unit") or "",
                 "data_type": "xsd:double",
                 "source_dataset": b["dataset_id"],
