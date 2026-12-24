@@ -32,7 +32,7 @@ import numpy as np
 _CLI_DIR = Path(__file__).resolve().parent
 sys.path.insert(0, str(_CLI_DIR))
 
-from es_to_gnn import _lookup_qudt_uri, make_session
+from es_to_gnn import _lookup_qudt_uri, build_cdif_jsonld, make_session
 
 
 def _load_sibling(name: str, filename: str):
@@ -183,6 +183,7 @@ def main() -> None:
     p.add_argument("--model", default="gemma4:e2b", help="Ollama chat model (default: gemma4:e2b)")
     p.add_argument("--top-bridges", type=int, default=15, help="Number of bridging variables to discover (default: 15)")
     p.add_argument("--no-llm", action="store_true", help="Skip LLM hypothesis synthesis and print bridging variables only")
+    p.add_argument("--cdif-output", default="", help="Optional CDIF 1.1 JSON-LD output path")
     p.add_argument("--output", default="", help="Optional JSON output path")
     p.add_argument("--report-output", default="", help="Optional Markdown hypothesis report path")
     args = p.parse_args()
@@ -228,6 +229,27 @@ def main() -> None:
             r_path.parent.mkdir(parents=True, exist_ok=True)
             r_path.write_text(report_md, encoding="utf-8")
             print(f"Saved Markdown report to {r_path}")
+
+    if args.cdif_output:
+        chain = " -> ".join(domains)
+        design_vars = []
+        for b in bridges:
+            d_str = ", ".join(f"{k}={v:.2f}" for k, v in b["domain_scores"].items())
+            design_vars.append({
+                "group": f"Cross-Domain Bridge ({chain})",
+                "original_field": b["variable"],
+                "canonical_variable": b["variable"],
+                "definition": f"GNN bridging variable connecting {chain} (bridge_score={b['bridge_score']:.3f}; {d_str}).",
+                "unit": b.get("unit") or "",
+                "data_type": "xsd:double",
+                "source_dataset": b["dataset_id"],
+                "transformation": "None",
+            })
+        cdif_doc = build_cdif_jsonld({"query": f"Cross-Domain Bridges: {chain}", "study_design_variables": design_vars})
+        c_path = Path(args.cdif_output)
+        c_path.parent.mkdir(parents=True, exist_ok=True)
+        c_path.write_text(json.dumps(cdif_doc, indent=2, ensure_ascii=False), encoding="utf-8")
+        print(f"Saved CDIF 1.1 JSON-LD ({len(design_vars)} bridging variables) to {c_path}")
 
     if args.output:
         o_path = Path(args.output)
