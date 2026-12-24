@@ -97,7 +97,7 @@ def find_bridging_variables(
     end_yr = _extract_year(end_date) if end_date else None
 
     valid_idxs = []
-    scope_datasets = set()
+    scope_datasets: Dict[str, str] = {}
     for i, (nt, did, dname, vat, txt) in enumerate(zip(node_types, ds_ids, ds_names, valid_at_col, texts_col)):
         if (nt and "InstanceVariable" not in nt) or not (isinstance(did, str) and did.startswith(("http://", "https://"))):
             continue
@@ -114,13 +114,15 @@ def find_bridging_variables(
             if end_yr is not None and yr > end_yr:
                 continue
         valid_idxs.append(i)
-        scope_datasets.add(did)
+        if did not in scope_datasets or (not scope_datasets[did] and dname):
+            scope_datasets[did] = (dname or "").strip()
     empty_stats = {
         "total_variables_in_scope": 0,
         "total_datasets_in_scope": 0,
         "suitable_datasets_count": 0,
         "suitable_threshold": suitable_threshold,
         "per_domain_datasets": {d: 0 for d in domains},
+        "suitable_datasets": [],
     }
     if not valid_idxs:
         return [], empty_stats
@@ -190,12 +192,17 @@ def find_bridging_variables(
         if len(bridges) >= top_bridges:
             break
 
+    suitable_ds_list = [
+        {"dataset_id": did, "dataset_name": scope_datasets.get(did) or did}
+        for did in sorted(suitable_datasets)
+    ]
     cov_stats = {
         "total_variables_in_scope": len(valid_arr),
         "total_datasets_in_scope": len(scope_datasets),
         "suitable_datasets_count": len(suitable_datasets),
         "suitable_threshold": suitable_threshold,
         "per_domain_datasets": {d: len(per_domain_ds[di]) for di, d in enumerate(domains)},
+        "suitable_datasets": suitable_ds_list,
     }
     return bridges, cov_stats
 
@@ -343,12 +350,19 @@ def main() -> None:
         if args.report_output:
             chain = " -> ".join(domains)
             per_dom_md = "\n".join(f"  - **{d}**: {cnt:,} datasets" for d, cnt in cov_stats["per_domain_datasets"].items())
+            suit_list_md = ""
+            if cov_stats.get("suitable_datasets"):
+                items_md = "\n".join(
+                    f"  - [{d['dataset_name']}]({d['dataset_id']})"
+                    for d in cov_stats["suitable_datasets"][:50]
+                )
+                suit_list_md = f"\n- **All suitable datasets ({len(cov_stats['suitable_datasets'])}):**\n{items_md}\n"
             cov_header = (
                 f"## GNN Network Dataset Availability (`{args.hf_repo or args.weights_dir}`)\n\n"
                 f"- **Domains:** `{chain}`{scope_tag}\n"
                 f"- **Total datasets in scope:** {cov_stats['total_datasets_in_scope']:,} ({cov_stats['total_variables_in_scope']:,} variables)\n"
                 f"- **Suitable cross-domain datasets** (bridge score >= {cov_stats['suitable_threshold']}): **{cov_stats['suitable_datasets_count']:,}**\n"
-                f"- **Per-domain dataset coverage:**\n{per_dom_md}\n\n---\n\n"
+                f"- **Per-domain dataset coverage:**\n{per_dom_md}{suit_list_md}\n---\n\n"
             )
             r_path = Path(args.report_output)
             r_path.parent.mkdir(parents=True, exist_ok=True)
@@ -371,6 +385,17 @@ def main() -> None:
                 "transformation": "None",
             })
         cdif_doc = build_cdif_jsonld({"query": f"Cross-Domain Bridges: {chain}", "study_design_variables": design_vars})
+        # Include ALL suitable datasets in schema:distribution regardless of --top-bridges
+        existing_dist_ids = {d.get("@id") for d in cdif_doc.get("schema:distribution", [])}
+        for sd in cov_stats.get("suitable_datasets", []):
+            if sd["dataset_id"] not in existing_dist_ids:
+                existing_dist_ids.add(sd["dataset_id"])
+                cdif_doc.setdefault("schema:distribution", []).append({
+                    "@type": "schema:DataDownload",
+                    "@id": sd["dataset_id"],
+                    "schema:name": sd["dataset_name"],
+                    "schema:contentUrl": sd["dataset_id"],
+                })
         if args.region:
             cdif_doc["schema:spatialCoverage"] = {"@type": "schema:Place", "schema:name": args.region}
         if args.start_date or args.end_date:
