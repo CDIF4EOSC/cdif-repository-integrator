@@ -475,8 +475,12 @@ def main() -> None:
                     for d in cov_stats["suitable_datasets"][:50]
                 )
                 suit_list_md = f"\n- **All suitable datasets ({len(cov_stats['suitable_datasets'])}):**\n{items_md}\n"
+            dom_prose = ", ".join(domains[:-1]) + f" and {domains[-1]}" if len(domains) > 1 else domains[0]
+            reg_prose = f" in **{args.region}**" if args.region else ""
+            time_prose = f" ({args.start_date or '..'}–{args.end_date or '..'})" if (args.start_date or args.end_date) else ""
             cov_header = (
                 f"## What This Analysis Checks\n\n"
+                f"> **Research Objective:** Checking for potential relationships, correlations, and mediating pathways between **{dom_prose}**{reg_prose}{time_prose} by discovering shared scientific variables and reusable datasets in `{args.hf_repo or args.weights_dir}` that bridge all target domains.\n\n"
                 f"- **Target Domains:** `{chain}`\n"
                 f"- **Spatial Filter (`--region`):** `{args.region or 'Global (all regions)'}` (matched against dataset title & variable metadata)\n"
                 f"- **Temporal Window (`--start-date` / `--end-date`):** `{args.start_date or '..'} / {args.end_date or '..'}` (matched against `valid_at` / dataset year)\n"
