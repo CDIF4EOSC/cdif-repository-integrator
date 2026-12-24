@@ -320,14 +320,150 @@ def enrich_bridges_with_llm(
         print(f"  [WARN] LLM variable description enrichment failed: {exc}", file=sys.stderr)
 
 
+def propose_triz_variables(
+    session: Any,
+    ollama_url: str,
+    model: str,
+    domains: List[str],
+    bridges: List[Dict[str, Any]],
+    count: int = 5,
+) -> List[Dict[str, Any]]:
+    """Use TRIZ (Contradictions + 40 Inventive Principles) to propose new mediating/derived variables."""
+    chain = " -> ".join(domains)
+    bridge_lines = "\n".join(
+        f"- {b.get('canonical_variable') or b['variable']}"
+        + (f" [{b['unit']}]" if b.get("unit") else "")
+        + f" (bridge={b['bridge_score']:.3f})"
+        for b in bridges[:15]
+    )
+    prompt = (
+        f"You are a TRIZ scientific inventor analyzing cross-domain bridges across: {chain}.\n\n"
+        f"Existing GNN-discovered bridging variables:\n{bridge_lines}\n\n"
+        f"Apply TRIZ (Technical/Physical Contradictions, Separation Principles, and the 40 Inventive Principles) "
+        f"to propose {count} NEW concrete, measurable mediating or derived scientific variables that resolve "
+        f"contradictions between these domains.\n"
+        "Return ONLY a valid JSON array of objects, each with keys:\n"
+        '  - "name": concise scientific variable name (e.g. "Meltwater nitrate dilution ratio")\n'
+        '  - "triz_principle": specific TRIZ principle applied (e.g. "#35 Parameter Change", "#15 Dynamization", "#23 Feedback")\n'
+        '  - "contradiction": 1-sentence description of the contradiction resolved\n'
+        '  - "description": concise 1-sentence scientific definition of what is measured\n'
+        '  - "unit": standard scientific unit (e.g. "°C", "mg/L", "W/m2", "dimensionless")\n'
+        '  - "data_type": XSD data type ("xsd:double", "xsd:integer", or "xsd:string")\n\n'
+        "JSON array:"
+    )
+    try:
+        r = session.post(
+            f"{ollama_url.rstrip('/')}/api/chat",
+            json={
+                "model": model,
+                "think": False,
+                "stream": False,
+                "messages": [{"role": "user", "content": prompt}],
+            },
+            timeout=(10, 240),
+        )
+        r.raise_for_status()
+        raw = r.json().get("message", {}).get("content", "").strip()
+        m = re.search(r"\[.*\]", raw, re.DOTALL)
+        if not m:
+            return []
+        items = json.loads(m.group(0))
+        return [it for it in items if isinstance(it, dict) and it.get("name")]
+    except Exception as exc:
+        print(f"  [WARN] TRIZ variable proposal failed: {exc}", file=sys.stderr)
+        return []
+
+
+def verify_triz_variables_in_gnn(
+    session: Any,
+    H_ref_gnn: np.ndarray,
+    ref_meta: Any,
+    triz_vars: List[Dict[str, Any]],
+    ollama_url: str,
+    validate_threshold: float = 0.72,
+    top_k: int = 3,
+) -> List[Dict[str, Any]]:
+    """
+    Query H_gnn in codata/cdif-leppard for EVERY newly proposed TRIZ variable to check
+    whether someone already measured it (or a strongly correlated variable) in real data.
+    """
+    if not triz_vars or H_ref_gnn.size == 0:
+        return triz_vars
+
+    node_types = ref_meta.col_list("node_types")
+    var_names = ref_meta.col_list("variable_name")
+    ds_ids = ref_meta.col_list("dataset_id")
+    ds_names = ref_meta.col_list("dataset_name")
+    units_col = ref_meta.col_list("unit")
+
+    valid_idxs = [
+        i for i, (nt, did) in enumerate(zip(node_types, ds_ids))
+        if (not nt or "InstanceVariable" in nt) and isinstance(did, str) and did.startswith(("http://", "https://"))
+    ]
+    if not valid_idxs:
+        return triz_vars
+
+    valid_arr = np.asarray(valid_idxs, dtype=np.int64)
+    q_texts = [f"search_query: {v['name']} — {v.get('description', '')}" for v in triz_vars]
+    Q_vecs = embed_texts_local(session, q_texts, ollama_url)
+
+    n_q = len(triz_vars)
+    k = min(top_k * 5, len(valid_arr))
+    top_sims = np.full((n_q, k), -1.0, dtype=np.float32)
+    top_rows = np.full((n_q, k), -1, dtype=np.int64)
+
+    for start in range(0, len(valid_arr), 100_000):
+        sl = valid_arr[start : start + 100_000]
+        sims = Q_vecs @ H_ref_gnn[sl].T
+        ck = min(k, sims.shape[1])
+        part_idx = np.argpartition(sims, -ck, axis=1)[:, -ck:]
+        part_sims = np.take_along_axis(sims, part_idx, axis=1)
+        part_rows = sl[part_idx]
+
+        comb_sims = np.concatenate([top_sims, part_sims], axis=1)
+        comb_rows = np.concatenate([top_rows, part_rows], axis=1)
+        best_idx = np.argpartition(comb_sims, -k, axis=1)[:, -k:]
+        top_sims = np.take_along_axis(comb_sims, best_idx, axis=1)
+        top_rows = np.take_along_axis(comb_rows, best_idx, axis=1)
+
+    for qi, tv in enumerate(triz_vars):
+        order = np.argsort(-top_sims[qi])
+        matches = []
+        seen_lbl = set()
+        for loc in order:
+            r_i = int(top_rows[qi, loc])
+            if r_i < 0:
+                continue
+            lbl = (var_names[r_i] or "").strip()
+            if not lbl or len(lbl) > 80 or lbl.lower() in seen_lbl:
+                continue
+            seen_lbl.add(lbl.lower())
+            matches.append({
+                "@id": f"{ds_ids[r_i].split('#')[0]}#{re.sub(r'[^a-zA-Z0-9_.-]+', '_', lbl)}",
+                "name": lbl,
+                "unit": (units_col[r_i] or "").strip() or None,
+                "source": ds_ids[r_i],
+                "dataset_name": (ds_names[r_i] or "").strip(),
+                "score": round(float(top_sims[qi, loc]), 3),
+            })
+            if len(matches) >= top_k:
+                break
+        best_sc = matches[0]["score"] if matches else 0.0
+        tv["gnn_status"] = "VALIDATED" if best_sc >= validate_threshold else "NOVEL_GAP"
+        tv["best_gnn_score"] = best_sc
+        tv["gnn_matches"] = matches
+    return triz_vars
+
+
 def synthesize_hypotheses(
     session: Any,
     ollama_url: str,
     model: str,
     domains: List[str],
     bridges: List[Dict[str, Any]],
+    use_triz: bool = False,
 ) -> str:
-    """Use Ollama to synthesize cross-domain causal pathways, hypotheses, and confounders."""
+    """Use Ollama to synthesize cross-domain causal pathways, hypotheses, confounders, and optional TRIZ contradiction analysis."""
     chain = " -> ".join(domains)
     bridge_lines = "\n".join(
         f"- {b['variable']}"
@@ -335,15 +471,25 @@ def synthesize_hypotheses(
         + f" (bridge={b['bridge_score']:.3f}, scores={b['domain_scores']}, DOI: {b['dataset_id']})"
         for b in bridges
     )
+    triz_section = (
+        "\n5. **TRIZ Contradiction & Inventive Problem-Solving Analysis**:\n"
+        "   - **Technical & Physical Contradictions**: Identify 2–3 concrete trade-offs between the bridging variables (where improving one variable worsens another, or where measurement scale/resolution conflicts).\n"
+        "   - **Separation Principles (Space / Time / Scale / Condition)**: Show how to separate conflicting phenomena using spatial/temporal structural variables.\n"
+        "   - **TRIZ Inventive Principles**: Apply 3–5 specific TRIZ 40 Inventive Principles (e.g., #1 Segmentation, #13 The Other Way Round, #15 Dynamization, #23 Feedback, #35 Parameter Change) to propose novel cross-domain hypotheses, derived variables, or study interventions.\n"
+        "   - **Ideal Final Result (IFR)**: Define the ideal harmonized measurement/dataset state that resolves the contradiction with minimal bias."
+        if use_triz
+        else ""
+    )
     prompt = (
         f"You are an interdisciplinary research scientist analyzing cross-domain links across: {chain}.\n\n"
         f"A Graph Neural Network (codata/cdif-leppard) identified these top bridging variables connecting all domains:\n"
         f"{bridge_lines}\n\n"
-        "Output a clear Markdown report with 4 sections:\n"
+        f"Output a clear Markdown report with {'5' if use_triz else '4'} sections:\n"
         f"1. **Multi-Hop Pathways ({chain})**: How these bridging variables mechanically link the domains.\n"
         "2. **Testable Cross-Domain Hypotheses**: 3–4 concrete, falsifiable scientific hypotheses.\n"
         "3. **Likely Confounders & Missing Covariates**: Key confounding variables or collider biases to control for.\n"
         "4. **Reusable Datasets**: Cite the exact DOIs/URLs from the bridging variables above."
+        f"{triz_section}"
     )
     r = session.post(
         f"{ollama_url.rstrip('/')}/api/chat",
@@ -401,6 +547,7 @@ def main() -> None:
     p.add_argument("--model", default="gemma4:e2b", help="Ollama chat model (default: gemma4:e2b)")
     p.add_argument("--top-bridges", type=int, default=15, help="Number of bridging variables to discover (default: 15)")
     p.add_argument("--no-llm", action="store_true", help="Skip LLM hypothesis synthesis and print bridging variables only")
+    p.add_argument("--triz", action="store_true", help="Extend hypothesis synthesis with TRIZ Contradiction, Separation Principles, Inventive Principles, and Ideal Final Result (IFR)")
     p.add_argument("--cdif-output", default="", help="Optional CDIF 1.1 JSON-LD output path")
     p.add_argument("--output", default="", help="Optional JSON output path")
     p.add_argument("--report-output", default="", help="Optional Markdown hypothesis report path")
@@ -455,15 +602,27 @@ def main() -> None:
         print(f"       DOI: {b['dataset_id']}")
 
     report_md = None
+    triz_vars: List[Dict[str, Any]] = []
     if not args.no_llm and bridges:
         t_v = time.perf_counter()
         print(f"\n[3/4] Enriching {len(bridges)} bridging variable descriptions & units via {args.model}...", flush=True)
         enrich_bridges_with_llm(session, args.ollama_url, args.model, domains, bridges)
         print(f"  Enriched variable metadata in {time.perf_counter()-t_v:.2f}s", flush=True)
 
+        if args.triz:
+            t_tz = time.perf_counter()
+            print(f"[3b/4] TRIZ Invent -> GNN Verify loop ({args.model} + {args.hf_repo or args.weights_dir})...", flush=True)
+            triz_vars = propose_triz_variables(session, args.ollama_url, args.model, domains, bridges)
+            triz_vars = verify_triz_variables_in_gnn(session, H_ref_gnn, ref_meta, triz_vars, args.ollama_url)
+            print(f"  Proposed & GNN-verified {len(triz_vars)} TRIZ variables in {time.perf_counter()-t_tz:.2f}s:", flush=True)
+            for tv in triz_vars:
+                top_m = tv["gnn_matches"][0] if tv.get("gnn_matches") else None
+                m_str = f" -> {top_m['name']} ({top_m['score']:.3f}, {top_m['source']})" if top_m else ""
+                print(f"    [{tv['gnn_status']:9s}] {tv['name']} ({tv.get('triz_principle', '')}){m_str}")
+
         t2 = time.perf_counter()
-        print(f"[4/4] Synthesizing cross-domain hypotheses & confounders via {args.model}...", flush=True)
-        report_md = synthesize_hypotheses(session, args.ollama_url, args.model, domains, bridges)
+        print(f"[4/4] Synthesizing cross-domain hypotheses{' + TRIZ analysis' if args.triz else ''} via {args.model}...", flush=True)
+        report_md = synthesize_hypotheses(session, args.ollama_url, args.model, domains, bridges, use_triz=args.triz)
         print(f"\n{report_md}\n\n(Synthesized in {time.perf_counter()-t2:.2f}s)")
         if args.report_output:
             chain = " -> ".join(domains)
@@ -475,6 +634,22 @@ def main() -> None:
                     for d in cov_stats["suitable_datasets"][:50]
                 )
                 suit_list_md = f"\n- **All suitable datasets ({len(cov_stats['suitable_datasets'])}):**\n{items_md}\n"
+            triz_verify_md = ""
+            if triz_vars:
+                t_lines = ["\n---\n\n## TRIZ Invent -> GNN Real-Data Verification\n"]
+                for tv in triz_vars:
+                    t_lines.append(
+                        f"### `{tv['name']}` — **{tv['gnn_status']}** (best GNN sim={tv['best_gnn_score']:.3f})\n"
+                        f"- **TRIZ Principle:** {tv.get('triz_principle', '')}\n"
+                        f"- **Contradiction Resolved:** {tv.get('contradiction', '')}\n"
+                        f"- **Definition:** {tv.get('description', '')} (`{tv.get('unit') or 'dimensionless'}`)\n"
+                    )
+                    if tv.get("gnn_matches"):
+                        t_lines.append("- **Closest Real Variables in `codata/cdif-leppard`:**")
+                        for m in tv["gnn_matches"]:
+                            t_lines.append(f"  - `{m['name']}` (sim={m['score']:.3f}) — [{m['dataset_name'] or m['source']}]({m['source']})")
+                    t_lines.append("")
+                triz_verify_md = "\n".join(t_lines) + "\n"
             dom_prose = ", ".join(domains[:-1]) + f" and {domains[-1]}" if len(domains) > 1 else domains[0]
             reg_prose = f" in **{args.region}**" if args.region else ""
             time_prose = f" ({args.start_date or '..'}–{args.end_date or '..'})" if (args.start_date or args.end_date) else ""
@@ -494,7 +669,7 @@ def main() -> None:
             )
             r_path = Path(args.report_output)
             r_path.parent.mkdir(parents=True, exist_ok=True)
-            r_path.write_text(cov_header + report_md + "\n\n" + _VARIABLE_INTEGRATION_GUIDE_MD.strip() + "\n", encoding="utf-8")
+            r_path.write_text(cov_header + report_md + triz_verify_md + "\n\n" + _VARIABLE_INTEGRATION_GUIDE_MD.strip() + "\n", encoding="utf-8")
             print(f"Saved Markdown report to {r_path}")
 
     if args.cdif_output:
@@ -514,6 +689,18 @@ def main() -> None:
                 "data_type": b.get("data_type") or "xsd:double",
                 "source_dataset": b["dataset_id"],
                 "transformation": "None",
+            })
+        for tv in triz_vars:
+            design_vars.append({
+                "group": f"TRIZ {tv['gnn_status']} ({tv.get('triz_principle', 'TRIZ')})",
+                "original_field": tv["name"],
+                "canonical_variable": tv["name"],
+                "definition": f"{tv.get('description', '')} [TRIZ {tv['gnn_status']}; best_gnn_sim={tv['best_gnn_score']:.3f}]",
+                "unit": tv.get("unit") or "",
+                "data_type": tv.get("data_type") or "xsd:double",
+                "source_dataset": tv["gnn_matches"][0]["source"] if tv.get("gnn_matches") else "",
+                "transformation": tv.get("triz_principle") or "TRIZ",
+                "qdrant_matches": tv.get("gnn_matches") or [],
             })
         cdif_doc = build_cdif_jsonld({"query": f"Cross-Domain Bridges: {chain}", "study_design_variables": design_vars})
         # Include ALL suitable datasets in schema:distribution regardless of --top-bridges
@@ -543,7 +730,13 @@ def main() -> None:
         o_path.parent.mkdir(parents=True, exist_ok=True)
         o_path.write_text(
             json.dumps(
-                {"domains": domains, "coverage_stats": cov_stats, "bridging_variables": bridges, "hypotheses_markdown": report_md},
+                {
+                    "domains": domains,
+                    "coverage_stats": cov_stats,
+                    "bridging_variables": bridges,
+                    "triz_variables": triz_vars,
+                    "hypotheses_markdown": report_md,
+                },
                 indent=2,
                 ensure_ascii=False,
             ),
