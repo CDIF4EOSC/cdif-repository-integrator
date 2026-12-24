@@ -26,7 +26,7 @@ import re
 import sys
 import time
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Tuple
 
 import numpy as np
 
@@ -76,11 +76,13 @@ def find_bridging_variables(
     region: str = "",
     start_date: str = "",
     end_date: str = "",
-) -> List[Dict[str, Any]]:
+    suitable_threshold: float = 0.55,
+) -> Tuple[List[Dict[str, Any]], Dict[str, Any]]:
     """
     Find InstanceVariables in H_gnn that maximize simultaneous similarity across ALL
     target domains (with optional spatial region & temporal window filters):
       bridge_score = 0.6 * min_k(s_k) + 0.4 * geom_mean(s_k).
+    Returns (bridges, coverage_stats).
     """
     node_types = ref_meta.col_list("node_types")
     var_names = ref_meta.col_list("variable_name")
@@ -95,6 +97,7 @@ def find_bridging_variables(
     end_yr = _extract_year(end_date) if end_date else None
 
     valid_idxs = []
+    scope_datasets = set()
     for i, (nt, did, dname, vat, txt) in enumerate(zip(node_types, ds_ids, ds_names, valid_at_col, texts_col)):
         if (nt and "InstanceVariable" not in nt) or not (isinstance(did, str) and did.startswith(("http://", "https://"))):
             continue
@@ -111,11 +114,21 @@ def find_bridging_variables(
             if end_yr is not None and yr > end_yr:
                 continue
         valid_idxs.append(i)
+        scope_datasets.add(did)
+    empty_stats = {
+        "total_variables_in_scope": 0,
+        "total_datasets_in_scope": 0,
+        "suitable_datasets_count": 0,
+        "suitable_threshold": suitable_threshold,
+        "per_domain_datasets": {d: 0 for d in domains},
+    }
     if not valid_idxs:
-        return []
+        return [], empty_stats
 
     valid_arr = np.asarray(valid_idxs, dtype=np.int64)
     n_dom = domain_vecs.shape[0]
+    suitable_datasets = set()
+    per_domain_ds = [set() for _ in range(n_dom)]
 
     # Collect top candidate rows across chunks
     cand_k = min(top_bridges * 25, len(valid_arr))
@@ -130,6 +143,13 @@ def find_bridging_variables(
         pos_s = np.clip(sims, 1e-6, None)
         geo_s = np.exp(np.log(pos_s).mean(axis=1))
         b_score = 0.60 * min_s + 0.40 * geo_s
+
+        # Count unique suitable datasets across the GNN network
+        for loc_i in np.flatnonzero(b_score >= suitable_threshold):
+            suitable_datasets.add(ds_ids[int(sl[loc_i])])
+        for di in range(n_dom):
+            for loc_i in np.flatnonzero(sims[:, di] >= suitable_threshold):
+                per_domain_ds[di].add(ds_ids[int(sl[loc_i])])
 
         ck = min(cand_k, len(b_score))
         part_idx = np.argpartition(b_score, -ck)[-ck:]
@@ -169,7 +189,15 @@ def find_bridging_variables(
         })
         if len(bridges) >= top_bridges:
             break
-    return bridges
+
+    cov_stats = {
+        "total_variables_in_scope": len(valid_arr),
+        "total_datasets_in_scope": len(scope_datasets),
+        "suitable_datasets_count": len(suitable_datasets),
+        "suitable_threshold": suitable_threshold,
+        "per_domain_datasets": {d: len(per_domain_ds[di]) for di, d in enumerate(domains)},
+    }
+    return bridges, cov_stats
 
 
 def synthesize_hypotheses(
@@ -285,12 +313,18 @@ def main() -> None:
     print(f"[2/3] Discovering GNN bridging variables across {' -> '.join(domains)}{scope_tag}...", flush=True)
     d_texts = [f"search_query: {d} {args.region} scientific variables measurements observations".strip() for d in domains]
     D_vecs = embed_texts_local(session, d_texts, args.ollama_url)
-    bridges = find_bridging_variables(
+    bridges, cov_stats = find_bridging_variables(
         H_ref_gnn, ref_meta, D_vecs, domains,
         top_bridges=args.top_bridges,
         region=args.region,
         start_date=args.start_date,
         end_date=args.end_date,
+    )
+    print(
+        f"  GNN Network Coverage: {cov_stats['suitable_datasets_count']:,} / {cov_stats['total_datasets_in_scope']:,} datasets "
+        f"suitable for {' -> '.join(domains)} (score >= {cov_stats['suitable_threshold']}) | "
+        f"per-domain: {cov_stats['per_domain_datasets']}",
+        flush=True,
     )
     print(f"  Found {len(bridges)} bridging variables in {time.perf_counter()-t1:.2f}s:\n", flush=True)
 
@@ -307,9 +341,18 @@ def main() -> None:
         report_md = synthesize_hypotheses(session, args.ollama_url, args.model, domains, bridges)
         print(f"\n{report_md}\n\n(Synthesized in {time.perf_counter()-t2:.2f}s)")
         if args.report_output:
+            chain = " -> ".join(domains)
+            per_dom_md = "\n".join(f"  - **{d}**: {cnt:,} datasets" for d, cnt in cov_stats["per_domain_datasets"].items())
+            cov_header = (
+                f"## GNN Network Dataset Availability (`{args.hf_repo or args.weights_dir}`)\n\n"
+                f"- **Domains:** `{chain}`{scope_tag}\n"
+                f"- **Total datasets in scope:** {cov_stats['total_datasets_in_scope']:,} ({cov_stats['total_variables_in_scope']:,} variables)\n"
+                f"- **Suitable cross-domain datasets** (bridge score >= {cov_stats['suitable_threshold']}): **{cov_stats['suitable_datasets_count']:,}**\n"
+                f"- **Per-domain dataset coverage:**\n{per_dom_md}\n\n---\n\n"
+            )
             r_path = Path(args.report_output)
             r_path.parent.mkdir(parents=True, exist_ok=True)
-            r_path.write_text(report_md + "\n" + _VARIABLE_INTEGRATION_GUIDE_MD.strip() + "\n", encoding="utf-8")
+            r_path.write_text(cov_header + report_md + "\n\n" + _VARIABLE_INTEGRATION_GUIDE_MD.strip() + "\n", encoding="utf-8")
             print(f"Saved Markdown report to {r_path}")
 
     if args.cdif_output:
@@ -342,7 +385,7 @@ def main() -> None:
         o_path.parent.mkdir(parents=True, exist_ok=True)
         o_path.write_text(
             json.dumps(
-                {"domains": domains, "bridging_variables": bridges, "hypotheses_markdown": report_md},
+                {"domains": domains, "coverage_stats": cov_stats, "bridging_variables": bridges, "hypotheses_markdown": report_md},
                 indent=2,
                 ensure_ascii=False,
             ),
