@@ -52,6 +52,16 @@ _norm_label = _gaps._norm_label
 _GENERIC_COLS = _gaps._GENERIC_COLS
 
 
+_GENERIC_BRIDGE_RE = re.compile(
+    r"\b(lat|lon|long|latitude|longitude|coord|coordinate|easting|northing|utm|"
+    r"date|time|timestamp|year|month|day|hour|minute|second|season|"
+    r"id|fid|gid|oid|uuid|code|index|row|num|number|serial|"
+    r"site|station|location|place|country|region|county|municipality|city|village|address|"
+    r"sample|specimen|replicate|plot|transect|quadrat|observer|author|name|label|title|note|comment|file|url|doi)\b",
+    re.IGNORECASE,
+)
+
+
 def _extract_year(ts: str) -> Optional[int]:
     m = re.search(r"\b(19\d{2}|20\d{2})\b", ts or "")
     return int(m.group(1)) if m else None
@@ -144,7 +154,7 @@ def find_bridging_variables(
         if not lbl or len(lbl) > 65 or ";" in lbl:
             continue
         n_lbl = _norm_label(lbl)
-        if not n_lbl or len(n_lbl) <= 2 or n_lbl in _GENERIC_COLS or n_lbl in seen:
+        if not n_lbl or len(n_lbl) <= 2 or n_lbl in _GENERIC_COLS or _GENERIC_BRIDGE_RE.search(n_lbl) or n_lbl in seen:
             continue
         seen.add(n_lbl)
         u_str = (units_col[r_i] or "").strip()
