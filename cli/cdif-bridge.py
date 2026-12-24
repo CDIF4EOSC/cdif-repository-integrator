@@ -33,7 +33,7 @@ import numpy as np
 _CLI_DIR = Path(__file__).resolve().parent
 sys.path.insert(0, str(_CLI_DIR))
 
-from es_to_gnn import _lookup_qudt_uri, build_cdif_jsonld, make_session
+from es_to_gnn import _lookup_qudt_uri, build_cdif_jsonld, build_croissant_jsonld, make_session
 
 
 def _load_sibling(name: str, filename: str):
@@ -549,6 +549,7 @@ def main() -> None:
     p.add_argument("--no-llm", action="store_true", help="Skip LLM hypothesis synthesis and print bridging variables only")
     p.add_argument("--triz", action="store_true", help="Extend hypothesis synthesis with TRIZ Contradiction, Separation Principles, Inventive Principles, and Ideal Final Result (IFR)")
     p.add_argument("--cdif-output", default="", help="Optional CDIF 1.1 JSON-LD output path")
+    p.add_argument("--croissant-output", default="", help="Optional Semantic Croissant 1.0 JSON-LD export incorporating Markdown report + CDIF output")
     p.add_argument("--output", default="", help="Optional JSON output path")
     p.add_argument("--report-output", default="", help="Optional Markdown hypothesis report path")
     args = p.parse_args()
@@ -672,7 +673,7 @@ def main() -> None:
             r_path.write_text(cov_header + report_md + triz_verify_md + "\n\n" + _VARIABLE_INTEGRATION_GUIDE_MD.strip() + "\n", encoding="utf-8")
             print(f"Saved Markdown report to {r_path}")
 
-    if args.cdif_output:
+    if args.cdif_output or args.croissant_output:
         chain = " -> ".join(domains)
         design_vars = []
         for b in bridges:
@@ -702,28 +703,70 @@ def main() -> None:
                 "transformation": tv.get("triz_principle") or "TRIZ",
                 "qdrant_matches": tv.get("gnn_matches") or [],
             })
-        cdif_doc = build_cdif_jsonld({"query": f"Cross-Domain Bridges: {chain}", "study_design_variables": design_vars})
-        # Include ALL suitable datasets in schema:distribution regardless of --top-bridges
-        existing_dist_ids = {d.get("@id") for d in cdif_doc.get("schema:distribution", [])}
-        for sd in cov_stats.get("suitable_datasets", []):
-            if sd["dataset_id"] not in existing_dist_ids:
-                existing_dist_ids.add(sd["dataset_id"])
-                cdif_doc.setdefault("schema:distribution", []).append({
-                    "@type": "schema:DataDownload",
-                    "@id": sd["dataset_id"],
-                    "schema:name": sd["dataset_name"],
-                    "schema:contentUrl": sd["dataset_id"],
+
+        payload_for_export = {
+            "query": f"Cross-Domain Bridges: {chain}",
+            "study_design_variables": design_vars,
+            "study_design_markdown": report_md,
+        }
+
+        if args.cdif_output:
+            cdif_doc = build_cdif_jsonld(payload_for_export)
+            existing_dist_ids = {d.get("@id") for d in cdif_doc.get("schema:distribution", [])}
+            for sd in cov_stats.get("suitable_datasets", []):
+                if sd["dataset_id"] not in existing_dist_ids:
+                    existing_dist_ids.add(sd["dataset_id"])
+                    cdif_doc.setdefault("schema:distribution", []).append({
+                        "@type": "schema:DataDownload",
+                        "@id": sd["dataset_id"],
+                        "schema:name": sd["dataset_name"],
+                        "schema:contentUrl": sd["dataset_id"],
+                    })
+            if args.region:
+                cdif_doc["schema:spatialCoverage"] = {"@type": "schema:Place", "schema:name": args.region}
+            if args.start_date or args.end_date:
+                cdif_doc["schema:temporalCoverage"] = f"{args.start_date or '..'}/{args.end_date or '..'}"
+            if cov_stats.get("structural_variables"):
+                cdif_doc["cdif:structuralVariables"] = cov_stats["structural_variables"]
+            c_path = Path(args.cdif_output)
+            c_path.parent.mkdir(parents=True, exist_ok=True)
+            c_path.write_text(json.dumps(cdif_doc, indent=2, ensure_ascii=False), encoding="utf-8")
+            print(f"Saved CDIF 1.1 JSON-LD ({len(design_vars)} variables) to {c_path}")
+
+        if args.croissant_output:
+            cr_doc = build_croissant_jsonld(payload_for_export)
+            dist = cr_doc.setdefault("distribution", [])
+            if args.report_output:
+                rp = Path(args.report_output)
+                dist.append({
+                    "@type": "cr:FileObject",
+                    "@id": "triz-hypotheses-report-md",
+                    "name": rp.name,
+                    "description": f"TRIZ & GNN Cross-Domain Hypothesis Report ({chain})",
+                    "contentUrl": str(rp),
+                    "encodingFormat": "text/markdown",
                 })
-        if args.region:
-            cdif_doc["schema:spatialCoverage"] = {"@type": "schema:Place", "schema:name": args.region}
-        if args.start_date or args.end_date:
-            cdif_doc["schema:temporalCoverage"] = f"{args.start_date or '..'}/{args.end_date or '..'}"
-        if cov_stats.get("structural_variables"):
-            cdif_doc["cdif:structuralVariables"] = cov_stats["structural_variables"]
-        c_path = Path(args.cdif_output)
-        c_path.parent.mkdir(parents=True, exist_ok=True)
-        c_path.write_text(json.dumps(cdif_doc, indent=2, ensure_ascii=False), encoding="utf-8")
-        print(f"Saved CDIF 1.1 JSON-LD ({len(design_vars)} bridging variables) to {c_path}")
+            if args.cdif_output:
+                cp = Path(args.cdif_output)
+                dist.append({
+                    "@type": "cr:FileObject",
+                    "@id": "cdif-bridge-schema-jsonld",
+                    "name": cp.name,
+                    "description": f"CDIF 1.1 JSON-LD Variable Schema ({len(design_vars)} variables)",
+                    "contentUrl": str(cp),
+                    "encodingFormat": "application/ld+json",
+                    "conformsTo": "https://w3id.org/cdif/core/1.1",
+                })
+            if args.region:
+                cr_doc["spatialCoverage"] = {"@type": "Place", "name": args.region}
+            if args.start_date or args.end_date:
+                cr_doc["temporalCoverage"] = f"{args.start_date or '..'}/{args.end_date or '..'}"
+            if cov_stats.get("structural_variables"):
+                cr_doc["cdif:structuralVariables"] = cov_stats["structural_variables"]
+            cr_path = Path(args.croissant_output)
+            cr_path.parent.mkdir(parents=True, exist_ok=True)
+            cr_path.write_text(json.dumps(cr_doc, indent=2, ensure_ascii=False), encoding="utf-8")
+            print(f"Saved Semantic Croissant 1.0 JSON-LD ({len(cr_doc.get('recordSet', []))} recordSets, {len(dist)} distributions) to {cr_path}")
 
     if args.output:
         o_path = Path(args.output)
