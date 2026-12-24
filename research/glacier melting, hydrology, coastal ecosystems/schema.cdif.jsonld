@@ -1,0 +1,652 @@
+{
+  "@context": {
+    "schema": "http://schema.org/",
+    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+    "cdif": "https://w3id.org/cdif/core/1.1/",
+    "dct": "http://purl.org/dc/terms/",
+    "dcat": "http://www.w3.org/ns/dcat#",
+    "prov": "http://www.w3.org/ns/prov#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#"
+  },
+  "@type": [
+    "schema:Dataset",
+    "dcat:Dataset"
+  ],
+  "dct:conformsTo": "https://w3id.org/cdif/core/1.1",
+  "schema:name": "Curated CDIF Study Variables: Cross-Domain Bridges: glacier melting -> hydrology -> coastal ecosystems",
+  "schema:description": "GNN-clustered and LLM-curated CDIF 1.1 variable schema for 'Cross-Domain Bridges: glacier melting -> hydrology -> coastal ecosystems' (20 variables).",
+  "schema:dateModified": "2026-12-24T23:53:00.028181+00:00",
+  "schema:keywords": [
+    "Cross-Domain Bridges: glacier melting -> hydrology -> coastal ecosystems",
+    "CDIF",
+    "GNN",
+    "study-design"
+  ],
+  "schema:variableMeasured": [
+    {
+      "@id": "#MeasurementsofEuropeanshagsmadeonHorn_yaandBleiks_ya_N.Norway",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "European shag measurements",
+      "schema:alternateName": "MeasurementsofEuropeanshagsmadeonHornøyaandBleiksøya,N.Norway",
+      "schema:description": "Biometric measurements of Phalacrocorax aristotelis collected from Hornøya and Bleiksøya, Northern Norway. [GNN bridge=0.676; glacier melting=0.67, hydrology=0.71, coastal ecosystems=0.68]",
+      "cdif:physicalDataType": "xsd:string",
+      "schema:isPartOf": "Cross-Domain Bridge (glacier melting -> hydrology -> coastal ecosystems)",
+      "prov:wasDerivedFrom": {
+        "@id": "https://doi.org/10.18710/SERI9J",
+        "column": "MeasurementsofEuropeanshagsmadeonHornøyaandBleiksøya,N.Norway",
+        "transformation": "None"
+      }
+    },
+    {
+      "@id": "#ICQ_fuzzy_diff_sk_r",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "ICQ fuzzy difference score",
+      "schema:alternateName": "ICQ_fuzzy_diff_sk��r",
+      "schema:description": "A calculated difference score based on the Integrated Cognitive Questionnaire measuring cognitive blurring. [GNN bridge=0.554; glacier melting=0.58, hydrology=0.57, coastal ecosystems=0.55]",
+      "cdif:physicalDataType": "xsd:double",
+      "schema:isPartOf": "Cross-Domain Bridge (glacier melting -> hydrology -> coastal ecosystems)",
+      "prov:wasDerivedFrom": {
+        "@id": "https://doi.org/10.18710/ERQETH",
+        "column": "ICQ_fuzzy_diff_sk��r",
+        "transformation": "None"
+      }
+    },
+    {
+      "@id": "#lgpreRatioBMRLep",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "lgpre Ratio BMR Lep",
+      "schema:alternateName": "lgpreRatioBMRLep",
+      "schema:description": "The ratio of basal metabolic rate to body mass for Lepidoptera species. [GNN bridge=0.552; glacier melting=0.58, hydrology=0.56, coastal ecosystems=0.54]",
+      "cdif:physicalDataType": "xsd:double",
+      "schema:isPartOf": "Cross-Domain Bridge (glacier melting -> hydrology -> coastal ecosystems)",
+      "prov:wasDerivedFrom": {
+        "@id": "https://doi.org/10.18710/KRYLXN",
+        "column": "lgpreRatioBMRLep",
+        "transformation": "None"
+      }
+    },
+    {
+      "@id": "#Inf_temp_plays_well",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "Infant temperament: plays well",
+      "schema:alternateName": "Inf_temp_plays_well",
+      "schema:description": "A behavioral rating of an infant's ability to engage in cooperative play. [GNN bridge=0.546; glacier melting=0.57, hydrology=0.56, coastal ecosystems=0.54]",
+      "cdif:physicalDataType": "xsd:integer",
+      "schema:isPartOf": "Cross-Domain Bridge (glacier melting -> hydrology -> coastal ecosystems)",
+      "prov:wasDerivedFrom": {
+        "@id": "https://doi.org/10.18710/ERQETH",
+        "column": "Inf_temp_plays_well",
+        "transformation": "None"
+      }
+    },
+    {
+      "@id": "#CEBQ_alw_eat_favorite_food",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "CEBQ: always eats favorite food",
+      "schema:alternateName": "CEBQ_alw_eat_favorite_food",
+      "schema:description": "A Child Eating Behavior Questionnaire item assessing the child's consumption of preferred foods. [GNN bridge=0.545; glacier melting=0.54, hydrology=0.55, coastal ecosystems=0.56]",
+      "cdif:physicalDataType": "xsd:integer",
+      "schema:isPartOf": "Cross-Domain Bridge (glacier melting -> hydrology -> coastal ecosystems)",
+      "prov:wasDerivedFrom": {
+        "@id": "https://doi.org/10.18710/LDMHDX",
+        "column": "CEBQ_alw_eat_favorite_food",
+        "transformation": "None"
+      }
+    },
+    {
+      "@id": "#IFQ_awareness_hs_cues_5.5mnd",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "IFQ awareness of hunger satiety cues",
+      "schema:alternateName": "IFQ_awareness_hs_cues_5.5mnd",
+      "schema:description": "Infant Feeding Questionnaire score regarding the caregiver's awareness of infant hunger and satiety cues at 5.5 months. [GNN bridge=0.544; glacier melting=0.55, hydrology=0.56, coastal ecosystems=0.54]",
+      "cdif:physicalDataType": "xsd:double",
+      "schema:isPartOf": "Cross-Domain Bridge (glacier melting -> hydrology -> coastal ecosystems)",
+      "prov:wasDerivedFrom": {
+        "@id": "https://doi.org/10.18710/LDMHDX",
+        "column": "IFQ_awareness_hs_cues_5.5mnd",
+        "transformation": "None"
+      }
+    },
+    {
+      "@id": "#Inf_temp_prob_most_parents",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "Infant temperament: problem behavior",
+      "schema:alternateName": "Inf_temp_prob_most_parents",
+      "schema:description": "A measure of problem behaviors as reported by the majority of parents regarding infant temperament. [GNN bridge=0.541; glacier melting=0.57, hydrology=0.55, coastal ecosystems=0.53]",
+      "cdif:physicalDataType": "xsd:integer",
+      "schema:isPartOf": "Cross-Domain Bridge (glacier melting -> hydrology -> coastal ecosystems)",
+      "prov:wasDerivedFrom": {
+        "@id": "https://doi.org/10.18710/ERQETH",
+        "column": "Inf_temp_prob_most_parents",
+        "transformation": "None"
+      }
+    },
+    {
+      "@id": "#PostTG0",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "Post-treatment Triglycerides (Baseline)",
+      "schema:alternateName": "PostTG0",
+      "schema:description": "The concentration of triglycerides in the blood measured at the start of the post-treatment phase. [GNN bridge=0.540; glacier melting=0.55, hydrology=0.56, coastal ecosystems=0.54]",
+      "cdif:physicalDataType": "xsd:double",
+      "schema:unitText": "mmol/L",
+      "schema:unitCode": "http://qudt.org/vocab/unit/MilliMOL-PER-L",
+      "schema:additionalProperty": [
+        {
+          "@type": "schema:PropertyValue",
+          "schema:name": "SI base (mol/m³)",
+          "schema:unitText": "mol/m³",
+          "schema:unitCode": "http://qudt.org/vocab/unit/MOL-PER-M3"
+        }
+      ],
+      "schema:isPartOf": "Cross-Domain Bridge (glacier melting -> hydrology -> coastal ecosystems)",
+      "prov:wasDerivedFrom": {
+        "@id": "https://doi.org/10.18710/KRYLXN",
+        "column": "PostTG0",
+        "transformation": "None"
+      }
+    },
+    {
+      "@id": "#Inf_temp_easy_to_calm",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "Infant temperament: ease of soothing",
+      "schema:alternateName": "Inf_temp_easy_to_calm",
+      "schema:description": "A rating of how easily an infant can be calmed or soothed. [GNN bridge=0.537; glacier melting=0.58, hydrology=0.55, coastal ecosystems=0.53]",
+      "cdif:physicalDataType": "xsd:integer",
+      "schema:isPartOf": "Cross-Domain Bridge (glacier melting -> hydrology -> coastal ecosystems)",
+      "prov:wasDerivedFrom": {
+        "@id": "https://doi.org/10.18710/ERQETH",
+        "column": "Inf_temp_easy_to_calm",
+        "transformation": "None"
+      }
+    },
+    {
+      "@id": "#IFQ_conc_oeow_5.5mnd",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "IFQ concentration during feeding",
+      "schema:alternateName": "IFQ_conc_oeow_5.5mnd",
+      "schema:description": "Infant Feeding Questionnaire score regarding the infant's concentration on eating at 5.5 months. [GNN bridge=0.532; glacier melting=0.54, hydrology=0.55, coastal ecosystems=0.53]",
+      "cdif:physicalDataType": "xsd:double",
+      "schema:isPartOf": "Cross-Domain Bridge (glacier melting -> hydrology -> coastal ecosystems)",
+      "prov:wasDerivedFrom": {
+        "@id": "https://doi.org/10.18710/LDMHDX",
+        "column": "IFQ_conc_oeow_5.5mnd",
+        "transformation": "None"
+      }
+    },
+    {
+      "@id": "#Corr_Mother_hight_cm",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "Corrected Mother's Height",
+      "schema:alternateName": "Corr_Mother_hight_cm",
+      "schema:description": "The adjusted measurement of the mother's stature in centimeters. [GNN bridge=0.525; glacier melting=0.52, hydrology=0.55, coastal ecosystems=0.53]",
+      "cdif:physicalDataType": "xsd:double",
+      "schema:unitText": "cm",
+      "schema:unitCode": "http://qudt.org/vocab/unit/CentiM",
+      "schema:additionalProperty": [
+        {
+          "@type": "schema:PropertyValue",
+          "schema:name": "Millimeter",
+          "schema:unitText": "mm",
+          "schema:unitCode": "http://qudt.org/vocab/unit/MilliM"
+        },
+        {
+          "@type": "schema:PropertyValue",
+          "schema:name": "Meter",
+          "schema:unitText": "m",
+          "schema:unitCode": "http://qudt.org/vocab/unit/M"
+        },
+        {
+          "@type": "schema:PropertyValue",
+          "schema:name": "Kilometer",
+          "schema:unitText": "km",
+          "schema:unitCode": "http://qudt.org/vocab/unit/KiloM"
+        },
+        {
+          "@type": "schema:PropertyValue",
+          "schema:name": "Mile",
+          "schema:unitText": "mi",
+          "schema:unitCode": "http://qudt.org/vocab/unit/MI"
+        }
+      ],
+      "schema:isPartOf": "Cross-Domain Bridge (glacier melting -> hydrology -> coastal ecosystems)",
+      "prov:wasDerivedFrom": {
+        "@id": "https://doi.org/10.18710/ERQETH",
+        "column": "Corr_Mother_hight_cm",
+        "transformation": "None"
+      }
+    },
+    {
+      "@id": "#Adipo90gluk",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "Adiponectin-glucose index (90 min)",
+      "schema:alternateName": "Adipo90gluk",
+      "schema:description": "The ratio of adiponectin to glucose levels measured 90 minutes after a stimulus. [GNN bridge=0.524; glacier melting=0.56, hydrology=0.54, coastal ecosystems=0.52]",
+      "cdif:physicalDataType": "xsd:double",
+      "schema:isPartOf": "Cross-Domain Bridge (glacier melting -> hydrology -> coastal ecosystems)",
+      "prov:wasDerivedFrom": {
+        "@id": "https://doi.org/10.18710/KRYLXN",
+        "column": "Adipo90gluk",
+        "transformation": "None"
+      }
+    },
+    {
+      "@id": "#WLgroup0",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "Weight Loss Group",
+      "schema:alternateName": "WLgroup0",
+      "schema:description": "Categorical assignment of subjects into weight loss study groups. [GNN bridge=0.524; glacier melting=0.56, hydrology=0.53, coastal ecosystems=0.52]",
+      "cdif:physicalDataType": "xsd:string",
+      "schema:isPartOf": "Cross-Domain Bridge (glacier melting -> hydrology -> coastal ecosystems)",
+      "prov:wasDerivedFrom": {
+        "@id": "https://doi.org/10.18710/KRYLXN",
+        "column": "WLgroup0",
+        "transformation": "None"
+      }
+    },
+    {
+      "@id": "#Salinity",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "Salinity",
+      "schema:alternateName": "Salinity",
+      "schema:description": "The concentration of dissolved salts in a body of water. [GNN bridge=0.524; glacier melting=0.52, hydrology=0.55, coastal ecosystems=0.53]",
+      "cdif:physicalDataType": "xsd:double",
+      "schema:unitText": "psu",
+      "schema:unitCode": "http://qudt.org/vocab/unit/PSU",
+      "schema:isPartOf": "Cross-Domain Bridge (glacier melting -> hydrology -> coastal ecosystems)",
+      "prov:wasDerivedFrom": {
+        "@id": "https://doi.org/10.18710/ZEHCIN",
+        "column": "Salinity",
+        "transformation": "None"
+      }
+    },
+    {
+      "@id": "#PostAdipo60gluk",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "Post-treatment Adiponectin-glucose index (60 min)",
+      "schema:alternateName": "PostAdipo60gluk",
+      "schema:description": "The ratio of adiponectin to glucose levels measured 60 minutes after a stimulus during the post-treatment phase. [GNN bridge=0.524; glacier melting=0.56, hydrology=0.54, coastal ecosystems=0.52]",
+      "cdif:physicalDataType": "xsd:double",
+      "schema:isPartOf": "Cross-Domain Bridge (glacier melting -> hydrology -> coastal ecosystems)",
+      "prov:wasDerivedFrom": {
+        "@id": "https://doi.org/10.18710/KRYLXN",
+        "column": "PostAdipo60gluk",
+        "transformation": "None"
+      }
+    },
+    {
+      "@id": "#Osmotic-Metabolic_Stress_Gradient",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "Osmotic-Metabolic Stress Gradient",
+      "schema:alternateName": "Osmotic-Metabolic Stress Gradient",
+      "schema:description": "The ratio of localized salinity fluctuations to the basal metabolic rate of indicator coastal species. [TRIZ NOVEL_GAP; best_gnn_sim=0.633]",
+      "cdif:physicalDataType": "xsd:double",
+      "schema:unitText": "psu/(mW/kg)",
+      "schema:isPartOf": "TRIZ NOVEL_GAP (#1 Segmentation)",
+      "prov:wasDerivedFrom": {
+        "@id": "https://doi.org/10.17026/PT/LMABM6",
+        "column": "Osmotic-Metabolic Stress Gradient",
+        "transformation": "#1 Segmentation"
+      },
+      "schema:sameAs": [
+        {
+          "@id": "https://doi.org/10.17026/PT/LMABM6#ReCiPe2016v1.03_endpoint_H_ecosystemquality_eutrophication_marine",
+          "name": "ReCiPe2016v1.03,endpoint(H)|ecosystemquality|eutrophication:marine",
+          "unit": null,
+          "source": "https://doi.org/10.17026/PT/LMABM6",
+          "dataset_name": "",
+          "score": 0.633
+        },
+        {
+          "@id": "https://doi.org/10.18419/DARUS-4552#Pyruvate_uptake_rate_qPyr_mmol_g_CDW_h_",
+          "name": "Pyruvate uptake rate (qPyr; mmol/ g CDW h)",
+          "unit": null,
+          "source": "https://doi.org/10.18419/DARUS-4552",
+          "dataset_name": "",
+          "score": 0.632
+        },
+        {
+          "@id": "https://ai.now.museum/export?ds=https%3A%2F%2Fdoi.org%2F10.17026%2FDANS-X2B-SFYM&file=https%3A%2F%2Flifesciences.datastations.nl%2Fapi%2Faccess%2Fdatafile%2F30823%3Fformat%3Doriginal#Plant_no._Pseudomonas_sp._application_rate_Average_pupal_fresh_biomass_mg_",
+          "name": "Plant no.;Pseudomonas sp. application rate;Average pupal fresh biomass (mg)",
+          "unit": null,
+          "source": "https://ai.now.museum/export?ds=https%3A%2F%2Fdoi.org%2F10.17026%2FDANS-X2B-SFYM&file=https%3A%2F%2Flifesciences.datastations.nl%2Fapi%2Faccess%2Fdatafile%2F30823%3Fformat%3Doriginal",
+          "dataset_name": "",
+          "score": 0.63
+        }
+      ]
+    },
+    {
+      "@id": "#Pulsed_Freshwater_Flux_Velocity",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "Pulsed Freshwater Flux Velocity",
+      "schema:alternateName": "Pulsed Freshwater Flux Velocity",
+      "schema:description": "The rate of change in water discharge volume relative to the sediment transport capacity of the coastal estuary. [TRIZ NOVEL_GAP; best_gnn_sim=0.674]",
+      "cdif:physicalDataType": "xsd:double",
+      "schema:unitText": "m3/s^2",
+      "schema:isPartOf": "TRIZ NOVEL_GAP (#15 Dynamization)",
+      "prov:wasDerivedFrom": {
+        "@id": "https://doi.org/10.17026/SS/N6NJL6",
+        "column": "Pulsed Freshwater Flux Velocity",
+        "transformation": "#15 Dynamization"
+      },
+      "schema:sameAs": [
+        {
+          "@id": "https://doi.org/10.17026/SS/N6NJL6#VA_1A",
+          "name": "VA_1A",
+          "unit": null,
+          "source": "https://doi.org/10.17026/SS/N6NJL6",
+          "dataset_name": "RISE-Resilience and Wellbeing Follow-up Survey 2023",
+          "score": 0.674
+        },
+        {
+          "@id": "https://doi.org/10.17026/SS/N6NJL6#VA_1B",
+          "name": "VA_1B",
+          "unit": null,
+          "source": "https://doi.org/10.17026/SS/N6NJL6",
+          "dataset_name": "RISE-Resilience and Wellbeing Follow-up Survey 2023",
+          "score": 0.672
+        },
+        {
+          "@id": "https://doi.org/10.17026/SS/N6NJL6#IVD_8",
+          "name": "IVD_8",
+          "unit": null,
+          "source": "https://doi.org/10.17026/SS/N6NJL6",
+          "dataset_name": "RISE-Resilience and Wellbeing Follow-up Survey 2023",
+          "score": 0.665
+        }
+      ]
+    },
+    {
+      "@id": "#Cryo-Biotic_Thermal_Lag_Coefficient",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "Cryo-Biotic Thermal Lag Coefficient",
+      "schema:alternateName": "Cryo-Biotic Thermal Lag Coefficient",
+      "schema:description": "The time differential between peak glacier meltwater temperature and the optimal metabolic activation temperature of benthic organisms. [TRIZ NOVEL_GAP; best_gnn_sim=0.631]",
+      "cdif:physicalDataType": "xsd:double",
+      "schema:unitText": "d",
+      "schema:unitCode": "http://qudt.org/vocab/unit/DARCY",
+      "schema:additionalProperty": [
+        {
+          "@type": "schema:PropertyValue",
+          "schema:name": "Second",
+          "schema:unitText": "s",
+          "schema:unitCode": "http://qudt.org/vocab/unit/SEC"
+        },
+        {
+          "@type": "schema:PropertyValue",
+          "schema:name": "Minute",
+          "schema:unitText": "min",
+          "schema:unitCode": "http://qudt.org/vocab/unit/MIN"
+        },
+        {
+          "@type": "schema:PropertyValue",
+          "schema:name": "Hour",
+          "schema:unitText": "h",
+          "schema:unitCode": "http://qudt.org/vocab/unit/HR"
+        },
+        {
+          "@type": "schema:PropertyValue",
+          "schema:name": "Year",
+          "schema:unitText": "yr",
+          "schema:unitCode": "http://qudt.org/vocab/unit/YR"
+        }
+      ],
+      "schema:isPartOf": "TRIZ NOVEL_GAP (#19 Periodic Action)",
+      "prov:wasDerivedFrom": {
+        "@id": "https://ai.now.museum/export?ds=https%3A%2F%2Fdoi.org%2F10.17026%2FDANS-X2B-SFYM&file=https%3A%2F%2Flifesciences.datastations.nl%2Fapi%2Faccess%2Fdatafile%2F30823%3Fformat%3Doriginal",
+        "column": "Cryo-Biotic Thermal Lag Coefficient",
+        "transformation": "#19 Periodic Action"
+      },
+      "schema:sameAs": [
+        {
+          "@id": "https://ai.now.museum/export?ds=https%3A%2F%2Fdoi.org%2F10.17026%2FDANS-X2B-SFYM&file=https%3A%2F%2Flifesciences.datastations.nl%2Fapi%2Faccess%2Fdatafile%2F30823%3Fformat%3Doriginal#Petri_dish_no._Bioassay_no._Isolate_Average_pupal_fresh_biomass_mg_",
+          "name": "Petri dish no.;Bioassay no.;Isolate;Average pupal fresh biomass (mg)",
+          "unit": null,
+          "source": "https://ai.now.museum/export?ds=https%3A%2F%2Fdoi.org%2F10.17026%2FDANS-X2B-SFYM&file=https%3A%2F%2Flifesciences.datastations.nl%2Fapi%2Faccess%2Fdatafile%2F30823%3Fformat%3Doriginal",
+          "dataset_name": "",
+          "score": 0.631
+        },
+        {
+          "@id": "https://doi.org/10.17026/PT/LMABM6#ReCiPe2016v1.03_endpoint_H_ecosystemquality_eutrophication_marine",
+          "name": "ReCiPe2016v1.03,endpoint(H)|ecosystemquality|eutrophication:marine",
+          "unit": null,
+          "source": "https://doi.org/10.17026/PT/LMABM6",
+          "dataset_name": "",
+          "score": 0.63
+        },
+        {
+          "@id": "https://ai.now.museum/export?ds=https%3A%2F%2Fdoi.org%2F10.17026%2FDANS-X2B-SFYM&file=https%3A%2F%2Flifesciences.datastations.nl%2Fapi%2Faccess%2Fdatafile%2F30823%3Fformat%3Doriginal#Plant_no._Pseudomonas_sp._application_rate_Average_pupal_fresh_biomass_mg_",
+          "name": "Plant no.;Pseudomonas sp. application rate;Average pupal fresh biomass (mg)",
+          "unit": null,
+          "source": "https://ai.now.museum/export?ds=https%3A%2F%2Fdoi.org%2F10.17026%2FDANS-X2B-SFYM&file=https%3A%2F%2Flifesciences.datastations.nl%2Fapi%2Faccess%2Fdatafile%2F30823%3Fformat%3Doriginal",
+          "dataset_name": "",
+          "score": 0.627
+        }
+      ]
+    },
+    {
+      "@id": "#Nutrient-Dilution_Feedback_Ratio",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "Nutrient-Dilution Feedback Ratio",
+      "schema:alternateName": "Nutrient-Dilution Feedback Ratio",
+      "schema:description": "The proportion of glacier-derived trace minerals to the total salinity-adjusted nutrient concentration in the littoral zone. [TRIZ NOVEL_GAP; best_gnn_sim=0.651]",
+      "cdif:physicalDataType": "xsd:double",
+      "schema:unitText": "dimensionless",
+      "schema:isPartOf": "TRIZ NOVEL_GAP (#23 Feedback)",
+      "prov:wasDerivedFrom": {
+        "@id": "https://doi.org/10.17026/PT/LMABM6",
+        "column": "Nutrient-Dilution Feedback Ratio",
+        "transformation": "#23 Feedback"
+      },
+      "schema:sameAs": [
+        {
+          "@id": "https://doi.org/10.17026/PT/LMABM6#ReCiPe2016v1.03_endpoint_H_ecosystemquality_eutrophication_marine",
+          "name": "ReCiPe2016v1.03,endpoint(H)|ecosystemquality|eutrophication:marine",
+          "unit": null,
+          "source": "https://doi.org/10.17026/PT/LMABM6",
+          "dataset_name": "",
+          "score": 0.651
+        },
+        {
+          "@id": "https://doi.org/10.17026/PT/LMABM6#ReCiPe2016v1.03_endpoint_E_ecosystemquality_acidification_terrestrial",
+          "name": "ReCiPe2016v1.03,endpoint(E)|ecosystemquality|acidification:terrestrial",
+          "unit": null,
+          "source": "https://doi.org/10.17026/PT/LMABM6",
+          "dataset_name": "",
+          "score": 0.631
+        },
+        {
+          "@id": "https://doi.org/10.18710/KRYLXN#lgLeptinAdipoR",
+          "name": "lgLeptinAdipoR",
+          "unit": null,
+          "source": "https://doi.org/10.18710/KRYLXN",
+          "dataset_name": "",
+          "score": 0.628
+        }
+      ]
+    },
+    {
+      "@id": "#Interface_Porosity_Adaptability_Index",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "Interface Porosity Adaptability Index",
+      "schema:alternateName": "Interface Porosity Adaptability Index",
+      "schema:description": "The change in sediment permeability measured as a function of fluctuating meltwater hydrostatic pressure. [TRIZ NOVEL_GAP; best_gnn_sim=0.669]",
+      "cdif:physicalDataType": "xsd:double",
+      "schema:unitText": "m^2",
+      "schema:additionalProperty": [
+        {
+          "@type": "schema:PropertyValue",
+          "schema:name": "SI base (m²)",
+          "schema:unitText": "m²",
+          "schema:unitCode": "http://qudt.org/vocab/unit/M2"
+        }
+      ],
+      "schema:isPartOf": "TRIZ NOVEL_GAP (#35 Parameter Change)",
+      "prov:wasDerivedFrom": {
+        "@id": "https://doi.org/10.18419/DARUS-2243",
+        "column": "Interface Porosity Adaptability Index",
+        "transformation": "#35 Parameter Change"
+      },
+      "schema:sameAs": [
+        {
+          "@id": "https://doi.org/10.18419/DARUS-2243#Total_Porosity_t_p_z_",
+          "name": "Total Porosity [εt = εp +εz]",
+          "unit": null,
+          "source": "https://doi.org/10.18419/DARUS-2243",
+          "dataset_name": "",
+          "score": 0.669
+        },
+        {
+          "@id": "https://doi.org/10.18419/DARUS-3312#dV_d_HMDS_passivation_with_pore-filling_cm3_nm-1_g-1_",
+          "name": "dV(d) HMDS passivation with pore-filling (cm3 nm-1 g-1)",
+          "unit": null,
+          "source": "https://doi.org/10.18419/DARUS-3312",
+          "dataset_name": "",
+          "score": 0.635
+        },
+        {
+          "@id": "https://doi.org/10.17026/PT/LMABM6#ReCiPe2016v1.03_endpoint_H_ecosystemquality_eutrophication_marine",
+          "name": "ReCiPe2016v1.03,endpoint(H)|ecosystemquality|eutrophication:marine",
+          "unit": null,
+          "source": "https://doi.org/10.17026/PT/LMABM6",
+          "dataset_name": "",
+          "score": 0.633
+        }
+      ]
+    }
+  ],
+  "schema:distribution": [
+    {
+      "@type": "schema:DataDownload",
+      "@id": "https://doi.org/10.18710/SERI9J",
+      "schema:name": "SERI9J",
+      "schema:contentUrl": "https://doi.org/10.18710/SERI9J"
+    },
+    {
+      "@type": "schema:DataDownload",
+      "@id": "https://doi.org/10.18710/ERQETH",
+      "schema:name": "ERQETH",
+      "schema:contentUrl": "https://doi.org/10.18710/ERQETH"
+    },
+    {
+      "@type": "schema:DataDownload",
+      "@id": "https://doi.org/10.18710/KRYLXN",
+      "schema:name": "KRYLXN",
+      "schema:contentUrl": "https://doi.org/10.18710/KRYLXN"
+    },
+    {
+      "@type": "schema:DataDownload",
+      "@id": "https://doi.org/10.18710/LDMHDX",
+      "schema:name": "LDMHDX",
+      "schema:contentUrl": "https://doi.org/10.18710/LDMHDX"
+    },
+    {
+      "@type": "schema:DataDownload",
+      "@id": "https://doi.org/10.18710/ZEHCIN",
+      "schema:name": "ZEHCIN",
+      "schema:contentUrl": "https://doi.org/10.18710/ZEHCIN"
+    },
+    {
+      "@type": "schema:DataDownload",
+      "@id": "https://doi.org/10.17026/PT/LMABM6",
+      "schema:name": "LMABM6",
+      "schema:contentUrl": "https://doi.org/10.17026/PT/LMABM6"
+    },
+    {
+      "@type": "schema:DataDownload",
+      "@id": "https://doi.org/10.17026/SS/N6NJL6",
+      "schema:name": "N6NJL6",
+      "schema:contentUrl": "https://doi.org/10.17026/SS/N6NJL6"
+    },
+    {
+      "@type": "schema:DataDownload",
+      "@id": "https://ai.now.museum/export?ds=https%3A%2F%2Fdoi.org%2F10.17026%2FDANS-X2B-SFYM&file=https%3A%2F%2Flifesciences.datastations.nl%2Fapi%2Faccess%2Fdatafile%2F30823%3Fformat%3Doriginal",
+      "schema:name": "export?ds=https%3A%2F%2Fdoi.org%2F10.17026%2FDANS-X2B-SFYM&file=https%3A%2F%2Flifesciences.datastations.nl%2Fapi%2Faccess%2Fdatafile%2F30823%3Fformat%3Doriginal",
+      "schema:contentUrl": "https://ai.now.museum/export?ds=https%3A%2F%2Fdoi.org%2F10.17026%2FDANS-X2B-SFYM&file=https%3A%2F%2Flifesciences.datastations.nl%2Fapi%2Faccess%2Fdatafile%2F30823%3Fformat%3Doriginal"
+    },
+    {
+      "@type": "schema:DataDownload",
+      "@id": "https://doi.org/10.18419/DARUS-2243",
+      "schema:name": "DARUS-2243",
+      "schema:contentUrl": "https://doi.org/10.18419/DARUS-2243"
+    }
+  ],
+  "schema:spatialCoverage": {
+    "@type": "schema:Place",
+    "schema:name": "Norway,Norwegian"
+  },
+  "schema:temporalCoverage": "2018/2026",
+  "cdif:structuralVariables": [
+    {
+      "@type": [
+        "cdi:DimensionComponent",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "Corr_Completion_date",
+      "cdif:structuralRole": "temporal",
+      "cdif:datasetCount": 1,
+      "prov:wasDerivedFrom": [
+        "https://doi.org/10.18710/ERQETH"
+      ]
+    }
+  ]
+}
