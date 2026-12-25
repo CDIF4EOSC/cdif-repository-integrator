@@ -28,6 +28,7 @@ import sys
 import time
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
+from urllib.parse import quote
 
 import numpy as np
 
@@ -621,6 +622,7 @@ def main() -> None:
     p.add_argument("--exposures", default="", help="Optional comma-separated exposure variables to include (e.g. 'discharge, turbidity, water temperature')")
     p.add_argument("--question", default="", help="Optional explicit scientific research question (e.g. lag between melt peaks and infections)")
     p.add_argument("--no-structural", action="store_true", help="Omit cdif:structuralVariables block from CDIF/Croissant exports")
+    p.add_argument("--github", default="", help="Optional raw GitHub base URL for research/ folder (e.g. https://raw.githubusercontent.com/CDIF4EOSC/cdif-repository-integrator/refs/heads/develop/research)")
     p.add_argument("--cdif-output", default="", help="Optional CDIF 1.1 JSON-LD output path")
     p.add_argument("--croissant-output", default="", help="Optional Semantic Croissant 1.0 JSON-LD export incorporating Markdown report + CDIF output")
     p.add_argument("--output", default="", help="Optional JSON output path")
@@ -916,9 +918,14 @@ def main() -> None:
                 "url": "https://github.com/CDIF4EOSC/cdif-repository-integrator",
             })
             dist = cr_doc.setdefault("distribution", [])
+            gh_base = args.github.rstrip("/") if args.github else ""
+            folder_enc = quote(cr_path.parent.name, safe="")
             if args.report_output:
                 rp = Path(args.report_output)
-                rel_rp = rp.name if rp.parent.resolve() == cr_path.parent.resolve() else str(rp)
+                if gh_base:
+                    rel_rp = f"{gh_base}/{folder_enc}/{quote(rp.name, safe='')}"
+                else:
+                    rel_rp = rp.name if rp.parent.resolve() == cr_path.parent.resolve() else str(rp)
                 rp_sha = hashlib.sha256(rp.read_bytes()).hexdigest() if rp.exists() else ""
                 dist.append({
                     "@type": "cr:FileObject",
@@ -931,7 +938,10 @@ def main() -> None:
                 })
             if args.cdif_output:
                 cp = Path(args.cdif_output)
-                rel_cp = cp.name if cp.parent.resolve() == cr_path.parent.resolve() else str(cp)
+                if gh_base:
+                    rel_cp = f"{gh_base}/{folder_enc}/{quote(cp.name, safe='')}"
+                else:
+                    rel_cp = cp.name if cp.parent.resolve() == cr_path.parent.resolve() else str(cp)
                 cp_sha = hashlib.sha256(cp.read_bytes()).hexdigest() if cp.exists() else ""
                 dist.append({
                     "@type": "cr:FileObject",
