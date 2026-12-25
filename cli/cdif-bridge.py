@@ -47,11 +47,14 @@ def _load_sibling(name: str, filename: str):
 
 _exp = _load_sibling("cdif_explorer", "cdif-explorer.py")
 _gaps = _load_sibling("cdif_gaps", "cdif-gaps.py")
+_hfr = _load_sibling("cdif_hf_restore", "cdif-hf-restore.py")
 
 load_hf_weights = _exp.load_hf_weights
 embed_texts_local = _exp.embed_texts_local
 _norm_label = _gaps._norm_label
 _GENERIC_COLS = _gaps._GENERIC_COLS
+parse_hf_dataset_id = _hfr.parse_hf_dataset_id
+fetch_hf_croissant_fields = _hfr.fetch_hf_croissant_fields
 
 
 _SPATIAL_RE = re.compile(r"\b(tract|fips|geoid|lat|lon|long|latitude|longitude|coord|coordinate|easting|northing|utm|country|state|region|county|municipality|city|village|site|station|location|postal|zip|basin)\b", re.IGNORECASE)
@@ -147,6 +150,96 @@ def search_es_datasets(
         except Exception as exc:
             by_index[idx] = {"total": 0, "hits": [], "error": str(exc)}
     return {"es_url": base, "by_index": by_index, "total_hits": total_hits}
+
+
+def inspect_hf_es_hits(
+    session: Any,
+    es_results: Dict[str, Any],
+    domain_vecs: np.ndarray,
+    domains: List[str],
+    ollama_url: str,
+    min_relevance: float = 0.60,
+    max_datasets: int = 5,
+    existing_labels: Optional[set] = None,
+) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]]]:
+    """
+    Fetch Croissant columns for top Hugging Face datasets discovered via Elasticsearch,
+    embed & score them against `domains`, and return (hf_bridges, hf_structural_vars).
+    """
+    hf_hits = ((es_results.get("by_index") or {}).get("huggingface") or {}).get("hits") or []
+    if not hf_hits:
+        return [], []
+
+    cand_fields: List[Dict[str, Any]] = []
+    for h in hf_hits[:max_datasets]:
+        u = h.get("url") or ""
+        if "huggingface.co/datasets/" not in u:
+            continue
+        repo_id = parse_hf_dataset_id(u)
+        try:
+            flds, ds_name, ds_url = fetch_hf_croissant_fields(session, repo_id)
+            for f in flds:
+                f["dataset_name"] = ds_name
+                f["dataset_id"] = ds_url
+                cand_fields.append(f)
+        except Exception:
+            continue
+
+    if not cand_fields:
+        return [], []
+
+    texts = [
+        f"search_document: Name: {f['original_field']} | Dataset: {f['dataset_name']}"
+        + (f" | Description: {f['existing_description'][:200]}" if f.get("existing_description") else "")
+        for f in cand_fields
+    ]
+    vecs = embed_texts_local(session, texts, ollama_url)
+    sims = vecs @ domain_vecs.T  # (n_fields, n_dom)
+
+    hf_bridges: List[Dict[str, Any]] = []
+    hf_struct: List[Dict[str, Any]] = []
+    seen = set(existing_labels or set())
+
+    for i, f in enumerate(cand_fields):
+        lbl = (f["original_field"] or "").strip()
+        if not lbl or len(lbl) > 65:
+            continue
+        n_lbl = _norm_label(lbl)
+        if not n_lbl or len(n_lbl) <= 1:
+            continue
+        if not _NON_JOIN_MEASUREMENT_RE.search(n_lbl) and (_SPATIAL_RE.search(n_lbl) or _TEMPORAL_RE.search(n_lbl)):
+            role = "spatial" if _SPATIAL_RE.search(n_lbl) else "temporal"
+            hf_struct.append({
+                "@type": ["cdi:DimensionComponent", "schema:PropertyValue"],
+                "schema:name": lbl,
+                "cdif:structuralRole": role,
+                "cdif:datasetCount": 1,
+                "prov:wasDerivedFrom": [f["dataset_id"]],
+            })
+            continue
+        if n_lbl in _GENERIC_COLS or _GENERIC_BRIDGE_RE.search(n_lbl) or n_lbl in seen:
+            continue
+        max_sc = float(sims[i].max())
+        if max_sc < min_relevance:
+            continue
+        seen.add(n_lbl)
+        b_dom = int(sims[i].argmax())
+        hf_bridges.append({
+            "rank": 0,
+            "variable": lbl,
+            "primary_domain": domains[b_dom],
+            "description": f.get("existing_description") or "",
+            "dataset_name": f["dataset_name"],
+            "bridge_score": round(max_sc, 4),
+            "domain_scores": {d: round(float(sims[i, di]), 3) for di, d in enumerate(domains)},
+            "unit": None,
+            "unit_code": None,
+            "data_type": f.get("data_type") or "xsd:double",
+            "dataset_id": f["dataset_id"],
+            "source_repo": "huggingface",
+        })
+    hf_bridges.sort(key=lambda x: x["bridge_score"], reverse=True)
+    return hf_bridges[:10], hf_struct
 
 
 def _norm_url(url: str) -> str:
@@ -741,6 +834,8 @@ def main() -> None:
     p.add_argument("--config", default="", help="Path to config.json with Elasticsearch endpoint & indexes (default: ./config.json)")
     p.add_argument("--es-url", default="", help="Override Elasticsearch URL from config.json (e.g. http://10.147.18.186:9201)")
     p.add_argument("--no-es", action="store_true", help="Skip Elasticsearch repository dataset check")
+    p.add_argument("--no-inspect-hf", action="store_true", help="Skip fetching & analyzing Croissant columns of top Elasticsearch Hugging Face datasets")
+    p.add_argument("--hf-inspect-limit", type=int, default=5, help="Max top Hugging Face datasets from ES to inspect via Croissant API (default: 5)")
     p.add_argument("--github", default="", help="Optional raw GitHub base URL for research/ folder (e.g. https://raw.githubusercontent.com/CDIF4EOSC/cdif-repository-integrator/refs/heads/develop/research)")
     p.add_argument("--cdif-output", default="", help="Optional CDIF 1.1 JSON-LD output path")
     p.add_argument("--croissant-output", default="", help="Optional Semantic Croissant 1.0 JSON-LD export incorporating Markdown report + CDIF output")
@@ -823,6 +918,26 @@ def main() -> None:
             )
             summary_es = ", ".join(f"{k}={v.get('total', 0):,}" for k, v in (es_results.get("by_index") or {}).items())
             print(f"  Elasticsearch discovery done in {time.perf_counter()-t_es:.2f}s | hits: {summary_es}", flush=True)
+
+            if not args.no_inspect_hf and not args.dataset:
+                t_hf = time.perf_counter()
+                existing_lbls = {_norm_label(b["variable"]) for b in bridges}
+                hf_bridges, hf_struct = inspect_hf_es_hits(
+                    session, es_results, D_vecs, domains, args.ollama_url,
+                    min_relevance=args.min_relevance,
+                    max_datasets=args.hf_inspect_limit,
+                    existing_labels=existing_lbls,
+                )
+                if hf_bridges:
+                    for hb in hf_bridges:
+                        hb["rank"] = len(bridges) + 1
+                        bridges.append(hb)
+                    cov_stats.setdefault("structural_variables", []).extend(hf_struct)
+                    print(
+                        f"  Inspected top-{args.hf_inspect_limit} Hugging Face datasets via Croissant API in "
+                        f"{time.perf_counter()-t_hf:.2f}s -> added {len(hf_bridges)} HF variables",
+                        flush=True,
+                    )
 
     for b in bridges:
         u_tag = f" [{b['unit']}]" if b.get("unit") else ""
