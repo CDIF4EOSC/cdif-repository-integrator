@@ -808,6 +808,216 @@ _VARIABLE_INTEGRATION_GUIDE_MD = """
 """
 
 
+_GEO_LEVEL_SPECS = [
+    (
+        "country",
+        0,
+        "ISO 3166-1 (alpha-2 / alpha-3 / numeric)",
+        re.compile(r"\b(country|nation|iso[\s_-]?3166|iso[\s_-]?[23]|country[\s_-]?code|country[\s_-]?name)\b", re.I),
+    ),
+    (
+        "state_province",
+        1,
+        "US State FIPS (2-digit) / ISO 3166-2",
+        re.compile(r"\b(state|province|territory|state[\s_-]?fips|statefp|usps|admin1|region)\b", re.I),
+    ),
+    (
+        "county_municipality",
+        2,
+        "US County FIPS (5-digit) / LAU-NUTS",
+        re.compile(r"\b(county|municipality|borough|parish|district|county[\s_-]?fips|countyfp|admin2)\b", re.I),
+    ),
+    (
+        "census_tract_block",
+        3,
+        "Census Tract GEOID (11-digit, TIGER/Line vintage)",
+        re.compile(r"\b(census[\s_-]?tract|tract|geoid|block[\s_-]?group|zcta|zip[\s_-]?code|postal|fips)\b", re.I),
+    ),
+    (
+        "point_coordinate",
+        4,
+        "WGS84 / EPSG:4326 (Spatial Geometry)",
+        re.compile(r"\b(lat|lon|lng|latitude|longitude|coord|geom|wkt|point)\b", re.I),
+    ),
+]
+
+
+def _classify_geo_entity(name: str) -> Dict[str, Any]:
+    """Classify a spatial variable into geographic hierarchy level, identifier scheme, and boundary vintage."""
+    low = re.sub(r"[_\-]+", " ", (name or "").strip())
+    vintage_m = re.search(r"\b(19\d{2}|20\d{2})\b", low)
+    vintage = vintage_m.group(1) if vintage_m else "unspecified"
+    is_code = bool(re.search(r"\b(id|code|fips|geoid|iso|fp|num|number)\b", low, re.I))
+    rep_type = "code" if is_code else "name_or_label"
+
+    for level, rank, standard, rx in _GEO_LEVEL_SPECS:
+        if rx.search(low):
+            return {
+                "variable": name,
+                "geo_level": level,
+                "hierarchy_rank": rank,
+                "standard_scheme": standard,
+                "representation": rep_type,
+                "boundary_vintage": vintage,
+            }
+    return {
+        "variable": name,
+        "geo_level": "unspecified_spatial",
+        "hierarchy_rank": None,
+        "standard_scheme": "Unclassified spatial attribute",
+        "representation": rep_type,
+        "boundary_vintage": vintage,
+    }
+
+
+def validate_geographic_harmonization(
+    struct_list: List[Dict[str, Any]],
+    sem_pairs: List[Tuple[float, str, str, str]],
+    start_date: str = "",
+    end_date: str = "",
+) -> Dict[str, Any]:
+    """Geography-aware semantic validation layer distinguishing related geographic concepts from valid integration keys."""
+    spatial_vars = [sv for sv in (struct_list or []) if sv.get("cdif:structuralRole") == "spatial"]
+    classified = [_classify_geo_entity(sv.get("schema:name", "")) for sv in spatial_vars]
+    by_name = {c["variable"]: c for c in classified}
+
+    # Check temporal span for boundary vintage drift (e.g. 2000 -> 2010 -> 2020 US Census redistricting)
+    temporal_warnings: List[str] = []
+    try:
+        y0 = int(str(start_date)[:4]) if start_date else None
+        y1 = int(str(end_date)[:4]) if end_date else None
+    except ValueError:
+        y0, y1 = None, None
+    if y0 and y1:
+        crossed = [y for y in (2000, 2010, 2020) if y0 < y <= y1]
+        if crossed:
+            temporal_warnings.append(
+                f"Query window ({y0}–{y1}) crosses census boundary revision year(s) {', '.join(map(str, crossed))}: "
+                "Census tract GEOIDs and county/state boundaries may split, merge, or change codes across vintages."
+            )
+    if any(c["geo_level"] == "country" for c in classified):
+        temporal_warnings.append(
+            "Country-level entities require temporal validity checks against ISO 3166-1/3166-3 historical changes "
+            "(e.g., country splits, mergers, or name changes across the observation period)."
+        )
+
+    pair_validations: List[Dict[str, Any]] = []
+    seen_pairs = set()
+
+    # Evaluate semantic cross-name spatial pairs
+    for sc, a, b, role in (sem_pairs or []):
+        if role != "spatial":
+            continue
+        key = tuple(sorted((a, b)))
+        if key in seen_pairs:
+            continue
+        seen_pairs.add(key)
+        ca = by_name.get(a) or _classify_geo_entity(a)
+        cb = by_name.get(b) or _classify_geo_entity(b)
+        ra, rb = ca["hierarchy_rank"], cb["hierarchy_rank"]
+
+        if ra == 4 or rb == 4:
+            verdict = "SPATIAL_JOIN_REQUIRED"
+            valid_key = False
+            action = "Use point-in-polygon spatial join (WGS84/EPSG:4326) rather than attribute key equality."
+        elif ra is not None and rb is not None and ra != rb:
+            verdict = "NOT_INTERCHANGEABLE_HIERARCHY_MISMATCH"
+            valid_key = False
+            action = (
+                f"Semantically related ({ca['geo_level']} vs {cb['geo_level']}) but NOT interchangeable 1-to-1 keys. "
+                "Link only via explicit geographic hierarchy roll-up/aggregation (Country > State > County > Census Tract)."
+            )
+        elif ra is not None and ra == rb:
+            va, vb = ca["boundary_vintage"], cb["boundary_vintage"]
+            if va != "unspecified" and vb != "unspecified" and va != vb:
+                verdict = "REQUIRES_VINTAGE_CROSSWALK"
+                valid_key = False
+                action = f"Same level ({ca['geo_level']}) but conflicting boundary vintages ({va} vs {vb}); apply official Census/FIPS relationship crosswalk."
+            elif ca["representation"] != cb["representation"]:
+                verdict = "REQUIRES_IDENTIFIER_NORMALIZATION"
+                valid_key = False
+                action = f"Normalize name/code mismatch to {ca['standard_scheme']} before joining."
+            else:
+                verdict = "CANDIDATE_DIRECT_KEY_PENDING_VINTAGE_CHECK"
+                valid_key = True
+                action = f"Compatible level ({ca['geo_level']}); verify identical {ca['standard_scheme']} coding and temporal validity."
+        else:
+            verdict = "MANUAL_GEOGRAPHIC_REVIEW_REQUIRED"
+            valid_key = False
+            action = "Geographic granularity could not be inferred automatically; confirm entity level and coding standard."
+
+        pair_validations.append({
+            "left": a,
+            "right": b,
+            "gnn_similarity": round(float(sc), 3),
+            "left_level": ca["geo_level"],
+            "right_level": cb["geo_level"],
+            "verdict": verdict,
+            "is_valid_direct_integration_key": valid_key,
+            "required_action": action,
+        })
+
+    # Build Markdown section
+    lines = [
+        "\n---\n\n## Harmonization & Geography-Aware Semantic Validation\n",
+        "> **Principle:** Semantically related geographical variables (for example, `State` and `Country`) share a domain concept, "
+        "but that does **not** make their values interchangeable or technically valid 1-to-1 integration keys.\n",
+        "**Validation Layer Standards Applied:**",
+        "- **ISO 3166-1 / 3166-3:** Country identifiers and historical entity validity.",
+        "- **US State FIPS (2-digit) / ISO 3166-2:** Sub-national state/territory codes.",
+        "- **Census Tract GEOIDs (11-digit) & Boundary Vintages:** TIGER/Line vintage alignment (e.g., 2010 vs. 2020 tracts).",
+        "- **Explicit Geographic Hierarchy:** `Country (0) > State/Province (1) > County/Municipality (2) > Census Tract/Block (3) > Point Coordinates (4)`.",
+        "- **Temporal Validity of Geographical Entities:** Boundary redistricting, splits, mergers, and code retirements across time.\n",
+    ]
+
+    if classified:
+        lines.append("### Detected Spatial Variables & Geographic Granularity\n")
+        lines.append("| Variable | Geo Level | Standard Identifier Scheme | Representation | Boundary Vintage |")
+        lines.append("|---|---|---|---|---|")
+        for c in classified[:15]:
+            lines.append(
+                f"| `{c['variable']}` | `{c['geo_level']}` | {c['standard_scheme']} | {c['representation']} | {c['boundary_vintage']} |"
+            )
+        lines.append("")
+
+    if pair_validations:
+        lines.append("### Candidate Join Pair Validation (Semantic Similarity vs. Technical Validity)\n")
+        lines.append("| Candidate Pair | GNN Sim | Levels | Verdict | Valid Direct Key? | Required Harmonization Action |")
+        lines.append("|---|---:|---|---|---|---|")
+        for pv in pair_validations[:12]:
+            ok = "Yes (verify vintage)" if pv["is_valid_direct_integration_key"] else "**No**"
+            lines.append(
+                f"| `{pv['left']}` ↔ `{pv['right']}` | {pv['gnn_similarity']:.2f} | "
+                f"`{pv['left_level']}` ↔ `{pv['right_level']}` | `{pv['verdict']}` | {ok} | {pv['required_action']} |"
+            )
+        lines.append("")
+    else:
+        lines.append(
+            "- **Pairwise Cross-Name Spatial Validation:** No cross-name spatial join pairs exceeded the semantic similarity threshold; "
+            "any cross-dataset geographic join must still be harmonized to a shared level (`ISO 3166`, `US State FIPS`, or matching `Census Tract GEOID` vintage).\n"
+        )
+
+    if temporal_warnings:
+        lines.append("### Temporal Validity Warnings for Geographical Entities")
+        for w in temporal_warnings:
+            lines.append(f"- {w}")
+        lines.append("")
+
+    return {
+        "standards": [
+            "ISO 3166-1 / 3166-3 (Country identifiers & historical validity)",
+            "US State FIPS (2-digit) / ISO 3166-2",
+            "Census Tract GEOIDs (11-digit) & TIGER/Line boundary vintages",
+            "Explicit geographic hierarchy (Country > State > County > Census Tract > Point)",
+            "Temporal validity of geographical entities",
+        ],
+        "spatial_entities": classified[:20],
+        "pair_validations": pair_validations,
+        "temporal_warnings": temporal_warnings,
+        "markdown": "\n".join(lines) + "\n",
+    }
+
+
 def main() -> None:
     p = argparse.ArgumentParser(
         description="Discover multi-hop bridging variables across scientific domains using GNN (codata/cdif-leppard) and synthesize hypotheses & confounders."
@@ -1150,6 +1360,15 @@ def main() -> None:
                     if sem_pairs:
                         p_str = "; ".join(f"`{a}` ↔ `{b}` ({role}, sim={sc:.2f})" for sc, a, b, role in sem_pairs[:8])
                         join_lines.append(f"- **Semantic / Cross-Name Join Key Candidates (GNN):** {p_str}")
+            else:
+                sem_pairs = []
+            geo_validation = validate_geographic_harmonization(
+                struct_list=struct_list,
+                sem_pairs=sem_pairs,
+                start_date=args.start_date,
+                end_date=args.end_date,
+            )
+            harmonization_section_md = geo_validation["markdown"]
             join_lines.append(
                 "\n**To Do — Must Be Established Before Joining:**\n"
                 "- Whether geographic/census tract identifiers refer to the same boundaries and vintage.\n"
@@ -1175,7 +1394,10 @@ def main() -> None:
 
             r_path = Path(args.report_output)
             r_path.parent.mkdir(parents=True, exist_ok=True)
-            r_path.write_text(cov_header + report_md + triz_verify_md + es_section_md + join_section_md + "\n\n" + _VARIABLE_INTEGRATION_GUIDE_MD.strip() + "\n", encoding="utf-8")
+            r_path.write_text(
+                cov_header + report_md + triz_verify_md + es_section_md + join_section_md + harmonization_section_md + "\n\n" + _VARIABLE_INTEGRATION_GUIDE_MD.strip() + "\n",
+                encoding="utf-8",
+            )
             print(f"Saved Markdown report to {r_path}")
 
     if args.cdif_output or args.croissant_output:
@@ -1288,6 +1510,10 @@ def main() -> None:
                 cdif_doc["cdif:queryTemporalFilter"] = f"{args.start_date or '..'}/{args.end_date or '..'}"
             if not args.no_structural and cov_stats.get("structural_variables"):
                 cdif_doc["cdif:structuralVariables"] = cov_stats["structural_variables"]
+            if "geo_validation" in locals() and geo_validation:
+                cdif_doc["cdif:harmonizationValidation"] = {
+                    k: v for k, v in geo_validation.items() if k != "markdown"
+                }
             c_path = Path(args.cdif_output)
             c_path.parent.mkdir(parents=True, exist_ok=True)
             c_path.write_text(json.dumps(cdif_doc, indent=2, ensure_ascii=False), encoding="utf-8")
