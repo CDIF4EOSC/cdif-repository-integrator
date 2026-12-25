@@ -15,7 +15,7 @@
   "dct:conformsTo": "https://w3id.org/cdif/core/1.1",
   "schema:name": "Automated Candidate Variable Discovery (Unreviewed Draft): income -> life expectancy",
   "schema:description": "GNN-clustered and LLM-curated CDIF 1.1 variable schema for 'Cross-Domain Bridges: income -> life expectancy' (42 variables).",
-  "schema:dateModified": "2026-12-25T23:38:27.990552+00:00",
+  "schema:dateModified": "2026-12-25T23:51:51.655790+00:00",
   "schema:keywords": [
     "Cross-Domain Bridges: income -> life expectancy",
     "CDIF",
@@ -75,7 +75,7 @@
       ],
       "schema:name": "low_life_expectancy_percentile",
       "schema:alternateName": "Low life expectancy (percentile)",
-      "schema:description": "The percentile ranking of an area based on having a low life expectancy. [GNN bridge=0.730; income=0.62, life expectancy=0.74]",
+      "schema:description": "The percentile ranking of an area's life expectancy relative to others, focusing on low values. [GNN bridge=0.730; income=0.62, life expectancy=0.74]",
       "cdif:physicalDataType": "xsd:double",
       "schema:unitText": "%",
       "schema:unitCode": "http://qudt.org/vocab/unit/PERCENT",
@@ -94,7 +94,7 @@
       ],
       "schema:name": "median_household_income_pct_ami",
       "schema:alternateName": "Median household income as a percent of area median income",
-      "schema:description": "Median household income expressed as a percentage of the area median income. [GNN bridge=0.718; income=0.71, life expectancy=0.62]",
+      "schema:description": "The median household income expressed as a percentage of the area's overall median income. [GNN bridge=0.718; income=0.71, life expectancy=0.62]",
       "cdif:physicalDataType": "xsd:double",
       "schema:unitText": "%",
       "schema:unitCode": "http://qudt.org/vocab/unit/PERCENT",
@@ -111,9 +111,9 @@
         "cdi:InstanceVariable",
         "schema:PropertyValue"
       ],
-      "schema:name": "pct_below_200pct_fpl_adjusted",
+      "schema:name": "pct_below_200_poverty_line_adjusted",
       "schema:alternateName": "Adjusted percent of individuals below 200% Federal Poverty Line",
-      "schema:description": "The adjusted percentage of the population living below 200% of the Federal Poverty Line. [GNN bridge=0.704; income=0.68, life expectancy=0.63]",
+      "schema:description": "The adjusted percentage of the population living below twice the federal poverty threshold. [GNN bridge=0.704; income=0.68, life expectancy=0.63]",
       "cdif:physicalDataType": "xsd:double",
       "schema:unitText": "%",
       "schema:unitCode": "http://qudt.org/vocab/unit/PERCENT",
@@ -130,9 +130,9 @@
         "cdi:InstanceVariable",
         "schema:PropertyValue"
       ],
-      "schema:name": "pct_below_200pct_fpl",
+      "schema:name": "pct_below_200_poverty_line",
       "schema:alternateName": "Percent of individuals below 200% Federal Poverty Line",
-      "schema:description": "The percentage of the population living below 200% of the Federal Poverty Line. [GNN bridge=0.693; income=0.66, life expectancy=0.61]",
+      "schema:description": "The percentage of the population living below twice the federal poverty threshold. [GNN bridge=0.693; income=0.66, life expectancy=0.61]",
       "cdif:physicalDataType": "xsd:double",
       "schema:unitText": "%",
       "schema:unitCode": "http://qudt.org/vocab/unit/PERCENT",
@@ -170,7 +170,7 @@
       ],
       "schema:name": "median_housing_value",
       "schema:alternateName": "Median value ($) of owner-occupied housing units",
-      "schema:description": "The median market value of houses occupied by their owners. [GNN bridge=0.691; income=0.66, life expectancy=0.61]",
+      "schema:description": "The median market value of homes owned by the occupants. [GNN bridge=0.691; income=0.66, life expectancy=0.61]",
       "cdif:physicalDataType": "xsd:double",
       "schema:unitText": "USD",
       "schema:isPartOf": "Predictor (income) — B6ULET",
@@ -186,9 +186,9 @@
         "cdi:InstanceVariable",
         "schema:PropertyValue"
       ],
-      "schema:name": "pct_below_100pct_fpl_percentile",
+      "schema:name": "pct_below_100_poverty_line_percentile",
       "schema:alternateName": "Percent of individuals < 100% Federal Poverty Line (percentile)",
-      "schema:description": "The percentile ranking of the percentage of individuals living below 100% of the Federal Poverty Line. [GNN bridge=0.691; income=0.66, life expectancy=0.61]",
+      "schema:description": "The percentile ranking of the percentage of the population living below the federal poverty line. [GNN bridge=0.691; income=0.66, life expectancy=0.61]",
       "cdif:physicalDataType": "xsd:double",
       "schema:unitText": "%",
       "schema:unitCode": "http://qudt.org/vocab/unit/PERCENT",
@@ -224,7 +224,7 @@
       ],
       "schema:name": "capital_losses",
       "schema:alternateName": "capital_losses",
-      "schema:description": "The total amount of money lost from the sale of capital assets. [GNN bridge=0.677; income=0.71, life expectancy=0.67]",
+      "schema:description": "The total amount of money lost from the sale of assets. [GNN bridge=0.677; income=0.71, life expectancy=0.67]",
       "cdif:physicalDataType": "xsd:double",
       "schema:unitText": "USD",
       "schema:isPartOf": "Predictor (income) — uci-census-income-94",
@@ -242,7 +242,7 @@
       ],
       "schema:name": "capital_gains",
       "schema:alternateName": "capital_gains",
-      "schema:description": "The total amount of money gained from the sale of capital assets. [GNN bridge=0.675; income=0.75, life expectancy=0.66]",
+      "schema:description": "The total profit made from the sale of assets. [GNN bridge=0.675; income=0.75, life expectancy=0.66]",
       "cdif:physicalDataType": "xsd:double",
       "schema:unitText": "USD",
       "schema:isPartOf": "Predictor (income) — uci-census-income-94",
@@ -260,7 +260,7 @@
       ],
       "schema:name": "life_expectancy",
       "schema:alternateName": "LE",
-      "schema:description": "Life expectancy measurement for a specific state and sex. [GNN bridge=0.672; income=0.65, life expectancy=0.78]",
+      "schema:description": "The average life expectancy measurement. [GNN bridge=0.672; income=0.65, life expectancy=0.78]",
       "cdif:physicalDataType": "xsd:double",
       "schema:unitText": "yr",
       "schema:additionalProperty": [
@@ -302,9 +302,9 @@
         "cdi:InstanceVariable",
         "schema:PropertyValue"
       ],
-      "schema:name": "annual_income",
+      "schema:name": "income",
       "schema:alternateName": "income",
-      "schema:description": "The annual income of the individual. [GNN bridge=0.668; income=0.76, life expectancy=0.65]",
+      "schema:description": "The annual income level of the individual. [GNN bridge=0.668; income=0.76, life expectancy=0.65]",
       "cdif:physicalDataType": "xsd:string",
       "schema:unitText": "USD",
       "schema:isPartOf": "Predictor (income) — uci-census-income-94",
@@ -322,7 +322,7 @@
       ],
       "schema:name": "capital_losses",
       "schema:alternateName": "capital-loss",
-      "schema:description": "The total amount of money lost from the sale of capital assets. [GNN bridge=0.662; income=0.68, life expectancy=0.66]",
+      "schema:description": "The total amount of money lost from the sale of assets. [GNN bridge=0.662; income=0.68, life expectancy=0.66]",
       "cdif:physicalDataType": "xsd:double",
       "schema:unitText": "USD",
       "schema:isPartOf": "Predictor (income) — uci-adult-income",
@@ -340,9 +340,8 @@
       ],
       "schema:name": "total_expenditure",
       "schema:alternateName": "Total_expenditure",
-      "schema:description": "Total amount of money spent by a population or entity. [GNN bridge=0.654; income=0.63, life expectancy=0.75]",
+      "schema:description": "The total amount of money spent by a population or individual. [GNN bridge=0.654; income=0.63, life expectancy=0.75]",
       "cdif:physicalDataType": "xsd:double",
-      "schema:unitText": "USD",
       "schema:isPartOf": "Outcome (life expectancy) — life-expectancy",
       "prov:wasDerivedFrom": {
         "@id": "https://huggingface.co/datasets/Deydeyi/life-expectancy",
@@ -356,9 +355,9 @@
         "cdi:InstanceVariable",
         "schema:PropertyValue"
       ],
-      "schema:name": "stock_dividends",
+      "schema:name": "dividends_from_stocks",
       "schema:alternateName": "dividends_from_stocks",
-      "schema:description": "Income received from dividends on stock holdings. [GNN bridge=0.654; income=0.71, life expectancy=0.64]",
+      "schema:description": "Income received from stock dividends. [GNN bridge=0.654; income=0.71, life expectancy=0.64]",
       "cdif:physicalDataType": "xsd:double",
       "schema:unitText": "USD",
       "schema:isPartOf": "Predictor (income) — uci-census-income-94",
@@ -374,7 +373,7 @@
         "cdi:InstanceVariable",
         "schema:PropertyValue"
       ],
-      "schema:name": "healthy_life_expectancy",
+      "schema:name": "healthy_life_expectancy_at_birth",
       "schema:alternateName": "Healthy_life_expectancy_at_birth",
       "schema:description": "The average number of years a newborn is expected to live in good health. [GNN bridge=0.646; income=0.62, life expectancy=0.77]",
       "cdif:physicalDataType": "xsd:double",
@@ -418,9 +417,9 @@
         "cdi:InstanceVariable",
         "schema:PropertyValue"
       ],
-      "schema:name": "expenditure_percentage",
+      "schema:name": "percentage_expenditure",
       "schema:alternateName": "percentage_expenditure",
-      "schema:description": "The percentage of income or budget allocated to expenditures. [GNN bridge=0.643; income=0.62, life expectancy=0.73]",
+      "schema:description": "Expenditure expressed as a percentage of income. [GNN bridge=0.643; income=0.62, life expectancy=0.73]",
       "cdif:physicalDataType": "xsd:double",
       "schema:unitText": "%",
       "schema:unitCode": "http://qudt.org/vocab/unit/PERCENT",
@@ -439,7 +438,7 @@
       ],
       "schema:name": "gdp_per_capita_1967",
       "schema:alternateName": "1967",
-      "schema:description": "GDP per capita in current USD for the year 1967. [GNN bridge=0.643; income=0.66, life expectancy=0.64]",
+      "schema:description": "GDP per capita for the year 1967. [GNN bridge=0.643; income=0.66, life expectancy=0.64]",
       "cdif:physicalDataType": "xsd:double",
       "schema:unitText": "USD",
       "schema:isPartOf": "Predictor (income) — africa-gdp-per-capita-current-usd",
@@ -457,7 +456,7 @@
       ],
       "schema:name": "gdp_per_capita_1962",
       "schema:alternateName": "1962",
-      "schema:description": "GDP per capita in current USD for the year 1962. [GNN bridge=0.642; income=0.66, life expectancy=0.64]",
+      "schema:description": "GDP per capita for the year 1962. [GNN bridge=0.642; income=0.66, life expectancy=0.64]",
       "cdif:physicalDataType": "xsd:double",
       "schema:unitText": "USD",
       "schema:isPartOf": "Predictor (income) — africa-gdp-per-capita-current-usd",
@@ -475,7 +474,7 @@
       ],
       "schema:name": "gdp_per_capita_1961",
       "schema:alternateName": "1961",
-      "schema:description": "GDP per capita in current USD for the year 1961. [GNN bridge=0.640; income=0.65, life expectancy=0.64]",
+      "schema:description": "GDP per capita for the year 1961. [GNN bridge=0.640; income=0.65, life expectancy=0.64]",
       "cdif:physicalDataType": "xsd:double",
       "schema:unitText": "USD",
       "schema:isPartOf": "Predictor (income) — africa-gdp-per-capita-current-usd",
@@ -493,7 +492,7 @@
       ],
       "schema:name": "gdp_per_capita_1965",
       "schema:alternateName": "1965",
-      "schema:description": "GDP per capita in current USD for the year 1965. [GNN bridge=0.640; income=0.65, life expectancy=0.64]",
+      "schema:description": "GDP per capita for the year 1965. [GNN bridge=0.640; income=0.65, life expectancy=0.64]",
       "cdif:physicalDataType": "xsd:double",
       "schema:unitText": "USD",
       "schema:isPartOf": "Predictor (income) — africa-gdp-per-capita-current-usd",
@@ -511,7 +510,7 @@
       ],
       "schema:name": "gdp_per_capita_1966",
       "schema:alternateName": "1966",
-      "schema:description": "GDP per capita in current USD for the year 1966. [GNN bridge=0.640; income=0.65, life expectancy=0.64]",
+      "schema:description": "GDP per capita for the year 1966. [GNN bridge=0.640; income=0.65, life expectancy=0.64]",
       "cdif:physicalDataType": "xsd:double",
       "schema:unitText": "USD",
       "schema:isPartOf": "Predictor (income) — africa-gdp-per-capita-current-usd",
@@ -529,7 +528,7 @@
       ],
       "schema:name": "gdp_per_capita_1968",
       "schema:alternateName": "1968",
-      "schema:description": "GDP per capita in current USD for the year 1968. [GNN bridge=0.639; income=0.66, life expectancy=0.63]",
+      "schema:description": "GDP per capita for the year 1968. [GNN bridge=0.639; income=0.66, life expectancy=0.63]",
       "cdif:physicalDataType": "xsd:double",
       "schema:unitText": "USD",
       "schema:isPartOf": "Predictor (income) — africa-gdp-per-capita-current-usd",
@@ -547,9 +546,8 @@
       ],
       "schema:name": "gross_domestic_product",
       "schema:alternateName": "GDP",
-      "schema:description": "The gross domestic product of the country/entity. [GNN bridge=0.639; income=0.63, life expectancy=0.69]",
+      "schema:description": "The total market value of all final goods and services produced within a country. [GNN bridge=0.639; income=0.63, life expectancy=0.69]",
       "cdif:physicalDataType": "xsd:double",
-      "schema:unitText": "USD",
       "schema:isPartOf": "Outcome (life expectancy) — life-expectancy",
       "prov:wasDerivedFrom": {
         "@id": "https://huggingface.co/datasets/Deydeyi/life-expectancy",
@@ -565,7 +563,7 @@
       ],
       "schema:name": "gdp_per_capita_1963",
       "schema:alternateName": "1963",
-      "schema:description": "GDP per capita in current USD for the year 1963. [GNN bridge=0.638; income=0.66, life expectancy=0.63]",
+      "schema:description": "GDP per capita for the year 1963. [GNN bridge=0.638; income=0.66, life expectancy=0.63]",
       "cdif:physicalDataType": "xsd:double",
       "schema:unitText": "USD",
       "schema:isPartOf": "Predictor (income) — africa-gdp-per-capita-current-usd",
@@ -583,7 +581,7 @@
       ],
       "schema:name": "gdp_per_capita_1964",
       "schema:alternateName": "1964",
-      "schema:description": "GDP per capita in current USD for the year 1964. [GNN bridge=0.638; income=0.65, life expectancy=0.63]",
+      "schema:description": "GDP per capita for the year 1964. [GNN bridge=0.638; income=0.65, life expectancy=0.63]",
       "cdif:physicalDataType": "xsd:double",
       "schema:unitText": "USD",
       "schema:isPartOf": "Predictor (income) — africa-gdp-per-capita-current-usd",
@@ -601,7 +599,7 @@
       ],
       "schema:name": "capital_gains",
       "schema:alternateName": "capital-gain",
-      "schema:description": "The total amount of money gained from the sale of capital assets. [GNN bridge=0.638; income=0.68, life expectancy=0.63]",
+      "schema:description": "The total profit made from the sale of assets. [GNN bridge=0.638; income=0.68, life expectancy=0.63]",
       "cdif:physicalDataType": "xsd:double",
       "schema:unitText": "USD",
       "schema:isPartOf": "Predictor (income) — uci-adult-income",
@@ -619,7 +617,7 @@
       ],
       "schema:name": "adult_mortality_rate",
       "schema:alternateName": "Adult_Mortality",
-      "schema:description": "The death rate among adults per 1,000 people. [GNN bridge=0.638; income=0.61, life expectancy=0.78]",
+      "schema:description": "The death rate among adults, often used as a proxy for life expectancy. [GNN bridge=0.638; income=0.61, life expectancy=0.78]",
       "cdif:physicalDataType": "xsd:double",
       "schema:isPartOf": "Outcome (life expectancy) — life-expectancy",
       "prov:wasDerivedFrom": {
@@ -653,7 +651,7 @@
       ],
       "schema:name": "gdp_per_capita_1960",
       "schema:alternateName": "1960",
-      "schema:description": "GDP per capita in current USD for the year 1960. [GNN bridge=0.635; income=0.65, life expectancy=0.63]",
+      "schema:description": "GDP per capita for the year 1960. [GNN bridge=0.635; income=0.65, life expectancy=0.63]",
       "cdif:physicalDataType": "xsd:double",
       "schema:unitText": "USD",
       "schema:isPartOf": "Predictor (income) — africa-gdp-per-capita-current-usd",
@@ -671,7 +669,7 @@
       ],
       "schema:name": "savings_to_income_ratio",
       "schema:alternateName": "savings_to_income",
-      "schema:description": "The ratio of total savings to total income. [GNN bridge=0.631; income=0.69, life expectancy=0.62]",
+      "schema:description": "The ratio of savings to total income. [GNN bridge=0.631; income=0.69, life expectancy=0.62]",
       "cdif:physicalDataType": "xsd:double",
       "schema:isPartOf": "Predictor (income) — entrepreneur-readiness-dataset",
       "prov:wasDerivedFrom": {
@@ -690,7 +688,6 @@
       "schema:alternateName": "disposable_income",
       "schema:description": "The amount of money available for spending or saving after taxes. [GNN bridge=0.629; income=0.68, life expectancy=0.62]",
       "cdif:physicalDataType": "xsd:double",
-      "schema:unitText": "USD",
       "schema:isPartOf": "Predictor (income) — entrepreneur-readiness-dataset",
       "prov:wasDerivedFrom": {
         "@id": "https://huggingface.co/datasets/GabrielDasilva/entrepreneur-readiness-dataset",
@@ -706,7 +703,7 @@
       ],
       "schema:name": "infant_mortality_rate",
       "schema:alternateName": "infant_deaths",
-      "schema:description": "The number of deaths of infants under one year old per 1,000 live births. [GNN bridge=0.629; income=0.60, life expectancy=0.76]",
+      "schema:description": "The number of infant deaths, which strongly influences overall life expectancy. [GNN bridge=0.629; income=0.60, life expectancy=0.76]",
       "cdif:physicalDataType": "xsd:double",
       "schema:isPartOf": "Outcome (life expectancy) — life-expectancy",
       "prov:wasDerivedFrom": {
@@ -723,7 +720,7 @@
       ],
       "schema:name": "under_five_mortality_rate",
       "schema:alternateName": "under-five_deaths_",
-      "schema:description": "The number of deaths of children under five years old per 1,000 live births. [GNN bridge=0.622; income=0.59, life expectancy=0.76]",
+      "schema:description": "The number of deaths of children under five years old. [GNN bridge=0.622; income=0.59, life expectancy=0.76]",
       "cdif:physicalDataType": "xsd:double",
       "schema:isPartOf": "Outcome (life expectancy) — life-expectancy",
       "prov:wasDerivedFrom": {
@@ -740,9 +737,8 @@
       ],
       "schema:name": "monthly_income",
       "schema:alternateName": "monthly_income",
-      "schema:description": "The total income earned by the individual per month. [GNN bridge=0.620; income=0.69, life expectancy=0.60]",
+      "schema:description": "The total income earned on a monthly basis. [GNN bridge=0.620; income=0.69, life expectancy=0.60]",
       "cdif:physicalDataType": "xsd:double",
-      "schema:unitText": "USD",
       "schema:isPartOf": "Predictor (income) — entrepreneur-readiness-dataset",
       "prov:wasDerivedFrom": {
         "@id": "https://huggingface.co/datasets/GabrielDasilva/entrepreneur-readiness-dataset",
@@ -802,9 +798,8 @@
       ],
       "schema:name": "monthly_expense",
       "schema:alternateName": "monthly_expense",
-      "schema:description": "The total amount spent by the individual per month. [GNN bridge=0.613; income=0.62, life expectancy=0.61]",
+      "schema:description": "The total amount of money spent on a monthly basis. [GNN bridge=0.613; income=0.62, life expectancy=0.61]",
       "cdif:physicalDataType": "xsd:double",
-      "schema:unitText": "USD",
       "schema:isPartOf": "Predictor (income) — entrepreneur-readiness-dataset",
       "prov:wasDerivedFrom": {
         "@id": "https://huggingface.co/datasets/GabrielDasilva/entrepreneur-readiness-dataset",
@@ -1561,35 +1556,56 @@
       "@type": "schema:DataDownload",
       "@id": "https://doi.org/10.7910/DVN/VVW76J",
       "schema:name": "Replication Data for: The Association Between Income and Life Expectancy in the United States, 2001-2014",
-      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=182.77)",
+      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=182.14)",
       "schema:contentUrl": "https://doi.org/10.7910/DVN/VVW76J"
+    },
+    {
+      "@type": "schema:DataDownload",
+      "@id": "https://doi.org/10.7910/DVN/GJQNEQ",
+      "schema:name": "Gapminder",
+      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=172.98)",
+      "schema:contentUrl": "https://doi.org/10.7910/DVN/GJQNEQ"
+    },
+    {
+      "@type": "schema:DataDownload",
+      "@id": "https://doi.org/10.7910/DVN/LUGTS9",
+      "schema:name": "Economic Growth and Tourism Development in the Context of Environmental Sustainability Measures: A Fixed-Effect Panel Threshold Model",
+      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=152.91)",
+      "schema:contentUrl": "https://doi.org/10.7910/DVN/LUGTS9"
+    },
+    {
+      "@type": "schema:DataDownload",
+      "@id": "https://doi.org/10.7910/DVN/UE7XIJ",
+      "schema:name": "Harmonized Income Dataset",
+      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=148.35)",
+      "schema:contentUrl": "https://doi.org/10.7910/DVN/UE7XIJ"
+    },
+    {
+      "@type": "schema:DataDownload",
+      "@id": "https://doi.org/10.7910/DVN/NMOG17",
+      "schema:name": "CT census tract Life Expectancy and Social Vulnerability Index",
+      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=147.06)",
+      "schema:contentUrl": "https://doi.org/10.7910/DVN/NMOG17"
     },
     {
       "@type": "schema:DataDownload",
       "@id": "https://doi.org/10.7910/DVN/ABFNUK",
       "schema:name": "Global Public Goods and Socioeconomic Indicators by Income Group (2000&ndash;2024)",
-      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=146.47)",
+      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=146.51)",
       "schema:contentUrl": "https://doi.org/10.7910/DVN/ABFNUK"
-    },
-    {
-      "@type": "schema:DataDownload",
-      "@id": "https://doi.org/10.7910/DVN/USXKFT",
-      "schema:name": "Deriving Long-Run Inequality Series from Tax Data",
-      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=134.5)",
-      "schema:contentUrl": "https://doi.org/10.7910/DVN/USXKFT"
     },
     {
       "@type": "schema:DataDownload",
       "@id": "https://doi.org/10.7910/DVN/IOVOVO",
       "schema:name": "Gapminder Data with Computational Notebooks and Binder Connection",
-      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=133.82)",
+      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=133.62)",
       "schema:contentUrl": "https://doi.org/10.7910/DVN/IOVOVO"
     },
     {
       "@type": "schema:DataDownload",
       "@id": "https://doi.org/10.7910/DVN/VJB9EZ",
       "schema:name": "Development, Welfare, and Penal Policy: A Comparative Analysis of Pathways to High and Low Incarceration in Low-Income Countries",
-      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=132.61)",
+      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=133.28)",
       "schema:contentUrl": "https://doi.org/10.7910/DVN/VJB9EZ"
     },
     {
@@ -1603,659 +1619,638 @@
       "@type": "schema:DataDownload",
       "@id": "https://doi.org/10.7910/DVN/QB76A1",
       "schema:name": "Inequality and Mortality: Long-Run Evidence from a Panel of Countries",
-      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=130.86)",
+      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=130.68)",
       "schema:contentUrl": "https://doi.org/10.7910/DVN/QB76A1"
     },
     {
       "@type": "schema:DataDownload",
       "@id": "https://doi.org/10.7910/DVN/ODQWMF",
       "schema:name": "Replication Codes and Data for Per Capita Income, Consumption Patterns, and CO2 Emissions",
-      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=129.82)",
+      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=129.99)",
       "schema:contentUrl": "https://doi.org/10.7910/DVN/ODQWMF"
     },
     {
       "@type": "schema:DataDownload",
       "@id": "https://doi.org/10.7910/DVN/CG6LHR",
       "schema:name": "Selected Per Capita Product and Income Series in Current and Chained Dollars",
-      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=123.46)",
+      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=124.13)",
       "schema:contentUrl": "https://doi.org/10.7910/DVN/CG6LHR"
+    },
+    {
+      "@type": "schema:DataDownload",
+      "@id": "https://doi.org/10.7910/DVN/OEZJU7",
+      "schema:name": "AnanatEtAl_household_income_data",
+      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=124.1)",
+      "schema:contentUrl": "https://doi.org/10.7910/DVN/OEZJU7"
+    },
+    {
+      "@type": "schema:DataDownload",
+      "@id": "https://doi.org/10.7910/DVN/CBU8Y2",
+      "schema:name": "Demographic Indicators and Future Predictions of China, Hong Kong, Macao, and Taiwan: A Comparative Perspective",
+      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=123.14)",
+      "schema:contentUrl": "https://doi.org/10.7910/DVN/CBU8Y2"
+    },
+    {
+      "@type": "schema:DataDownload",
+      "@id": "https://doi.org/10.7910/DVN/GZLYLI",
+      "schema:name": "Example Dataset for R Package 'genderstat': Gender Disparities Across the Globe - Socio-Economic and Health Metrics",
+      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=122.02)",
+      "schema:contentUrl": "https://doi.org/10.7910/DVN/GZLYLI"
+    },
+    {
+      "@type": "schema:DataDownload",
+      "@id": "https://doi.org/10.7910/DVN/8MTUQT",
+      "schema:name": "Replication Data for: &quot;Essay Content and Style are Strongly Related to Household Income and SAT Scores: Evidence from 60,000 Undergraduate Applications&quo",
+      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=114.0)",
+      "schema:contentUrl": "https://doi.org/10.7910/DVN/8MTUQT"
     },
     {
       "@type": "schema:DataDownload",
       "@id": "https://doi.org/10.7910/DVN/SMTX3X",
       "schema:name": "Replication Data for: Recent origin and evolution of obesity-income correlation across the United States",
-      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=112.8)",
+      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=113.21)",
       "schema:contentUrl": "https://doi.org/10.7910/DVN/SMTX3X"
+    },
+    {
+      "@type": "schema:DataDownload",
+      "@id": "https://doi.org/10.7910/DVN/ZNRT24",
+      "schema:name": "Dataset for LEDI",
+      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=110.59)",
+      "schema:contentUrl": "https://doi.org/10.7910/DVN/ZNRT24"
     },
     {
       "@type": "schema:DataDownload",
       "@id": "https://doi.org/10.7910/DVN/XS5KQA",
       "schema:name": "Replication Data for Will the Sustainable Development Goals be fulfilled? Assessing present and future global poverty",
-      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=106.2)",
+      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=106.7)",
       "schema:contentUrl": "https://doi.org/10.7910/DVN/XS5KQA"
-    },
-    {
-      "@type": "schema:DataDownload",
-      "@id": "https://doi.org/10.7910/DVN/1HOKCH",
-      "schema:name": "Replication Data for: Life, Literacy, and the Pursuit of Prosperity: Party Competition and Policy Outcomes in 50 States",
-      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=104.68)",
-      "schema:contentUrl": "https://doi.org/10.7910/DVN/1HOKCH"
     },
     {
       "@type": "schema:DataDownload",
       "@id": "https://doi.org/10.7910/DVN/PGG9XA",
       "schema:name": "Data on deforestation rates and GDP per capita for Ghana",
-      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=104.04)",
+      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=104.6)",
       "schema:contentUrl": "https://doi.org/10.7910/DVN/PGG9XA"
     },
     {
       "@type": "schema:DataDownload",
       "@id": "https://doi.org/10.7910/DVN/772IPM",
       "schema:name": "Are taxes to sugar-sweetened beverages and non-essential energy dense food implemented in Mexico regressive?",
-      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=104.01)",
+      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=104.43)",
       "schema:contentUrl": "https://doi.org/10.7910/DVN/772IPM"
     },
     {
       "@type": "schema:DataDownload",
-      "@id": "https://doi.org/10.7910/DVN/Z6YM1H",
-      "schema:name": "Replication Data for: Who Prepares? Seismic Risk, Household Income, and Individual Earthquake Preparedness in California",
-      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=103.42)",
-      "schema:contentUrl": "https://doi.org/10.7910/DVN/Z6YM1H"
+      "@id": "https://doi.org/10.7910/DVN/KQYY1E",
+      "schema:name": "Data on CO2 emissions and GDP per capita for Pakistan",
+      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=103.82)",
+      "schema:contentUrl": "https://doi.org/10.7910/DVN/KQYY1E"
+    },
+    {
+      "@type": "schema:DataDownload",
+      "@id": "https://doi.org/10.7910/DVN/UXAAVN",
+      "schema:name": "United States County Level Life Expectancy Estimate",
+      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=103.27)",
+      "schema:contentUrl": "https://doi.org/10.7910/DVN/UXAAVN"
     },
     {
       "@type": "schema:DataDownload",
       "@id": "https://doi.org/10.7910/DVN/64ZLM0",
       "schema:name": "Data on GDP per capita and CO2 emissions per capita",
-      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=102.65)",
+      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=102.91)",
       "schema:contentUrl": "https://doi.org/10.7910/DVN/64ZLM0"
     },
     {
       "@type": "schema:DataDownload",
-      "@id": "https://doi.org/10.7910/DVN/ZUQU5Z",
-      "schema:name": "ASSESSING THE DEVELOPMENTAL EFFECTS OF ABORTION LIBERALIZATION IN SUB-SAHARA AFRICA: THE CASE OF MOZAMBIQUE",
-      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=101.66)",
-      "schema:contentUrl": "https://doi.org/10.7910/DVN/ZUQU5Z"
-    },
-    {
-      "@type": "schema:DataDownload",
-      "@id": "https://doi.org/10.7910/DVN/IEANXM",
-      "schema:name": "Replication data for: The Future of Death in America",
-      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=99.88)",
-      "schema:contentUrl": "https://doi.org/10.7910/DVN/IEANXM"
+      "@id": "https://doi.org/10.7910/DVN/VOQYZF",
+      "schema:name": "Trade protectionism could exacerbate environmental degradation &ndash; Insight from the impact of trade openness on carbon emissions and ecological footprint in",
+      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=100.82)",
+      "schema:contentUrl": "https://doi.org/10.7910/DVN/VOQYZF"
     },
     {
       "@type": "schema:DataDownload",
       "@id": "https://doi.org/10.7910/DVN/JGUNIG",
       "schema:name": "Replication Data for: &quot;Same Money, Different Impact? The conditional effectiveness of European Structural  and Investment Funds on EU Support in Spain (199",
-      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=99.66)",
+      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=100.04)",
       "schema:contentUrl": "https://doi.org/10.7910/DVN/JGUNIG"
     },
     {
       "@type": "schema:DataDownload",
       "@id": "https://doi.org/10.7910/DVN/TNI7DY",
       "schema:name": "Replication Code for: &quot;Essay Content and Style are Strongly Related to Household Income and SAT Scores: Evidence from 60,000 Undergraduate Applications&quo",
-      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=98.59)",
+      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=99.0)",
       "schema:contentUrl": "https://doi.org/10.7910/DVN/TNI7DY"
     },
     {
       "@type": "schema:DataDownload",
       "@id": "https://doi.org/10.7910/DVN/98S38Y",
       "schema:name": "Male Wages in Boston vs Straw Bonnet Outwork in Wrentham",
-      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=98.59)",
+      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=99.0)",
       "schema:contentUrl": "https://doi.org/10.7910/DVN/98S38Y"
+    },
+    {
+      "@type": "schema:DataDownload",
+      "@id": "https://doi.org/10.7910/DVN/IEANXM",
+      "schema:name": "Replication data for: The Future of Death in America",
+      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=98.99)",
+      "schema:contentUrl": "https://doi.org/10.7910/DVN/IEANXM"
+    },
+    {
+      "@type": "schema:DataDownload",
+      "@id": "https://doi.org/10.7910/DVN/HTHA8O",
+      "schema:name": "Neo-materialist theory and the temporal relationship between income inequality and longevity change",
+      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=98.15)",
+      "schema:contentUrl": "https://doi.org/10.7910/DVN/HTHA8O"
     },
     {
       "@type": "schema:DataDownload",
       "@id": "https://doi.org/10.7910/DVN/ZAPJGR",
       "schema:name": "Income and Expenditure Survey [South Africa], 1995 (M911V1)",
-      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=96.75)",
+      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=97.15)",
       "schema:contentUrl": "https://doi.org/10.7910/DVN/ZAPJGR"
     },
     {
       "@type": "schema:DataDownload",
       "@id": "https://doi.org/10.7910/DVN/H7NFJZ",
       "schema:name": "Replication Data for: Uncertain Times: The Causal Effect of Coups on National Income",
-      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=94.89)",
+      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=95.22)",
       "schema:contentUrl": "https://doi.org/10.7910/DVN/H7NFJZ"
-    },
-    {
-      "@type": "schema:DataDownload",
-      "@id": "https://doi.org/10.7910/DVN/URSNLH",
-      "schema:name": "Replication Data for: Income Measures in Cross-National Surveys: Problems and Solutions",
-      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=92.48)",
-      "schema:contentUrl": "https://doi.org/10.7910/DVN/URSNLH"
     },
     {
       "@type": "schema:DataDownload",
       "@id": "https://doi.org/10.7910/DVN/BS6O5I",
       "schema:name": "Dataset (hhchar.txt) of Modeling Category-level Purchase Timing  with Brand-level Marketing Variables",
-      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=92.2)",
+      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=92.59)",
       "schema:contentUrl": "https://doi.org/10.7910/DVN/BS6O5I"
-    },
-    {
-      "@type": "schema:DataDownload",
-      "@id": "https://doi.org/10.7910/DVN/O40N6Z",
-      "schema:name": "Effect of irrigation on rural transformation and income at the district level in Bangladesh",
-      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=91.32)",
-      "schema:contentUrl": "https://doi.org/10.7910/DVN/O40N6Z"
     },
     {
       "@type": "schema:DataDownload",
       "@id": "https://doi.org/10.7910/DVN/T5KP5M",
       "schema:name": "Replication Data for Natural Resources Dependence and Growth: New Insight on the Transmission Channels",
-      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=91.2)",
+      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=91.7)",
       "schema:contentUrl": "https://doi.org/10.7910/DVN/T5KP5M"
     },
     {
       "@type": "schema:DataDownload",
-      "@id": "https://doi.org/10.7910/DVN/HIMC9V",
-      "schema:name": "Survey of Land and Water Management Practices Over Time on the Productivity and Economic Benefits of Cereal Crops",
-      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=89.72)",
-      "schema:contentUrl": "https://doi.org/10.7910/DVN/HIMC9V"
+      "@id": "https://doi.org/10.7910/DVN/O40N6Z",
+      "schema:name": "Effect of irrigation on rural transformation and income at the district level in Bangladesh",
+      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=91.7)",
+      "schema:contentUrl": "https://doi.org/10.7910/DVN/O40N6Z"
     },
     {
       "@type": "schema:DataDownload",
       "@id": "https://doi.org/10.7910/DVN/DKDAZZ",
       "schema:name": "Socio-Economic Domain:The effects of agricultural cooperatives on smallholder livelihoods and agricultural performance in Cambodia",
-      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=89.44)",
+      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=89.83)",
       "schema:contentUrl": "https://doi.org/10.7910/DVN/DKDAZZ"
     },
     {
       "@type": "schema:DataDownload",
       "@id": "https://doi.org/10.7910/DVN/MA4OWZ",
       "schema:name": "The Impact of Soil and Water Conservation Technologies in Tanzania",
-      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=88.98)",
+      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=89.35)",
       "schema:contentUrl": "https://doi.org/10.7910/DVN/MA4OWZ"
     },
     {
       "@type": "schema:DataDownload",
       "@id": "https://doi.org/10.7910/DVN/6WJYWB",
       "schema:name": "Local Consumer Price Indices by Income Group in Spain, 2006&ndash;2023",
-      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=87.95)",
+      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=88.32)",
       "schema:contentUrl": "https://doi.org/10.7910/DVN/6WJYWB"
     },
     {
       "@type": "schema:DataDownload",
-      "@id": "https://doi.org/10.7910/DVN/0KVMNE",
-      "schema:name": "Supplemental Information for &quot;A World3 analysis of the sensitivity of population/resource dynamics to pandemic-scale variation in life expectancy&quot;&quo",
-      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=84.79)",
-      "schema:contentUrl": "https://doi.org/10.7910/DVN/0KVMNE"
+      "@id": "https://doi.org/10.7910/DVN/MWLLXN",
+      "schema:name": "smokeLifeData",
+      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=87.62)",
+      "schema:contentUrl": "https://doi.org/10.7910/DVN/MWLLXN"
+    },
+    {
+      "@type": "schema:DataDownload",
+      "@id": "https://doi.org/10.7910/DVN/IJ4LF5",
+      "schema:name": "Data Management Plan",
+      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=85.66)",
+      "schema:contentUrl": "https://doi.org/10.7910/DVN/IJ4LF5"
     },
     {
       "@type": "schema:DataDownload",
       "@id": "https://doi.org/10.7910/DVN/EXBO89",
       "schema:name": "GDP and GNP per capita",
-      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=83.84)",
+      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=84.3)",
       "schema:contentUrl": "https://doi.org/10.7910/DVN/EXBO89"
+    },
+    {
+      "@type": "schema:DataDownload",
+      "@id": "https://doi.org/10.7910/DVN/0KVMNE",
+      "schema:name": "Supplemental Information for &quot;A World3 analysis of the sensitivity of population/resource dynamics to pandemic-scale variation in life expectancy&quot;&quo",
+      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=83.94)",
+      "schema:contentUrl": "https://doi.org/10.7910/DVN/0KVMNE"
+    },
+    {
+      "@type": "schema:DataDownload",
+      "@id": "https://doi.org/10.7910/DVN/TSRVKN",
+      "schema:name": "Data on total life expectancy and annual deforestation rates for Ghana for the time period b1962 to 2011",
+      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=83.37)",
+      "schema:contentUrl": "https://doi.org/10.7910/DVN/TSRVKN"
     },
     {
       "@type": "schema:DataDownload",
       "@id": "https://doi.org/10.7910/DVN/HXNVTQ",
       "schema:name": "Replication Data for: Declining US Life Expectancy: A First Look",
-      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=83.06)",
+      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=82.24)",
       "schema:contentUrl": "https://doi.org/10.7910/DVN/HXNVTQ"
     },
     {
       "@type": "schema:DataDownload",
       "@id": "https://doi.org/10.7910/DVN/MTTFJR",
       "schema:name": "European Panel Data: Quality of Life, Governance, Economy, Education, and Health (2012&ndash;2017)",
-      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=81.65)",
+      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=81.15)",
       "schema:contentUrl": "https://doi.org/10.7910/DVN/MTTFJR"
     },
     {
       "@type": "schema:DataDownload",
       "@id": "https://doi.org/10.7910/DVN/BT2C8T",
       "schema:name": "Global 15 x 15 Minute Grids of the Downscaled GDP Based on the SRES B2 Scenario, 1990 and 2025",
-      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=79.5)",
+      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=80.03)",
       "schema:contentUrl": "https://doi.org/10.7910/DVN/BT2C8T"
+    },
+    {
+      "@type": "schema:DataDownload",
+      "@id": "https://doi.org/10.7910/DVN/V5NBER",
+      "schema:name": "Replication Data for: Declining United States Life Expectancy: A First Look",
+      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=79.59)",
+      "schema:contentUrl": "https://doi.org/10.7910/DVN/V5NBER"
+    },
+    {
+      "@type": "schema:DataDownload",
+      "@id": "https://doi.org/10.7910/DVN/SXOD39",
+      "schema:name": "Replication data for: Understanding the Rise in Life Expectancy Inequality",
+      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=78.59)",
+      "schema:contentUrl": "https://doi.org/10.7910/DVN/SXOD39"
     },
     {
       "@type": "schema:DataDownload",
       "@id": "https://doi.org/10.7910/DVN/YJMGPP",
       "schema:name": "Replication Data for: Education and voting Conservative: Evidence from a major schooling reform in Great Britain",
-      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=78.76)",
+      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=78.46)",
       "schema:contentUrl": "https://doi.org/10.7910/DVN/YJMGPP"
     },
     {
       "@type": "schema:DataDownload",
-      "@id": "https://doi.org/10.7910/DVN/VD3RMG",
-      "schema:name": "Third National Fadama Development Financing II Impact Study Household Survey in Taraba",
-      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=78.63)",
-      "schema:contentUrl": "https://doi.org/10.7910/DVN/VD3RMG"
-    },
-    {
-      "@type": "schema:DataDownload",
-      "@id": "https://doi.org/10.7910/DVN/A8FRZR",
-      "schema:name": "Third National Fadama Development Financing II Impact Study Household Survey in Borno",
-      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=78.63)",
-      "schema:contentUrl": "https://doi.org/10.7910/DVN/A8FRZR"
-    },
-    {
-      "@type": "schema:DataDownload",
-      "@id": "https://doi.org/10.7910/DVN/AEROHZ",
-      "schema:name": "Third National Fadama Development Financing II Impact Study Household Survey in Bauchi",
-      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=78.63)",
-      "schema:contentUrl": "https://doi.org/10.7910/DVN/AEROHZ"
-    },
-    {
-      "@type": "schema:DataDownload",
-      "@id": "https://doi.org/10.7910/DVN/KXZA9A",
-      "schema:name": "Third National Fadama Development Financing II Impact Study Household Survey in Adamawa",
-      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=78.63)",
-      "schema:contentUrl": "https://doi.org/10.7910/DVN/KXZA9A"
+      "@id": "https://doi.org/10.7910/DVN/BRDNRF",
+      "schema:name": "Estimating Returns to Education Using Different Natural Experiment Techniques",
+      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=77.99)",
+      "schema:contentUrl": "https://doi.org/10.7910/DVN/BRDNRF"
     },
     {
       "@type": "schema:DataDownload",
       "@id": "https://doi.org/10.7910/DVN/ZU78KJ",
       "schema:name": "Thematic map of Massachusetts cities and towns 1999: education, poverty, and income",
-      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=77.02)",
+      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=77.4)",
       "schema:contentUrl": "https://doi.org/10.7910/DVN/ZU78KJ"
+    },
+    {
+      "@type": "schema:DataDownload",
+      "@id": "https://doi.org/10.7910/DVN/OZQGNV",
+      "schema:name": "Dataset for  Does rural transformation affect rural income inequality? Insights from cross-district panel data analysis in Bangladesh",
+      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=76.7)",
+      "schema:contentUrl": "https://doi.org/10.7910/DVN/OZQGNV"
     },
     {
       "@type": "schema:DataDownload",
       "@id": "https://doi.org/10.7910/DVN/AZYQWV",
       "schema:name": "Divergence in the Socioeconomic Development Paths of Hungary and Slovakia",
-      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=74.63)",
+      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=74.57)",
       "schema:contentUrl": "https://doi.org/10.7910/DVN/AZYQWV"
+    },
+    {
+      "@type": "schema:DataDownload",
+      "@id": "https://doi.org/10.7910/DVN/20OGWU",
+      "schema:name": "Replication data for: Sovereign debt and regime type: Re-considering the democratic advantage",
+      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=74.08)",
+      "schema:contentUrl": "https://doi.org/10.7910/DVN/20OGWU"
     },
     {
       "@type": "schema:DataDownload",
       "@id": "https://doi.org/10.7910/DVN/V7LNJK",
       "schema:name": "County Buddy: A Companion Dataset for Socioeconomic Data Analysis and Exploration of U.S. Datasets",
-      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=73.53)",
+      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=73.0)",
       "schema:contentUrl": "https://doi.org/10.7910/DVN/V7LNJK"
     },
     {
       "@type": "schema:DataDownload",
-      "@id": "https://doi.org/10.7910/DVN/25492",
-      "schema:name": "We Just Ran Twenty-Three Million Queries of the World Bank's Web Site",
-      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=73.34)",
-      "schema:contentUrl": "https://doi.org/10.7910/DVN/25492"
+      "@id": "https://doi.org/10.7910/DVN/F9Z6GU",
+      "schema:name": "Are the GCC FDI Location Determinants Favorable? [Dataset]",
+      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=71.62)",
+      "schema:contentUrl": "https://doi.org/10.7910/DVN/F9Z6GU"
     },
     {
       "@type": "schema:DataDownload",
       "@id": "https://doi.org/10.7910/DVN/BAG1OB",
       "schema:name": "AI Development and Democracy",
-      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=70.84)",
+      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=71.3)",
       "schema:contentUrl": "https://doi.org/10.7910/DVN/BAG1OB"
     },
     {
       "@type": "schema:DataDownload",
       "@id": "https://doi.org/10.7910/DVN/MCQJU2",
       "schema:name": "Constructing a line graph using Stata: teaching dataset and algorithm",
-      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=69.48)",
+      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=68.64)",
       "schema:contentUrl": "https://doi.org/10.7910/DVN/MCQJU2"
+    },
+    {
+      "@type": "schema:DataDownload",
+      "@id": "https://doi.org/10.7910/DVN/HNRLBQ",
+      "schema:name": "Correction: Public Health in the Aftermath of Civil War: A Spatial Time-Series Cross-Sectional Analysis",
+      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=68.64)",
+      "schema:contentUrl": "https://doi.org/10.7910/DVN/HNRLBQ"
+    },
+    {
+      "@type": "schema:DataDownload",
+      "@id": "https://doi.org/10.7910/DVN/EBZ2QR",
+      "schema:name": "A 2003 Social Accounting Matrix for Kenya",
+      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=68.41)",
+      "schema:contentUrl": "https://doi.org/10.7910/DVN/EBZ2QR"
     },
     {
       "@type": "schema:DataDownload",
       "@id": "https://doi.org/10.7910/DVN/XEMMCN",
       "schema:name": "Replication Data for: Facing U.S. Extraterritorial Pressure: American Troops in Foreign Courts during the Cold War",
-      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=67.22)",
+      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=67.67)",
       "schema:contentUrl": "https://doi.org/10.7910/DVN/XEMMCN"
+    },
+    {
+      "@type": "schema:DataDownload",
+      "@id": "https://doi.org/10.7910/DVN/5TBBKV",
+      "schema:name": "Demographic Yearbook",
+      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=66.79)",
+      "schema:contentUrl": "https://doi.org/10.7910/DVN/5TBBKV"
     },
     {
       "@type": "schema:DataDownload",
       "@id": "https://doi.org/10.7910/DVN/FALCGS",
       "schema:name": "Latent Estimates of Historic Gross Domestic Product, GDP per capita, Surplus Domestic Product, and Population Data Version 1",
-      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=66.03)",
+      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=66.2)",
       "schema:contentUrl": "https://doi.org/10.7910/DVN/FALCGS"
     },
     {
       "@type": "schema:DataDownload",
       "@id": "https://doi.org/10.7910/DVN/SZRMAD",
       "schema:name": "Boats and Tides and &ldquo;Trickle Down&rdquo; Theories: What Economists Presume about Wellbeing when they Employ Stochastic Process Theory in Modeling Behavior",
-      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=65.32)",
+      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=65.78)",
       "schema:contentUrl": "https://doi.org/10.7910/DVN/SZRMAD"
     },
     {
       "@type": "schema:DataDownload",
       "@id": "https://doi.org/10.7910/DVN/7WCOJE",
       "schema:name": "The impacts of institutional quality and infrastructure on overall and intra-Africa trade",
-      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=65.2)",
+      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=65.65)",
       "schema:contentUrl": "https://doi.org/10.7910/DVN/7WCOJE"
+    },
+    {
+      "@type": "schema:DataDownload",
+      "@id": "https://doi.org/10.7910/DVN/XFFKNM",
+      "schema:name": "Replication Data for: The Gendered Nature of Natural Disasters: The Impact of Catastrophic Events on the Gender Gap in Life Expectancy, 1981-2002  (with Thomas ",
+      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=64.94)",
+      "schema:contentUrl": "https://doi.org/10.7910/DVN/XFFKNM"
     },
     {
       "@type": "schema:DataDownload",
       "@id": "https://doi.org/10.7910/DVN/URXODD",
       "schema:name": "Replication Data for &quot;The Role of Development and Commercial Banking in Promoting Economic Growth in Mexico: A Sectoral Analysis&quot;",
-      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=64.6)",
+      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=64.82)",
       "schema:contentUrl": "https://doi.org/10.7910/DVN/URXODD"
+    },
+    {
+      "@type": "schema:DataDownload",
+      "@id": "https://doi.org/10.7910/DVN/EOGMKF",
+      "schema:name": "1. Demographics - Global Nutrition and Health Atlas",
+      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=64.63)",
+      "schema:contentUrl": "https://doi.org/10.7910/DVN/EOGMKF"
     },
     {
       "@type": "schema:DataDownload",
       "@id": "https://doi.org/10.7910/DVN/G2JUPV",
       "schema:name": "Replication Data for: &quot;The Role of Development and Commercial Banking in Promoting Economic Growth in Mexico: A Sectoral Analysis&quot;",
-      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=62.45)",
+      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=62.67)",
       "schema:contentUrl": "https://doi.org/10.7910/DVN/G2JUPV"
     },
     {
       "@type": "schema:DataDownload",
       "@id": "https://doi.org/10.7910/DVN/YAR3WJ",
       "schema:name": "Replication Data for: A comparative analysis of human rights protection in EU and AU countries: An fsQCA approach",
-      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=62.02)",
+      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=62.46)",
       "schema:contentUrl": "https://doi.org/10.7910/DVN/YAR3WJ"
+    },
+    {
+      "@type": "schema:DataDownload",
+      "@id": "https://doi.org/10.7910/DVN/XWI35Y",
+      "schema:name": "Extracted Data From: NVSS - Life Expectancy Life Tables",
+      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=61.04)",
+      "schema:contentUrl": "https://doi.org/10.7910/DVN/XWI35Y"
     },
     {
       "@type": "schema:DataDownload",
       "@id": "https://doi.org/10.7910/DVN/7AUOAO",
       "schema:name": "The Costa Rican Longevity and Healthy Aging Study (CRELES)",
-      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=60.05)",
+      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=59.73)",
       "schema:contentUrl": "https://doi.org/10.7910/DVN/7AUOAO"
+    },
+    {
+      "@type": "schema:DataDownload",
+      "@id": "https://doi.org/10.7910/DVN/26901",
+      "schema:name": "Replication data for: Trends in the Black-White Life-Expectancy Gap among US States, 1990-2009.",
+      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=58.02)",
+      "schema:contentUrl": "https://doi.org/10.7910/DVN/26901"
     },
     {
       "@type": "schema:DataDownload",
       "@id": "https://doi.org/10.7910/DVN/OWJGXR",
       "schema:name": "Life Expectancy Disparities - USA",
-      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=59.11)",
+      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=57.97)",
       "schema:contentUrl": "https://doi.org/10.7910/DVN/OWJGXR"
     },
     {
       "@type": "schema:DataDownload",
       "@id": "https://doi.org/10.7910/DVN/QBPIPS",
       "schema:name": "Replication Data for: Public Participation in Democracy, Local Accountability and Happiness: Evidence from Rural China",
-      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=57.08)",
+      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=57.44)",
       "schema:contentUrl": "https://doi.org/10.7910/DVN/QBPIPS"
+    },
+    {
+      "@type": "schema:DataDownload",
+      "@id": "https://doi.org/10.7910/DVN/ZOZSLL",
+      "schema:name": "Replication Data for: Assessing spillover effects of China's current account surplus on the economic growth of the SAARC nation.",
+      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=57.17)",
+      "schema:contentUrl": "https://doi.org/10.7910/DVN/ZOZSLL"
     },
     {
       "@type": "schema:DataDownload",
       "@id": "https://doi.org/10.7910/DVN/1A5FZU",
       "schema:name": "Replication Data for: Some indices to measure departures from  stochastic order",
-      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=56.56)",
+      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=56.92)",
       "schema:contentUrl": "https://doi.org/10.7910/DVN/1A5FZU"
     },
     {
       "@type": "schema:DataDownload",
       "@id": "https://doi.org/10.7910/DVN/26157",
       "schema:name": "Consumption Expenditure Survey - 2003 Livelihood System of Rural Household Survey",
-      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=56.05)",
+      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=56.14)",
       "schema:contentUrl": "https://doi.org/10.7910/DVN/26157"
+    },
+    {
+      "@type": "schema:DataDownload",
+      "@id": "https://doi.org/10.7910/DVN/26627",
+      "schema:name": "Consumption Expenditure Survey - 2003 Livelihood System of Rural Household Survey",
+      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=56.14)",
+      "schema:contentUrl": "https://doi.org/10.7910/DVN/26627"
     },
     {
       "@type": "schema:DataDownload",
       "@id": "https://doi.org/10.7910/DVN/C3Y7XO",
       "schema:name": "Impact of Human Capital and Remittances on Agricultural Productivity in Bangladesh",
-      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=55.71)",
+      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=56.05)",
       "schema:contentUrl": "https://doi.org/10.7910/DVN/C3Y7XO"
+    },
+    {
+      "@type": "schema:DataDownload",
+      "@id": "https://doi.org/10.7910/DVN/OAJQVC",
+      "schema:name": "Demographic Change and Economic Growth in Asia",
+      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=55.94)",
+      "schema:contentUrl": "https://doi.org/10.7910/DVN/OAJQVC"
+    },
+    {
+      "@type": "schema:DataDownload",
+      "@id": "https://doi.org/10.7910/DVN/RMB3GL",
+      "schema:name": "Willingness to Pay for Quality of Maize and Beans Using Experimental Auctions in Tanzania",
+      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=55.66)",
+      "schema:contentUrl": "https://doi.org/10.7910/DVN/RMB3GL"
     },
     {
       "@type": "schema:DataDownload",
       "@id": "https://doi.org/10.7910/DVN/26320",
       "schema:name": "Technology, Income Distribution and Poverty in the Philippines",
-      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=55.1)",
+      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=55.28)",
       "schema:contentUrl": "https://doi.org/10.7910/DVN/26320"
+    },
+    {
+      "@type": "schema:DataDownload",
+      "@id": "https://doi.org/10.7910/DVN/B7IN6L",
+      "schema:name": "Food Security Simulator &ndash; Papua New Guinea",
+      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=55.23)",
+      "schema:contentUrl": "https://doi.org/10.7910/DVN/B7IN6L"
     },
     {
       "@type": "schema:DataDownload",
       "@id": "https://doi.org/10.7910/DVN/WWMN6H",
       "schema:name": "Food Security Simulator &ndash; Nigeria",
-      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=54.87)",
+      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=55.23)",
       "schema:contentUrl": "https://doi.org/10.7910/DVN/WWMN6H"
     },
     {
       "@type": "schema:DataDownload",
       "@id": "https://doi.org/10.7910/DVN/LVOLEP",
       "schema:name": "Food Security Simulator &ndash; Ethiopia",
-      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=54.87)",
+      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=55.23)",
       "schema:contentUrl": "https://doi.org/10.7910/DVN/LVOLEP"
+    },
+    {
+      "@type": "schema:DataDownload",
+      "@id": "https://doi.org/10.7910/DVN/YOWPV9",
+      "schema:name": "Food Security Simulator &ndash; Malawi",
+      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=55.23)",
+      "schema:contentUrl": "https://doi.org/10.7910/DVN/YOWPV9"
     },
     {
       "@type": "schema:DataDownload",
       "@id": "https://doi.org/10.7910/DVN/NS1A7V",
       "schema:name": "Food Security Simulator &ndash; Kenya",
-      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=54.87)",
+      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=55.23)",
       "schema:contentUrl": "https://doi.org/10.7910/DVN/NS1A7V"
     },
     {
       "@type": "schema:DataDownload",
       "@id": "https://doi.org/10.7910/DVN/KYMIHA",
       "schema:name": "Incarceration Population Data by State",
-      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=54.81)",
+      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=55.15)",
       "schema:contentUrl": "https://doi.org/10.7910/DVN/KYMIHA"
     },
     {
       "@type": "schema:DataDownload",
       "@id": "https://doi.org/10.7910/DVN/23127",
       "schema:name": "Determinants of the Weight for Leisure in Preferences [Dataset]",
-      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=54.66)",
+      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=55.04)",
       "schema:contentUrl": "https://doi.org/10.7910/DVN/23127"
+    },
+    {
+      "@type": "schema:DataDownload",
+      "@id": "https://doi.org/10.7910/DVN/WVF9SD",
+      "schema:name": "Baseline survey data covering 301 households in Haleku Gulenta and Dodicha kebeles in Adamitullu Woreda, Ethiopia",
+      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=54.53)",
+      "schema:contentUrl": "https://doi.org/10.7910/DVN/WVF9SD"
+    },
+    {
+      "@type": "schema:DataDownload",
+      "@id": "https://doi.org/10.7910/DVN/LLPPIE",
+      "schema:name": "Finalised results of Knowledge, Attitude and Practices of PPR Kampung Limau on Dengue (July 2024)",
+      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=54.53)",
+      "schema:contentUrl": "https://doi.org/10.7910/DVN/LLPPIE"
     },
     {
       "@type": "schema:DataDownload",
       "@id": "https://doi.org/10.7910/DVN/26295",
       "schema:name": "Technology, Income Distribution and Poverty in the Philippines (1996)",
-      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=54.33)",
+      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=54.51)",
       "schema:contentUrl": "https://doi.org/10.7910/DVN/26295"
     },
     {
       "@type": "schema:DataDownload",
       "@id": "https://doi.org/10.7910/DVN/26294",
       "schema:name": "Technology, Income Distribution and Poverty in the Philippines (1992)",
-      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=54.33)",
+      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=54.51)",
       "schema:contentUrl": "https://doi.org/10.7910/DVN/26294"
     },
     {
       "@type": "schema:DataDownload",
       "@id": "https://doi.org/10.7910/DVN/26324",
       "schema:name": "Technology, Income Distribution and Poverty in the Philippines (1997)",
-      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=54.33)",
+      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=54.51)",
       "schema:contentUrl": "https://doi.org/10.7910/DVN/26324"
-    },
-    {
-      "@type": "schema:DataDownload",
-      "@id": "https://doi.org/10.7910/DVN/T8JDES",
-      "schema:name": "HMG_Day _2016_2019",
-      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=54.31)",
-      "schema:contentUrl": "https://doi.org/10.7910/DVN/T8JDES"
     },
     {
       "@type": "schema:DataDownload",
       "@id": "https://doi.org/10.7910/DVN/IZLBEU",
       "schema:name": "Can credit promote rural transformation? Evidence from district-level data in Bangladesh",
-      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=54.09)",
+      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=54.43)",
       "schema:contentUrl": "https://doi.org/10.7910/DVN/IZLBEU"
-    },
-    {
-      "@type": "schema:DataDownload",
-      "@id": "https://doi.org/10.7910/DVN/1NJKQH",
-      "schema:name": "Vietnam Northern Uplands, Qualitative Social Assessment of Income Diversification, 2002",
-      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=54.07)",
-      "schema:contentUrl": "https://doi.org/10.7910/DVN/1NJKQH"
     },
     {
       "@type": "schema:DataDownload",
       "@id": "https://doi.org/10.7910/DVN/ALODWW",
       "schema:name": "Replication Data for &quot;Do Parliamentary Systems Enhance Democratic Resilience?&quot;",
-      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=53.44)",
+      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=53.83)",
       "schema:contentUrl": "https://doi.org/10.7910/DVN/ALODWW"
-    },
-    {
-      "@type": "schema:DataDownload",
-      "@id": "https://doi.org/10.7910/DVN/AC52X1",
-      "schema:name": "Scenarios of Future Schooling and Futures Thinking from the Perspectives of Educational, System and Schools&rsquo; Leaders",
-      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=52.54)",
-      "schema:contentUrl": "https://doi.org/10.7910/DVN/AC52X1"
-    },
-    {
-      "@type": "schema:DataDownload",
-      "@id": "https://doi.org/10.7910/DVN/QAGZZ7",
-      "schema:name": "Replication data for: Does Affirmative Action Incentivize Schooling? Evidence from India",
-      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=51.56)",
-      "schema:contentUrl": "https://doi.org/10.7910/DVN/QAGZZ7"
-    },
-    {
-      "@type": "schema:DataDownload",
-      "@id": "https://doi.org/10.7910/DVN/LUASKL",
-      "schema:name": "Replication Data for: &quot;Mentoring and Schooling Decisions: Causal Evidence&quot;",
-      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=51.24)",
-      "schema:contentUrl": "https://doi.org/10.7910/DVN/LUASKL"
-    },
-    {
-      "@type": "schema:DataDownload",
-      "@id": "https://doi.org/10.7910/DVN/6AYLVO",
-      "schema:name": "Replication Data for: Double-Shift Schooling and Student Success: Quasi-experimental Evidence from Europe",
-      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=51.24)",
-      "schema:contentUrl": "https://doi.org/10.7910/DVN/6AYLVO"
-    },
-    {
-      "@type": "schema:DataDownload",
-      "@id": "https://doi.org/10.7910/DVN/WIJ0PS",
-      "schema:name": "Replication Data for: Foundations of a New Democracy: Schooling, Inequality, and Voting in the Early Republic",
-      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=51.24)",
-      "schema:contentUrl": "https://doi.org/10.7910/DVN/WIJ0PS"
     },
     {
       "@type": "schema:DataDownload",
       "@id": "https://doi.org/10.7910/DVN/GWWWEU",
       "schema:name": "Guatemala, Strengthening and Evaluation of the Hogares Comunitarios Program in Guatemala City, 1999",
-      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=51.21)",
+      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=51.26)",
       "schema:contentUrl": "https://doi.org/10.7910/DVN/GWWWEU"
     },
     {
       "@type": "schema:DataDownload",
-      "@id": "https://doi.org/10.7910/DVN/OJK8GC",
-      "schema:name": "Replication Data for: Enforcing Compulsory Schooling through Credible Coercion: Lessons from Australia&rsquo;s Northern Territory Intervention",
-      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=50.6)",
-      "schema:contentUrl": "https://doi.org/10.7910/DVN/OJK8GC"
-    },
-    {
-      "@type": "schema:DataDownload",
-      "@id": "https://doi.org/10.7910/DVN/26807",
-      "schema:name": "Enforcing Compulsory Schooling by Linking Welfare Payments to School Attendance: Lessons from Australia's Northern Territory",
-      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=50.29)",
-      "schema:contentUrl": "https://doi.org/10.7910/DVN/26807"
+      "@id": "https://doi.org/10.7910/DVN/YUL1D0",
+      "schema:name": "Country-Level GDP and Downscaled Projections Based on the SRES A1, A2, B1, and B2 Marker Scenarios, 1990-2100",
+      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=50.82)",
+      "schema:contentUrl": "https://doi.org/10.7910/DVN/YUL1D0"
     },
     {
       "@type": "schema:DataDownload",
       "@id": "https://doi.org/10.7910/DVN/XQY6CZ",
       "schema:name": "Contagious Republicanism in Louisiana, 1964-2014",
-      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=50.15)",
+      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=50.47)",
       "schema:contentUrl": "https://doi.org/10.7910/DVN/XQY6CZ"
-    },
-    {
-      "@type": "schema:DataDownload",
-      "@id": "https://doi.org/10.7910/DVN/XWMRKX",
-      "schema:name": "Replication data for: The Political Economy of Growth: Democracy and Human Capital",
-      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=49.69)",
-      "schema:contentUrl": "https://doi.org/10.7910/DVN/XWMRKX"
-    },
-    {
-      "@type": "schema:DataDownload",
-      "@id": "https://doi.org/10.7910/DVN/AUWVEJ",
-      "schema:name": "Replication Data for: The Unequal Burden of War: The Effect of Armed Conflict on the Gender Gap in Life Expectancy (with Thomas Pl&uuml;mper), International Org",
-      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=49.69)",
-      "schema:contentUrl": "https://doi.org/10.7910/DVN/AUWVEJ"
-    },
-    {
-      "@type": "schema:DataDownload",
-      "@id": "https://doi.org/10.7910/DVN/9BRU7N",
-      "schema:name": "Nepal Vegetable Seed Study: Household Survey",
-      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=47.72)",
-      "schema:contentUrl": "https://doi.org/10.7910/DVN/9BRU7N"
-    },
-    {
-      "@type": "schema:DataDownload",
-      "@id": "https://doi.org/10.7910/DVN/ZLD0XL",
-      "schema:name": "Respect and Corruption",
-      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=46.87)",
-      "schema:contentUrl": "https://doi.org/10.7910/DVN/ZLD0XL"
-    },
-    {
-      "@type": "schema:DataDownload",
-      "@id": "https://doi.org/10.7910/DVN/WF37MN",
-      "schema:name": "Replication Data to &quot;Are average years of education losing predictive power for economic growth? An alternative measure through Structural Equations Modeli",
-      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=44.56)",
-      "schema:contentUrl": "https://doi.org/10.7910/DVN/WF37MN"
-    },
-    {
-      "@type": "schema:DataDownload",
-      "@id": "https://doi.org/10.7910/DVN/MDCNVG",
-      "schema:name": "Replication data for Decompressing to prevent unrest",
-      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=43.61)",
-      "schema:contentUrl": "https://doi.org/10.7910/DVN/MDCNVG"
-    },
-    {
-      "@type": "schema:DataDownload",
-      "@id": "https://doi.org/10.7910/DVN/TBBC6N",
-      "schema:name": "Replication data for: The Economic Returns to Schooling in the West Bank and Gaza Strip",
-      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=43.29)",
-      "schema:contentUrl": "https://doi.org/10.7910/DVN/TBBC6N"
-    },
-    {
-      "@type": "schema:DataDownload",
-      "@id": "https://doi.org/10.7910/DVN/TWHE6F",
-      "schema:name": "Survei sosial ekonomi nasional (SUSENAS)",
-      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=42.86)",
-      "schema:contentUrl": "https://doi.org/10.7910/DVN/TWHE6F"
-    },
-    {
-      "@type": "schema:DataDownload",
-      "@id": "https://doi.org/10.7910/DVN/NSDUYG",
-      "schema:name": "Replication Data for &quot;Between Ballot Boxes and Guns: The Competitiveness of the Executive Branch and Civil Wars, 1976&ndash;2000&quot;. Revista Espa&ntilde",
-      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=42.35)",
-      "schema:contentUrl": "https://doi.org/10.7910/DVN/NSDUYG"
-    },
-    {
-      "@type": "schema:DataDownload",
-      "@id": "https://doi.org/10.7910/DVN/9SVDSC",
-      "schema:name": "Replication Data for: Effects of local government social media use on citizen compliance during a crisis",
-      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=42.35)",
-      "schema:contentUrl": "https://doi.org/10.7910/DVN/9SVDSC"
-    },
-    {
-      "@type": "schema:DataDownload",
-      "@id": "https://doi.org/10.7910/DVN/I5O6OS",
-      "schema:name": "Replication data for: On the Estimation of Disability-Free Life Expectancy: Sullivan's Method and Its Extension",
-      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=41.47)",
-      "schema:contentUrl": "https://doi.org/10.7910/DVN/I5O6OS"
-    },
-    {
-      "@type": "schema:DataDownload",
-      "@id": "https://doi.org/10.7910/DVN/IO7CJX",
-      "schema:name": "Risky Transportation Choices and the Value of Statistical Life",
-      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=39.92)",
-      "schema:contentUrl": "https://doi.org/10.7910/DVN/IO7CJX"
-    },
-    {
-      "@type": "schema:DataDownload",
-      "@id": "https://doi.org/10.7910/DVN/27459",
-      "schema:name": "Worldwide Mobile App User Behavior Dataset",
-      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=39.58)",
-      "schema:contentUrl": "https://doi.org/10.7910/DVN/27459"
-    },
-    {
-      "@type": "schema:DataDownload",
-      "@id": "https://doi.org/10.7910/DVN/28145",
-      "schema:name": "Replication data for: The High Returns to Private Schooling in a Low-Income Country",
-      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=38.25)",
-      "schema:contentUrl": "https://doi.org/10.7910/DVN/28145"
-    },
-    {
-      "@type": "schema:DataDownload",
-      "@id": "https://doi.org/10.7910/DVN/5XBJBM",
-      "schema:name": "Multifactorial Zip Code-Year Dataset: Socio-Economic, Demographic, and Environmental Variables in the Contiguous United States (2000-2016)",
-      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=38.11)",
-      "schema:contentUrl": "https://doi.org/10.7910/DVN/5XBJBM"
-    },
-    {
-      "@type": "schema:DataDownload",
-      "@id": "https://doi.org/10.7910/DVN/ENLGZX",
-      "schema:name": "Replication data for: Does Compulsory School Attendance Affect Schooling and Earnings?",
-      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=37.77)",
-      "schema:contentUrl": "https://doi.org/10.7910/DVN/ENLGZX"
-    },
-    {
-      "@type": "schema:DataDownload",
-      "@id": "https://doi.org/10.7910/DVN/SSTKS8",
-      "schema:name": "Influences on e-governance in Africa",
-      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=37.52)",
-      "schema:contentUrl": "https://doi.org/10.7910/DVN/SSTKS8"
-    },
-    {
-      "@type": "schema:DataDownload",
-      "@id": "https://doi.org/10.7910/DVN/O9CDL8",
-      "schema:name": "Replication for: Shifting Dynamics in WTO Ministerial Statements",
-      "schema:description": "Discovered via Elasticsearch index 'croissant' (score=37.52)",
-      "schema:contentUrl": "https://doi.org/10.7910/DVN/O9CDL8"
     }
   ],
   "schema:creativeWorkStatus": "Draft",
@@ -2267,6 +2262,236 @@
     "schema:name": "US,United States"
   },
   "cdif:queryTemporalFilter": "2000/2026",
+  "cdif:gnnValidationMetrics": {
+    "benchmark_id": "es-metadata-gold-standard",
+    "curator_status": "derived_from_es_metadata (28 curated datasets)",
+    "gold_total": 30,
+    "gold_matched": 6,
+    "precision_at_5": 0.4,
+    "precision_at_10": 0.3,
+    "precision_at_20": 0.25,
+    "recall_at_5": 0.0667,
+    "recall_at_10": 0.1,
+    "recall_at_20": 0.1667,
+    "ndcg_at_10": 0.3938,
+    "ndcg_at_20": 0.3321,
+    "mrr": 1.0,
+    "map": 0.0996,
+    "cross_domain_role_coverage": 1.0,
+    "covered_roles": [
+      "cross-domain",
+      "income",
+      "life expectancy"
+    ],
+    "expected_roles": [
+      "cross-domain",
+      "income",
+      "life expectancy"
+    ],
+    "negative_control_rejection": 1.0,
+    "negative_control_hits": [],
+    "matched_variables": [
+      {
+        "rank": 1,
+        "predicted": "Life expectancy (years)",
+        "gold": "Life_expectancy_",
+        "role": "life expectancy",
+        "grade": 3,
+        "bridge_score": 0.7332
+      },
+      {
+        "rank": 3,
+        "predicted": "Median household income as a percent of area median income",
+        "gold": "income",
+        "role": "income",
+        "grade": 3,
+        "bridge_score": 0.7176
+      },
+      {
+        "rank": 10,
+        "predicted": "capital_losses",
+        "gold": "capital-loss",
+        "role": "cross-domain",
+        "grade": 3,
+        "bridge_score": 0.6766
+      },
+      {
+        "rank": 11,
+        "predicted": "capital_gains",
+        "gold": "capital-gain",
+        "role": "cross-domain",
+        "grade": 3,
+        "bridge_score": 0.6751
+      },
+      {
+        "rank": 12,
+        "predicted": "LE",
+        "gold": "disposable_income",
+        "role": "income",
+        "grade": 3,
+        "bridge_score": 0.6716
+      },
+      {
+        "rank": 25,
+        "predicted": "GDP",
+        "gold": "GDP_per_Capita",
+        "role": "cross-domain",
+        "grade": 3,
+        "bridge_score": 0.6386
+      }
+    ],
+    "missed_variables": [
+      "monthly_income",
+      "Income_composition_of_resources",
+      "expense_to_income",
+      "savings_to_income",
+      "Healthy_life_expectancy_at_birth",
+      "local_income_growth_rate",
+      "incomecorr_M",
+      "incomecorr_F",
+      "czN_le_IncomeControl",
+      "rho_M_le_IncomeControl",
+      "rho_F_le_IncomeControl",
+      "National mean income at p5 pooling ages and years: M",
+      "Income at p10, averaging men and women",
+      "Corr of state Gini coefficient with LE pooling all income quartiles: coef",
+      "HarmonizedIncomeDatasetversion1.0",
+      "t_income_personal",
+      "t_income_personal_rank_100",
+      "t_income_personal_prop_100",
+      "t_income_personal_distrib",
+      "c_income_personal_scale_length",
+      "t_income_hh",
+      "t_income_hh_rank_100",
+      "t_income_hh_prop_100",
+      "t_income_hh_distrib"
+    ]
+  },
+  "cdif:joinKeyTaxonomy": {
+    "1. Entity identifiers": [
+      {
+        "variable": "Census tract 2010 ID",
+        "role": "spatial",
+        "dataset_count": 2
+      },
+      {
+        "variable": "Year",
+        "role": "temporal",
+        "dataset_count": 1
+      },
+      {
+        "variable": "full_or_part_time_employment_stat",
+        "role": "temporal",
+        "dataset_count": 1
+      },
+      {
+        "variable": "live_in_this_house_1_year_ago",
+        "role": "temporal",
+        "dataset_count": 1
+      },
+      {
+        "variable": "weeks_worked_in_year",
+        "role": "temporal",
+        "dataset_count": 1
+      },
+      {
+        "variable": "Country_Code",
+        "role": "spatial",
+        "dataset_count": 1
+      }
+    ],
+    "2. Geographic attributes": [
+      {
+        "variable": "County Name",
+        "role": "spatial",
+        "dataset_count": 2
+      },
+      {
+        "variable": "Does the tract have at least 35 acres in it?",
+        "role": "spatial",
+        "dataset_count": 2
+      },
+      {
+        "variable": "Is there at least one abandoned mine in this census tract?",
+        "role": "spatial",
+        "dataset_count": 2
+      },
+      {
+        "variable": "Percentage of tract that is disadvantaged by area",
+        "role": "spatial",
+        "dataset_count": 2
+      },
+      {
+        "variable": "State/Territory",
+        "role": "spatial",
+        "dataset_count": 2
+      },
+      {
+        "variable": "Tract experienced historic underinvestment",
+        "role": "spatial",
+        "dataset_count": 2
+      },
+      {
+        "variable": "State",
+        "role": "spatial",
+        "dataset_count": 1
+      },
+      {
+        "variable": "Country",
+        "role": "spatial",
+        "dataset_count": 1
+      },
+      {
+        "variable": "state_of_previous_residence",
+        "role": "spatial",
+        "dataset_count": 1
+      },
+      {
+        "variable": "country_of_birth_father",
+        "role": "spatial",
+        "dataset_count": 1
+      },
+      {
+        "variable": "country_of_birth_mother",
+        "role": "spatial",
+        "dataset_count": 1
+      },
+      {
+        "variable": "country_of_birth_self",
+        "role": "spatial",
+        "dataset_count": 1
+      },
+      {
+        "variable": "native-country",
+        "role": "spatial",
+        "dataset_count": 1
+      },
+      {
+        "variable": "Country_Name",
+        "role": "spatial",
+        "dataset_count": 1
+      }
+    ],
+    "3. Geographic classifications": [
+      {
+        "variable": "Names of Tribal areas within Census tract",
+        "role": "spatial",
+        "dataset_count": 2
+      },
+      {
+        "variable": "region_of_previous_residence",
+        "role": "spatial",
+        "dataset_count": 1
+      },
+      {
+        "variable": "Continent_Region",
+        "role": "spatial",
+        "dataset_count": 1
+      }
+    ],
+    "4. Survey questions": [],
+    "5. Spatial coordinates": []
+  },
   "cdif:harmonizationValidation": {
     "standards": [
       "ISO 3166-1 / 3166-3 (Country identifiers & historical validity)",
