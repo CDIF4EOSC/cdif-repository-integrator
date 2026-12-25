@@ -192,6 +192,8 @@ python3 cli/cdif-multilingual.py \
 ### 9. Cross-Domain Hypothesis & Confounder Discovery
 The system does not simply search for datasets containing both domains (e.g., `income` and `life expectancy`). It attempts to discover **intermediate variables connecting two or more scientific domains** via `H_gnn` in `codata/cdif-leppard`, surfacing relationships that a conventional keyword-based repository search might miss—with optional spatiotemporal filtering (`--region`, `--start-date`, `--end-date`), `--dataset` / `--single-dataset` scoping, Space & Time join-key analysis, `--triz` closed-loop verification, and LLM hypothesis/confounder synthesis.
 
+> *Note:* The GNN score is **not** scientific evidence—it is a **cross-domain metadata relevance score (GNN-based discovery score)**. The GNN discovers candidate variables; statistical analysis subsequently tests their relationships. Proposed pathways (e.g., *Income → Median Value of Owner-Occupied Housing → Life Expectancy*) are **hypotheses**, not discoveries.
+
 ```bash
 python3 cli/cdif-bridge.py \
   --hf-repo codata/cdif-leppard \
