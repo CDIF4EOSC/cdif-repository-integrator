@@ -1230,7 +1230,7 @@ def score_es_variables_with_gnn(
             nl = n_lbl
             if nl not in struct_by_lbl:
                 struct_by_lbl[nl] = {
-                    "@id": f"#{_safe_id(c['variable'])}",
+                    "@id": f"#{re.sub(r'[^A-Za-z0-9_]+', '_', c['variable']).strip('_') or 'var'}",
                     "@type": ["cdi:DimensionComponent", "schema:PropertyValue"],
                     "schema:name": c["variable"],
                     "cdif:structuralRole": s_role,
