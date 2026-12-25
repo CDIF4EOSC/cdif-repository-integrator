@@ -1486,6 +1486,121 @@ def evaluate_gnn_predictions(
     return metrics
 
 
+def evaluate_join_compatibility(
+    bridges: List[Dict[str, Any]],
+    struct_list: List[Dict[str, Any]],
+    sem_pairs: List[Tuple[float, str, str, str]],
+    start_date: str = "",
+    end_date: str = "",
+) -> Dict[str, Any]:
+    """Separate semantic similarity from technical join compatibility via 3 strict gates:
+    1. Strict Identifier Validation
+    2. Temporal Alignment Check
+    3. Unit Compatibility Check
+    """
+    ontopic_ds = sorted({b["dataset_id"] for b in (bridges or []) if b.get("dataset_id")})
+    sp_exact = [sv for sv in (struct_list or []) if sv.get("cdif:structuralRole") == "spatial" and int(sv.get("cdif:datasetCount", 0)) >= 2]
+    tm_exact = [sv for sv in (struct_list or []) if sv.get("cdif:structuralRole") == "temporal" and int(sv.get("cdif:datasetCount", 0)) >= 2]
+
+    # Gate 1: Strict Identifier Validation
+    id_checks: List[Dict[str, Any]] = []
+    for sc, a, b, role in (sem_pairs or []):
+        ca = _classify_geo_entity(a) if role == "spatial" else {"geo_level": "temporal", "hierarchy_rank": 0, "representation": "time", "boundary_vintage": "unspecified", "standard_scheme": "ISO 8601"}
+        cb = _classify_geo_entity(b) if role == "spatial" else {"geo_level": "temporal", "hierarchy_rank": 0, "representation": "time", "boundary_vintage": "unspecified", "standard_scheme": "ISO 8601"}
+        if role == "spatial":
+            same_lvl = ca["hierarchy_rank"] is not None and ca["hierarchy_rank"] == cb["hierarchy_rank"] and ca["hierarchy_rank"] != 4
+            same_rep = ca["representation"] == cb["representation"]
+            vintage_ok = ca["boundary_vintage"] == cb["boundary_vintage"] or "unspecified" in (ca["boundary_vintage"], cb["boundary_vintage"])
+            if same_lvl and same_rep and vintage_ok and ca["representation"] == "code":
+                compat = "CONDITIONAL_PASS"
+                reason = f"Same level ({ca['geo_level']}) & coded ID; verify identical {ca['standard_scheme']} vintage."
+            elif same_lvl:
+                compat = "FAIL_NORMALIZATION_REQUIRED"
+                reason = f"Same level ({ca['geo_level']}) but representation/vintage mismatch ({ca['representation']}/{ca['boundary_vintage']} vs {cb['representation']}/{cb['boundary_vintage']})."
+            else:
+                compat = "FAIL_INCOMPATIBLE_ENTITIES"
+                reason = f"Semantically similar (sim={sc:.2f}) but incompatible join entities ({ca['geo_level']} vs {cb['geo_level']})."
+        else:
+            compat = "CONDITIONAL_PASS"
+            reason = "Temporal fields; verify identical granularity (year/quarter/month) and survey wave alignment."
+        id_checks.append({
+            "pair": f"{a} <-> {b}",
+            "role": role,
+            "semantic_similarity": round(float(sc), 3),
+            "join_compatibility": compat,
+            "reason": reason,
+        })
+
+    # Gate 2: Temporal Alignment Check
+    if len(ontopic_ds) <= 1:
+        temporal_status = "PASS_SINGLE_DATASET"
+        temporal_note = "Single source dataset — no cross-file temporal alignment required."
+    elif tm_exact:
+        temporal_status = "CONDITIONAL_PASS"
+        temporal_note = (
+            f"Shared temporal key(s) detected ({', '.join(sv['schema:name'] for sv in tm_exact[:4])}); "
+            "verify that observation years/survey waves overlap and exposure precedes outcome."
+        )
+    else:
+        temporal_status = "FAIL_NO_SHARED_TEMPORAL_KEY"
+        temporal_note = (
+            f"No exact shared temporal key across {len(ontopic_ds)} datasets "
+            f"(query window: {start_date or '..'}–{end_date or '..'}); align observation years/vintages before joining."
+        )
+
+    # Gate 3: Unit Compatibility Check across bridging variables per primary domain
+    units_by_domain: Dict[str, set] = {}
+    missing_units = 0
+    for b in (bridges or []):
+        dom = str(b.get("primary_domain") or "general")
+        u = str(b.get("unit") or "").strip()
+        if not u:
+            missing_units += 1
+        else:
+            units_by_domain.setdefault(dom, set()).add(u)
+    unit_conflicts = {d: sorted(us) for d, us in units_by_domain.items() if len(us) > 1}
+    if unit_conflicts:
+        unit_status = "FAIL_UNIT_HARMONIZATION_REQUIRED"
+        unit_note = (
+            "Multiple incompatible units detected within the same domain ("
+            + "; ".join(f"{d}: {', '.join(us)}" for d, us in unit_conflicts.items())
+            + ") — normalize via QUDT/Pint before statistical modeling."
+        )
+    elif missing_units > 0:
+        unit_status = "CONDITIONAL_MISSING_UNITS"
+        unit_note = f"{missing_units}/{len(bridges or [])} bridging variables lack explicit units; verify QUDT unit codes before integration."
+    else:
+        unit_status = "PASS"
+        unit_note = "All bridging variables have consistent explicit units within each domain."
+
+    lines = [
+        "\n---\n\n## Semantic Integration & Join Compatibility Gates\n",
+        "> **Key Distinction:** High GNN semantic similarity measures *conceptual relatedness*, **not** technical join compatibility. "
+        "Cross-file integration must pass all three strict gates below:\n",
+        "| Integration Gate | Status | Assessment & Required Action |",
+        "|---|---|---|",
+        f"| **1. Strict Identifier Validation** | `{'CONDITIONAL_PASS' if sp_exact else ('FAIL_NO_SHARED_ID' if len(ontopic_ds) > 1 else 'PASS_SINGLE_DATASET')}` | "
+        + (f"{len(sp_exact)} exact shared spatial key(s); {len(id_checks)} cross-name pair(s) evaluated below." if sp_exact else f"0 exact shared spatial keys across {len(ontopic_ds)} dataset(s); {len(id_checks)} cross-name pair(s) evaluated below.") + " |",
+        f"| **2. Temporal Alignment** | `{temporal_status}` | {temporal_note} |",
+        f"| **3. Unit Compatibility** | `{unit_status}` | {unit_note} |",
+    ]
+    if id_checks:
+        lines.append("\n### Semantic Similarity vs. Technical Join Compatibility\n")
+        lines.append("| Candidate Pair | Role | Semantic Similarity (GNN) | Technical Join Compatibility | Validation Detail |")
+        lines.append("|---|---|---:|---|---|")
+        for ic in id_checks[:10]:
+            lines.append(
+                f"| `{ic['pair']}` | `{ic['role']}` | {ic['semantic_similarity']:.2f} | `{ic['join_compatibility']}` | {ic['reason']} |"
+            )
+
+    return {
+        "identifier_validation": id_checks,
+        "temporal_alignment": {"status": temporal_status, "detail": temporal_note},
+        "unit_compatibility": {"status": unit_status, "detail": unit_note, "conflicts": unit_conflicts, "missing_units": missing_units},
+        "markdown": "\n".join(lines) + "\n",
+    }
+
+
 def score_es_variables_with_gnn(
     session: Any,
     es_results: Dict[str, Any],
@@ -2047,6 +2162,14 @@ def main() -> None:
                 sem_pairs = []
             join_key_taxonomy = build_join_key_taxonomy(struct_list)
             taxonomy_section_md = join_key_taxonomy["markdown"]
+            join_compat = evaluate_join_compatibility(
+                bridges=bridges,
+                struct_list=struct_list,
+                sem_pairs=sem_pairs,
+                start_date=args.start_date,
+                end_date=args.end_date,
+            )
+            join_compat_md = join_compat["markdown"]
             eval_metrics = evaluate_gnn_predictions(bridges, domains, es_results=es_results, gold_path=args.eval_gold)
             eval_section_md = eval_metrics["markdown"] if eval_metrics else ""
             if eval_metrics:
@@ -2109,7 +2232,7 @@ def main() -> None:
             r_path = Path(args.report_output)
             r_path.parent.mkdir(parents=True, exist_ok=True)
             r_path.write_text(
-                cov_header + report_md + triz_verify_md + eval_section_md + es_section_md + join_section_md + taxonomy_section_md + harmonization_section_md + "\n\n" + _VARIABLE_INTEGRATION_GUIDE_MD.strip() + "\n",
+                cov_header + report_md + triz_verify_md + eval_section_md + es_section_md + join_section_md + join_compat_md + taxonomy_section_md + harmonization_section_md + "\n\n" + _VARIABLE_INTEGRATION_GUIDE_MD.strip() + "\n",
                 encoding="utf-8",
             )
             print(f"Saved Markdown report to {r_path}")
@@ -2227,6 +2350,10 @@ def main() -> None:
             if "eval_metrics" in locals() and eval_metrics:
                 cdif_doc["cdif:gnnValidationMetrics"] = {
                     k: v for k, v in eval_metrics.items() if k != "markdown"
+                }
+            if "join_compat" in locals() and join_compat:
+                cdif_doc["cdif:joinCompatibilityChecks"] = {
+                    k: v for k, v in join_compat.items() if k != "markdown"
                 }
             if "join_key_taxonomy" in locals() and join_key_taxonomy:
                 cdif_doc["cdif:joinKeyTaxonomy"] = join_key_taxonomy["categories"]
