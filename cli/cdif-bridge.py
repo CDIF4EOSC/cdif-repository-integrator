@@ -583,6 +583,14 @@ def synthesize_hypotheses(
     return r.json().get("message", {}).get("content", "").strip()
 
 
+_LIMITATIONS_DISCLAIMER_MD = """
+> **Automated Discovery Draft — Not a Validated Study Design:**
+> - **Machine-curated & unreviewed:** GNN bridge scores reflect metadata/graph proximity in `codata/cdif-leppard`, **not** statistical correlation or causal evidence. Human domain review is required.
+> - **Unverified source files:** Source Dataverse/repository records have not been opened or checksum-verified; confirm exact column names, versions, licenses, and observation periods before analysis.
+> - **Reproducibility prerequisites:** A verified join key (e.g., census tract / FIPS / country code), file checksums, missing-data rules, and a pre-registered analysis plan are required before running statistical models.
+> - **Temporal & causal caveats:** Search window filters (`--start-date`/`--end-date`) do **not** guarantee temporal ordering of underlying survey waves. Area-level associations are subject to ecological fallacy, confounding (education, demographics, healthcare access, environment), and reverse causality.
+"""
+
 _VARIABLE_INTEGRATION_GUIDE_MD = """
 ---
 
@@ -806,6 +814,7 @@ def main() -> None:
             cov_header = (
                 f"## What This Analysis Checks\n\n"
                 f"> **Research Objective:** {obj_text}\n\n"
+                f"{_LIMITATIONS_DISCLAIMER_MD.strip()}\n\n"
                 f"{gap_warn_md}"
                 f"- **Target Domains:** `{chain}`\n"
                 f"- **Spatial Filter (`--region`):** `{args.region or 'Global (all regions)'}` (matched against dataset title & variable metadata)\n"
@@ -896,6 +905,9 @@ def main() -> None:
 
         if args.cdif_output:
             cdif_doc = build_cdif_jsonld(payload_for_export)
+            cdif_doc["schema:name"] = f"Automated Candidate Variable Discovery (Unreviewed Draft): {chain}"
+            cdif_doc["schema:creativeWorkStatus"] = "Draft"
+            cdif_doc["cdif:curationStatus"] = "automated_draft_unreviewed"
             for v_obj, dv in zip(cdif_doc.get("schema:variableMeasured", []), design_vars):
                 if dv.get("is_proposed") or dv.get("variable_status"):
                     v_obj["@type"] = ["cdi:ConceptualVariable", "schema:PropertyValue"]
@@ -913,7 +925,7 @@ def main() -> None:
             if args.region:
                 cdif_doc["schema:spatialCoverage"] = {"@type": "schema:Place", "schema:name": args.region}
             if args.start_date or args.end_date:
-                cdif_doc["schema:temporalCoverage"] = f"{args.start_date or '..'}/{args.end_date or '..'}"
+                cdif_doc["cdif:queryTemporalFilter"] = f"{args.start_date or '..'}/{args.end_date or '..'}"
             if not args.no_structural and cov_stats.get("structural_variables"):
                 cdif_doc["cdif:structuralVariables"] = cov_stats["structural_variables"]
             c_path = Path(args.cdif_output)
@@ -924,6 +936,9 @@ def main() -> None:
         if args.croissant_output:
             cr_path = Path(args.croissant_output)
             cr_doc = build_croissant_jsonld(payload_for_export)
+            cr_doc["name"] = f"Automated Candidate Variable Discovery (Unreviewed Draft): {chain}"
+            cr_doc["creativeWorkStatus"] = "Draft"
+            cr_doc["cdif:curationStatus"] = "automated_draft_unreviewed"
             cr_doc.setdefault("license", "https://creativecommons.org/licenses/by/4.0/")
             cr_doc.setdefault("url", "https://github.com/CDIF4EOSC/cdif-repository-integrator")
             cr_doc.setdefault("creator", {
@@ -970,7 +985,7 @@ def main() -> None:
             if args.region:
                 cr_doc["spatialCoverage"] = {"@type": "Place", "name": args.region}
             if args.start_date or args.end_date:
-                cr_doc["temporalCoverage"] = f"{args.start_date or '..'}/{args.end_date or '..'}"
+                cr_doc["cdif:queryTemporalFilter"] = f"{args.start_date or '..'}/{args.end_date or '..'}"
             if not args.no_structural and cov_stats.get("structural_variables"):
                 cr_doc["cdif:structuralVariables"] = cov_stats["structural_variables"]
             cr_path.parent.mkdir(parents=True, exist_ok=True)
