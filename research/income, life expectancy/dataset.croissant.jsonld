@@ -20,7 +20,7 @@
   "conformsTo": "http://mlcommons.org/croissant/1.0",
   "name": "Curated Study Variables: Cross-Domain Bridges: income -> life expectancy",
   "description": "GNN-clustered and LLM-curated Croissant 1.0 variable schema for 'Cross-Domain Bridges: income -> life expectancy' (6 variables across 3 groups).",
-  "datePublished": "2026-12-25T00:26:14.891589+00:00",
+  "datePublished": "2026-12-25T00:30:52.053684+00:00",
   "keywords": [
     "Cross-Domain Bridges: income -> life expectancy",
     "GNN",
@@ -40,19 +40,19 @@
       "@id": "triz-hypotheses-report-md",
       "name": "report.md",
       "description": "TRIZ & GNN Cross-Domain Hypothesis Report (income -> life expectancy)",
-      "contentUrl": "report.md",
+      "contentUrl": "https://raw.githubusercontent.com/CDIF4EOSC/cdif-repository-integrator/refs/heads/develop/research/income%2C%20life%20expectancy/report.md",
       "encodingFormat": "text/markdown",
-      "sha256": "f1fc5848b69ecee5e264b0eda76d22f441c57a18b29d50ad6ac6054735251c84"
+      "sha256": "2bcb051c0ce4a0a2f6ec82c1585bed8c7d2ddc574245e07b2c66d87dbad9869d"
     },
     {
       "@type": "cr:FileObject",
       "@id": "cdif-bridge-schema-jsonld",
       "name": "schema.cdif.jsonld",
       "description": "CDIF 1.1 JSON-LD Variable Schema (6 variables)",
-      "contentUrl": "schema.cdif.jsonld",
+      "contentUrl": "https://raw.githubusercontent.com/CDIF4EOSC/cdif-repository-integrator/refs/heads/develop/research/income%2C%20life%20expectancy/schema.cdif.jsonld",
       "encodingFormat": "application/ld+json",
       "conformsTo": "https://w3id.org/cdif/core/1.1",
-      "sha256": "21f90e30522a10d52ba70728f0407b1dd1f0d1a7e5822eb99aafdb76dc9cb68d"
+      "sha256": "5510044a1191700d6bca64ce59a217d62e18b2d064c290102cd04a5cdcd17640"
     }
   ],
   "recordSet": [
@@ -67,7 +67,7 @@
           "@id": "group_1/Low_life_expectancy_percentile_",
           "name": "low_life_expectancy_percentile",
           "alternateName": "Low life expectancy (percentile)",
-          "description": "The percentile rank of the population with low life expectancy relative to other areas. [GNN bridge=0.637; income=0.61, life expectancy=0.73]",
+          "description": "The percentile rank of a geographic area regarding low life expectancy as measured by the Climate and Economic Justice Screening Tool. [GNN bridge=0.637; income=0.61, life expectancy=0.73]",
           "dataType": "sc:Text",
           "unitText": "%",
           "source": {
@@ -152,7 +152,7 @@
           "@id": "group_3/life_expectancy_at_birth",
           "name": "life_expectancy_at_birth",
           "alternateName": "life_expectancy_at_birth",
-          "description": "[REQUIRED EXTERNAL OUTCOME — not found in index] The average number of years a newborn is expected to live if mortality patterns at the time of birth remain constant, measured by country or region via the World Bank Open Data or WHO Global Health Observatory.",
+          "description": "[REQUIRED EXTERNAL OUTCOME — not found in index] The average number of years a newborn is expected to live if current mortality patterns hold, measured at the national level via the World Health Organization (WHO) Global Health Observatory.",
           "dataType": "sc:Text",
           "unitText": "years",
           "transform": [

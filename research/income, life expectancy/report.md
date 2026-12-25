@@ -21,47 +21,48 @@
 
 ---
 
-# Interdisciplinary Research Report: Income $\rightarrow$ Life Expectancy
-**Analysis Framework:** Graph Neural Network (GNN) Bridging Variable Analysis  
-**Core Bridge Variable:** Low life expectancy (percentile) [%]
+# Interdisciplinary Analysis Report: Income $\rightarrow$ Life Expectancy
+**Analysis Engine:** Graph Neural Network (codata/cdif-leppard)  
+**Bridging Variable:** Low life expectancy (percentile) [%]
 
 ---
 
-### 1. Multi-Hop Pathways (Income $\rightarrow$ Life Expectancy)
-The GNN identifies **"Low life expectancy (percentile)"** as the primary bridge. Rather than a simple linear correlation, this suggests a threshold-based mechanical link. The pathway functions as follows:
+### 1. Multi-Hop Pathways (income $\rightarrow$ life expectancy)
+The GNN identifies a high bridge score (0.637), suggesting that the relationship between income and life expectancy is not a simple linear correlation but is mediated through the **structural distribution of health outcomes** within a population.
 
-**Path: Income $\xrightarrow{\text{Structural Access}}$ Relative Health Position $\xrightarrow{\text{Biological Aging}}$ Life Expectancy**
+**The Mechanical Pathway:**
+$$\text{Income} \xrightarrow{\text{Step 1}} \text{Socio-Economic Stratification} \xrightarrow{\text{Step 2}} \text{Low Life Expectancy Percentile} \xrightarrow{\text{Step 3}} \text{Aggregate Life Expectancy}$$
 
-*   **Hop 1 (Income $\rightarrow$ Low LE Percentile):** Income does not merely add years to life linearly; it determines a population's position relative to the "floor" of survival. Low income correlates with a higher probability of falling into the bottom percentiles of life expectancy due to systemic deprivation (food deserts, environmental toxins, and lack of preventative care).
-*   **Hop 2 (Low LE Percentile $\rightarrow$ Life Expectancy):** Once a population is categorized within the "Low LE percentile" (the bridge), a feedback loop of cumulative disadvantage occurs. This percentile acts as a proxy for *allostatic load*—the wear and tear on the body caused by chronic stress—which mechanically accelerates biological aging and triggers early-onset chronic diseases, ultimately manifesting as lower absolute life expectancy.
+*   **Step 1 $\rightarrow$ Step 2:** Income does not act uniformly. Instead, it determines the *size and depth* of the "bottom percentile" (the proportion of the population falling into the lowest life expectancy brackets). Low-income environments correlate with higher concentrations of people in these critical percentiles due to systemic lack of access to preventative care and chronic environmental stressors.
+*   **Step 2 $\rightarrow$ Step 3:** The "Low life expectancy (percentile)" acts as a weight. As the percentage of the population in the lowest percentile increases, it drags down the mean life expectancy of the entire domain, creating a non-linear "floor effect" where extreme poverty creates a disproportionate drop in overall population longevity.
 
 ---
 
 ### 2. Testable Cross-Domain Hypotheses
-Based on the bridging variable's high score for both domains, the following hypotheses are proposed:
+Based on the bridging variable, the following hypotheses can be empirically tested:
 
-*   **H1 (The Floor Effect):** There exists a "critical income threshold" below which the correlation between income and life expectancy becomes non-linear, where marginal increases in income provide diminishing returns on life expectancy once a population exits the bottom 25th percentile of LE.
-*   **H2 (Relative Deprivation Hypothesis):** Life expectancy is more strongly predicted by a region's *relative* income percentile compared to its neighbors than by its *absolute* income level, mediated by the "Low LE percentile" bridge.
-*   **H3 (Intergenerational Lag):** The impact of income on the "Low LE percentile" is lagged by one generation; current life expectancy is more strongly tied to the income levels of the subjects' parents than their own current income.
+*   **H1 (The Floor Effect):** In regions where the "low life expectancy percentile" exceeds a specific threshold (e.g., >15%), increases in mean income will have a diminishing return on overall life expectancy unless targeted specifically at the bottom decile.
+*   **H2 (Distributional Sensitivity):** The correlation between income and life expectancy is stronger in populations with high income inequality (Gini coefficient) than in populations with low inequality, mediated by the expansion of the low-life-expectancy percentile.
+*   **H3 (Intervention Elasticity):** Public health interventions that specifically reduce the *percentage* of people in the lowest life expectancy percentile (e.g., universal basic nutrition) will increase aggregate life expectancy more effectively than general economic growth (GDP increase).
 
 ---
 
 ### 3. Likely Confounders & Missing Covariates
-To avoid spurious correlations or collider bias, the following must be controlled:
+To avoid spurious correlations or collider bias, the following must be controlled for:
 
-*   **Environmental Co-exposures (Confounder):** Low-income areas often overlap with high-pollution zones (industrial proximity). Air quality (PM2.5) may independently drive both low income (via property value) and low life expectancy.
-*   **Health Literacy & Behavioral Clusters (Mediator/Confounder):** Diet and smoking prevalence often cluster by income. If not controlled, the "bridge" variable may actually be reflecting behavioral patterns rather than the structural impact of income.
-*   **Healthcare Infrastructure Density (Collider):** The availability of clinics in a region may be a collider; both income levels and life expectancy percentiles are influenced by the presence of medical infrastructure.
-*   **Genetic Predispositions (Covariate):** In isolated geographic populations, genetic drift may influence life expectancy independently of socio-economic status.
+*   **Environmental Toxicity (Exogenous Shocks):** Air and water quality can drive both low income (industrial zones) and low life expectancy independently of individual wealth.
+*   **Health Infrastructure Density:** The presence of clinics/hospitals may act as a collider; high-income areas have more clinics, but the *quality* of care for the bottom percentile may remain low regardless of the area's average income.
+*   **Educational Attainment:** Literacy and health literacy are powerful mediators that can decouple the income $\rightarrow$ life expectancy link (i.e., high education can mitigate the effects of low income).
+*   **Genetic/Epigenetic Predispositions:** Population-level genetic variances in certain regions may influence life expectancy percentiles independently of economic status.
 
 ---
 
 ### 4. Reusable Datasets
-The following data source was identified as the critical node for bridging these domains:
+The bridging variable is derived from the following source:
 
 *   **Dataset:** Low life expectancy (percentile) [%]
 *   **DOI:** [https://doi.org/10.7910/DVN/TPZ0OA](https://doi.org/10.7910/DVN/TPZ0OA)
-*   **Application:** This dataset should be used to calibrate the "bridge" weights when training predictive models linking socio-economic status to longitudinal health outcomes.
+*   **Context:** This dataset provides the critical distributional data necessary to analyze the "bottom-heavy" impact of socio-economic status on longevity.
 
 ---
 

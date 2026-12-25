@@ -15,7 +15,7 @@
   "dct:conformsTo": "https://w3id.org/cdif/core/1.1",
   "schema:name": "Curated CDIF Study Variables: Cross-Domain Bridges: income -> life expectancy",
   "schema:description": "GNN-clustered and LLM-curated CDIF 1.1 variable schema for 'Cross-Domain Bridges: income -> life expectancy' (6 variables).",
-  "schema:dateModified": "2026-12-25T00:26:14.890729+00:00",
+  "schema:dateModified": "2026-12-25T00:30:52.047048+00:00",
   "schema:keywords": [
     "Cross-Domain Bridges: income -> life expectancy",
     "CDIF",
@@ -31,7 +31,7 @@
       ],
       "schema:name": "low_life_expectancy_percentile",
       "schema:alternateName": "Low life expectancy (percentile)",
-      "schema:description": "The percentile rank of the population with low life expectancy relative to other areas. [GNN bridge=0.637; income=0.61, life expectancy=0.73]",
+      "schema:description": "The percentile rank of a geographic area regarding low life expectancy as measured by the Climate and Economic Justice Screening Tool. [GNN bridge=0.637; income=0.61, life expectancy=0.73]",
       "cdif:physicalDataType": "xsd:double",
       "schema:unitText": "%",
       "schema:unitCode": "http://qudt.org/vocab/unit/PERCENT",
@@ -102,7 +102,7 @@
       ],
       "schema:name": "life_expectancy_at_birth",
       "schema:alternateName": "life_expectancy_at_birth",
-      "schema:description": "[REQUIRED EXTERNAL OUTCOME — not found in index] The average number of years a newborn is expected to live if mortality patterns at the time of birth remain constant, measured by country or region via the World Bank Open Data or WHO Global Health Observatory.",
+      "schema:description": "[REQUIRED EXTERNAL OUTCOME — not found in index] The average number of years a newborn is expected to live if current mortality patterns hold, measured at the national level via the World Health Organization (WHO) Global Health Observatory.",
       "cdif:physicalDataType": "xsd:double",
       "schema:unitText": "yr",
       "schema:additionalProperty": [
