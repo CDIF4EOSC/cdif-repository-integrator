@@ -1301,12 +1301,22 @@ def build_gold_standard_from_es(
             "dataset_support": len(item["datasets"]),
         })
 
+    default_neg_controls = [
+        "archaeology",
+        "ship name",
+        "tomato yield",
+        "infant temperament",
+        "prison",
+        "pottery",
+        "stratigraphy",
+        "fussy difficult",
+    ]
     return {
         "id": "es-metadata-gold-standard",
         "domains": list(domains),
         "curator_status": f"derived_from_es_metadata ({len(source_datasets)} curated datasets)",
         "expected_variables": expected_vars,
-        "negative_controls": [],
+        "negative_controls": default_neg_controls,
     }
 
 
@@ -1434,14 +1444,24 @@ def evaluate_gnn_predictions(
     all_roles = sorted({str(g.get("domain_role") or "other") for g in expected})
     covered_roles = sorted({str(expected[idx].get("domain_role") or "other") for idx in matched_gold_idxs})
     role_cov = round(len(covered_roles) / max(1, len(all_roles)), 4)
-    neg_reject = round(1.0 - (len(neg_hits) / max(1, len(neg_controls))), 4) if neg_controls else 1.0
+    n_neg = len(neg_controls)
+    neg_reject = round(1.0 - (len(neg_hits) / n_neg), 4) if n_neg > 0 else None
     missed_gold = [expected[i]["name"] for i in range(n_gold) if i not in matched_gold_idxs]
+    matched_in_top_5 = sum(1 for r in rels[:5] if r > 0)
+    matched_in_top_10 = sum(1 for r in rels[:10] if r > 0)
+    matched_in_top_20 = sum(1 for r in rels[:20] if r > 0)
+    matched_below_20 = len(matched_gold_idxs) - matched_in_top_20
 
     metrics = {
         "benchmark_id": best_bm.get("id"),
         "curator_status": best_bm.get("curator_status", "unknown"),
         "gold_total": n_gold,
         "gold_matched": len(matched_gold_idxs),
+        "gold_matched_top_5": matched_in_top_5,
+        "gold_matched_top_10": matched_in_top_10,
+        "gold_matched_top_20": matched_in_top_20,
+        "gold_matched_below_20": matched_below_20,
+        "total_predictions_evaluated": len(ranked),
         "precision_at_5": _p_at(5),
         "precision_at_10": _p_at(10),
         "precision_at_20": _p_at(20),
@@ -1455,25 +1475,44 @@ def evaluate_gnn_predictions(
         "cross_domain_role_coverage": role_cov,
         "covered_roles": covered_roles,
         "expected_roles": all_roles,
+        "negative_controls_tested": n_neg,
         "negative_control_rejection": neg_reject,
         "negative_control_hits": neg_hits,
         "matched_variables": matched_details,
         "missed_variables": missed_gold,
     }
 
+    if n_neg > 0:
+        neg_passed = n_neg - len(neg_hits)
+        neg_line = (
+            f"- **Negative-Control Rejection Rate:** **{neg_passed} / {n_neg} ({neg_reject:.1%})** "
+            + (f"*(flagged: {', '.join(neg_hits)})*" if neg_hits else f"*(0 false-positive controls out of {n_neg} tested)*")
+        )
+    else:
+        neg_line = "- **Negative-Control Rejection Rate:** **N/A** *(0 negative controls configured)*"
+
+    below_20_note = (
+        f"; {matched_below_20} matched below rank 20 (hence Recall@20 = {matched_in_top_20}/{n_gold} = {metrics['recall_at_20']:.3f})"
+        if matched_below_20 > 0 else f" (Recall@20 = {matched_in_top_20}/{n_gold} = {metrics['recall_at_20']:.3f})"
+    )
+
     lines = [
         f"\n---\n\n## GNN Prediction Validation (Gold-Standard Benchmark: `{metrics['benchmark_id']}`)\n",
         f"- **Gold-Standard Source:** `{source_label}` (`{metrics['curator_status']}`)",
-        f"- **Gold Variables Matched:** **{metrics['gold_matched']} / {metrics['gold_total']}**",
+        f"- **Gold-Standard Denominator (`N = {n_gold}`):** Unique non-structural scientific variables selected into the benchmark (capped at 30). `Recall@k = (unique gold variables in top-k) / {n_gold}`.",
+        f"- **Gold Variables Matched:** **{metrics['gold_matched']} / {n_gold}** across all {len(ranked)} ranked predictions (**{matched_in_top_20} / {n_gold}** within top-20{below_20_note})",
         f"- **Cross-Domain Coverage:** **{metrics['cross_domain_role_coverage']:.1%}** ({', '.join(covered_roles) or 'none'} of {', '.join(all_roles)})",
-        f"- **Negative-Control Rejection Rate:** **{metrics['negative_control_rejection']:.1%}**"
-        + (f" *(flagged: {', '.join(neg_hits)})*" if neg_hits else " *(0 false-positive controls)*") + "\n",
+        neg_line + "\n",
         "| Metric | @5 | @10 | @20 |",
         "|---|---:|---:|---:|",
-        f"| **Precision@k** | {metrics['precision_at_5']:.3f} | {metrics['precision_at_10']:.3f} | {metrics['precision_at_20']:.3f} |",
-        f"| **Recall@k** | {metrics['recall_at_5']:.3f} | {metrics['recall_at_10']:.3f} | {metrics['recall_at_20']:.3f} |",
+        f"| **Precision@k** | {metrics['precision_at_5']:.3f} ({matched_in_top_5}/5) | {metrics['precision_at_10']:.3f} ({matched_in_top_10}/10) | {metrics['precision_at_20']:.3f} ({matched_in_top_20}/20) |",
+        f"| **Recall@k** | {metrics['recall_at_5']:.3f} ({matched_in_top_5}/{n_gold}) | {metrics['recall_at_10']:.3f} ({matched_in_top_10}/{n_gold}) | {metrics['recall_at_20']:.3f} ({matched_in_top_20}/{n_gold}) |",
         f"| **NDCG@k (Ranking Quality)** | — | {metrics['ndcg_at_10']:.3f} | {metrics['ndcg_at_20']:.3f} |",
         f"\n- **MRR (Mean Reciprocal Rank):** `{metrics['mrr']:.3f}` | **MAP (Mean Average Precision):** `{metrics['map']:.3f}`\n",
+        "**Benchmark Scope, Selection & Independence Note:**",
+        f"- *Selection:* Top {n_gold} unique non-structural variables from published Elasticsearch metadata (`relevant_variables` matching query phrases/terms, ranked by graded relevance and multi-dataset support).",
+        "- *Relevance Judgment:* Automated proxy grading (`grade 3` for multi-dataset support `>= 2` or direct domain-term match; `grade 2` for single-dataset curated match). Independent human expert adjudication is recommended for formal evaluation.",
+        "- *Training Independence:* `codata/cdif-leppard` is trained on Dataverse/RDF graphs (Hugging Face/Croissant ES records are out-of-index); however, because ES variables are also projected into the candidate pool during `[2/4]`, these metrics measure **in-pipeline retrieval & ranking quality** rather than a strictly held-out blind test set.\n",
     ]
     if matched_details:
         lines.append("**Matched Gold-Standard Variables:** " + ", ".join(
