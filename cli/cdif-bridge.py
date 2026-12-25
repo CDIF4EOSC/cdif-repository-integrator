@@ -86,6 +86,9 @@ def find_bridging_variables(
     start_date: str = "",
     end_date: str = "",
     suitable_threshold: float = 0.55,
+    dataset_filter: str = "",
+    min_relevance: float = 0.60,
+    single_dataset: bool = False,
 ) -> Tuple[List[Dict[str, Any]], Dict[str, Any]]:
     """
     Find InstanceVariables in H_gnn that maximize simultaneous similarity across ALL
@@ -102,6 +105,7 @@ def find_bridging_variables(
     texts_col = ref_meta.col_list("text")
 
     reg_terms = [t.strip().lower() for t in region.split(",") if t.strip()] if region else []
+    ds_filter_low = (dataset_filter or "").strip().lower()
     start_yr = _extract_year(start_date) if start_date else None
     end_yr = _extract_year(end_date) if end_date else None
 
@@ -109,6 +113,8 @@ def find_bridging_variables(
     scope_datasets: Dict[str, str] = {}
     for i, (nt, did, dname, vat, txt) in enumerate(zip(node_types, ds_ids, ds_names, valid_at_col, texts_col)):
         if (nt and "InstanceVariable" not in nt) or not (isinstance(did, str) and did.startswith(("http://", "https://"))):
+            continue
+        if ds_filter_low and ds_filter_low not in did.lower() and ds_filter_low not in (dname or "").lower():
             continue
         if reg_terms:
             hay = f"{dname or ''} {txt or ''}".lower()
@@ -172,6 +178,13 @@ def find_bridging_variables(
     for d_i in np.flatnonzero(ds_min >= suitable_threshold):
         suitable_datasets.add(ds_list[int(d_i)])
 
+    # If --single-dataset (or --dataset) is set, lock to the single top-scoring dataset (one unit of analysis per output)
+    primary_ds = ""
+    if (single_dataset or ds_filter_low) and len(ds_list) > 0:
+        best_ds_idx = int(np.argmax(ds_bridge_score))
+        primary_ds = ds_list[best_ds_idx]
+        suitable_datasets = {primary_ds}
+
     # Rank variables by: dataset's multi-domain bridge score + variable's own max domain relevance
     ds_score_per_var = np.asarray([ds_bridge_score[ds_to_idx[ds_ids[int(r)]]] for r in valid_arr], dtype=np.float32)
     combined_var_score = 0.50 * ds_score_per_var + 0.50 * var_max_sim
@@ -187,6 +200,10 @@ def find_bridging_variables(
         r_i = int(valid_arr[loc])
         if len(bridges) >= top_bridges:
             break
+        if primary_ds and ds_ids[r_i] != primary_ds:
+            continue
+        if float(var_max_sim[loc]) < min_relevance:
+            continue
         b_dom = int(var_best_dom[loc])
         if dom_counts[b_dom] >= per_dom_cap and sum(dom_counts) < top_bridges:
             continue
@@ -624,6 +641,9 @@ def main() -> None:
     )
     p.add_argument("--domains", "-d", required=True, help="Comma-separated scientific domains (e.g. 'climate, hydrology, public health')")
     p.add_argument("--region", "--spatial", dest="region", default="", help="Optional spatial/geographic filter (e.g. 'Norway' or 'Norway,Nordic')")
+    p.add_argument("--dataset", default="", help="Optional dataset DOI or ID substring to lock analysis to one dataset (e.g. 'B6ULET')")
+    p.add_argument("--single-dataset", action="store_true", help="Lock output to the single best-matching dataset (one unit of analysis per output)")
+    p.add_argument("--min-relevance", type=float, default=0.60, help="Minimum cosine similarity to at least one target domain (default: 0.60)")
     p.add_argument("--start-date", default="", help="Optional temporal window start year/ISO date (e.g. '2018' or '2018-01-01')")
     p.add_argument("--end-date", default="", help="Optional temporal window end year/ISO date (e.g. '2026' or '2026-12-31')")
     p.add_argument("--weights-dir", default="./hf_export/cdif-gnn", help="Local HF weights directory")
@@ -688,6 +708,9 @@ def main() -> None:
         region=args.region,
         start_date=args.start_date,
         end_date=args.end_date,
+        dataset_filter=args.dataset,
+        min_relevance=args.min_relevance,
+        single_dataset=args.single_dataset,
     )
     print(
         f"  GNN Network Coverage: {cov_stats['suitable_datasets_count']:,} / {cov_stats['total_datasets_in_scope']:,} datasets "
@@ -908,6 +931,8 @@ def main() -> None:
             cdif_doc["schema:name"] = f"Automated Candidate Variable Discovery (Unreviewed Draft): {chain}"
             cdif_doc["schema:creativeWorkStatus"] = "Draft"
             cdif_doc["cdif:curationStatus"] = "automated_draft_unreviewed"
+            cdif_doc["cdif:manualReviewRequired"] = True
+            cdif_doc["cdif:reviewStatus"] = "pending_human_review"
             for v_obj, dv in zip(cdif_doc.get("schema:variableMeasured", []), design_vars):
                 if dv.get("is_proposed") or dv.get("variable_status"):
                     v_obj["@type"] = ["cdi:ConceptualVariable", "schema:PropertyValue"]
@@ -939,6 +964,8 @@ def main() -> None:
             cr_doc["name"] = f"Automated Candidate Variable Discovery (Unreviewed Draft): {chain}"
             cr_doc["creativeWorkStatus"] = "Draft"
             cr_doc["cdif:curationStatus"] = "automated_draft_unreviewed"
+            cr_doc["cdif:manualReviewRequired"] = True
+            cr_doc["cdif:reviewStatus"] = "pending_human_review"
             cr_doc.setdefault("license", "https://creativecommons.org/licenses/by/4.0/")
             cr_doc.setdefault("url", "https://github.com/CDIF4EOSC/cdif-repository-integrator")
             cr_doc.setdefault("creator", {
