@@ -19,8 +19,8 @@
   "@type": "sc:Dataset",
   "conformsTo": "http://mlcommons.org/croissant/1.0",
   "name": "Curated Study Variables: Cross-Domain Bridges: glacier melting -> drinking water -> public health",
-  "description": "GNN-clustered and LLM-curated Croissant 1.0 variable schema for 'Cross-Domain Bridges: glacier melting -> drinking water -> public health' (1 variables across 1 groups).",
-  "datePublished": "2026-12-25T00:14:58.689824+00:00",
+  "description": "GNN-clustered and LLM-curated Croissant 1.0 variable schema for 'Cross-Domain Bridges: glacier melting -> drinking water -> public health' (4 variables across 2 groups).",
+  "datePublished": "2026-12-25T00:21:50.445647+00:00",
   "keywords": [
     "Cross-Domain Bridges: glacier melting -> drinking water -> public health",
     "GNN",
@@ -34,33 +34,82 @@
       "name": "report.md",
       "description": "TRIZ & GNN Cross-Domain Hypothesis Report (glacier melting -> drinking water -> public health)",
       "contentUrl": "report.md",
-      "encodingFormat": "text/markdown"
+      "encodingFormat": "text/markdown",
+      "sha256": "ba5cf97ba5194e9c1905501d8dfc7b41c44441bf918760b906dc748adde561eb"
     },
     {
       "@type": "cr:FileObject",
       "@id": "cdif-bridge-schema-jsonld",
       "name": "schema.cdif.jsonld",
-      "description": "CDIF 1.1 JSON-LD Variable Schema (1 variables)",
+      "description": "CDIF 1.1 JSON-LD Variable Schema (4 variables)",
       "contentUrl": "schema.cdif.jsonld",
       "encodingFormat": "application/ld+json",
-      "conformsTo": "https://w3id.org/cdif/core/1.1"
+      "conformsTo": "https://w3id.org/cdif/core/1.1",
+      "sha256": "fb413f78bf7427ff8f1544e01355cd4fc592e8c0c133eb3ae6acbae160a37fef"
     }
   ],
   "recordSet": [
     {
       "@type": "cr:RecordSet",
       "@id": "group_1",
+      "name": "Exposure Variable",
+      "description": "Curated variable group for 'Cross-Domain Bridges: glacier melting -> drinking water -> public health': Exposure Variable",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "group_1/discharge",
+          "name": "discharge",
+          "alternateName": "discharge",
+          "description": "[STUDY EXPOSURE] Hydrological/environmental exposure variable 'discharge' for evaluating lag effects.",
+          "dataType": "sc:Text",
+          "transform": [
+            {
+              "description": "Temporal alignment / lag analysis"
+            }
+          ]
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "group_1/turbidity",
+          "name": "turbidity",
+          "alternateName": "turbidity",
+          "description": "[STUDY EXPOSURE] Hydrological/environmental exposure variable 'turbidity' for evaluating lag effects.",
+          "dataType": "sc:Text",
+          "transform": [
+            {
+              "description": "Temporal alignment / lag analysis"
+            }
+          ]
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "group_1/water_temperature",
+          "name": "water temperature",
+          "alternateName": "water temperature",
+          "description": "[STUDY EXPOSURE] Hydrological/environmental exposure variable 'water temperature' for evaluating lag effects.",
+          "dataType": "sc:Text",
+          "transform": [
+            {
+              "description": "Temporal alignment / lag analysis"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "group_2",
       "name": "Required External Outcome (glacier melting, drinking water, public health)",
       "description": "Curated variable group for 'Cross-Domain Bridges: glacier melting -> drinking water -> public health': Required External Outcome (glacier melting, drinking water, public health)",
       "field": [
         {
           "@type": "cr:Field",
-          "@id": "group_1/Incidence_of_gastrointestinal_infections",
-          "name": "Incidence of gastrointestinal infections",
-          "alternateName": "Incidence of gastrointestinal infections",
-          "description": "[REQUIRED EXTERNAL OUTCOME — not found in index] The number of laboratory-confirmed cases of waterborne gastrointestinal diseases per 100,000 inhabitants in Norwegian municipalities, sourced from the Norwegian Institute of Public Health (MSIS registry).",
+          "@id": "group_2/Weekly_gastrointestinal_illness_incidence",
+          "name": "Weekly gastrointestinal illness incidence",
+          "alternateName": "Weekly gastrointestinal illness incidence",
+          "description": "[REQUIRED EXTERNAL OUTCOME — not found in index] Number of reported cases of gastrointestinal infections per municipality per week sourced from the Norwegian Surveillance System for Notifiable Diseases (MSIS).",
           "dataType": "sc:Text",
-          "unitText": "cases/100,000 inhabitants",
+          "unitText": "cases/week",
           "transform": [
             {
               "description": "External registry / surveillance data required"
@@ -70,6 +119,13 @@
       ]
     }
   ],
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "url": "https://github.com/CDIF4EOSC/cdif-repository-integrator",
+  "creator": {
+    "@type": "Organization",
+    "name": "CDIF4EOSC / CODATA",
+    "url": "https://github.com/CDIF4EOSC/cdif-repository-integrator"
+  },
   "spatialCoverage": {
     "@type": "Place",
     "name": "Norway,Norwegian"

@@ -14,8 +14,8 @@
   ],
   "dct:conformsTo": "https://w3id.org/cdif/core/1.1",
   "schema:name": "Curated CDIF Study Variables: Cross-Domain Bridges: glacier melting -> drinking water -> public health",
-  "schema:description": "GNN-clustered and LLM-curated CDIF 1.1 variable schema for 'Cross-Domain Bridges: glacier melting -> drinking water -> public health' (1 variables).",
-  "schema:dateModified": "2026-12-25T00:14:58.689069+00:00",
+  "schema:description": "GNN-clustered and LLM-curated CDIF 1.1 variable schema for 'Cross-Domain Bridges: glacier melting -> drinking water -> public health' (4 variables).",
+  "schema:dateModified": "2026-12-25T00:21:50.431301+00:00",
   "schema:keywords": [
     "Cross-Domain Bridges: glacier melting -> drinking water -> public health",
     "CDIF",
@@ -24,16 +24,55 @@
   ],
   "schema:variableMeasured": [
     {
-      "@id": "#Incidence_of_gastrointestinal_infections",
+      "@id": "#discharge",
       "@type": [
         "cdi:ConceptualVariable",
         "schema:PropertyValue"
       ],
-      "schema:name": "Incidence of gastrointestinal infections",
-      "schema:alternateName": "Incidence of gastrointestinal infections",
-      "schema:description": "[REQUIRED EXTERNAL OUTCOME — not found in index] The number of laboratory-confirmed cases of waterborne gastrointestinal diseases per 100,000 inhabitants in Norwegian municipalities, sourced from the Norwegian Institute of Public Health (MSIS registry).",
+      "schema:name": "discharge",
+      "schema:alternateName": "discharge",
+      "schema:description": "[STUDY EXPOSURE] Hydrological/environmental exposure variable 'discharge' for evaluating lag effects.",
       "cdif:physicalDataType": "xsd:double",
-      "schema:unitText": "cases/100,000 inhabitants",
+      "schema:isPartOf": "Exposure Variable",
+      "cdif:variableStatus": "required_exposure"
+    },
+    {
+      "@id": "#turbidity",
+      "@type": [
+        "cdi:ConceptualVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "turbidity",
+      "schema:alternateName": "turbidity",
+      "schema:description": "[STUDY EXPOSURE] Hydrological/environmental exposure variable 'turbidity' for evaluating lag effects.",
+      "cdif:physicalDataType": "xsd:double",
+      "schema:isPartOf": "Exposure Variable",
+      "cdif:variableStatus": "required_exposure"
+    },
+    {
+      "@id": "#water_temperature",
+      "@type": [
+        "cdi:ConceptualVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "water temperature",
+      "schema:alternateName": "water temperature",
+      "schema:description": "[STUDY EXPOSURE] Hydrological/environmental exposure variable 'water temperature' for evaluating lag effects.",
+      "cdif:physicalDataType": "xsd:double",
+      "schema:isPartOf": "Exposure Variable",
+      "cdif:variableStatus": "required_exposure"
+    },
+    {
+      "@id": "#Weekly_gastrointestinal_illness_incidence",
+      "@type": [
+        "cdi:ConceptualVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "Weekly gastrointestinal illness incidence",
+      "schema:alternateName": "Weekly gastrointestinal illness incidence",
+      "schema:description": "[REQUIRED EXTERNAL OUTCOME — not found in index] Number of reported cases of gastrointestinal infections per municipality per week sourced from the Norwegian Surveillance System for Notifiable Diseases (MSIS).",
+      "cdif:physicalDataType": "xsd:integer",
+      "schema:unitText": "cases/week",
       "schema:isPartOf": "Required External Outcome (glacier melting, drinking water, public health)",
       "cdif:variableStatus": "required_external_outcome"
     }
