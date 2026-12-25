@@ -54,8 +54,9 @@ _norm_label = _gaps._norm_label
 _GENERIC_COLS = _gaps._GENERIC_COLS
 
 
-_SPATIAL_RE = re.compile(r"\b(lat|lon|long|latitude|longitude|coord|coordinate|easting|northing|utm|country|region|county|municipality|city|village|site|station|location|place)\b", re.IGNORECASE)
-_TEMPORAL_RE = re.compile(r"\b(date|time|timestamp|year|month|day|hour|minute|second|season)\b", re.IGNORECASE)
+_SPATIAL_RE = re.compile(r"\b(tract|fips|geoid|lat|lon|long|latitude|longitude|coord|coordinate|easting|northing|utm|country|state|region|county|municipality|city|village|site|station|location|postal|zip|basin)\b", re.IGNORECASE)
+_TEMPORAL_RE = re.compile(r"\b(date|time|timestamp|year|month|day|quarter|period|wave|season)\b", re.IGNORECASE)
+_NON_JOIN_MEASUREMENT_RE = re.compile(r"\b(rate|loss|risk index|score|percent|percentile|ratio|concentration|temperature|income|poverty|expectancy|mortality|number of|count of)\b", re.IGNORECASE)
 
 _GENERIC_BRIDGE_RE = re.compile(
     r"\b(lat|lon|long|latitude|longitude|coord|coordinate|easting|northing|utm|"
@@ -245,14 +246,11 @@ def find_bridging_variables(
         if not lbl or len(lbl) > 65 or ";" in lbl:
             continue
         n_lbl = _norm_label(lbl)
-        if not (n_lbl in _GENERIC_COLS or _GENERIC_BRIDGE_RE.search(n_lbl)):
+        if _NON_JOIN_MEASUREMENT_RE.search(n_lbl):
             continue
-        if _SPATIAL_RE.search(n_lbl):
-            role = "spatial"
-        elif _TEMPORAL_RE.search(n_lbl):
-            role = "temporal"
-        else:
-            role = "identifier"
+        if not (_SPATIAL_RE.search(n_lbl) or _TEMPORAL_RE.search(n_lbl)):
+            continue
+        role = "spatial" if _SPATIAL_RE.search(n_lbl) else "temporal"
         key = f"{role}:{n_lbl}"
         e = struct_map.get(key)
         if e is None:
@@ -850,26 +848,28 @@ def main() -> None:
                 f"- **Suitable cross-domain datasets** (bridge score >= {cov_stats['suitable_threshold']}): **{cov_stats['suitable_datasets_count']:,}**\n"
                 f"- **Per-domain dataset coverage:**\n{per_dom_md}{suit_list_md}\n---\n\n"
             )
-            join_lines = ["\n---\n\n## Join Keys & Cross-File Linkage Status\n"]
+            join_lines = ["\n---\n\n## Join Keys & Cross-File Linkage Status (Space & Time)\n"]
             ontopic_ds_list = sorted({b["dataset_id"] for b in bridges})
             struct_list = cov_stats.get("structural_variables") or []
-            shared_keys = [sv for sv in struct_list if int(sv.get("cdif:datasetCount", 0)) >= 2]
+            min_ds = 2 if len(ontopic_ds_list) >= 2 else 1
+            sp_keys = [sv for sv in struct_list if sv.get("cdif:structuralRole") == "spatial" and int(sv.get("cdif:datasetCount", 0)) >= min_ds]
+            tm_keys = [sv for sv in struct_list if sv.get("cdif:structuralRole") == "temporal" and int(sv.get("cdif:datasetCount", 0)) >= min_ds]
             if len(ontopic_ds_list) <= 1:
                 join_lines.append("- **Unit of Analysis:** Single dataset — no cross-file join required.")
-                if struct_list:
-                    k_str = ", ".join(f"`{sv['schema:name']}` ({sv['cdif:structuralRole']})" for sv in struct_list[:8])
-                    join_lines.append(f"- **Detected Structural / ID Keys:** {k_str}")
             else:
                 join_lines.append(f"- **Source Datasets Referenced ({len(ontopic_ds_list)}):** " + ", ".join(f"`{d.rsplit('/', 1)[-1]}`" for d in ontopic_ds_list))
-                if shared_keys:
-                    k_str = ", ".join(f"`{sv['schema:name']}` ({sv['cdif:structuralRole']}, in {sv['cdif:datasetCount']} datasets)" for sv in shared_keys[:8])
-                    join_lines.append(f"- **Detected Shared Join Keys:** {k_str}")
-                else:
-                    join_lines.append(
-                        "- **Warning — Missing Shared Join Key:** Variables from separate datasets "
-                        "(" + ", ".join(f"`{d.rsplit('/', 1)[-1]}`" for d in ontopic_ds_list) + ") "
-                        "cannot be linked row-by-row without verifying a shared identifier (e.g., census tract ID, FIPS code, or country/year key)."
-                    )
+            join_lines.append(
+                "- **Spatial Join Keys:** " + (
+                    ", ".join(f"`{sv['schema:name']}` (in {sv['cdif:datasetCount']} dataset(s))" for sv in sp_keys[:8])
+                    if sp_keys else "**None detected** — verify a shared geographic ID (e.g., Census tract ID, FIPS, or country code)."
+                )
+            )
+            join_lines.append(
+                "- **Temporal Join Keys:** " + (
+                    ", ".join(f"`{sv['schema:name']}` (in {sv['cdif:datasetCount']} dataset(s))" for sv in tm_keys[:8])
+                    if tm_keys else "**None detected** — verify that observation years/survey waves align before joining."
+                )
+            )
             join_section_md = "\n".join(join_lines) + "\n"
 
             r_path = Path(args.report_output)
