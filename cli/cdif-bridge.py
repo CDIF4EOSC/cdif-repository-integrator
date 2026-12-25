@@ -929,9 +929,17 @@ def main() -> None:
                     existing_labels=existing_lbls,
                 )
                 if hf_bridges:
+                    existing_suit = {sd["dataset_id"] for sd in cov_stats.get("suitable_datasets", [])}
                     for hb in hf_bridges:
                         hb["rank"] = len(bridges) + 1
                         bridges.append(hb)
+                        if hb["dataset_id"] not in existing_suit:
+                            existing_suit.add(hb["dataset_id"])
+                            cov_stats.setdefault("suitable_datasets", []).append({
+                                "dataset_id": hb["dataset_id"],
+                                "dataset_name": f"{hb['dataset_name']} (Hugging Face)",
+                            })
+                    cov_stats["suitable_datasets_count"] = len(cov_stats.get("suitable_datasets", []))
                     cov_stats.setdefault("structural_variables", []).extend(hf_struct)
                     print(
                         f"  Inspected top-{args.hf_inspect_limit} Hugging Face datasets via Croissant API in "
