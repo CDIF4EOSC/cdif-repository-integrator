@@ -19,8 +19,8 @@
   "@type": "sc:Dataset",
   "conformsTo": "http://mlcommons.org/croissant/1.0",
   "name": "Curated Study Variables: Cross-Domain Bridges: income -> life expectancy",
-  "description": "GNN-clustered and LLM-curated Croissant 1.0 variable schema for 'Cross-Domain Bridges: income -> life expectancy' (6 variables across 3 groups).",
-  "datePublished": "2026-12-25T00:30:52.053684+00:00",
+  "description": "GNN-clustered and LLM-curated Croissant 1.0 variable schema for 'Cross-Domain Bridges: income -> life expectancy' (13 variables across 3 groups).",
+  "datePublished": "2026-12-25T00:35:55.731722+00:00",
   "keywords": [
     "Cross-Domain Bridges: income -> life expectancy",
     "GNN",
@@ -28,6 +28,13 @@
     "study-design"
   ],
   "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "https://doi.org/10.7910/DVN/B6ULET",
+      "name": "B6ULET",
+      "contentUrl": "https://doi.org/10.7910/DVN/B6ULET",
+      "encodingFormat": "text/csv"
+    },
     {
       "@type": "cr:FileObject",
       "@id": "https://doi.org/10.7910/DVN/TPZ0OA",
@@ -42,17 +49,17 @@
       "description": "TRIZ & GNN Cross-Domain Hypothesis Report (income -> life expectancy)",
       "contentUrl": "https://raw.githubusercontent.com/CDIF4EOSC/cdif-repository-integrator/refs/heads/develop/research/income%2C%20life%20expectancy/report.md",
       "encodingFormat": "text/markdown",
-      "sha256": "2bcb051c0ce4a0a2f6ec82c1585bed8c7d2ddc574245e07b2c66d87dbad9869d"
+      "sha256": "b4f6b01283873633c4a6661cb770b49a7b83b0c0c2cec2a92c32536f22bde77a"
     },
     {
       "@type": "cr:FileObject",
       "@id": "cdif-bridge-schema-jsonld",
       "name": "schema.cdif.jsonld",
-      "description": "CDIF 1.1 JSON-LD Variable Schema (6 variables)",
+      "description": "CDIF 1.1 JSON-LD Variable Schema (13 variables)",
       "contentUrl": "https://raw.githubusercontent.com/CDIF4EOSC/cdif-repository-integrator/refs/heads/develop/research/income%2C%20life%20expectancy/schema.cdif.jsonld",
       "encodingFormat": "application/ld+json",
       "conformsTo": "https://w3id.org/cdif/core/1.1",
-      "sha256": "5510044a1191700d6bca64ce59a217d62e18b2d064c290102cd04a5cdcd17640"
+      "sha256": "794e7f99a684406d65387e827974197a30119721c75de6a865b22fbcc7ba3cb1"
     }
   ],
   "recordSet": [
@@ -64,10 +71,44 @@
       "field": [
         {
           "@type": "cr:Field",
+          "@id": "group_1/Life_expectancy_years_",
+          "name": "life_expectancy",
+          "alternateName": "Life expectancy (years)",
+          "description": "The average number of years a person is expected to live based on regional data. [GNN bridge=0.728; income=0.60, life expectancy=0.74]",
+          "dataType": "sc:Text",
+          "unitText": "years",
+          "source": {
+            "fileObject": {
+              "@id": "https://doi.org/10.7910/DVN/B6ULET"
+            },
+            "extract": {
+              "column": "Life expectancy (years)"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
           "@id": "group_1/Low_life_expectancy_percentile_",
           "name": "low_life_expectancy_percentile",
           "alternateName": "Low life expectancy (percentile)",
-          "description": "The percentile rank of a geographic area regarding low life expectancy as measured by the Climate and Economic Justice Screening Tool. [GNN bridge=0.637; income=0.61, life expectancy=0.73]",
+          "description": "The relative rank of a region's life expectancy compared to others, highlighting areas with lower expectancy. [GNN bridge=0.727; income=0.61, life expectancy=0.74]",
+          "dataType": "sc:Text",
+          "unitText": "%",
+          "source": {
+            "fileObject": {
+              "@id": "https://doi.org/10.7910/DVN/B6ULET"
+            },
+            "extract": {
+              "column": "Low life expectancy (percentile)"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "group_1/Median_household_income_as_a_percent_of_area_median_income",
+          "name": "median_household_income_percentage",
+          "alternateName": "Median household income as a percent of area median income",
+          "description": "The median household income expressed as a percentage of the overall median income for the surrounding area. [GNN bridge=0.704; income=0.69, life expectancy=0.59]",
           "dataType": "sc:Text",
           "unitText": "%",
           "source": {
@@ -75,7 +116,91 @@
               "@id": "https://doi.org/10.7910/DVN/TPZ0OA"
             },
             "extract": {
-              "column": "Low life expectancy (percentile)"
+              "column": "Median household income as a percent of area median income"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "group_1/Adjusted_percent_of_individuals_below_200_Federal_Poverty_Line",
+          "name": "percent_below_200_poverty_line",
+          "alternateName": "Adjusted percent of individuals below 200% Federal Poverty Line",
+          "description": "The percentage of the population living on less than 200% of the Federal Poverty Line. [GNN bridge=0.687; income=0.66, life expectancy=0.59]",
+          "dataType": "sc:Text",
+          "unitText": "%",
+          "source": {
+            "fileObject": {
+              "@id": "https://doi.org/10.7910/DVN/B6ULET"
+            },
+            "extract": {
+              "column": "Adjusted percent of individuals below 200% Federal Poverty Line"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "group_1/Median_value_of_owner-occupied_housing_units_percentile_",
+          "name": "median_housing_value_percentile",
+          "alternateName": "Median value ($) of owner-occupied housing units (percentile)",
+          "description": "The relative rank of the median value of owner-occupied homes as a proxy for household wealth. [GNN bridge=0.684; income=0.65, life expectancy=0.60]",
+          "dataType": "sc:Text",
+          "unitText": "%",
+          "source": {
+            "fileObject": {
+              "@id": "https://doi.org/10.7910/DVN/B6ULET"
+            },
+            "extract": {
+              "column": "Median value ($) of owner-occupied housing units (percentile)"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "group_1/Median_value_of_owner-occupied_housing_units",
+          "name": "median_housing_value",
+          "alternateName": "Median value ($) of owner-occupied housing units",
+          "description": "The median monetary value of homes owned by the residents in the area. [GNN bridge=0.682; income=0.65, life expectancy=0.59]",
+          "dataType": "sc:Text",
+          "unitText": "USD",
+          "source": {
+            "fileObject": {
+              "@id": "https://doi.org/10.7910/DVN/B6ULET"
+            },
+            "extract": {
+              "column": "Median value ($) of owner-occupied housing units"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "group_1/Is_low_income_",
+          "name": "low_income_indicator",
+          "alternateName": "Is low income?",
+          "description": "A binary indicator identifying whether an area is classified as low income. [GNN bridge=0.679; income=0.64, life expectancy=0.57]",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "https://doi.org/10.7910/DVN/B6ULET"
+            },
+            "extract": {
+              "column": "Is low income?"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "group_1/Percent_of_individuals_100_Federal_Poverty_Line_percentile_",
+          "name": "percent_below_100_poverty_line_percentile",
+          "alternateName": "Percent of individuals < 100% Federal Poverty Line (percentile)",
+          "description": "The relative rank of the percentage of individuals living below the Federal Poverty Line. [GNN bridge=0.675; income=0.63, life expectancy=0.58]",
+          "dataType": "sc:Text",
+          "unitText": "%",
+          "source": {
+            "fileObject": {
+              "@id": "https://doi.org/10.7910/DVN/B6ULET"
+            },
+            "extract": {
+              "column": "Percent of individuals < 100% Federal Poverty Line (percentile)"
             }
           }
         }
@@ -92,11 +217,11 @@
           "@id": "group_2/GDP_per_capita",
           "name": "GDP per capita",
           "alternateName": "GDP per capita",
-          "description": "[STUDY EXPOSURE] Hydrological/environmental exposure variable 'GDP per capita' for evaluating lag effects.",
+          "description": "[STUDY EXPOSURE] User-specified exposure/predictor variable 'GDP per capita' for income -> life expectancy.",
           "dataType": "sc:Text",
           "transform": [
             {
-              "description": "Temporal alignment / lag analysis"
+              "description": "External / harmonized exposure variable"
             }
           ]
         },
@@ -105,11 +230,11 @@
           "@id": "group_2/household_income",
           "name": "household income",
           "alternateName": "household income",
-          "description": "[STUDY EXPOSURE] Hydrological/environmental exposure variable 'household income' for evaluating lag effects.",
+          "description": "[STUDY EXPOSURE] User-specified exposure/predictor variable 'household income' for income -> life expectancy.",
           "dataType": "sc:Text",
           "transform": [
             {
-              "description": "Temporal alignment / lag analysis"
+              "description": "External / harmonized exposure variable"
             }
           ]
         },
@@ -118,11 +243,11 @@
           "@id": "group_2/healthcare_expenditure",
           "name": "healthcare expenditure",
           "alternateName": "healthcare expenditure",
-          "description": "[STUDY EXPOSURE] Hydrological/environmental exposure variable 'healthcare expenditure' for evaluating lag effects.",
+          "description": "[STUDY EXPOSURE] User-specified exposure/predictor variable 'healthcare expenditure' for income -> life expectancy.",
           "dataType": "sc:Text",
           "transform": [
             {
-              "description": "Temporal alignment / lag analysis"
+              "description": "External / harmonized exposure variable"
             }
           ]
         },
@@ -131,11 +256,11 @@
           "@id": "group_2/schooling",
           "name": "schooling",
           "alternateName": "schooling",
-          "description": "[STUDY EXPOSURE] Hydrological/environmental exposure variable 'schooling' for evaluating lag effects.",
+          "description": "[STUDY EXPOSURE] User-specified exposure/predictor variable 'schooling' for income -> life expectancy.",
           "dataType": "sc:Text",
           "transform": [
             {
-              "description": "Temporal alignment / lag analysis"
+              "description": "External / harmonized exposure variable"
             }
           ]
         }
@@ -149,10 +274,10 @@
       "field": [
         {
           "@type": "cr:Field",
-          "@id": "group_3/life_expectancy_at_birth",
-          "name": "life_expectancy_at_birth",
-          "alternateName": "life_expectancy_at_birth",
-          "description": "[REQUIRED EXTERNAL OUTCOME — not found in index] The average number of years a newborn is expected to live if current mortality patterns hold, measured at the national level via the World Health Organization (WHO) Global Health Observatory.",
+          "@id": "group_3/Life_expectancy_at_birth",
+          "name": "Life expectancy at birth",
+          "alternateName": "Life expectancy at birth",
+          "description": "[REQUIRED EXTERNAL OUTCOME — not found in index] The average number of years a newborn is expected to live if current mortality patterns persist, measured per country/region via the World Bank Open Data or WHO Global Health Observatory.",
           "dataType": "sc:Text",
           "unitText": "years",
           "transform": [

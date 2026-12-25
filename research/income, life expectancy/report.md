@@ -12,57 +12,61 @@
 ## GNN Network Dataset Availability (`codata/cdif-leppard`)
 
 - **Total datasets in scope:** 3,323 (58,465 variables)
-- **Suitable cross-domain datasets** (bridge score >= 0.55): **1**
+- **Suitable cross-domain datasets** (bridge score >= 0.55): **2**
 - **Per-domain dataset coverage:**
   - **income**: 1,060 datasets
   - **life expectancy**: 3,092 datasets
-- **All suitable datasets (1):**
+- **All suitable datasets (2):**
+  - [Climate and Economic Justice Screening Tool (CEJST)](https://doi.org/10.7910/DVN/B6ULET)
   - [Extracted Data From: Climate and Economic Justice Screening Tool 1.0](https://doi.org/10.7910/DVN/TPZ0OA)
 
 ---
 
 # Interdisciplinary Analysis Report: Income $\rightarrow$ Life Expectancy
-**Analysis Engine:** Graph Neural Network (codata/cdif-leppard)  
-**Bridging Variable:** Low life expectancy (percentile) [%]
+
+## 1. Multi-Hop Pathways (income $\rightarrow$ life expectancy)
+The GNN identifies a complex architecture where income does not merely "cause" longevity, but operates through structural and socio-economic proxies. We can map the mechanical links as follows:
+
+*   **The Absolute Poverty Pathway:** 
+    $\text{Income} \rightarrow \text{Percent below 100\%/200\% FPL} \rightarrow \text{Low Life Expectancy (Percentile)} \rightarrow \text{Life Expectancy (years)}$
+    *   *Mechanism:* Absolute poverty acts as a threshold effect. Falling below the Federal Poverty Line (FPL) triggers acute deprivation in nutrition, sanitation, and primary healthcare, which creates a non-linear drop in life expectancy.
+
+*   **The Wealth-Stability Pathway (Asset-Based):**
+    $\text{Income} \rightarrow \text{Median Value of Owner-Occupied Housing} \rightarrow \text{Life Expectancy (years)}$
+    *   *Mechanism:* Housing value serves as a proxy for generational wealth and neighborhood quality. High-value housing correlates with lower environmental toxins (lead, smog), better access to green spaces, and higher psychological stability, all of which extend longevity.
+
+*   **The Relative Deprivation Pathway:**
+    $\text{Income} \rightarrow \text{Median Household Income as \% of Area Median Income (AMI)} \rightarrow \text{Life Expectancy (years)}$
+    *   *Mechanism:* This reflects "relative poverty." Living in a high-cost area with a low percentage of the AMI suggests higher stress levels and decreased purchasing power for health-promoting services, regardless of the nominal income figure.
 
 ---
 
-### 1. Multi-Hop Pathways (income $\rightarrow$ life expectancy)
-The GNN identifies a high bridge score (0.637), suggesting that the relationship between income and life expectancy is not a simple linear correlation but is mediated through the **structural distribution of health outcomes** within a population.
+## 2. Testable Cross-Domain Hypotheses
+Based on the bridging variables, the following hypotheses are proposed for empirical validation:
 
-**The Mechanical Pathway:**
-$$\text{Income} \xrightarrow{\text{Step 1}} \text{Socio-Economic Stratification} \xrightarrow{\text{Step 2}} \text{Low Life Expectancy Percentile} \xrightarrow{\text{Step 3}} \text{Aggregate Life Expectancy}$$
-
-*   **Step 1 $\rightarrow$ Step 2:** Income does not act uniformly. Instead, it determines the *size and depth* of the "bottom percentile" (the proportion of the population falling into the lowest life expectancy brackets). Low-income environments correlate with higher concentrations of people in these critical percentiles due to systemic lack of access to preventative care and chronic environmental stressors.
-*   **Step 2 $\rightarrow$ Step 3:** The "Low life expectancy (percentile)" acts as a weight. As the percentage of the population in the lowest percentile increases, it drags down the mean life expectancy of the entire domain, creating a non-linear "floor effect" where extreme poverty creates a disproportionate drop in overall population longevity.
+*   **H1 (The Wealth Buffer Hypothesis):** In cohorts with identical annual incomes, individuals in the top percentile of *Median Owner-Occupied Housing Value* will exhibit significantly higher life expectancy than those in the bottom percentile, suggesting that accumulated assets provide a "health buffer" against income volatility.
+*   **H2 (The Poverty Threshold Nonlinearity):** The correlation between income and life expectancy is significantly stronger (steeper slope) for populations below the *200% Federal Poverty Line* than for those above it, indicating a "floor effect" where basic needs must be met before income gains yield marginal longevity returns.
+*   **H3 (Relative vs. Absolute Deprivation):** *Median Household Income as a \% of AMI* is a more accurate predictor of "Low Life Expectancy Percentiles" than absolute nominal income, suggesting that regional socio-economic disparities drive health outcomes more than raw currency totals.
 
 ---
 
-### 2. Testable Cross-Domain Hypotheses
-Based on the bridging variable, the following hypotheses can be empirically tested:
+## 3. Likely Confounders & Missing Covariates
+To avoid collider bias and spurious correlations, the following must be controlled:
 
-*   **H1 (The Floor Effect):** In regions where the "low life expectancy percentile" exceeds a specific threshold (e.g., >15%), increases in mean income will have a diminishing return on overall life expectancy unless targeted specifically at the bottom decile.
-*   **H2 (Distributional Sensitivity):** The correlation between income and life expectancy is stronger in populations with high income inequality (Gini coefficient) than in populations with low inequality, mediated by the expansion of the low-life-expectancy percentile.
-*   **H3 (Intervention Elasticity):** Public health interventions that specifically reduce the *percentage* of people in the lowest life expectancy percentile (e.g., universal basic nutrition) will increase aggregate life expectancy more effectively than general economic growth (GDP increase).
-
----
-
-### 3. Likely Confounders & Missing Covariates
-To avoid spurious correlations or collider bias, the following must be controlled for:
-
-*   **Environmental Toxicity (Exogenous Shocks):** Air and water quality can drive both low income (industrial zones) and low life expectancy independently of individual wealth.
-*   **Health Infrastructure Density:** The presence of clinics/hospitals may act as a collider; high-income areas have more clinics, but the *quality* of care for the bottom percentile may remain low regardless of the area's average income.
-*   **Educational Attainment:** Literacy and health literacy are powerful mediators that can decouple the income $\rightarrow$ life expectancy link (i.e., high education can mitigate the effects of low income).
-*   **Genetic/Epigenetic Predispositions:** Population-level genetic variances in certain regions may influence life expectancy percentiles independently of economic status.
+*   **Environmental Co-factors:** Air quality (PM2.5) and water safety. Housing value often clusters by geography; high-value homes are typically far from industrial zones.
+*   **Healthcare Access/Infrastructure:** The density of primary care physicians and hospitals per capita in the area. Income may drive health, but only if the infrastructure exists to convert that income into care.
+*   **Behavioral/Lifestyle Mediators:** Rates of smoking, obesity, and physical activity. These are often co-linear with both income and life expectancy.
+*   **Education Level:** Educational attainment is a strong confounder that influences both the *Income* domain (earning potential) and the *Life Expectancy* domain (health literacy).
 
 ---
 
-### 4. Reusable Datasets
-The bridging variable is derived from the following source:
+## 4. Reusable Datasets
+The following data sources provided the bridging variables for this analysis:
 
-*   **Dataset:** Low life expectancy (percentile) [%]
-*   **DOI:** [https://doi.org/10.7910/DVN/TPZ0OA](https://doi.org/10.7910/DVN/TPZ0OA)
-*   **Context:** This dataset provides the critical distributional data necessary to analyze the "bottom-heavy" impact of socio-economic status on longevity.
+*   **Socio-Economic & Health Metrics (Life Expectancy, FPL, Housing Value):**
+    [https://doi.org/10.7910/DVN/B6ULET](https://doi.org/10.7910/DVN/B6ULET)
+*   **Income Distribution & Area Median Income (AMI):**
+    [https://doi.org/10.7910/DVN/TPZ0OA](https://doi.org/10.7910/DVN/TPZ0OA)
 
 ---
 
