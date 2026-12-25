@@ -15,7 +15,7 @@
   "dct:conformsTo": "https://w3id.org/cdif/core/1.1",
   "schema:name": "Curated CDIF Study Variables: Cross-Domain Bridges: glacier melting -> hydrology -> public health",
   "schema:description": "GNN-clustered and LLM-curated CDIF 1.1 variable schema for 'Cross-Domain Bridges: glacier melting -> hydrology -> public health' (5 variables).",
-  "schema:dateModified": "2026-12-25T00:03:45.022316+00:00",
+  "schema:dateModified": "2026-12-25T00:08:27.300092+00:00",
   "schema:keywords": [
     "Cross-Domain Bridges: glacier melting -> hydrology -> public health",
     "CDIF",
@@ -24,91 +24,100 @@
   ],
   "schema:variableMeasured": [
     {
-      "@id": "#Glacial_Flour_Turbidity-Pathogen_Shielding_Coefficient",
+      "@id": "#Cryospheric_Pathogen_Release_Velocity",
       "@type": [
         "cdi:ConceptualVariable",
         "schema:PropertyValue"
       ],
-      "schema:name": "Glacial Flour Turbidity-Pathogen Shielding Coefficient",
-      "schema:alternateName": "Glacial Flour Turbidity-Pathogen Shielding Coefficient",
-      "schema:description": "[PROPOSED / UNMEASURED] The ratio of suspended mineral particles to UV-C penetration depth influencing the survival rate of waterborne pathogens. (TRIZ: #1 Parameter Change; best H_raw sim=0.620)",
+      "schema:name": "Cryospheric Pathogen Release Velocity",
+      "schema:alternateName": "Cryospheric Pathogen Release Velocity",
+      "schema:description": "[PROPOSED / UNMEASURED] The rate of change in microbial concentration per unit of meltwater volume over time. (TRIZ: #15 Dynamization; best H_raw sim=0.668)",
       "cdif:physicalDataType": "xsd:double",
-      "schema:unitText": "dimensionless",
-      "schema:isPartOf": "TRIZ NOVEL_GAP (#1 Parameter Change)",
+      "schema:unitText": "CFU/L/day",
+      "schema:isPartOf": "TRIZ NOT_FOUND_IN_INDEX (#15 Dynamization)",
       "cdif:variableStatus": "proposed_unmeasured"
     },
     {
-      "@id": "#Pulsed-Release_Contaminant_Flux",
+      "@id": "#Hydro-chemical_Buffering_Capacity_Index",
       "@type": [
         "cdi:ConceptualVariable",
         "schema:PropertyValue"
       ],
-      "schema:name": "Pulsed-Release Contaminant Flux",
-      "schema:alternateName": "Pulsed-Release Contaminant Flux",
-      "schema:description": "[PROPOSED / UNMEASURED] The mass of liberated legacy pollutants (e.g., DDT, mercury) per unit time during high-velocity meltwater pulses. (TRIZ: #15 Dynamization; best H_raw sim=0.690)",
+      "schema:name": "Hydro-chemical Buffering Capacity Index",
+      "schema:alternateName": "Hydro-chemical Buffering Capacity Index",
+      "schema:description": "[PROPOSED / UNMEASURED] The ratio of alkaline earth metal ions to dissolved organic carbon in glacial runoff. (TRIZ: #24 Intermediary; best H_raw sim=0.677)",
       "cdif:physicalDataType": "xsd:double",
-      "schema:unitText": "mg/s",
-      "schema:unitCode": "http://qudt.org/vocab/unit/MilliGM-PER-SEC",
+      "schema:unitText": "dimensionless",
+      "schema:isPartOf": "TRIZ NOT_FOUND_IN_INDEX (#24 Intermediary)",
+      "cdif:variableStatus": "proposed_unmeasured"
+    },
+    {
+      "@id": "#Sediment-to-Pathogen_Adsorption_Ratio",
+      "@type": [
+        "cdi:ConceptualVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "Sediment-to-Pathogen Adsorption Ratio",
+      "schema:alternateName": "Sediment-to-Pathogen Adsorption Ratio",
+      "schema:description": "[PROPOSED / UNMEASURED] The mass of glacial flour per unit volume relative to the concentration of adsorbed waterborne pathogens. (TRIZ: #1 Segmentation; best H_raw sim=0.674)",
+      "cdif:physicalDataType": "xsd:double",
+      "schema:unitText": "mg/CFU",
+      "schema:isPartOf": "TRIZ NOT_FOUND_IN_INDEX (#1 Segmentation)",
+      "cdif:variableStatus": "proposed_unmeasured"
+    },
+    {
+      "@id": "#Thermal-Hydraulic_Lag_Constant",
+      "@type": [
+        "cdi:ConceptualVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "Thermal-Hydraulic Lag Constant",
+      "schema:alternateName": "Thermal-Hydraulic Lag Constant",
+      "schema:description": "[PROPOSED / UNMEASURED] The time offset between a peak melt temperature event and the peak concentration of downstream health-risk pollutants. (TRIZ: #10 Preliminary Action; best H_raw sim=0.685)",
+      "cdif:physicalDataType": "xsd:integer",
+      "schema:unitText": "d",
+      "schema:unitCode": "http://qudt.org/vocab/unit/DARCY",
       "schema:additionalProperty": [
         {
           "@type": "schema:PropertyValue",
-          "schema:name": "SI base (kg/s)",
-          "schema:unitText": "kg/s",
-          "schema:unitCode": "http://qudt.org/vocab/unit/KiloGM-PER-SEC"
-        }
-      ],
-      "schema:isPartOf": "TRIZ NOVEL_GAP (#15 Dynamization)",
-      "cdif:variableStatus": "proposed_unmeasured"
-    },
-    {
-      "@id": "#Hydro-Chemical_Buffer_Capacity_Variance",
-      "@type": [
-        "cdi:ConceptualVariable",
-        "schema:PropertyValue"
-      ],
-      "schema:name": "Hydro-Chemical Buffer Capacity Variance",
-      "schema:alternateName": "Hydro-Chemical Buffer Capacity Variance",
-      "schema:description": "[PROPOSED / UNMEASURED] The change in alkalinity and pH stability of downstream drinking water sources relative to the rate of glacial retreat. (TRIZ: #23 Feedback; best H_raw sim=0.667)",
-      "cdif:physicalDataType": "xsd:double",
-      "schema:unitText": "meq/L",
-      "schema:unitCode": "http://qudt.org/vocab/unit/MilliEQ-PER-L",
-      "schema:isPartOf": "TRIZ NOVEL_GAP (#23 Feedback)",
-      "cdif:variableStatus": "proposed_unmeasured"
-    },
-    {
-      "@id": "#Cryosphere-Aquifer_Connectivity_Index",
-      "@type": [
-        "cdi:ConceptualVariable",
-        "schema:PropertyValue"
-      ],
-      "schema:name": "Cryosphere-Aquifer Connectivity Index",
-      "schema:alternateName": "Cryosphere-Aquifer Connectivity Index",
-      "schema:description": "[PROPOSED / UNMEASURED] The volumetric ratio of glacier meltwater infiltrating deep aquifers versus surface runoff losses. (TRIZ: #10 Preliminary Action; best H_raw sim=0.624)",
-      "cdif:physicalDataType": "xsd:double",
-      "schema:unitText": "dimensionless",
-      "schema:isPartOf": "TRIZ NOVEL_GAP (#10 Preliminary Action)",
-      "cdif:variableStatus": "proposed_unmeasured"
-    },
-    {
-      "@id": "#Thermal-Hydraulic_Pathogen_Incubation_Window",
-      "@type": [
-        "cdi:ConceptualVariable",
-        "schema:PropertyValue"
-      ],
-      "schema:name": "Thermal-Hydraulic Pathogen Incubation Window",
-      "schema:alternateName": "Thermal-Hydraulic Pathogen Incubation Window",
-      "schema:description": "[PROPOSED / UNMEASURED] The integrated time-temperature product (degree-hours) experienced by waterborne microbes moving from the glacier snout to the point of use. (TRIZ: #2 Separation in Time; best H_raw sim=0.672)",
-      "cdif:physicalDataType": "xsd:double",
-      "schema:unitText": "°C·h",
-      "schema:unitCode": "http://qudt.org/vocab/unit/DEG_C-HR",
-      "schema:additionalProperty": [
+          "schema:name": "Second",
+          "schema:unitText": "s",
+          "schema:unitCode": "http://qudt.org/vocab/unit/SEC"
+        },
         {
           "@type": "schema:PropertyValue",
-          "schema:name": "SI base (K⋅s)",
-          "schema:unitText": "K⋅s"
+          "schema:name": "Minute",
+          "schema:unitText": "min",
+          "schema:unitCode": "http://qudt.org/vocab/unit/MIN"
+        },
+        {
+          "@type": "schema:PropertyValue",
+          "schema:name": "Hour",
+          "schema:unitText": "h",
+          "schema:unitCode": "http://qudt.org/vocab/unit/HR"
+        },
+        {
+          "@type": "schema:PropertyValue",
+          "schema:name": "Year",
+          "schema:unitText": "yr",
+          "schema:unitCode": "http://qudt.org/vocab/unit/YR"
         }
       ],
-      "schema:isPartOf": "TRIZ NOVEL_GAP (#2 Separation in Time)",
+      "schema:isPartOf": "TRIZ NOT_FOUND_IN_INDEX (#10 Preliminary Action)",
+      "cdif:variableStatus": "proposed_unmeasured"
+    },
+    {
+      "@id": "#Meltwater_Nutrient_Flux_Elasticity",
+      "@type": [
+        "cdi:ConceptualVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "Meltwater Nutrient Flux Elasticity",
+      "schema:alternateName": "Meltwater Nutrient Flux Elasticity",
+      "schema:description": "[PROPOSED / UNMEASURED] The percentage change in downstream phosphate/nitrate levels relative to a 1% change in glacial discharge volume. (TRIZ: #35 Parameter Change; best H_raw sim=0.660)",
+      "cdif:physicalDataType": "xsd:double",
+      "schema:unitText": "dimensionless",
+      "schema:isPartOf": "TRIZ NOT_FOUND_IN_INDEX (#35 Parameter Change)",
       "cdif:variableStatus": "proposed_unmeasured"
     }
   ],
