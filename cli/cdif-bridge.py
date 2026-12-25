@@ -113,6 +113,7 @@ def search_es_datasets(
     for idx in indexes:
         body = {
             "size": max_hits,
+            "track_total_hits": True,
             "_source": ["name", "title", "url", "doi", "id", "description", "datePublished", "dateModified"],
             "query": {
                 "simple_query_string": {
@@ -937,6 +938,14 @@ def main() -> None:
                 if args.question.strip()
                 else f"Checking for potential relationships, correlations, and mediating pathways between **{dom_prose}**{reg_prose}{time_prose} by discovering shared scientific variables and reusable datasets in `{args.hf_repo or args.weights_dir}` that bridge all target domains."
             )
+            es_top_summary = ""
+            if es_results and es_results.get("by_index"):
+                dv_cnt = (es_results["by_index"].get("dataverse") or {}).get("total", 0)
+                hf_cnt = (es_results["by_index"].get("huggingface") or {}).get("total", 0)
+                es_top_summary = (
+                    f"- **Datasets checked in Dataverse network:** {dv_cnt:,}\n"
+                    f"- **Datasets from Hugging Face:** {hf_cnt:,}\n"
+                )
             cov_header = (
                 f"## What This Analysis Checks\n\n"
                 f"> **Research Objective:** {obj_text}\n\n"
@@ -949,6 +958,7 @@ def main() -> None:
                 f"- **Noise Filtering:** Excludes generic coordinate, timestamp, ID, and administrative columns (`Latitude`, `Longitude`, `Date`, `ID`, `Country`, etc.)\n"
                 f"- **LLM Enrichment (`{args.model}`):** Generates clean scientific variable names, 1-sentence descriptions, QUDT units, testable hypotheses, and confounder analysis\n\n"
                 f"## GNN Network Dataset Availability (`{args.hf_repo or args.weights_dir}`)\n\n"
+                f"{es_top_summary}"
                 f"- **Total datasets in scope:** {cov_stats['total_datasets_in_scope']:,} ({cov_stats['total_variables_in_scope']:,} variables)\n"
                 f"- **Suitable cross-domain datasets** (bridge score >= {cov_stats['suitable_threshold']}): **{cov_stats['suitable_datasets_count']:,}**\n"
                 f"- **Per-domain dataset coverage:**\n{per_dom_md}{suit_list_md}\n---\n\n"
