@@ -21,68 +21,68 @@
 - **Datasets checked in Dataverse network:** 69,339
 - **Datasets from Hugging Face:** 418,963
 - **Total datasets in scope:** 1,355 (11,585 variables)
-- **Suitable cross-domain datasets** (bridge score >= 0.55): **2**
+- **Suitable cross-domain datasets** (bridge score >= 0.55): **4**
 - **Per-domain dataset coverage:**
   - **income**: 536 datasets
   - **life expectancy**: 1,196 datasets
-- **All suitable datasets (2):**
+- **All suitable datasets (4):**
   - [Climate and Economic Justice Screening Tool (CEJST)](https://doi.org/10.7910/DVN/B6ULET)
   - [Extracted Data From: Climate and Economic Justice Screening Tool 1.0](https://doi.org/10.7910/DVN/TPZ0OA)
+  - [us-state-life-expectancy-by-sex-2020 (Hugging Face)](https://huggingface.co/datasets/HHS-Official/us-state-life-expectancy-by-sex-2020)
+  - [life-expectancy (Hugging Face)](https://huggingface.co/datasets/Deydeyi/life-expectancy)
 
 ---
 
-# Interdisciplinary Research Report: Income $\rightarrow$ Life Expectancy
-**Analysis performed by Interdisciplinary Research Scientist**
-**Model Source:** GNN (codata/cdif-leppard)
+# Interdisciplinary Analysis: Income $\rightarrow$ Life Expectancy
+**Research Framework:** Cross-Domain Linkage via GNN-identified Bridging Variables
 
 ---
 
 ### 1. Multi-Hop Pathways (Income $\rightarrow$ Life Expectancy)
-The GNN identifies that the link between income and life expectancy is not a simple linear trajectory but a multi-nodal network of socio-economic drivers. We can map these into three primary mechanical pathways:
+The GNN analysis reveals that the relationship between income and life expectancy is not a simple linear correlation but a complex system of intermediaries. We can map three primary mechanical pathways:
 
-*   **The Absolute Deprivation Pathway:**
-    `Income` $\rightarrow$ `Federal Poverty Line (%)` $\rightarrow$ `Adult Mortality` $\rightarrow$ `Life Expectancy`.
-    This pathway represents the "floor" effect. When income drops below the 100–200% Federal Poverty Line, the mechanism is likely driven by acute lack of access to basic nutrition and primary healthcare, leading to a spike in adult mortality and a direct drop in life expectancy.
+**Pathway A: The Poverty-Stress Axis (Direct Socioeconomic Pressure)**
+*   **Income** $\rightarrow$ *Percent below 100%/200% Federal Poverty Line* $\rightarrow$ *Adult Mortality* $\rightarrow$ **Life Expectancy**.
+*   **Mechanism:** Absolute income thresholds dictate access to basic needs (nutrition, heating, clean water). Crossing below the 200% FPL threshold acts as a tipping point that increases adult mortality rates via chronic stress (allostatic load) and lack of preventative care.
 
-*   **The Asset-Accumulation & Stability Pathway:**
-    `Income` $\rightarrow$ `Median Value of Owner-Occupied Housing` $\rightarrow$ `Life Expectancy`.
-    This suggests a "wealth effect" rather than just a "flow effect." Housing value acts as a proxy for generational wealth, neighborhood quality, and psychological stability, which buffer against chronic stress and environmental toxins, thereby extending longevity.
+**Pathway B: The Asset-Environment Axis (Structural Stability)**
+*   **Income** $\rightarrow$ *Median Value of Owner-Occupied Housing* $\rightarrow$ *Life Expectancy*.
+*   **Mechanism:** This represents "wealth" rather than just "income." Housing value serves as a proxy for neighborhood quality, environmental toxins (e.g., lead, air pollution), and stability. High-value housing areas typically correlate with better municipal infrastructure and safer environments, extending longevity.
 
-*   **The Human Capital Pathway:**
-    `GDP / Income` $\rightarrow$ `Schooling (years)` $\rightarrow$ `Life Expectancy`.
-    This pathway indicates a cognitive and behavioral bridge. Higher income levels facilitate longer schooling, which correlates with higher health literacy, better employment conditions (lower occupational hazard), and more adaptive health behaviors.
+**Pathway C: The Human Capital Axis (Knowledge & Resource Management)**
+*   **Income/GDP** $\rightarrow$ *Schooling [years]* $\rightarrow$ *Life Expectancy*.
+*   **Mechanism:** Macro-economic strength (GDP) and individual income facilitate longer schooling. Education enhances health literacy, the ability to navigate complex healthcare systems, and the likelihood of employment in lower-risk occupational environments.
 
 ---
 
 ### 2. Testable Cross-Domain Hypotheses
 
-*   **Hypothesis 1 (The Poverty Threshold Effect):** There is a non-linear "cliff" in life expectancy outcomes when a population's percentage of individuals below 200% of the Federal Poverty Line exceeds a specific critical threshold, regardless of the area's median income.
-*   **Hypothesis 2 (The Housing Buffer):** In regions with identical median household incomes, those with higher median owner-occupied housing values will exhibit higher life expectancy, suggesting that equity (wealth) provides a stronger longevity buffer than annual income.
-*   **Hypothesis 3 (The Education Mediator):** The correlation between GDP and life expectancy is primarily mediated by `Schooling [years]`; if schooling is held constant, the marginal impact of GDP on life expectancy will significantly decrease.
+*   **H1 (The Poverty Threshold Effect):** There is a non-linear "cliff" in life expectancy gains; specifically, moving a population from <100% FPL to 200% FPL yields a significantly larger increase in life expectancy than moving a population from 200% FPL to 400% FPL.
+*   **H2 (Asset-Based Buffering):** In regions with identical median household incomes, populations with higher *median owner-occupied housing values* will exhibit lower *adult mortality*, suggesting that home equity provides a psychological and financial buffer that mitigates the health risks of income volatility.
+*   **H3 (Education as a Mediator):** The impact of GDP increase on life expectancy is mediated primarily through *Schooling [years]*; if schooling remains stagnant while GDP rises, the bridge to increased life expectancy will weaken.
 
 ---
 
 ### 3. Likely Confounders & Missing Covariates
 
-To ensure causal validity, the following variables must be controlled for to avoid spurious correlations or collider bias:
+To ensure the validity of these pathways, the following must be controlled:
 
-*   **Environmental Toxins (Air/Water Quality):** High-income areas often have better environmental regulations. If not controlled, "Income" may simply be a proxy for "lack of lead in water/smog in air."
-*   **Healthcare Infrastructure Density:** The number of specialists and hospitals per capita. A high-income area with a "medical desert" may show an unexpected dip in life expectancy.
-*   **Dietary Quality (Food Deserts):** The presence of fresh produce vs. processed foods. This is a critical mediator between the "Poverty Line" and "Adult Mortality."
-*   **Genetic Predispositions/Epidemiological Shifts:** Regional endemic diseases or genetic clusters that may skew life expectancy independently of income.
+*   **Healthcare Infrastructure (Collider Bias):** Access to hospitals and the quality of the local healthcare system may be a common cause of both higher income (attracting professionals) and higher life expectancy, creating a spurious correlation.
+*   **Environmental Toxicity:** Proximity to industrial zones often correlates with low housing values and low income, but causes death via pollution rather than income deficiency itself.
+*   **Dietary Quality/Food Deserts:** While "below 200% FPL" is identified, the physical availability of nutrient-dense food (food deserts) is a critical covariate that mechanically links poverty to mortality.
+*   **Genetic/Epigenetic Factors:** Population-level genetic predispositions to certain diseases may confound the "Adult Mortality" $\rightarrow$ "Life Expectancy" link.
 
 ---
 
 ### 4. Reusable Datasets
+The following data sources are identified as high-bridge anchors for further empirical validation:
 
-The following data sources are identified as the high-bridge nodes for further empirical validation:
-
-| Variable | Source (DOI/URL) |
+| Variable Category | Source / DOI / URL |
 | :--- | :--- |
-| Life Expectancy / Poverty / Housing | [https://doi.org/10.7910/DVN/B6ULET](https://doi.org/10.7910/DVN/B6ULET) |
-| Median Household Income (AMI) | [https://doi.org/10.7910/DVN/TPZ0OA](https://doi.org/10.7910/DVN/TPZ0OA) |
-| US State Life Expectancy (2020) | [https://huggingface.co/datasets/HHS-Official/us-state-life-expectancy-by-sex-2020](https://huggingface.co/datasets/HHS-Official/us-state-life-expectancy-by-sex-2020) |
-| Adult Mortality, Schooling, GDP | [https://huggingface.co/datasets/Deydeyi/life-expectancy](https://huggingface.co/datasets/Deydeyi/life-expectancy) |
+| **Socioeconomic/Poverty** | [https://doi.org/10.7910/DVN/B6ULET](https://doi.org/10.7910/DVN/B6ULET) |
+| **Area Median Income** | [https://doi.org/10.7910/DVN/TPZ0OA](https://doi.org/10.7910/DVN/TPZ0OA) |
+| **US State LE (2020)** | [huggingface.co/datasets/HHS-Official/us-state-life-expectancy-by-sex-2020](https://huggingface.co/datasets/HHS-Official/us-state-life-expectancy-by-sex-2020) |
+| **Global Health/GDP/Edu** | [huggingface.co/datasets/Deydeyi/life-expectancy](https://huggingface.co/datasets/Deydeyi/life-expectancy) |
 ---
 
 ## External Repository Discovery (Elasticsearch: `http://10.147.18.186:9201`)
