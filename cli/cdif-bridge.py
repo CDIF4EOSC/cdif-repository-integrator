@@ -137,6 +137,7 @@ def search_es_datasets(
                 "name", "title", "url", "doi", "id", "@id", "description", "keywords",
                 "recordSet",
                 "ore:describes.title", "ore:describes.@id", "ore:describes.citation:keyword",
+                "ore:describes.citation:dsDescription",
                 "ore:describes.variableMeasured", "ore:describes.ore:aggregates",
             ],
             "query": {
@@ -220,6 +221,21 @@ def search_es_datasets(
                                 if an and an.lower() not in _meta_file_noise and an not in raw_vars:
                                     raw_vars.append(an)
 
+                desc_raw = src.get("description") or ""
+                if not desc_raw and ore:
+                    ds_desc = ore.get("citation:dsDescription")
+                    if isinstance(ds_desc, list) and ds_desc:
+                        first = ds_desc[0]
+                        desc_raw = first.get("citation:dsDescriptionValue", "") if isinstance(first, dict) else str(first)
+                    elif isinstance(ds_desc, dict):
+                        desc_raw = ds_desc.get("citation:dsDescriptionValue", "")
+                    elif isinstance(ds_desc, str):
+                        desc_raw = ds_desc
+                desc_clean = re.sub(r"<[^>]+>", " ", str(desc_raw or ""))
+                desc_clean = re.sub(r"\s+", " ", desc_clean).strip()
+                if len(desc_clean) > 160:
+                    desc_clean = desc_clean[:157].rstrip() + "..."
+
                 rel_vars = [
                     v for v in raw_vars
                     if any(ph in v.lower().replace("_", " ") for ph in q_phrases_low)
@@ -229,6 +245,7 @@ def search_es_datasets(
                     "id": str(h.get("_id") or ""),
                     "title": title[:160],
                     "url": url,
+                    "description": desc_clean,
                     "score": round(float(h.get("_score") or 0.0), 2),
                     "variables": raw_vars[:20],
                     "relevant_variables": rel_vars[:10],
@@ -1478,12 +1495,13 @@ def main() -> None:
                         f"\n### `{idx_name}` — **{idx_data.get('total', 0):,}** matching datasets (showing top {len(hits)})\n"
                     )
                     if hits:
-                        es_lines.append("| Dataset | Score | Relevant Variables / Fields |")
-                        es_lines.append("|---|---:|---|")
+                        es_lines.append("| Dataset | Score | Description | Relevant Variables / Fields |")
+                        es_lines.append("|---|---:|---|---|")
                         for h in hits:
                             t_clean = str(h.get("title") or h.get("id") or "").replace("|", "\\|")
                             u = str(h.get("url") or "")
                             link = f"[{t_clean}]({u})" if u.startswith(("http://", "https://")) else f"`{t_clean}`"
+                            d_clean = str(h.get("description") or "—").replace("|", "\\|")
                             rel_v = h.get("relevant_variables") or []
                             all_v = h.get("variables") or []
                             if rel_v:
@@ -1495,7 +1513,7 @@ def main() -> None:
                             else:
                                 v_str = "*(no variables indexed in ES metadata)*"
                             v_str = v_str.replace("|", "\\|")
-                            es_lines.append(f"| {link} | {h.get('score', 0)} | {v_str} |")
+                            es_lines.append(f"| {link} | {h.get('score', 0)} | {d_clean} | {v_str} |")
                 es_section_md = "\n".join(es_lines) + "\n"
 
             r_path = Path(args.report_output)
