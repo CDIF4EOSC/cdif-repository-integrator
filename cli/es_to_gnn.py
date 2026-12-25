@@ -972,16 +972,27 @@ def build_croissant_jsonld(payload: Dict[str, Any]) -> Dict[str, Any]:
         if src and src not in sources:
             sources.append(src)
 
-    distribution = [
-        {
+    xsd_to_sc = {
+        "xsd:double": "sc:Float",
+        "xsd:float": "sc:Float",
+        "xsd:decimal": "sc:Float",
+        "xsd:integer": "sc:Integer",
+        "xsd:int": "sc:Integer",
+        "xsd:boolean": "sc:Boolean",
+        "xsd:date": "sc:Date",
+        "xsd:string": "sc:Text",
+    }
+    distribution = []
+    for src in sources:
+        is_csv = src.lower().endswith((".csv", ".tsv", ".tab"))
+        distribution.append({
             "@type": "cr:FileObject",
             "@id": src,
             "name": src.rsplit("/", 1)[-1] or src,
             "contentUrl": src,
-            "encodingFormat": "text/csv",
-        }
-        for src in sources
-    ]
+            "encodingFormat": "text/csv" if is_csv else "text/html",
+            **({} if is_csv else {"description": "Dataset DOI landing page — resolve downloadable tabular file before loading"}),
+        })
 
     record_sets = []
     for g_idx, (grp_name, grp_rows) in enumerate(by_group.items(), 1):
@@ -993,7 +1004,8 @@ def build_croissant_jsonld(payload: Dict[str, Any]) -> Dict[str, Any]:
             unit = row.get("unit") or row.get("unit_of_measure") or ""
             transform = (row.get("transformation") or "None").strip()
             cv = clean_map.get(orig_field.strip().lower()) or {}
-            dtype = cv.get("data_type") or "sc:Text"
+            raw_dt = row.get("data_type") or cv.get("data_type") or "sc:Text"
+            dtype = xsd_to_sc.get(raw_dt, raw_dt if raw_dt.startswith("sc:") else "sc:Text")
             src = row.get("source_dataset") or ""
             alt_names = [orig_field] + [a for a in (row.get("aliases") or []) if a.lower() != orig_field.lower()]
             fld: Dict[str, Any] = {

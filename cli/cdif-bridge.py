@@ -732,7 +732,10 @@ def main() -> None:
         if missing_domains:
             print(f"  [COVERAGE_GAP] No strong on-topic variables found for domain(s): {', '.join(missing_domains)}", flush=True)
 
-        if args.outcome or missing_domains:
+        # Only declare a required external outcome if the outcome domain is uncovered (avoid contradicting linked outcome vars)
+        outcome_domain = domains[-1]
+        outcome_covered = any(b.get("primary_domain") == outcome_domain for b in bridges)
+        if (args.outcome and not outcome_covered) or missing_domains:
             required_outcome = propose_required_outcome(
                 session, args.ollama_url, args.model, domains, missing_domains,
                 region=args.region, explicit_outcome=args.outcome,
@@ -828,8 +831,11 @@ def main() -> None:
             base_desc = b.get("description") or (
                 f"Variable '{b['variable']}' from dataset '{b['dataset_name']}'." if b.get("dataset_name") else f"Variable '{b['variable']}'."
             )
+            p_dom = b.get("primary_domain") or domains[0]
+            role_lbl = "Outcome" if p_dom == domains[-1] else "Predictor"
+            ds_short = (b["dataset_id"].rstrip("/").rsplit("/", 1)[-1] or "dataset")
             design_vars.append({
-                "group": f"Cross-Domain Bridge ({chain})",
+                "group": f"{role_lbl} ({p_dom}) — {ds_short}",
                 "original_field": b["variable"],
                 "canonical_variable": b.get("canonical_variable") or b["variable"],
                 "definition": f"{base_desc} [GNN bridge={b['bridge_score']:.3f}; {d_str}]",
