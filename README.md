@@ -190,7 +190,7 @@ python3 cli/cdif-multilingual.py \
 ```
 
 ### 9. Cross-Domain Hypothesis & Confounder Discovery
-Uses `H_gnn` in `codata/cdif-leppard` to find multi-hop bridging variables connecting separate domains (`climate → hydrology → public health`), with optional spatiotemporal filtering (`--region`, `--start-date`, `--end-date`), structural join keys (`cdif:structuralVariables`), and LLM hypothesis/confounder synthesis.
+The system does not simply search for datasets containing both domains (e.g., `income` and `life expectancy`). It attempts to discover **intermediate variables connecting two or more scientific domains** via `H_gnn` in `codata/cdif-leppard`, surfacing relationships that a conventional keyword-based repository search might miss—with optional spatiotemporal filtering (`--region`, `--start-date`, `--end-date`), `--dataset` / `--single-dataset` scoping, Space & Time join-key analysis, `--triz` closed-loop verification, and LLM hypothesis/confounder synthesis.
 
 ```bash
 python3 cli/cdif-bridge.py \
