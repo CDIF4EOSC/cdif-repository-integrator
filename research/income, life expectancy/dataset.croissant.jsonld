@@ -1,0 +1,175 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "cr": "http://mlcommons.org/croissant/",
+    "dct": "http://purl.org/dc/terms/",
+    "sc": "https://schema.org/",
+    "conformsTo": "dct:conformsTo",
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileObject": "cr:fileObject",
+    "recordSet": "cr:recordSet",
+    "source": "cr:source"
+  },
+  "@type": "sc:Dataset",
+  "conformsTo": "http://mlcommons.org/croissant/1.0",
+  "name": "Curated Study Variables: Cross-Domain Bridges: income -> life expectancy",
+  "description": "GNN-clustered and LLM-curated Croissant 1.0 variable schema for 'Cross-Domain Bridges: income -> life expectancy' (6 variables across 3 groups).",
+  "datePublished": "2026-12-25T00:26:14.891589+00:00",
+  "keywords": [
+    "Cross-Domain Bridges: income -> life expectancy",
+    "GNN",
+    "Croissant",
+    "study-design"
+  ],
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "https://doi.org/10.7910/DVN/TPZ0OA",
+      "name": "TPZ0OA",
+      "contentUrl": "https://doi.org/10.7910/DVN/TPZ0OA",
+      "encodingFormat": "text/csv"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "triz-hypotheses-report-md",
+      "name": "report.md",
+      "description": "TRIZ & GNN Cross-Domain Hypothesis Report (income -> life expectancy)",
+      "contentUrl": "report.md",
+      "encodingFormat": "text/markdown",
+      "sha256": "f1fc5848b69ecee5e264b0eda76d22f441c57a18b29d50ad6ac6054735251c84"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "cdif-bridge-schema-jsonld",
+      "name": "schema.cdif.jsonld",
+      "description": "CDIF 1.1 JSON-LD Variable Schema (6 variables)",
+      "contentUrl": "schema.cdif.jsonld",
+      "encodingFormat": "application/ld+json",
+      "conformsTo": "https://w3id.org/cdif/core/1.1",
+      "sha256": "21f90e30522a10d52ba70728f0407b1dd1f0d1a7e5822eb99aafdb76dc9cb68d"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "@id": "group_1",
+      "name": "Cross-Domain Bridge (income -> life expectancy)",
+      "description": "Curated variable group for 'Cross-Domain Bridges: income -> life expectancy': Cross-Domain Bridge (income -> life expectancy)",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "group_1/Low_life_expectancy_percentile_",
+          "name": "low_life_expectancy_percentile",
+          "alternateName": "Low life expectancy (percentile)",
+          "description": "The percentile rank of the population with low life expectancy relative to other areas. [GNN bridge=0.637; income=0.61, life expectancy=0.73]",
+          "dataType": "sc:Text",
+          "unitText": "%",
+          "source": {
+            "fileObject": {
+              "@id": "https://doi.org/10.7910/DVN/TPZ0OA"
+            },
+            "extract": {
+              "column": "Low life expectancy (percentile)"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "group_2",
+      "name": "Exposure Variable",
+      "description": "Curated variable group for 'Cross-Domain Bridges: income -> life expectancy': Exposure Variable",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "group_2/GDP_per_capita",
+          "name": "GDP per capita",
+          "alternateName": "GDP per capita",
+          "description": "[STUDY EXPOSURE] Hydrological/environmental exposure variable 'GDP per capita' for evaluating lag effects.",
+          "dataType": "sc:Text",
+          "transform": [
+            {
+              "description": "Temporal alignment / lag analysis"
+            }
+          ]
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "group_2/household_income",
+          "name": "household income",
+          "alternateName": "household income",
+          "description": "[STUDY EXPOSURE] Hydrological/environmental exposure variable 'household income' for evaluating lag effects.",
+          "dataType": "sc:Text",
+          "transform": [
+            {
+              "description": "Temporal alignment / lag analysis"
+            }
+          ]
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "group_2/healthcare_expenditure",
+          "name": "healthcare expenditure",
+          "alternateName": "healthcare expenditure",
+          "description": "[STUDY EXPOSURE] Hydrological/environmental exposure variable 'healthcare expenditure' for evaluating lag effects.",
+          "dataType": "sc:Text",
+          "transform": [
+            {
+              "description": "Temporal alignment / lag analysis"
+            }
+          ]
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "group_2/schooling",
+          "name": "schooling",
+          "alternateName": "schooling",
+          "description": "[STUDY EXPOSURE] Hydrological/environmental exposure variable 'schooling' for evaluating lag effects.",
+          "dataType": "sc:Text",
+          "transform": [
+            {
+              "description": "Temporal alignment / lag analysis"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "group_3",
+      "name": "Required External Outcome (life expectancy)",
+      "description": "Curated variable group for 'Cross-Domain Bridges: income -> life expectancy': Required External Outcome (life expectancy)",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "group_3/life_expectancy_at_birth",
+          "name": "life_expectancy_at_birth",
+          "alternateName": "life_expectancy_at_birth",
+          "description": "[REQUIRED EXTERNAL OUTCOME — not found in index] The average number of years a newborn is expected to live if mortality patterns at the time of birth remain constant, measured by country or region via the World Bank Open Data or WHO Global Health Observatory.",
+          "dataType": "sc:Text",
+          "unitText": "years",
+          "transform": [
+            {
+              "description": "External registry / surveillance data required"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "url": "https://github.com/CDIF4EOSC/cdif-repository-integrator",
+  "creator": {
+    "@type": "Organization",
+    "name": "CDIF4EOSC / CODATA",
+    "url": "https://github.com/CDIF4EOSC/cdif-repository-integrator"
+  },
+  "temporalCoverage": "2000/2026"
+}
