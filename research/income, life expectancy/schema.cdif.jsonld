@@ -14,8 +14,8 @@
   ],
   "dct:conformsTo": "https://w3id.org/cdif/core/1.1",
   "schema:name": "Automated Candidate Variable Discovery (Unreviewed Draft): income -> life expectancy",
-  "schema:description": "GNN-clustered and LLM-curated CDIF 1.1 variable schema for 'Cross-Domain Bridges: income -> life expectancy' (12 variables).",
-  "schema:dateModified": "2026-12-25T00:55:38.436169+00:00",
+  "schema:description": "GNN-clustered and LLM-curated CDIF 1.1 variable schema for 'Cross-Domain Bridges: income -> life expectancy' (16 variables).",
+  "schema:dateModified": "2026-12-25T12:21:08.447178+00:00",
   "schema:keywords": [
     "Cross-Domain Bridges: income -> life expectancy",
     "CDIF",
@@ -31,7 +31,7 @@
       ],
       "schema:name": "life_expectancy",
       "schema:alternateName": "Life expectancy (years)",
-      "schema:description": "The average number of years a newborn is expected to live based on current mortality rates. [GNN bridge=0.733; income=0.61, life expectancy=0.74]",
+      "schema:description": "The average number of years a person is expected to live. [GNN bridge=0.733; income=0.61, life expectancy=0.74]",
       "cdif:physicalDataType": "xsd:double",
       "schema:unitText": "yr",
       "schema:additionalProperty": [
@@ -75,7 +75,7 @@
       ],
       "schema:name": "low_life_expectancy_percentile",
       "schema:alternateName": "Low life expectancy (percentile)",
-      "schema:description": "The relative ranking of a region's life expectancy compared to others, where higher percentiles indicate lower life expectancy. [GNN bridge=0.730; income=0.62, life expectancy=0.74]",
+      "schema:description": "The relative rank of a location's life expectancy compared to others, where higher percentiles indicate lower life expectancy. [GNN bridge=0.730; income=0.62, life expectancy=0.74]",
       "cdif:physicalDataType": "xsd:double",
       "schema:unitText": "%",
       "schema:unitCode": "http://qudt.org/vocab/unit/PERCENT",
@@ -92,9 +92,9 @@
         "cdi:InstanceVariable",
         "schema:PropertyValue"
       ],
-      "schema:name": "median_household_income_percent_ami",
+      "schema:name": "median_household_income_percentage_of_ami",
       "schema:alternateName": "Median household income as a percent of area median income",
-      "schema:description": "The median household income of a specific area expressed as a percentage of the broader area median income. [GNN bridge=0.718; income=0.71, life expectancy=0.62]",
+      "schema:description": "The median household income expressed as a percentage of the median income for the surrounding area. [GNN bridge=0.718; income=0.71, life expectancy=0.62]",
       "cdif:physicalDataType": "xsd:double",
       "schema:unitText": "%",
       "schema:unitCode": "http://qudt.org/vocab/unit/PERCENT",
@@ -113,7 +113,7 @@
       ],
       "schema:name": "adjusted_poverty_rate_200_fpl",
       "schema:alternateName": "Adjusted percent of individuals below 200% Federal Poverty Line",
-      "schema:description": "The adjusted percentage of the population living in households with incomes less than 200% of the Federal Poverty Line. [GNN bridge=0.704; income=0.68, life expectancy=0.63]",
+      "schema:description": "The weighted percentage of the population living below twice the federal poverty threshold. [GNN bridge=0.704; income=0.68, life expectancy=0.63]",
       "cdif:physicalDataType": "xsd:double",
       "schema:unitText": "%",
       "schema:unitCode": "http://qudt.org/vocab/unit/PERCENT",
@@ -132,7 +132,7 @@
       ],
       "schema:name": "poverty_rate_200_fpl",
       "schema:alternateName": "Percent of individuals below 200% Federal Poverty Line",
-      "schema:description": "The percentage of the population living in households with incomes less than 200% of the Federal Poverty Line. [GNN bridge=0.693; income=0.66, life expectancy=0.61]",
+      "schema:description": "The percentage of the population living below twice the federal poverty threshold. [GNN bridge=0.693; income=0.66, life expectancy=0.61]",
       "cdif:physicalDataType": "xsd:double",
       "schema:unitText": "%",
       "schema:unitCode": "http://qudt.org/vocab/unit/PERCENT",
@@ -151,7 +151,7 @@
       ],
       "schema:name": "median_housing_value_percentile",
       "schema:alternateName": "Median value ($) of owner-occupied housing units (percentile)",
-      "schema:description": "The relative ranking of the median value of owner-occupied housing units compared to other regions. [GNN bridge=0.692; income=0.66, life expectancy=0.62]",
+      "schema:description": "The relative rank of the median value of owner-occupied homes. [GNN bridge=0.692; income=0.66, life expectancy=0.62]",
       "cdif:physicalDataType": "xsd:double",
       "schema:unitText": "%",
       "schema:unitCode": "http://qudt.org/vocab/unit/PERCENT",
@@ -170,7 +170,7 @@
       ],
       "schema:name": "median_housing_value",
       "schema:alternateName": "Median value ($) of owner-occupied housing units",
-      "schema:description": "The median market value of houses occupied by their owners. [GNN bridge=0.691; income=0.66, life expectancy=0.61]",
+      "schema:description": "The median market value of housing units occupied by their owners. [GNN bridge=0.691; income=0.66, life expectancy=0.61]",
       "cdif:physicalDataType": "xsd:double",
       "schema:unitText": "USD",
       "schema:isPartOf": "Predictor (income) — B6ULET",
@@ -188,7 +188,7 @@
       ],
       "schema:name": "poverty_rate_100_fpl_percentile",
       "schema:alternateName": "Percent of individuals < 100% Federal Poverty Line (percentile)",
-      "schema:description": "The relative ranking of the percentage of the population living below 100% of the Federal Poverty Line. [GNN bridge=0.691; income=0.66, life expectancy=0.61]",
+      "schema:description": "The relative rank of the percentage of the population living below the federal poverty line. [GNN bridge=0.691; income=0.66, life expectancy=0.61]",
       "cdif:physicalDataType": "xsd:double",
       "schema:unitText": "%",
       "schema:unitCode": "http://qudt.org/vocab/unit/PERCENT",
@@ -196,6 +196,130 @@
       "prov:wasDerivedFrom": {
         "@id": "https://doi.org/10.7910/DVN/B6ULET",
         "column": "Percent of individuals < 100% Federal Poverty Line (percentile)",
+        "transformation": "None"
+      }
+    },
+    {
+      "@id": "#LE",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "life_expectancy",
+      "schema:alternateName": "LE",
+      "schema:description": "The estimated life expectancy for the given population segment. [GNN bridge=0.730; income=0.62, life expectancy=0.73]",
+      "cdif:physicalDataType": "xsd:double",
+      "schema:unitText": "yr",
+      "schema:additionalProperty": [
+        {
+          "@type": "schema:PropertyValue",
+          "schema:name": "Second",
+          "schema:unitText": "s",
+          "schema:unitCode": "http://qudt.org/vocab/unit/SEC"
+        },
+        {
+          "@type": "schema:PropertyValue",
+          "schema:name": "Minute",
+          "schema:unitText": "min",
+          "schema:unitCode": "http://qudt.org/vocab/unit/MIN"
+        },
+        {
+          "@type": "schema:PropertyValue",
+          "schema:name": "Hour",
+          "schema:unitText": "h",
+          "schema:unitCode": "http://qudt.org/vocab/unit/HR"
+        },
+        {
+          "@type": "schema:PropertyValue",
+          "schema:name": "Day",
+          "schema:unitText": "d",
+          "schema:unitCode": "http://qudt.org/vocab/unit/DAY"
+        }
+      ],
+      "schema:isPartOf": "Outcome (life expectancy) — us-state-life-expectancy-by-sex-2020",
+      "prov:wasDerivedFrom": {
+        "@id": "https://huggingface.co/datasets/HHS-Official/us-state-life-expectancy-by-sex-2020",
+        "column": "LE",
+        "transformation": "None"
+      }
+    },
+    {
+      "@id": "#Adult_Mortality",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "adult_mortality_rate",
+      "schema:alternateName": "Adult_Mortality",
+      "schema:description": "The probability of dying between the ages of 15 and 60 per 1000 population. [GNN bridge=0.708; income=0.53, life expectancy=0.71]",
+      "cdif:physicalDataType": "xsd:double",
+      "schema:unitText": "per 1000",
+      "schema:isPartOf": "Outcome (life expectancy) — life-expectancy",
+      "prov:wasDerivedFrom": {
+        "@id": "https://huggingface.co/datasets/Deydeyi/life-expectancy",
+        "column": "Adult_Mortality",
+        "transformation": "None"
+      }
+    },
+    {
+      "@id": "#Schooling",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "average_years_of_schooling",
+      "schema:alternateName": "Schooling",
+      "schema:description": "The average number of years of education received by the population. [GNN bridge=0.701; income=0.57, life expectancy=0.70]",
+      "cdif:physicalDataType": "xsd:double",
+      "schema:unitText": "yr",
+      "schema:additionalProperty": [
+        {
+          "@type": "schema:PropertyValue",
+          "schema:name": "Second",
+          "schema:unitText": "s",
+          "schema:unitCode": "http://qudt.org/vocab/unit/SEC"
+        },
+        {
+          "@type": "schema:PropertyValue",
+          "schema:name": "Minute",
+          "schema:unitText": "min",
+          "schema:unitCode": "http://qudt.org/vocab/unit/MIN"
+        },
+        {
+          "@type": "schema:PropertyValue",
+          "schema:name": "Hour",
+          "schema:unitText": "h",
+          "schema:unitCode": "http://qudt.org/vocab/unit/HR"
+        },
+        {
+          "@type": "schema:PropertyValue",
+          "schema:name": "Day",
+          "schema:unitText": "d",
+          "schema:unitCode": "http://qudt.org/vocab/unit/DAY"
+        }
+      ],
+      "schema:isPartOf": "Outcome (life expectancy) — life-expectancy",
+      "prov:wasDerivedFrom": {
+        "@id": "https://huggingface.co/datasets/Deydeyi/life-expectancy",
+        "column": "Schooling",
+        "transformation": "None"
+      }
+    },
+    {
+      "@id": "#GDP",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "gross_domestic_product",
+      "schema:alternateName": "GDP",
+      "schema:description": "The total market value of all final goods and services produced within a country. [GNN bridge=0.698; income=0.58, life expectancy=0.70]",
+      "cdif:physicalDataType": "xsd:double",
+      "schema:unitText": "USD",
+      "schema:isPartOf": "Outcome (life expectancy) — life-expectancy",
+      "prov:wasDerivedFrom": {
+        "@id": "https://huggingface.co/datasets/Deydeyi/life-expectancy",
+        "column": "GDP",
         "transformation": "None"
       }
     },
@@ -264,6 +388,39 @@
       "@id": "https://doi.org/10.7910/DVN/TPZ0OA",
       "schema:name": "TPZ0OA",
       "schema:contentUrl": "https://doi.org/10.7910/DVN/TPZ0OA"
+    },
+    {
+      "@type": "schema:DataDownload",
+      "@id": "https://huggingface.co/datasets/HHS-Official/us-state-life-expectancy-by-sex-2020",
+      "schema:name": "us-state-life-expectancy-by-sex-2020",
+      "schema:contentUrl": "https://huggingface.co/datasets/HHS-Official/us-state-life-expectancy-by-sex-2020"
+    },
+    {
+      "@type": "schema:DataDownload",
+      "@id": "https://huggingface.co/datasets/Deydeyi/life-expectancy",
+      "schema:name": "life-expectancy",
+      "schema:contentUrl": "https://huggingface.co/datasets/Deydeyi/life-expectancy"
+    },
+    {
+      "@type": "schema:DataDownload",
+      "@id": "https://huggingface.co/datasets/electricsheepafrica/Healthy-Life-Expectancy-At-Birth-Years-for-African-Countries",
+      "schema:name": "Healthy-Life-Expectancy-At-Birth-Years-for-African-Countries",
+      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=195.46)",
+      "schema:contentUrl": "https://huggingface.co/datasets/electricsheepafrica/Healthy-Life-Expectancy-At-Birth-Years-for-African-Countries"
+    },
+    {
+      "@type": "schema:DataDownload",
+      "@id": "https://huggingface.co/datasets/rahulisivaram5/income",
+      "schema:name": "income",
+      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=146.39)",
+      "schema:contentUrl": "https://huggingface.co/datasets/rahulisivaram5/income"
+    },
+    {
+      "@type": "schema:DataDownload",
+      "@id": "https://huggingface.co/datasets/electricsheepafrica/life-expectancy-at-birthby-sex-for-african-countries",
+      "schema:name": "life-expectancy-at-birthby-sex-for-african-countries",
+      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=145.82)",
+      "schema:contentUrl": "https://huggingface.co/datasets/electricsheepafrica/life-expectancy-at-birthby-sex-for-african-countries"
     }
   ],
   "schema:creativeWorkStatus": "Draft",
