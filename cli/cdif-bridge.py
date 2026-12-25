@@ -1160,7 +1160,7 @@ def main() -> None:
                         es_lines.append(f"- **`{idx_name}`**: *(unavailable: {idx_data['error']})*")
                         continue
                     es_lines.append(f"- **`{idx_name}`**: **{idx_data.get('total', 0):,}** matching datasets")
-                    for h in (idx_data.get("hits") or [])[:5]:
+                    for h in (idx_data.get("hits") or []):
                         link = f"[{h['title']}]({h['url']})" if h["url"].startswith(("http://", "https://")) else f"`{h['title']}`"
                         es_lines.append(f"  - {link} (score={h['score']})")
                 es_section_md = "\n".join(es_lines) + "\n"
@@ -1263,7 +1263,7 @@ def main() -> None:
                         "schema:contentUrl": sd["dataset_id"],
                     })
             for idx_name, idx_data in (es_results.get("by_index") or {}).items():
-                for h in (idx_data.get("hits") or [])[:5]:
+                for h in (idx_data.get("hits") or []):
                     u = h.get("url") or ""
                     if u.startswith(("http://", "https://")) and u not in existing_dist_ids:
                         existing_dist_ids.add(u)
