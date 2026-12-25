@@ -18,286 +18,185 @@
 
 ## GNN Network Dataset Availability (`codata/cdif-leppard`)
 
-- **Datasets checked in Dataverse network:** 69,339
-- **Datasets from Hugging Face:** 418,963
+- **Datasets checked in Dataverse network:** 1
+- **Datasets from Hugging Face:** 82
 - **Total datasets in scope:** 1,355 (11,585 variables)
-- **Suitable cross-domain datasets** (bridge score >= 0.55): **4**
+- **Suitable cross-domain datasets** (bridge score >= 0.55): **5**
 - **Per-domain dataset coverage:**
   - **income**: 536 datasets
   - **life expectancy**: 1,196 datasets
-- **All suitable datasets (4):**
+- **All suitable datasets (5):**
   - [Climate and Economic Justice Screening Tool (CEJST)](https://doi.org/10.7910/DVN/B6ULET)
   - [Extracted Data From: Climate and Economic Justice Screening Tool 1.0](https://doi.org/10.7910/DVN/TPZ0OA)
   - [us-state-life-expectancy-by-sex-2020 (Hugging Face)](https://huggingface.co/datasets/HHS-Official/us-state-life-expectancy-by-sex-2020)
   - [life-expectancy (Hugging Face)](https://huggingface.co/datasets/Deydeyi/life-expectancy)
+  - [WorldHappinessIndex_InflationDataset (Hugging Face)](https://huggingface.co/datasets/AgraResearchLab/WorldHappinessIndex_InflationDataset)
 
 ---
 
 # Interdisciplinary Research Report: Income $\rightarrow$ Life Expectancy
-
-## 1. Multi-Hop Pathways (income $\rightarrow$ life expectancy)
-The Graph Neural Network identifies several distinct mechanical pathways through which income translates into life expectancy. These can be categorized into three primary "hops":
-
-*   **The Material & Asset Pathway (Direct Resource Link):**
-    $\text{Income} \rightarrow \text{Median Housing Value/AMI\%} \rightarrow \text{Environmental Stability} \rightarrow \text{Life Expectancy}$
-    Income manifests as housing equity and area median income (AMI). High-value housing serves as a proxy for neighborhood quality, access to clean environments, and residential stability, which directly correlates with reduced chronic stress and higher life expectancy.
-
-*   **The Socio-Developmental Pathway (Human Capital Link):**
-    $\text{Income} \rightarrow \text{Schooling/GDP} \rightarrow \text{Health Literacy/Status} \rightarrow \text{Life Expectancy}$
-    Higher income levels facilitate greater "Schooling" and correlate with higher "GDP." These variables act as mediators by increasing health literacy, improving occupational safety, and elevating the general socioeconomic "Status," which optimizes healthcare utilization.
-
-*   **The Biological Vulnerability Pathway (Early Life/Risk Link):**
-    $\text{Income} \rightarrow \text{Federal Poverty Line \%} \rightarrow \text{Childhood Thinness/Fire Risk} \rightarrow \text{Life Expectancy}$
-    Low income (measured by the % below the Federal Poverty Line) creates biological stressors (e.g., `_thinness_5-9_years`) and environmental hazards (e.g., `properties at risk of fire`). These early-life and environmental vulnerabilities create a compounding deficit that lowers life expectancy in adulthood.
+**Analysis Framework:** GNN-derived bridging variables (codata/cdif-leppard)
 
 ---
 
-## 2. Testable Cross-Domain Hypotheses
-Based on the bridging variables, the following hypotheses are proposed for empirical testing:
+### 1. Multi-Hop Pathways (income $\rightarrow$ life expectancy)
+The GNN identifies three primary mechanical pathways through which income translates into biological longevity. Instead of a direct linear correlation, the data suggests these intermediate "hops":
 
-*   **H1 (The Housing Buffer Hypothesis):** In regions with similar median household incomes, those with higher *median owner-occupied housing value (percentile)* will exhibit significantly higher life expectancy, suggesting that home equity acts as a health-protective asset independent of liquid income.
-*   **H2 (The Early-Life Nutritional Threshold):** The correlation between income and life expectancy is mediated more strongly by *childhood thinness (5-9 years)* than by *adult schooling*, implying that nutritional deficits in early childhood create a "biological ceiling" on life expectancy that cannot be fully offset by later educational attainment.
-*   **H3 (The Environmental Risk Multiplier):** The negative impact of being below the *200% Federal Poverty Line* on life expectancy is significantly amplified in areas with a high *share of properties at risk of fire*, indicating a synergistic effect between economic precariousness and infrastructure vulnerability.
+*   **The Poverty Trap Pathway (Absolute Thresholds):**
+    $\text{Income} \rightarrow \text{Percent below 200\% FPL} \rightarrow \text{Low Life Expectancy (Percentile)} \rightarrow \text{Life Expectancy}$
+    This pathway highlights a non-linear relationship where crossing specific federal poverty thresholds triggers a sharp decline in life expectancy, likely due to acute barriers to nutrition and basic healthcare.
 
----
+*   **The Asset-Stability Pathway (Wealth Accumulation):**
+    $\text{Income} \rightarrow \text{Median Housing Value (USD/Percentile)} \rightarrow \text{Adult Mortality} \rightarrow \text{Life Expectancy}$
+    This suggests that income is not merely about cash flow, but about the conversion of income into home equity (assets). Housing value serves as a proxy for neighborhood stability, environmental quality, and psychological security, which reduces adult mortality.
 
-## 3. Likely Confounders & Missing Covariates
-To ensure causal validity, the following variables must be controlled for to avoid collider bias or spurious correlations:
-
-*   **Healthcare Infrastructure (Missing):** While "Status" and "Schooling" are present, the actual density of primary care physicians or hospital bed availability per capita is a critical missing covariate.
-*   **Dietary Quality (Missing):** Income correlates with "thinness," but the *quality* of calories (e.g., food deserts vs. fresh produce access) is a known confounder between income and adult mortality.
-*   **Genetic Predisposition (Confounder):** "Sex" is identified as a bridge; however, biological sex-linked longevity traits must be decoupled from the socioeconomic advantages/disadvantages that different genders face in the labor market.
-*   **Geographic Policy Variance (Confounder):** State-level health policies (e.g., Medicaid expansion) may act as a collider, where income impacts life expectancy differently depending on the legislative environment.
+*   **The Macro-Economic Pathway (Systemic Capacity):**
+    $\text{Income (Aggregate)} \rightarrow \text{GDP [USD]} \rightarrow \text{Healthy Life Expectancy at Birth} \rightarrow \text{Life Expectancy}$
+    This hop links individual income domains to systemic health infrastructure. High GDP correlates with public health investments, which shifts the needle from mere "life expectancy" to "healthy life expectancy" (compression of morbidity).
 
 ---
 
-## 4. Reusable Datasets
-The following datasets provided the bridging variables for this analysis:
+### 2. Testable Cross-Domain Hypotheses
 
-*   **Socioeconomic & Environmental Health Data:** [https://doi.org/10.7910/DVN/B6ULET](https://doi.org/10.7910/DVN/B6ULET)
-*   **Area Median Income & Demographics:** [https://doi.org/10.7910/DVN/TPZ0OA](https://doi.org/10.7910/DVN/TPZ0OA)
-*   **US State Life Expectancy by Sex (2020):** [https://huggingface.co/datasets/HHS-Official/us-state-life-expectancy-by-sex-2020](https://huggingface.co/datasets/HHS-Official/us-state-life-expectancy-by-sex-2020)
-*   **Global Life Expectancy/WHO Data:** [https://huggingface.co/datasets/Deydeyi/life-expectancy](https://huggingface.co/datasets/Deydeyi/life-expectancy)
+*   **Hypothesis 1 (The Asset Buffer Effect):** Controlling for current annual income, individuals in the top quartile of *owner-occupied housing value* will exhibit lower *adult mortality* rates than those in the bottom quartile, suggesting that accumulated wealth provides a biological buffer against life-expectancy decay.
+*   **Hypothesis 2 (The Poverty Threshold Nonlinearity):** The negative impact of income on life expectancy is significantly more pronounced when crossing the *200% Federal Poverty Line* threshold than when moving between income deciles above that threshold.
+*   **Hypothesis 3 (Healthy Life Expectancy Gap):** In regions with high *GDP* but high *percentiles of low life expectancy*, the gap between "Life Expectancy" and "Healthy Life Expectancy at Birth" will be wider, indicating systemic income inequality is eroding the quality of lived years despite macro-economic growth.
+
+---
+
+### 3. Likely Confounders & Missing Covariates
+
+To avoid spurious correlations or collider bias, the following must be controlled:
+
+*   **Environmental Toxins (Spatial Confounder):** Housing value and poverty often cluster geographically. Air quality, lead exposure, and "food deserts" may be the actual causal drivers of life expectancy, rather than the income/housing value itself.
+*   **Healthcare Access/Insurance Status (Mediator/Confounder):** The link between income and life expectancy is heavily mediated by insurance coverage. Without controlling for this, we may misattribute "income" as the cause when "access to preventative care" is the mechanism.
+*   **Education Level (Common Cause):** Education typically drives both higher income and healthier lifestyle choices (smoking, diet), potentially creating a spurious link between income and longevity.
+*   **Age-Standardization (Collider Bias):** If the datasets mix regions with vastly different demographic age structures, "Adult Mortality" may be skewed.
+
+---
+
+### 4. Reusable Datasets
+The following sources are identified as high-bridge anchors for further empirical validation:
+
+| Variable Focus | Source / DOI / URL |
+| :--- | :--- |
+| **Poverty & Housing** | [https://doi.org/10.7910/DVN/B6ULET](https://doi.org/10.7910/DVN/B6ULET) |
+| **Area Median Income** | [https://doi.org/10.7910/DVN/TPZ0OA](https://doi.org/10.7910/DVN/TPZ0OA) |
+| **US State Life Exp** | [https://huggingface.co/datasets/HHS-Official/us-state-life-expectancy-by-sex-2020](https://huggingface.co/datasets/HHS-Official/us-state-life-expectancy-by-sex-2020) |
+| **Global Mortality/GDP** | [https://huggingface.co/datasets/Deydeyi/life-expectancy](https://huggingface.co/datasets/Deydeyi/life-expectancy) |
+| **Healthy Life Exp** | [https://huggingface.co/datasets/AgraResearchLab/WorldHappinessIndex_InflationDataset](https://huggingface.co/datasets/AgraResearchLab/WorldHappinessIndex_InflationDataset) |
 ---
 
 ## External Repository Discovery (Elasticsearch: `http://10.147.18.186:9201`)
 
-- **`dataverse`**: **69,339** matching datasets
-  - `rn72vaABa1jW4w41HGJa` (score=68.8)
-  - `Dn30vaABa1jW4w41tcSn` (score=67.98)
-  - `5X30vaABa1jW4w41-edp` (score=61.19)
-  - `CX71vaABa1jW4w41YhlK` (score=52.73)
-  - `j33zvaABa1jW4w41vk7Y` (score=52.29)
-  - `P3zzvaABa1jW4w41Aewv` (score=48.57)
-  - `On31vaABa1jW4w41Be6F` (score=46.35)
-  - `zn31vaABa1jW4w41Auy2` (score=46.09)
-  - `KH71vaABa1jW4w41mzS1` (score=45.73)
-  - `XnzzvaABa1jW4w41Fvli` (score=41.58)
-  - `BnzyvaABa1jW4w41ncEP` (score=40.74)
-  - `VHzyvaABa1jW4w41pcMX` (score=40.07)
-  - `aX30vaABa1jW4w41QY0K` (score=38.52)
-  - `jX71vaABa1jW4w41Zxx3` (score=37.98)
-  - `7H71vaABa1jW4w419E8N` (score=33.37)
-  - `dX30vaABa1jW4w41OIeE` (score=31.08)
-  - `dX3zvaABa1jW4w41bSOn` (score=30.57)
-  - `fH72vaABa1jW4w41H2Za` (score=28.45)
-  - `vn72vaABa1jW4w41BVn7` (score=27.4)
-  - `tH3zvaABa1jW4w41MwVr` (score=26.74)
-  - `xn3zvaABa1jW4w418WW1` (score=25.82)
-  - `kX3zvaABa1jW4w41_m1i` (score=25.67)
-  - `n3zyvaABa1jW4w41xs-d` (score=25.1)
-  - `5HzyvaABa1jW4w419OUd` (score=25.02)
-  - `8H30vaABa1jW4w411NRm` (score=24.69)
-  - `WH30vaABa1jW4w41OIjt` (score=24.39)
-  - `hn30vaABa1jW4w41mLl-` (score=23.56)
-  - `0371vaABa1jW4w41biCA` (score=22.96)
-  - `EH31vaABa1jW4w41BvDv` (score=22.96)
-  - `n33zvaABa1jW4w41wU82` (score=22.96)
-  - `Sn30vaABa1jW4w41vciG` (score=22.96)
-  - `mX71vaABa1jW4w41qjx0` (score=22.96)
-  - `X371vaABa1jW4w41mjHl` (score=22.96)
-  - `aXzyvaABa1jW4w41UagG` (score=22.84)
-  - `P3zyvaABa1jW4w41TKTn` (score=22.57)
-  - `hH71vaABa1jW4w41IwEP` (score=22.57)
-  - `l330vaABa1jW4w414Nz6` (score=22.57)
-  - `v33zvaABa1jW4w41aR6I` (score=22.57)
-  - `W33zvaABa1jW4w41ojxl` (score=22.57)
-  - `R33zvaABa1jW4w41vk7Y` (score=22.57)
-  - `fn30vaABa1jW4w41m7sI` (score=22.57)
-  - `E3zyvaABa1jW4w41TKTm` (score=22.33)
-  - `8H71vaABa1jW4w41Qgkr` (score=22.31)
-  - `YnzyvaABa1jW4w41p8Vo` (score=22.08)
-  - `jH71vaABa1jW4w416koV` (score=22.08)
-  - `lH71vaABa1jW4w41WxeC` (score=21.51)
-  - `hHzzvaABa1jW4w41AOqv` (score=21.06)
-  - `HH3zvaABa1jW4w41MwZs` (score=21.06)
-  - `bX72vaABa1jW4w41HmSP` (score=21.06)
-  - `lH72vaABa1jW4w41IGdw` (score=21.06)
-  - `zH3zvaABa1jW4w41mjhH` (score=20.29)
-  - `NX3zvaABa1jW4w41ShAd` (score=19.68)
-  - `FH30vaABa1jW4w41GnxJ` (score=18.36)
-  - `3X71vaABa1jW4w410URC` (score=18.04)
-  - `kH30vaABa1jW4w41FHcR` (score=17.86)
-  - `1n71vaABa1jW4w419E8N` (score=17.5)
-  - `in71vaABa1jW4w41hytx` (score=17.12)
-  - `c3zyvaABa1jW4w41TKXt` (score=17.09)
-  - `PX30vaABa1jW4w41bKF6` (score=16.81)
-  - `kn3zvaABa1jW4w41Zhxf` (score=16.69)
-  - `on71vaABa1jW4w41fydO` (score=16.59)
-  - `TH71vaABa1jW4w41OATP` (score=16.57)
-  - `OXzyvaABa1jW4w41Tqb-` (score=15.56)
-  - `mXzyvaABa1jW4w41UacE` (score=15.4)
-  - `J371vaABa1jW4w416Eko` (score=14.39)
-  - `dn3zvaABa1jW4w41sEQ1` (score=13.78)
-  - `IH71vaABa1jW4w41kC_M` (score=13.67)
-  - `WH72vaABa1jW4w41HGNa` (score=13.55)
-  - `d330vaABa1jW4w41usev` (score=13.43)
-  - `-330vaABa1jW4w4119dD` (score=13.16)
-  - `mXzyvaABa1jW4w41rclg` (score=13.02)
-  - `Gn71vaABa1jW4w41-VN7` (score=12.82)
-  - `pn30vaABa1jW4w418-TE` (score=12.63)
-  - `GH30vaABa1jW4w41FHcR` (score=12.48)
-  - `mnzyvaABa1jW4w41pcIV` (score=12.11)
-  - `7n3zvaABa1jW4w41_m1i` (score=11.84)
-  - `Wn30vaABa1jW4w41W5t3` (score=11.81)
-  - `uXzzvaABa1jW4w41BO5s` (score=11.81)
-  - `733zvaABa1jW4w41mjdH` (score=11.76)
-  - `IH30vaABa1jW4w41k7XE` (score=11.59)
-  - `DH30vaABa1jW4w41WZvZ` (score=11.46)
-  - `zn3zvaABa1jW4w41UBPl` (score=11.13)
-  - `S330vaABa1jW4w41A3Ay` (score=10.8)
-  - `f371vaABa1jW4w41iCwR` (score=10.57)
-  - `QH3zvaABa1jW4w41_m5i` (score=10.56)
-  - `cX3zvaABa1jW4w41MARy` (score=10.3)
-  - `4n30vaABa1jW4w412th3` (score=10.24)
-  - `uH3zvaABa1jW4w41w1H7` (score=10.23)
-  - `ZX71vaABa1jW4w41VhQq` (score=10.23)
-  - `1HzyvaABa1jW4w41W6-2` (score=10.22)
-  - `Rn30vaABa1jW4w41ztEY` (score=10.22)
-  - `fH30vaABa1jW4w41UJaz` (score=10.02)
-  - `9330vaABa1jW4w41bJ9K` (score=10.01)
-  - `HX31vaABa1jW4w41DPN_` (score=9.98)
-  - `G330vaABa1jW4w4119dC` (score=9.97)
-  - `Wn3zvaABa1jW4w41bSOm` (score=9.97)
-  - `033zvaABa1jW4w41XRYQ` (score=9.97)
-  - `pH3zvaABa1jW4w411Vys` (score=9.97)
-  - `UX3zvaABa1jW4w41MARy` (score=9.97)
-  - `5X3zvaABa1jW4w41s0ZY` (score=9.97)
-- **`huggingface`**: **418,963** matching datasets
-  - [life-expectancy](https://huggingface.co/datasets/Deydeyi/life-expectancy) (score=220.9)
-  - [us-state-life-expectancy-by-sex-2020](https://huggingface.co/datasets/HHS-Official/us-state-life-expectancy-by-sex-2020) (score=202.17)
-  - [Healthy-Life-Expectancy-At-Birth-Years-for-African-Countries](https://huggingface.co/datasets/electricsheepafrica/Healthy-Life-Expectancy-At-Birth-Years-for-African-Countries) (score=195.46)
-  - [income](https://huggingface.co/datasets/rahulisivaram5/income) (score=146.39)
-  - [life-expectancy-at-birthby-sex-for-african-countries](https://huggingface.co/datasets/electricsheepafrica/life-expectancy-at-birthby-sex-for-african-countries) (score=145.82)
-  - [life-expectancy-at-age-60by-sex-for-african-countries](https://huggingface.co/datasets/electricsheepafrica/life-expectancy-at-age-60by-sex-for-african-countries) (score=137.93)
-  - [Income](https://huggingface.co/datasets/Crodymi/Income) (score=121.91)
-  - [Total-Alcohol-Per-Capita-15-Years-Of-Age-Consumption-for-African-Countries](https://huggingface.co/datasets/electricsheepafrica/Total-Alcohol-Per-Capita-15-Years-Of-Age-Consumption-for-African-Countries) (score=107.4)
-  - [census-income](https://huggingface.co/datasets/cestwc/census-income) (score=100.77)
-  - [uci-adult-income](https://huggingface.co/datasets/jlh/uci-adult-income) (score=100.46)
-  - [folktables-acs-income](https://huggingface.co/datasets/birkhoffg/folktables-acs-income) (score=100.46)
-  - [GDP-Per-Capita_Gov-Expenditure_Trade](https://huggingface.co/datasets/tripathyShaswata/GDP-Per-Capita_Gov-Expenditure_Trade) (score=98.52)
-  - [life-style](https://huggingface.co/datasets/nonae10/life-style) (score=96.45)
-  - [Adult-Income-Alpaca](https://huggingface.co/datasets/diabolic6045/Adult-Income-Alpaca) (score=94.4)
-  - [Adult-Income-Alpaca](https://huggingface.co/datasets/Arindam0231/Adult-Income-Alpaca) (score=94.4)
-  - [Adult-Income-Json](https://huggingface.co/datasets/diabolic6045/Adult-Income-Json) (score=94.4)
-  - [Adult-census-income](https://huggingface.co/datasets/Snap997/Adult-census-income) (score=94.4)
-  - [uci-census-income-94](https://huggingface.co/datasets/jlh/uci-census-income-94) (score=92.06)
-  - [adult-census-income](https://huggingface.co/datasets/AiresPucrs/adult-census-income) (score=91.98)
-  - [increase-in-poverty-gap-due-to-household-health-ex-for-african-countries](https://huggingface.co/datasets/electricsheepafrica/increase-in-poverty-gap-due-to-household-health-ex-for-african-countries) (score=90.95)
-  - [ETHICS-IN-LIFE](https://huggingface.co/datasets/Swati1981/ETHICS-IN-LIFE) (score=85.85)
-  - [adult-census-income](https://huggingface.co/datasets/scikit-learn/adult-census-income) (score=81.93)
-  - [Research-and-development-expenditure-percentage-of-GDP-Africa](https://huggingface.co/datasets/electricsheepafrica/Research-and-development-expenditure-percentage-of-GDP-Africa) (score=80.39)
-  - [GDP](https://huggingface.co/datasets/abken601/GDP) (score=78.52)
-  - [real-life-scam-reachout](https://huggingface.co/datasets/yichenw3/real-life-scam-reachout) (score=78.1)
-  - [CII-Bench](https://huggingface.co/datasets/m-a-p/CII-Bench) (score=77.04)
-  - [united-states-license-plate](https://huggingface.co/datasets/0xnu/united-states-license-plate) (score=76.62)
-  - [habit-productivity-life-coach-dataset](https://huggingface.co/datasets/trongkami/habit-productivity-life-coach-dataset) (score=72.15)
-  - [us-s2-alphaearth](https://huggingface.co/datasets/catpereira/us-s2-alphaearth) (score=71.28)
-  - [Medium-Life-Dataset-ru-eng](https://huggingface.co/datasets/SonexaAI/Medium-Life-Dataset-ru-eng) (score=70.28)
-  - [healthcare-patient-doctor](https://huggingface.co/datasets/AtulManjhi/healthcare-patient-doctor) (score=69.86)
-  - [nchs-injury-mortality-united-states](https://huggingface.co/datasets/HHS-Official/nchs-injury-mortality-united-states) (score=68.59)
-  - [life-in-the-uk-multiple-choice](https://huggingface.co/datasets/oliverkinch/life-in-the-uk-multiple-choice) (score=67.4)
-  - [gpt35-raft-software-life-cycle-models](https://huggingface.co/datasets/vicaloy/gpt35-raft-software-life-cycle-models) (score=67.4)
-  - [indian-income-tax-filing-preference-dataset-prep-small](https://huggingface.co/datasets/transitionGap/indian-income-tax-filing-preference-dataset-prep-small) (score=67.26)
-  - [ontolearner-biology_and_life_sciences](https://huggingface.co/datasets/SciKnowOrg/ontolearner-biology_and_life_sciences) (score=66.89)
-  - [The-Life-of-Henry-the-Fifth](https://huggingface.co/datasets/SceneCoach-AI/The-Life-of-Henry-the-Fifth) (score=66.83)
-  - [The-Life-of-Timon-of-Athens](https://huggingface.co/datasets/SceneCoach-AI/The-Life-of-Timon-of-Athens) (score=66.83)
-  - [selected-trend-table-from-health-united-states-201](https://huggingface.co/datasets/HHS-Official/selected-trend-table-from-health-united-states-201) (score=66.83)
-  - [gdp](https://huggingface.co/datasets/deerfieldgreen/gdp) (score=65.77)
-  - [healthcare](https://huggingface.co/datasets/thanhnew2001/healthcare) (score=65.21)
-  - [healthcare](https://huggingface.co/datasets/p1604/healthcare) (score=65.21)
-  - [healthcare](https://huggingface.co/datasets/kim400/healthcare) (score=65.21)
-  - [covid-19-associated-school-closures-united-states](https://huggingface.co/datasets/HHS-Official/covid-19-associated-school-closures-united-states) (score=65.16)
-  - [healthcare](https://huggingface.co/datasets/guantou-li/healthcare) (score=64.87)
-  - [nchs-births-and-general-fertility-rates-united-sta](https://huggingface.co/datasets/HHS-Official/nchs-births-and-general-fertility-rates-united-sta) (score=64.58)
-  - [llama-2-raft-software-life-cycle-models](https://huggingface.co/datasets/vicaloy/llama-2-raft-software-life-cycle-models) (score=63.5)
-  - [llama2-chat-raft-software-life-cycle-models](https://huggingface.co/datasets/vicaloy/llama2-chat-raft-software-life-cycle-models) (score=63.5)
-  - [The-Life-and-Death-of-King-John](https://huggingface.co/datasets/SceneCoach-AI/The-Life-and-Death-of-King-John) (score=62.95)
-  - [weekly-united-states-covid-19-hospitalization-metr](https://huggingface.co/datasets/HHS-Official/weekly-united-states-covid-19-hospitalization-metr) (score=62.16)
-  - [SFE](https://huggingface.co/datasets/InternScience/SFE) (score=60.88)
-  - [per](https://huggingface.co/datasets/violetzzzz/per) (score=59.99)
-  - [per](https://huggingface.co/datasets/tmp95077/per) (score=59.99)
-  - [thirukkural](https://huggingface.co/datasets/yuvarajvelmurugan/thirukkural) (score=59.3)
-  - [us-ev-charging-locations](https://huggingface.co/datasets/cfahlgren1/us-ev-charging-locations) (score=58.84)
-  - [Population-With-Household-Expenditures-On-Health-10-for-African-Countries](https://huggingface.co/datasets/electricsheepafrica/Population-With-Household-Expenditures-On-Health-10-for-African-Countries) (score=58.81)
-  - [Population-With-Household-Expenditures-On-Health-25-for-African-Countries](https://huggingface.co/datasets/electricsheepafrica/Population-With-Household-Expenditures-On-Health-25-for-African-Countries) (score=58.81)
-  - [gdp-dummy](https://huggingface.co/datasets/Sonish/gdp-dummy) (score=57.29)
-  - [The-Life-and-Death-of-King-Richard-the-second](https://huggingface.co/datasets/SceneCoach-AI/The-Life-and-Death-of-King-Richard-the-second) (score=56.91)
-  - [few-shot-fauvism-still-life](https://huggingface.co/datasets/huggan/few-shot-fauvism-still-life) (score=56.81)
-  - [household-waste](https://huggingface.co/datasets/pradanaadn/household-waste) (score=56.7)
-  - [healthcare-minor-consultation](https://huggingface.co/datasets/FunDialogues/healthcare-minor-consultation) (score=56.64)
-  - [pad-us-3](https://huggingface.co/datasets/boettiger-lab/pad-us-3) (score=56.1)
-  - [states](https://huggingface.co/datasets/Rammen/states) (score=55.4)
-  - [Small-Life-Dataset-ru-eng](https://huggingface.co/datasets/SonexaAI/Small-Life-Dataset-ru-eng) (score=54.81)
-  - [dqs-hypertension-in-adults-age-20-and-older-by-sel](https://huggingface.co/datasets/HHS-Official/dqs-hypertension-in-adults-age-20-and-older-by-sel) (score=54.77)
-  - [dqs-cholesterol-in-adults-age-20-and-older-by-sele](https://huggingface.co/datasets/HHS-Official/dqs-cholesterol-in-adults-age-20-and-older-by-sele) (score=54.29)
-  - [united-states-license-plate-dataset](https://huggingface.co/datasets/ud-smart-city/united-states-license-plate-dataset) (score=54.25)
-  - [Healthcare](https://huggingface.co/datasets/MinhTrung/Healthcare) (score=53.76)
-  - [HealthCare](https://huggingface.co/datasets/twuan/HealthCare) (score=53.76)
-  - [Healthcare](https://huggingface.co/datasets/PIISA/Healthcare) (score=53.76)
-  - [HealthCare](https://huggingface.co/datasets/rohanbalkondekar/HealthCare) (score=53.76)
-  - [healthy-life-expectancyat-birthby-sex-for-african-countries](https://huggingface.co/datasets/electricsheepafrica/healthy-life-expectancyat-birthby-sex-for-african-countries) (score=53.24)
-  - [united-states-license-plate-dataset](https://huggingface.co/datasets/UniDataPro/united-states-license-plate-dataset) (score=53.2)
-  - [population-us](https://huggingface.co/datasets/asyraffucl/population-us) (score=53.12)
-  - [vaccination-coverage-among-adolescents-13-17-years](https://huggingface.co/datasets/HHS-Official/vaccination-coverage-among-adolescents-13-17-years) (score=53.12)
-  - [medicaid-cms-64-ffcra-increased-fmap-expenditure](https://huggingface.co/datasets/HHS-Official/medicaid-cms-64-ffcra-increased-fmap-expenditure) (score=52.91)
-  - [average-income-of-small-scale-food-producers-ppp-for-african-countries](https://huggingface.co/datasets/electricsheepafrica/average-income-of-small-scale-food-producers-ppp-for-african-countries) (score=52.16)
-  - [average-income-of-large-scale-food-producers-ppp-for-african-countries](https://huggingface.co/datasets/electricsheepafrica/average-income-of-large-scale-food-producers-ppp-for-african-countries) (score=52.16)
-  - [united-states-covid-19-county-level-data-sources](https://huggingface.co/datasets/HHS-Official/united-states-covid-19-county-level-data-sources) (score=51.49)
-  - [Adolescent-Birth-Rate-Per-1000-Women-for-African-Countries](https://huggingface.co/datasets/electricsheepafrica/Adolescent-Birth-Rate-Per-1000-Women-for-African-Countries) (score=51.46)
-  - [rates](https://huggingface.co/datasets/benefitpredict/rates) (score=51.2)
-  - [GTA-Healthcare](https://huggingface.co/datasets/MikeShoss/GTA-Healthcare) (score=51.0)
-  - [healthy-life-expectancyat-age-60by-sex-for-african-countries](https://huggingface.co/datasets/electricsheepafrica/healthy-life-expectancyat-age-60by-sex-for-african-countries) (score=50.97)
-  - [US-PD-Newspapers](https://huggingface.co/datasets/PleIAs/US-PD-Newspapers) (score=50.92)
-  - [LakeBeD-US-CSE](https://huggingface.co/datasets/eco-kgml/LakeBeD-US-CSE) (score=50.89)
-  - [adult](https://huggingface.co/datasets/mstz/adult) (score=50.28)
-  - [household-recipes-sharegpt](https://huggingface.co/datasets/wendys-llc/household-recipes-sharegpt) (score=50.25)
-  - [nchs-nonmarital-birth-rates-by-age-group-for-all-w](https://huggingface.co/datasets/HHS-Official/nchs-nonmarital-birth-rates-by-age-group-for-all-w) (score=49.65)
-  - [us-employment-discrimination](https://huggingface.co/datasets/nijdarshan/us-employment-discrimination) (score=49.45)
-  - [AT](https://huggingface.co/datasets/Andres12an/AT) (score=49.33)
-  - [united-states-covid-19-county-level-of-community-t](https://huggingface.co/datasets/HHS-Official/united-states-covid-19-county-level-of-community-t) (score=49.19)
-  - [SL_SDXL](https://huggingface.co/datasets/EarthnDusk/SL_SDXL) (score=49.06)
-  - [Merchandise-trade-percentage-of-GDP-Africa](https://huggingface.co/datasets/electricsheepafrica/Merchandise-trade-percentage-of-GDP-Africa) (score=48.51)
-  - [nchs-infant-and-neonatal-mortality-rates-united-st](https://huggingface.co/datasets/HHS-Official/nchs-infant-and-neonatal-mortality-rates-united-st) (score=48.1)
-  - [weekly-united-states-covid-19-cases-and-deaths-by](https://huggingface.co/datasets/HHS-Official/weekly-united-states-covid-19-cases-and-deaths-by) (score=48.04)
-  - [Uganda_HealthCare_Facilities](https://huggingface.co/datasets/Pollicy/Uganda_HealthCare_Facilities) (score=47.85)
-  - [Africa-Broad-Money-percentage-of-GDP](https://huggingface.co/datasets/electricsheepafrica/Africa-Broad-Money-percentage-of-GDP) (score=47.77)
-  - [united-test](https://huggingface.co/datasets/Shamus/united-test) (score=47.62)
-  - [indian_states_gdp](https://huggingface.co/datasets/neutralboy/indian_states_gdp) (score=47.61)
+
+### `dataverse` — **1** matching datasets (showing top 1)
+
+| Dataset | Score | Description | Relevant Variables / Fields |
+|---|---:|---|---|
+| [Een fysisch anthropologisch onderzoek van begravenen bij het Minderbroedersklooster te Dordrecht, circa 1275-1572 AD](https://doi.org/10.17026/DANS-XA5-R4HY) | 61.51 | Remains of 316 burials that were excavated from the Late Medieval cemetery of the Franciscan Friary at Dordrecht (Province of South Holland) have been analys... | `fysisch anthropologisch onderzoek` |
+
+### `huggingface` — **82** matching datasets (showing top 82)
+
+| Dataset | Score | Description | Relevant Variables / Fields |
+|---|---:|---|---|
+| [Healthy-Life-Expectancy-At-Birth-Years-for-African-Countries](https://huggingface.co/datasets/electricsheepafrica/Healthy-Life-Expectancy-At-Birth-Years-for-African-Countries) | 205.03 | Healthy Life Expectancy At Birth Years for African Countries \| Africa (World Health Organization) Size category: n<1K - Formats: csv - Sector: health - Engin... | `split`, `Year`, `Algeria`, `Angola`, `Benin`, `Botswana` |
+| [us-state-life-expectancy-by-sex-2020](https://huggingface.co/datasets/HHS-Official/us-state-life-expectancy-by-sex-2020) | 174.73 | U.S. State Life Expectancy by Sex, 2020 Description The dataset presents life expectancy at birth estimates based on annual complete period life tables for e... | `split`, `State`, `Sex`, `LE`, `SE`, `Quartile` |
+| [life-expectancy](https://huggingface.co/datasets/Deydeyi/life-expectancy) | 158.0 | Deydeyi/life-expectancy dataset hosted on Hugging Face and contributed by the HF Datasets community | **`Life_expectancy_`**, **`percentage_expenditure`**, **`Total_expenditure`**, **`Income_composition_of_resources`**, **`Schooling`**, `split`, `Country`, `Year` |
+| [uci-census-income-94](https://huggingface.co/datasets/jlh/uci-census-income-94) | 123.3 | Dataset Card for "uci-census-income-94" More Information needed | **`capital_gains`**, **`capital_losses`**, **`detailed_household_and_family_stat`**, **`detailed_household_summary_in_household`**, **`income`**, `split`, `age`, `class_of_worker` |
+| [uci-adult-income](https://huggingface.co/datasets/jlh/uci-adult-income) | 109.27 | Dataset Card for "uci-adult-income" More Information needed | **`capital-gain`**, **`capital-loss`**, **`income`**, `split`, `age`, `workclass` |
+| [Adult-census-income](https://huggingface.co/datasets/Snap997/Adult-census-income) | 103.22 | Snap997/Adult-census-income dataset hosted on Hugging Face and contributed by the HF Datasets community | **`num__capital.gain`**, **`num__capital.loss`**, **`income`**, `split`, `num__age`, `num__fnlwgt` |
+| [adult-census-income](https://huggingface.co/datasets/AiresPucrs/adult-census-income) | 100.79 | Adult Census Income (Teeny-Tiny Castle) This dataset is part of a tutorial tied to the Teeny-Tiny Castle, an open-source repository containing&nbsp;education... | **`capital.gain`**, **`capital.loss`**, **`income`**, `split`, `age`, `workclass` |
+| [census-income](https://huggingface.co/datasets/cestwc/census-income) | 99.2 | Dataset Card for Census Income (Adult) This dataset is a precise version of Adult or Census Income. This dataset from UCI somehow happens to occupy two links... | **`capital-gain`**, **`capital-loss`**, **`income`**, `split`, `age`, `workclass` |
+| [adult](https://huggingface.co/datasets/mstz/adult) | 96.28 | Adult The Adult dataset from the UCI ML repository. Census dataset including personal characteristic of a person, and their income threshold. Configurations... | **`capital_gain`**, **`capital_loss`**, `split`, `age`, `education` |
+| [adult_income](https://huggingface.co/datasets/ETdanR/adult_income) | 92.33 | Balanced Adult Dataset – Split Version This repository provides a balanced version of the UCI Adult (Census Income) dataset, split into training, validation,... | **`capital-gain`**, **`capital-loss`**, **`income`**, `split`, `age`, `workclass` |
+| [WorldHappinessIndex_InflationDataset](https://huggingface.co/datasets/AgraResearchLab/WorldHappinessIndex_InflationDataset) | 91.42 | World Happiness Index and Inflation Dataset 🌍📊 This dataset combines World Happiness Index (WHI) scores with inflation metrics across different countries fro... | **`GDP_per_Capita`**, **`Healthy_life_expectancy_at_birth`**, `split`, `Country`, `Year` |
+| [life-expectancy-at-birthby-sex-for-african-countries](https://huggingface.co/datasets/electricsheepafrica/life-expectancy-at-birthby-sex-for-african-countries) | 91.31 | Life Expectancy At Birthby Sex for African Countries \| Africa (World Health Organization) Size category: n<1K - Formats: csv - Sector: health - Engineered by... | `split`, `Year`, `algeria_female`, `algeria_male`, `angola_female`, `angola_male` |
+| [adult-census-income](https://huggingface.co/datasets/scikit-learn/adult-census-income) | 90.75 | Adult Census Income Dataset The following was retrieved from UCI machine learning repository. This data was extracted from the 1994 Census bureau database by... | **`capital.gain`**, **`capital.loss`**, **`income`**, `split`, `age`, `workclass` |
+| [GDP-Per-Capita_Gov-Expenditure_Trade](https://huggingface.co/datasets/tripathyShaswata/GDP-Per-Capita_Gov-Expenditure_Trade) | 87.57 | About Dataset Edit This dataset provides a comprehensive view of key macroeconomic indicators across various entities (countries or regions) over time. It in... | **`GDP_per_capita`**, **`Government_expenditure____of_GDP_`**, `split`, `Entity`, `Code` |
+| [insurance-campaign-data](https://huggingface.co/datasets/nprak26/insurance-campaign-data) | 85.08 | Key Features Primary Research Focus: Age vs Income correlation Occupation, Household size Marital Status Dataset Highlights Dataset shape: (15000, 61) Number... | **`income`**, **`household_size`**, **`local_income_growth_rate`**, `split`, `customer_id`, `age` |
+| [life-expectancy-at-age-60by-sex-for-african-countries](https://huggingface.co/datasets/electricsheepafrica/life-expectancy-at-age-60by-sex-for-african-countries) | 79.66 | Life Expectancy At Age 60 by Sex for African Countries \| Africa (World Health Organization) Size category: n<1K - Formats: csv - Sector: health - Engineered... | `split`, `Year`, `algeria_female`, `algeria_male`, `angola_female`, `angola_male` |
+| [folktables-acs-income](https://huggingface.co/datasets/birkhoffg/folktables-acs-income) | 64.27 | Dataset Card for "folktables-acs-income" More Information needed | `split`, `AGEP`, `COW`, `SCHL`, `MAR`, `OCCP` |
+| [Income](https://huggingface.co/datasets/Crodymi/Income) | 59.79 | Crodymi/Income dataset hosted on Hugging Face and contributed by the HF Datasets community | *(no variables indexed in ES metadata)* |
+| [income](https://huggingface.co/datasets/rahulisivaram5/income) | 59.79 | rahulisivaram5/income dataset hosted on Hugging Face and contributed by the HF Datasets community | *(no variables indexed in ES metadata)* |
+| [Adult-Income-Alpaca](https://huggingface.co/datasets/diabolic6045/Adult-Income-Alpaca) | 58.22 | diabolic6045/Adult-Income-Alpaca dataset hosted on Hugging Face and contributed by the HF Datasets community | `split`, `output`, `input`, `instruction` |
+| [Adult-Income-Alpaca](https://huggingface.co/datasets/Arindam0231/Adult-Income-Alpaca) | 58.22 | Arindam0231/Adult-Income-Alpaca dataset hosted on Hugging Face and contributed by the HF Datasets community | `split`, `output`, `input`, `instruction` |
+| [Adult-Income-Json](https://huggingface.co/datasets/diabolic6045/Adult-Income-Json) | 58.22 | diabolic6045/Adult-Income-Json dataset hosted on Hugging Face and contributed by the HF Datasets community | `split`, `instruction`, `input`, `output` |
+| [indian-income-tax-filing-preference-dataset-prep-small](https://huggingface.co/datasets/transitionGap/indian-income-tax-filing-preference-dataset-prep-small) | 54.75 | transitionGap/indian-income-tax-filing-preference-dataset-prep-small dataset hosted on Hugging Face and contributed by the HF Datasets community | `split`, `response`, `helpfulness`, `correctness`, `coherence`, `complexity` |
+| [nbfi](https://huggingface.co/datasets/mstz/nbfi) | 53.61 | NBFI The NBFI dataset from the Kaggle. Client default prediction. Configuration Task Description default Binary classification Has the client defaulted? Usag... | **`income`**, **`income_type`**, `split`, `owns_a_car`, `owns_a_bike` |
+| [pums](https://huggingface.co/datasets/mstz/pums) | 52.36 | Pums The Pums dataset from the UCI repository. U.S.A. Census dataset, classify the income of the individual. Configurations and tasks Configuration Task pums... | *(no variables indexed in ES metadata)* |
+| [average-income-of-small-scale-food-producers-ppp-for-african-countries](https://huggingface.co/datasets/electricsheepafrica/average-income-of-small-scale-food-producers-ppp-for-african-countries) | 45.75 | Average Income of Small Scale Food Producers Ppp for African Countries \| Africa (World Health Organization) Size category: n<1K - Formats: csv - Sector: heal... | `split`, `Date`, `Benin`, `Burkina_Faso`, `Cameroon`, `Ethiopia` |
+| [average-income-of-large-scale-food-producers-ppp-for-african-countries](https://huggingface.co/datasets/electricsheepafrica/average-income-of-large-scale-food-producers-ppp-for-african-countries) | 45.75 | Average Income of Large Scale Food Producers Ppp for African Countries \| Africa (World Health Organization) Size category: n<1K - Formats: csv - Sector: heal... | `split`, `Date`, `Benin`, `Burkina_Faso`, `Cameroon`, `Ethiopia` |
+| [medicaid-and-chip-eligibility-levels](https://huggingface.co/datasets/HHS-Official/medicaid-and-chip-eligibility-levels) | 44.75 | Medicaid and CHIP Eligibility Levels Description The following table provides eligibility levels in each state for key coverage groups that use Modified Adju... | **`Parent_Caretaker_Income_Standard`**, `split`, `State`, `Notes` |
+| [muskV2](https://huggingface.co/datasets/mstz/muskV2) | 44.12 | Musk The Musk dataset from the UCI ML repository. Census dataset including personal characteristic of a person, and their income threshold. Configurations an... | *(no variables indexed in ES metadata)* |
+| [musk](https://huggingface.co/datasets/mstz/musk) | 43.46 | Musk The Musk dataset from the UCI ML repository. Census dataset including personal characteristic of a person, and their income threshold. Configurations an... | `split`, `ray_0`, `ray_1`, `ray_2`, `ray_3`, `ray_4` |
+| [blood](https://huggingface.co/datasets/mstz/blood) | 42.24 | Blood The Blood Transfusion dataset from the UCI ML repository. Census dataset including personal characteristic of a person, and their income threshold. Con... | `split`, `months_since_last_donation`, `total_donation`, `total_blood_donated_in_cc`, `has_donated_last_month` |
+| [caprae_capital](https://huggingface.co/datasets/tarunK222/caprae_capital) | 41.7 | 🏠 Caprae Capital Housing Dataset This dataset contains housing data including: Geographic coordinates (longitude, latitude) Median house values Median income... | *(no variables indexed in ES metadata)* |
+| [banking-marketing](https://huggingface.co/datasets/Andyrasika/banking-marketing) | 34.44 | About Dataset Context Term deposits are a major source of income for a bank. A term deposit is a cash investment held at a financial institution. Your money... | `split`, `age`, `job`, `marital`, `education`, `default` |
+| [CreditCardRisk](https://huggingface.co/datasets/saifhmb/CreditCardRisk) | 34.03 | Dataset Card for CreditCardRisk Dataset Dataset Summary The CreditCardRisk Dataset is an English Language dataset containing 2455 entries of customer informa... | **`INCOME`**, `split`, `ID`, `AGE` |
+| [financial_statements](https://huggingface.co/datasets/MudassirFayaz/financial_statements) | 32.18 | Financial Statements Dataset for FinGPT Fine-Tuning Overview This dataset contains 3000 records, specifically designed for fine-tuning a FinGPT model to gene... | `split`, `output`, `input` |
+| [testingdatasetcards](https://huggingface.co/datasets/mariakmurphy55/testingdatasetcards) | 26.24 | Dataset Card for Testingdatasetcards Very Simple Multiple Linear Regression Dataset Dataset Details Dataset Description Curated by: HUSSAIN NASIR KHAN (Kaggl... | `split`, `reviewerID`, `asin`, `reviewerName`, `helpful`, `reviewText` |
+| [increase-in-poverty-gap-due-to-household-health-ex-for-african-countries](https://huggingface.co/datasets/electricsheepafrica/increase-in-poverty-gap-due-to-household-health-ex-for-african-countries) | 22.82 | Increase in Poverty Gap Due to Household Health Ex for African Countries \| Africa (World Health Organization) Size category: n<1K - Formats: csv - Sector: ec... | `split`, `Year`, `angola_rural`, `angola_urban`, `benin_rural`, `benin_urban` |
+| [lung_sarg_nsclc_radiogenomics](https://huggingface.co/datasets/radiogenomics/lung_sarg_nsclc_radiogenomics) | 21.08 | Lung-SARG nsclc_radiogenomics collection Lung-SARG is a fully open-source and local-first platform that improves how communities collaborate on open data to... | `split`, `patient_id`, `patient_affiliation`, `age_at_histological_diagnosis`, `weight_lbs`, `gender` |
+| [fairness_benchmark_data_HNM](https://huggingface.co/datasets/Omarrran/fairness_benchmark_data_HNM) | 21.08 | What You Can Do With This Data: Test for algorithmic bias - Compare model performance across demographic groups Evaluate name-based biases - Test if your sys... | *(no variables indexed in ES metadata)* |
+| [My.Theresa.Product.prices.United.Kingdom](https://huggingface.co/datasets/DBQ/My.Theresa.Product.prices.United.Kingdom) | 20.35 | My Theresa web scraped data About the website My Theresa is a major player in the Ecommerce industry in EMEA, with a strong presence in the United Kingdom. T... | `split`, `website_name`, `competence_date`, `country_code`, `currency_code`, `brand` |
+| [secure_retirement_dataset](https://huggingface.co/datasets/SivaMallikarjun/secure_retirement_dataset) | 20.35 | name: Secure Retirement Dataset license: cc-by-4.0 language: en description: \| This dataset contains 150 rows of synthetic data related to secure retirement... | `split`, `text` |
+| [Dhoroni](https://huggingface.co/datasets/ciol-research/Dhoroni) | 20.35 | Dhoroni: Exploring Bengali Climate Change and Environmental Views with a Multi-Perspective News Dataset and Natural Language Processing Authors: Azmine Toush... | `split`, `text` |
+| [payslips](https://huggingface.co/datasets/buthaya/payslips) | 20.35 | 🧾 Payslips DescriptionThis repository contains the Payslips dataset, introduced in the paper: _Training LayoutLM from Scratch for Efficient Named-Entity Reco... | `split`, `page_width`, `page_height`, `words`, `labels`, `actual_boxes` |
+| [Gucci.Product.prices.Romania](https://huggingface.co/datasets/DBQ/Gucci.Product.prices.Romania) | 19.67 | Gucci web scraped data About the website Operating within the luxury fashion industry, Gucci marks its prominent presence in the EMEA region, specifically in... | `split`, `website_name`, `competence_date`, `country_code`, `currency_code`, `brand` |
+| [ocr-correction](https://huggingface.co/datasets/agentlans/ocr-correction) | 19.67 | OCR (Optical Character Recognition) Correction Dataset This dataset comprises OCR-corrected text samples from English books and newspapers sourced from the I... | `split`, `input`, `output` |
+| [frechesTest_replication](https://huggingface.co/datasets/dvdijcke/frechesTest_replication) | 19.67 | Clean Data Directory for Replication Archive This directory contains only the data files that are actually used by the replication code. Directory Structure... | *(no variables indexed in ES metadata)* |
+| [nfcorpus-top-20-gen-queries](https://huggingface.co/datasets/income/nfcorpus-top-20-gen-queries) | 19.03 | NFCorpus: 20 generated queries (BEIR Benchmark) This HF dataset contains the top-20 synthetic queries generated for each passage in the above BEIR benchmark... | `split`, `id`, `queries` |
+| [cqadupstack-android-top-20-gen-queries](https://huggingface.co/datasets/income/cqadupstack-android-top-20-gen-queries) | 19.03 | NFCorpus: 20 generated queries (BEIR Benchmark) This HF dataset contains the top-20 synthetic queries generated for each passage in the above BEIR benchmark... | `split`, `id`, `queries` |
+| [climate-fever-top-20-gen-queries](https://huggingface.co/datasets/income/climate-fever-top-20-gen-queries) | 19.03 | NFCorpus: 20 generated queries (BEIR Benchmark) This HF dataset contains the top-20 synthetic queries generated for each passage in the above BEIR benchmark... | `split`, `id`, `queries` |
+| [cqadupstack-programmers-top-20-gen-queries](https://huggingface.co/datasets/income/cqadupstack-programmers-top-20-gen-queries) | 19.03 | NFCorpus: 20 generated queries (BEIR Benchmark) This HF dataset contains the top-20 synthetic queries generated for each passage in the above BEIR benchmark... | `split`, `id`, `queries` |
+| [cqadupstack-wordpress-top-20-gen-queries](https://huggingface.co/datasets/income/cqadupstack-wordpress-top-20-gen-queries) | 19.03 | NFCorpus: 20 generated queries (BEIR Benchmark) This HF dataset contains the top-20 synthetic queries generated for each passage in the above BEIR benchmark... | `split`, `id`, `queries` |
+| [Hermes.Product.prices.South.Korea](https://huggingface.co/datasets/DBQ/Hermes.Product.prices.South.Korea) | 19.03 | Hermes web scraped data About the website The luxury retail industry in the Asia Pacific region, particularly in South Korea, has been witnessing significant... | `split`, `website_name`, `competence_date`, `country_code`, `currency_code`, `brand` |
+| [cqadupstack-mathematica-top-20-gen-queries](https://huggingface.co/datasets/income/cqadupstack-mathematica-top-20-gen-queries) | 19.03 | NFCorpus: 20 generated queries (BEIR Benchmark) This HF dataset contains the top-20 synthetic queries generated for each passage in the above BEIR benchmark... | `split`, `id`, `queries` |
+| [slimpajama_labeled](https://huggingface.co/datasets/beccabai/slimpajama_labeled) | 19.03 | This is the dataset used in the paper Multi-Agent Collaborative Data Selection for Efficient LLM Pretraining. It is a labeled version of the SlimPajama-627B... | `split`, `id`, `content`, `meta` |
+| [robust04-top-20-gen-queries](https://huggingface.co/datasets/income/robust04-top-20-gen-queries) | 19.03 | NFCorpus: 20 generated queries (BEIR Benchmark) This HF dataset contains the top-20 synthetic queries generated for each passage in the above BEIR benchmark... | `split`, `id`, `queries` |
+| [webis-touche2020-top-20-gen-queries](https://huggingface.co/datasets/income/webis-touche2020-top-20-gen-queries) | 19.03 | NFCorpus: 20 generated queries (BEIR Benchmark) This HF dataset contains the top-20 synthetic queries generated for each passage in the above BEIR benchmark... | `split`, `id`, `queries` |
+| [scifact-top-20-gen-queries](https://huggingface.co/datasets/income/scifact-top-20-gen-queries) | 19.03 | NFCorpus: 20 generated queries (BEIR Benchmark) This HF dataset contains the top-20 synthetic queries generated for each passage in the above BEIR benchmark... | `split`, `id`, `queries` |
+| [dbpedia-entity-top-20-gen-queries](https://huggingface.co/datasets/income/dbpedia-entity-top-20-gen-queries) | 19.03 | NFCorpus: 20 generated queries (BEIR Benchmark) This HF dataset contains the top-20 synthetic queries generated for each passage in the above BEIR benchmark... | `split`, `id`, `queries` |
+| [cqadupstack-gaming-top-20-gen-queries](https://huggingface.co/datasets/income/cqadupstack-gaming-top-20-gen-queries) | 19.03 | NFCorpus: 20 generated queries (BEIR Benchmark) This HF dataset contains the top-20 synthetic queries generated for each passage in the above BEIR benchmark... | `split`, `id`, `queries` |
+| [bioasq-top-20-gen-queries](https://huggingface.co/datasets/income/bioasq-top-20-gen-queries) | 19.03 | NFCorpus: 20 generated queries (BEIR Benchmark) This HF dataset contains the top-20 synthetic queries generated for each passage in the above BEIR benchmark... | `split`, `id`, `queries` |
+| [quora-top-20-gen-queries](https://huggingface.co/datasets/income/quora-top-20-gen-queries) | 19.03 | NFCorpus: 20 generated queries (BEIR Benchmark) This HF dataset contains the top-20 synthetic queries generated for each passage in the above BEIR benchmark... | `split`, `id`, `queries` |
+| [signal1m-top-20-gen-queries](https://huggingface.co/datasets/income/signal1m-top-20-gen-queries) | 19.03 | NFCorpus: 20 generated queries (BEIR Benchmark) This HF dataset contains the top-20 synthetic queries generated for each passage in the above BEIR benchmark... | `split`, `id`, `queries` |
+| [cqadupstack-gis-top-20-gen-queries](https://huggingface.co/datasets/income/cqadupstack-gis-top-20-gen-queries) | 19.03 | NFCorpus: 20 generated queries (BEIR Benchmark) This HF dataset contains the top-20 synthetic queries generated for each passage in the above BEIR benchmark... | `split`, `id`, `queries` |
+| [scidocs-top-20-gen-queries](https://huggingface.co/datasets/income/scidocs-top-20-gen-queries) | 19.03 | NFCorpus: 20 generated queries (BEIR Benchmark) This HF dataset contains the top-20 synthetic queries generated for each passage in the above BEIR benchmark... | `split`, `id`, `queries` |
+| [fever-top-20-gen-queries](https://huggingface.co/datasets/income/fever-top-20-gen-queries) | 19.03 | NFCorpus: 20 generated queries (BEIR Benchmark) This HF dataset contains the top-20 synthetic queries generated for each passage in the above BEIR benchmark... | `split`, `id`, `queries` |
+| [trec-covid-top-20-gen-queries](https://huggingface.co/datasets/income/trec-covid-top-20-gen-queries) | 19.03 | NFCorpus: 20 generated queries (BEIR Benchmark) This HF dataset contains the top-20 synthetic queries generated for each passage in the above BEIR benchmark... | `split`, `id`, `queries` |
+| [hotpotqa-top-20-gen-queries](https://huggingface.co/datasets/income/hotpotqa-top-20-gen-queries) | 19.03 | NFCorpus: 20 generated queries (BEIR Benchmark) This HF dataset contains the top-20 synthetic queries generated for each passage in the above BEIR benchmark... | `split`, `id`, `queries` |
+| [arguana-top-20-gen-queries](https://huggingface.co/datasets/income/arguana-top-20-gen-queries) | 19.03 | NFCorpus: 20 generated queries (BEIR Benchmark) This HF dataset contains the top-20 synthetic queries generated for each passage in the above BEIR benchmark... | `split`, `id`, `queries` |
+| [cqadupstack-tex-top-20-gen-queries](https://huggingface.co/datasets/income/cqadupstack-tex-top-20-gen-queries) | 19.03 | NFCorpus: 20 generated queries (BEIR Benchmark) This HF dataset contains the top-20 synthetic queries generated for each passage in the above BEIR benchmark... | `split`, `id`, `queries` |
+| [trec-news-top-20-gen-queries](https://huggingface.co/datasets/income/trec-news-top-20-gen-queries) | 19.03 | NFCorpus: 20 generated queries (BEIR Benchmark) This HF dataset contains the top-20 synthetic queries generated for each passage in the above BEIR benchmark... | `split`, `id`, `queries` |
+| [cqadupstack-stats-top-20-gen-queries](https://huggingface.co/datasets/income/cqadupstack-stats-top-20-gen-queries) | 19.03 | NFCorpus: 20 generated queries (BEIR Benchmark) This HF dataset contains the top-20 synthetic queries generated for each passage in the above BEIR benchmark... | `split`, `id`, `queries` |
+| [nq-top-20-gen-queries](https://huggingface.co/datasets/income/nq-top-20-gen-queries) | 19.03 | NFCorpus: 20 generated queries (BEIR Benchmark) This HF dataset contains the top-20 synthetic queries generated for each passage in the above BEIR benchmark... | `split`, `id`, `queries` |
+| [fiqa-top-20-gen-queries](https://huggingface.co/datasets/income/fiqa-top-20-gen-queries) | 19.03 | NFCorpus: 20 generated queries (BEIR Benchmark) This HF dataset contains the top-20 synthetic queries generated for each passage in the above BEIR benchmark... | `split`, `id`, `queries` |
+| [cqadupstack-english-top-20-gen-queries](https://huggingface.co/datasets/income/cqadupstack-english-top-20-gen-queries) | 19.03 | NFCorpus: 20 generated queries (BEIR Benchmark) This HF dataset contains the top-20 synthetic queries generated for each passage in the above BEIR benchmark... | `split`, `id`, `queries` |
+| [cqadupstack-physics-top-20-gen-queries](https://huggingface.co/datasets/income/cqadupstack-physics-top-20-gen-queries) | 19.03 | NFCorpus: 20 generated queries (BEIR Benchmark) This HF dataset contains the top-20 synthetic queries generated for each passage in the above BEIR benchmark... | `split`, `id`, `queries` |
+| [cqadupstack-unix-top-20-gen-queries](https://huggingface.co/datasets/income/cqadupstack-unix-top-20-gen-queries) | 19.03 | NFCorpus: 20 generated queries (BEIR Benchmark) This HF dataset contains the top-20 synthetic queries generated for each passage in the above BEIR benchmark... | `split`, `id`, `queries` |
+| [cqadupstack-webmasters-top-20-gen-queries](https://huggingface.co/datasets/income/cqadupstack-webmasters-top-20-gen-queries) | 19.03 | NFCorpus: 20 generated queries (BEIR Benchmark) This HF dataset contains the top-20 synthetic queries generated for each passage in the above BEIR benchmark... | `split`, `id`, `queries` |
+| [model_kd_llm](https://huggingface.co/datasets/Anon30241/model_kd_llm) | 18.75 | Enhancing XAI Narratives through Multi-Narrative Refinement and Knowledge Distillation Dataset Summary This collection of datasets has been developed for nar... | *(no variables indexed in ES metadata)* |
+| [Prada.Product.prices.Hong.Kong](https://huggingface.co/datasets/DBQ/Prada.Product.prices.Hong.Kong) | 18.44 | Prada web scraped data About the website Prada operates in the high-end fashion industry in the Asia Pacific region, particularly in Hong Kong. This industry... | `split`, `website_name`, `competence_date`, `country_code`, `currency_code`, `brand` |
+| [continuous-eligibility-for-medicaid-and-chip-cover](https://huggingface.co/datasets/HHS-Official/continuous-eligibility-for-medicaid-and-chip-cover) | 18.44 | Continuous Eligibility for Medicaid and CHIP Coverage Description States have the option to provide children with 12 months of continuous coverage through Me... | `split`, `State`, `CHIP`, `Medicaid`, `Exceptions` |
+| [dqs-hypertension-in-adults-age-20-and-older-by-sel](https://huggingface.co/datasets/HHS-Official/dqs-hypertension-in-adults-age-20-and-older-by-sel) | 12.37 | DQS Hypertension in adults age 20 and older, by selected characteristics: United States. Description Data on hypertension in adults age 20 and older in the U... | `split`, `TOPIC`, `SUBTOPIC`, `SUBTOPIC_ID`, `CLASSIFICATION`, `CLASSIFICATION_ID` |
+| [dqs-cholesterol-in-adults-age-20-and-older-by-sele](https://huggingface.co/datasets/HHS-Official/dqs-cholesterol-in-adults-age-20-and-older-by-sele) | 12.13 | DQS Cholesterol in adults age 20 and older, by selected characteristics: United States Description Data on cholesterol in adults age 20 and older in the Unit... | `split`, `TOPIC`, `SUBTOPIC`, `SUBTOPIC_ID`, `CLASSIFICATION`, `CLASSIFICATION_ID` |
 
 ---
 
 ## Join Keys & Cross-File Linkage Status (Space & Time)
 
-- **Source Datasets Referenced (4):** `B6ULET`, `TPZ0OA`, `life-expectancy`, `us-state-life-expectancy-by-sex-2020`
+- **Source Datasets Referenced (5):** `B6ULET`, `TPZ0OA`, `WorldHappinessIndex_InflationDataset`, `life-expectancy`, `us-state-life-expectancy-by-sex-2020`
 - **Exact Shared Spatial Join Keys:** `Census tract 2010 ID` (in 2 dataset(s)), `County Name` (in 2 dataset(s)), `Does the tract have at least 35 acres in it?` (in 2 dataset(s)), `Is there at least one abandoned mine in this census tract?` (in 2 dataset(s)), `Names of Tribal areas within Census tract` (in 2 dataset(s)), `Percentage of tract that is disadvantaged by area` (in 2 dataset(s)), `State/Territory` (in 2 dataset(s)), `Tract experienced historic underinvestment` (in 2 dataset(s))
 - **Exact Shared Temporal Join Keys:** **None detected** — verify that observation years/survey waves align before joining.
 - **Per-Dataset Available Space/Time Keys (all join possibilities):**
   - `B6ULET`: `Census tract 2010 ID` (spatial), `County Name` (spatial), `Does the tract have at least 35 acres in it?` (spatial), `Is there at least one abandoned mine in this census tract?` (spatial), `Names of Tribal areas within Census tract` (spatial), `Percentage of tract that is disadvantaged by area` (spatial), `State/Territory` (spatial), `Tract experienced historic underinvestment` (spatial)
   - `TPZ0OA`: `Census tract 2010 ID` (spatial), `County Name` (spatial), `Does the tract have at least 35 acres in it?` (spatial), `Is there at least one abandoned mine in this census tract?` (spatial), `Names of Tribal areas within Census tract` (spatial), `Percentage of tract that is disadvantaged by area` (spatial), `State/Territory` (spatial), `Tract experienced historic underinvestment` (spatial)
+  - `WorldHappinessIndex_InflationDataset`: `Country` (spatial), `Year` (temporal), `Continent_Region` (spatial)
   - `life-expectancy`: `Country` (spatial), `Year` (temporal)
   - `us-state-life-expectancy-by-sex-2020`: `State` (spatial)
-- **Semantic / Cross-Name Join Key Candidates (GNN):** `State/Territory` ↔ `State` (spatial, sim=0.92); `State/Territory` ↔ `Country` (spatial, sim=0.89); `County Name` ↔ `Country` (spatial, sim=0.87); `Country` ↔ `State` (spatial, sim=0.85); `County Name` ↔ `State` (spatial, sim=0.83); `Census tract 2010 ID` ↔ `Country` (spatial, sim=0.78)
+- **Semantic / Cross-Name Join Key Candidates (GNN):** `Year` ↔ `Year` (temporal, sim=1.00); `Country` ↔ `Country` (spatial, sim=1.00); `State/Territory` ↔ `State` (spatial, sim=0.92); `State/Territory` ↔ `Country` (spatial, sim=0.89); `State/Territory` ↔ `Country` (spatial, sim=0.89); `Country` ↔ `Continent_Region` (spatial, sim=0.88); `County Name` ↔ `Country` (spatial, sim=0.87); `County Name` ↔ `Country` (spatial, sim=0.87)
 
 **To Do — Must Be Established Before Joining:**
 - Whether geographic/census tract identifiers refer to the same boundaries and vintage.
@@ -331,18 +230,25 @@ The following datasets provided the bridging variables for this analysis:
 | `Percentage of tract that is disadvantaged by area` | `census_tract_block` | Census Tract GEOID (11-digit, TIGER/Line vintage) | name_or_label | unspecified |
 | `State/Territory` | `state_province` | US State FIPS (2-digit) / ISO 3166-2 | name_or_label | unspecified |
 | `Tract experienced historic underinvestment` | `census_tract_block` | Census Tract GEOID (11-digit, TIGER/Line vintage) | name_or_label | unspecified |
-| `Country` | `country` | ISO 3166-1 (alpha-2 / alpha-3 / numeric) | name_or_label | unspecified |
 | `State` | `state_province` | US State FIPS (2-digit) / ISO 3166-2 | name_or_label | unspecified |
+| `Country` | `country` | ISO 3166-1 (alpha-2 / alpha-3 / numeric) | name_or_label | unspecified |
+| `Country` | `country` | ISO 3166-1 (alpha-2 / alpha-3 / numeric) | name_or_label | unspecified |
+| `Continent_Region` | `state_province` | US State FIPS (2-digit) / ISO 3166-2 | name_or_label | unspecified |
 
 ### Candidate Join Pair Validation (Semantic Similarity vs. Technical Validity)
 
 | Candidate Pair | GNN Sim | Levels | Verdict | Valid Direct Key? | Required Harmonization Action |
 |---|---:|---|---|---|---|
+| `Country` ↔ `Country` | 1.00 | `country` ↔ `country` | `CANDIDATE_DIRECT_KEY_PENDING_VINTAGE_CHECK` | Yes (verify vintage) | Compatible level (country); verify identical ISO 3166-1 (alpha-2 / alpha-3 / numeric) coding and temporal validity. |
 | `State/Territory` ↔ `State` | 0.92 | `state_province` ↔ `state_province` | `CANDIDATE_DIRECT_KEY_PENDING_VINTAGE_CHECK` | Yes (verify vintage) | Compatible level (state_province); verify identical US State FIPS (2-digit) / ISO 3166-2 coding and temporal validity. |
 | `State/Territory` ↔ `Country` | 0.89 | `state_province` ↔ `country` | `NOT_INTERCHANGEABLE_HIERARCHY_MISMATCH` | **No** | Semantically related (state_province vs country) but NOT interchangeable 1-to-1 keys. Link only via explicit geographic hierarchy roll-up/aggregation (Country > State > County > Census Tract). |
+| `Country` ↔ `Continent_Region` | 0.88 | `country` ↔ `state_province` | `NOT_INTERCHANGEABLE_HIERARCHY_MISMATCH` | **No** | Semantically related (country vs state_province) but NOT interchangeable 1-to-1 keys. Link only via explicit geographic hierarchy roll-up/aggregation (Country > State > County > Census Tract). |
 | `County Name` ↔ `Country` | 0.87 | `county_municipality` ↔ `country` | `NOT_INTERCHANGEABLE_HIERARCHY_MISMATCH` | **No** | Semantically related (county_municipality vs country) but NOT interchangeable 1-to-1 keys. Link only via explicit geographic hierarchy roll-up/aggregation (Country > State > County > Census Tract). |
-| `Country` ↔ `State` | 0.85 | `country` ↔ `state_province` | `NOT_INTERCHANGEABLE_HIERARCHY_MISMATCH` | **No** | Semantically related (country vs state_province) but NOT interchangeable 1-to-1 keys. Link only via explicit geographic hierarchy roll-up/aggregation (Country > State > County > Census Tract). |
+| `State` ↔ `Country` | 0.85 | `state_province` ↔ `country` | `NOT_INTERCHANGEABLE_HIERARCHY_MISMATCH` | **No** | Semantically related (state_province vs country) but NOT interchangeable 1-to-1 keys. Link only via explicit geographic hierarchy roll-up/aggregation (Country > State > County > Census Tract). |
+| `State/Territory` ↔ `Continent_Region` | 0.83 | `state_province` ↔ `state_province` | `CANDIDATE_DIRECT_KEY_PENDING_VINTAGE_CHECK` | Yes (verify vintage) | Compatible level (state_province); verify identical US State FIPS (2-digit) / ISO 3166-2 coding and temporal validity. |
 | `County Name` ↔ `State` | 0.83 | `county_municipality` ↔ `state_province` | `NOT_INTERCHANGEABLE_HIERARCHY_MISMATCH` | **No** | Semantically related (county_municipality vs state_province) but NOT interchangeable 1-to-1 keys. Link only via explicit geographic hierarchy roll-up/aggregation (Country > State > County > Census Tract). |
+| `County Name` ↔ `Continent_Region` | 0.81 | `county_municipality` ↔ `state_province` | `NOT_INTERCHANGEABLE_HIERARCHY_MISMATCH` | **No** | Semantically related (county_municipality vs state_province) but NOT interchangeable 1-to-1 keys. Link only via explicit geographic hierarchy roll-up/aggregation (Country > State > County > Census Tract). |
+| `State` ↔ `Continent_Region` | 0.80 | `state_province` ↔ `state_province` | `CANDIDATE_DIRECT_KEY_PENDING_VINTAGE_CHECK` | Yes (verify vintage) | Compatible level (state_province); verify identical US State FIPS (2-digit) / ISO 3166-2 coding and temporal validity. |
 | `Census tract 2010 ID` ↔ `Country` | 0.79 | `census_tract_block` ↔ `country` | `NOT_INTERCHANGEABLE_HIERARCHY_MISMATCH` | **No** | Semantically related (census_tract_block vs country) but NOT interchangeable 1-to-1 keys. Link only via explicit geographic hierarchy roll-up/aggregation (Country > State > County > Census Tract). |
 
 ### Temporal Validity Warnings for Geographical Entities

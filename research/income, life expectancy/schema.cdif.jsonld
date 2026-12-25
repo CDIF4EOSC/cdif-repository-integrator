@@ -14,8 +14,8 @@
   ],
   "dct:conformsTo": "https://w3id.org/cdif/core/1.1",
   "schema:name": "Automated Candidate Variable Discovery (Unreviewed Draft): income -> life expectancy",
-  "schema:description": "GNN-clustered and LLM-curated CDIF 1.1 variable schema for 'Cross-Domain Bridges: income -> life expectancy' (26 variables).",
-  "schema:dateModified": "2026-12-25T12:35:37.478177+00:00",
+  "schema:description": "GNN-clustered and LLM-curated CDIF 1.1 variable schema for 'Cross-Domain Bridges: income -> life expectancy' (16 variables).",
+  "schema:dateModified": "2026-12-25T13:44:42.607947+00:00",
   "schema:keywords": [
     "Cross-Domain Bridges: income -> life expectancy",
     "CDIF",
@@ -29,10 +29,37 @@
         "cdi:InstanceVariable",
         "schema:PropertyValue"
       ],
-      "schema:name": "Life expectancy (years)",
+      "schema:name": "life_expectancy",
       "schema:alternateName": "Life expectancy (years)",
-      "schema:description": "Variable 'Life expectancy (years)' from dataset 'Climate and Economic Justice Screening Tool (CEJST)'. [GNN bridge=0.733; income=0.61, life expectancy=0.74]",
+      "schema:description": "The average number of years a person is expected to live. [GNN bridge=0.733; income=0.61, life expectancy=0.74]",
       "cdif:physicalDataType": "xsd:double",
+      "schema:unitText": "yr",
+      "schema:additionalProperty": [
+        {
+          "@type": "schema:PropertyValue",
+          "schema:name": "Second",
+          "schema:unitText": "s",
+          "schema:unitCode": "http://qudt.org/vocab/unit/SEC"
+        },
+        {
+          "@type": "schema:PropertyValue",
+          "schema:name": "Minute",
+          "schema:unitText": "min",
+          "schema:unitCode": "http://qudt.org/vocab/unit/MIN"
+        },
+        {
+          "@type": "schema:PropertyValue",
+          "schema:name": "Hour",
+          "schema:unitText": "h",
+          "schema:unitCode": "http://qudt.org/vocab/unit/HR"
+        },
+        {
+          "@type": "schema:PropertyValue",
+          "schema:name": "Day",
+          "schema:unitText": "d",
+          "schema:unitCode": "http://qudt.org/vocab/unit/DAY"
+        }
+      ],
       "schema:isPartOf": "Outcome (life expectancy) — B6ULET",
       "prov:wasDerivedFrom": {
         "@id": "https://doi.org/10.7910/DVN/B6ULET",
@@ -46,10 +73,12 @@
         "cdi:InstanceVariable",
         "schema:PropertyValue"
       ],
-      "schema:name": "Low life expectancy (percentile)",
+      "schema:name": "low_life_expectancy_percentile",
       "schema:alternateName": "Low life expectancy (percentile)",
-      "schema:description": "Variable 'Low life expectancy (percentile)' from dataset 'Climate and Economic Justice Screening Tool (CEJST)'. [GNN bridge=0.730; income=0.62, life expectancy=0.74]",
+      "schema:description": "The percentile rank of a region's life expectancy relative to others, specifically identifying low expectancy areas. [GNN bridge=0.730; income=0.62, life expectancy=0.74]",
       "cdif:physicalDataType": "xsd:double",
+      "schema:unitText": "%",
+      "schema:unitCode": "http://qudt.org/vocab/unit/PERCENT",
       "schema:isPartOf": "Outcome (life expectancy) — B6ULET",
       "prov:wasDerivedFrom": {
         "@id": "https://doi.org/10.7910/DVN/B6ULET",
@@ -63,10 +92,12 @@
         "cdi:InstanceVariable",
         "schema:PropertyValue"
       ],
-      "schema:name": "Median household income as a percent of area median income",
+      "schema:name": "median_household_income_relative_to_ami",
       "schema:alternateName": "Median household income as a percent of area median income",
-      "schema:description": "Variable 'Median household income as a percent of area median income' from dataset 'Extracted Data From: Climate and Economic Justice Screening Tool 1.0'. [GNN bridge=0.718; income=0.71, life expectancy=0.62]",
+      "schema:description": "The median household income expressed as a percentage of the Area Median Income (AMI). [GNN bridge=0.718; income=0.71, life expectancy=0.62]",
       "cdif:physicalDataType": "xsd:double",
+      "schema:unitText": "%",
+      "schema:unitCode": "http://qudt.org/vocab/unit/PERCENT",
       "schema:isPartOf": "Predictor (income) — TPZ0OA",
       "prov:wasDerivedFrom": {
         "@id": "https://doi.org/10.7910/DVN/TPZ0OA",
@@ -80,31 +111,16 @@
         "cdi:InstanceVariable",
         "schema:PropertyValue"
       ],
-      "schema:name": "Adjusted percent of individuals below 200% Federal Poverty Line",
+      "schema:name": "adjusted_poverty_rate_200_fpl",
       "schema:alternateName": "Adjusted percent of individuals below 200% Federal Poverty Line",
-      "schema:description": "Variable 'Adjusted percent of individuals below 200% Federal Poverty Line' from dataset 'Climate and Economic Justice Screening Tool (CEJST)'. [GNN bridge=0.704; income=0.68, life expectancy=0.63]",
+      "schema:description": "The adjusted percentage of the population living below twice the federal poverty threshold. [GNN bridge=0.704; income=0.68, life expectancy=0.63]",
       "cdif:physicalDataType": "xsd:double",
+      "schema:unitText": "%",
+      "schema:unitCode": "http://qudt.org/vocab/unit/PERCENT",
       "schema:isPartOf": "Predictor (income) — B6ULET",
       "prov:wasDerivedFrom": {
         "@id": "https://doi.org/10.7910/DVN/B6ULET",
         "column": "Adjusted percent of individuals below 200% Federal Poverty Line",
-        "transformation": "None"
-      }
-    },
-    {
-      "@id": "#Percent_age_over_64",
-      "@type": [
-        "cdi:InstanceVariable",
-        "schema:PropertyValue"
-      ],
-      "schema:name": "Percent age over 64",
-      "schema:alternateName": "Percent age over 64",
-      "schema:description": "Variable 'Percent age over 64' from dataset 'Climate and Economic Justice Screening Tool (CEJST)'. [GNN bridge=0.693; income=0.60, life expectancy=0.66]",
-      "cdif:physicalDataType": "xsd:double",
-      "schema:isPartOf": "Outcome (life expectancy) — B6ULET",
-      "prov:wasDerivedFrom": {
-        "@id": "https://doi.org/10.7910/DVN/B6ULET",
-        "column": "Percent age over 64",
         "transformation": "None"
       }
     },
@@ -114,10 +130,12 @@
         "cdi:InstanceVariable",
         "schema:PropertyValue"
       ],
-      "schema:name": "Percent of individuals below 200% Federal Poverty Line",
+      "schema:name": "poverty_rate_200_fpl",
       "schema:alternateName": "Percent of individuals below 200% Federal Poverty Line",
-      "schema:description": "Variable 'Percent of individuals below 200% Federal Poverty Line' from dataset 'Climate and Economic Justice Screening Tool (CEJST)'. [GNN bridge=0.693; income=0.66, life expectancy=0.61]",
+      "schema:description": "The percentage of individuals living below twice the federal poverty threshold. [GNN bridge=0.693; income=0.66, life expectancy=0.61]",
       "cdif:physicalDataType": "xsd:double",
+      "schema:unitText": "%",
+      "schema:unitCode": "http://qudt.org/vocab/unit/PERCENT",
       "schema:isPartOf": "Predictor (income) — B6ULET",
       "prov:wasDerivedFrom": {
         "@id": "https://doi.org/10.7910/DVN/B6ULET",
@@ -131,10 +149,12 @@
         "cdi:InstanceVariable",
         "schema:PropertyValue"
       ],
-      "schema:name": "Median value ($) of owner-occupied housing units (percentile)",
+      "schema:name": "median_housing_value_percentile",
       "schema:alternateName": "Median value ($) of owner-occupied housing units (percentile)",
-      "schema:description": "Variable 'Median value ($) of owner-occupied housing units (percentile)' from dataset 'Climate and Economic Justice Screening Tool (CEJST)'. [GNN bridge=0.692; income=0.66, life expectancy=0.62]",
+      "schema:description": "The percentile rank of the median value of owner-occupied homes, serving as a proxy for wealth/income. [GNN bridge=0.692; income=0.66, life expectancy=0.62]",
       "cdif:physicalDataType": "xsd:double",
+      "schema:unitText": "%",
+      "schema:unitCode": "http://qudt.org/vocab/unit/PERCENT",
       "schema:isPartOf": "Predictor (income) — B6ULET",
       "prov:wasDerivedFrom": {
         "@id": "https://doi.org/10.7910/DVN/B6ULET",
@@ -148,10 +168,11 @@
         "cdi:InstanceVariable",
         "schema:PropertyValue"
       ],
-      "schema:name": "Median value ($) of owner-occupied housing units",
+      "schema:name": "median_housing_value",
       "schema:alternateName": "Median value ($) of owner-occupied housing units",
-      "schema:description": "Variable 'Median value ($) of owner-occupied housing units' from dataset 'Climate and Economic Justice Screening Tool (CEJST)'. [GNN bridge=0.691; income=0.66, life expectancy=0.61]",
+      "schema:description": "The median estimated market value of owner-occupied housing units. [GNN bridge=0.691; income=0.66, life expectancy=0.61]",
       "cdif:physicalDataType": "xsd:double",
+      "schema:unitText": "USD",
       "schema:isPartOf": "Predictor (income) — B6ULET",
       "prov:wasDerivedFrom": {
         "@id": "https://doi.org/10.7910/DVN/B6ULET",
@@ -165,99 +186,16 @@
         "cdi:InstanceVariable",
         "schema:PropertyValue"
       ],
-      "schema:name": "Percent of individuals < 100% Federal Poverty Line (percentile)",
+      "schema:name": "poverty_rate_100_fpl_percentile",
       "schema:alternateName": "Percent of individuals < 100% Federal Poverty Line (percentile)",
-      "schema:description": "Variable 'Percent of individuals < 100% Federal Poverty Line (percentile)' from dataset 'Climate and Economic Justice Screening Tool (CEJST)'. [GNN bridge=0.691; income=0.66, life expectancy=0.61]",
+      "schema:description": "The percentile rank of the percentage of individuals living below the federal poverty line. [GNN bridge=0.691; income=0.66, life expectancy=0.61]",
       "cdif:physicalDataType": "xsd:double",
+      "schema:unitText": "%",
+      "schema:unitCode": "http://qudt.org/vocab/unit/PERCENT",
       "schema:isPartOf": "Predictor (income) — B6ULET",
       "prov:wasDerivedFrom": {
         "@id": "https://doi.org/10.7910/DVN/B6ULET",
         "column": "Percent of individuals < 100% Federal Poverty Line (percentile)",
-        "transformation": "None"
-      }
-    },
-    {
-      "@id": "#Percent_age_10_to_64",
-      "@type": [
-        "cdi:InstanceVariable",
-        "schema:PropertyValue"
-      ],
-      "schema:name": "Percent age 10 to 64",
-      "schema:alternateName": "Percent age 10 to 64",
-      "schema:description": "Variable 'Percent age 10 to 64' from dataset 'Extracted Data From: Climate and Economic Justice Screening Tool 1.0'. [GNN bridge=0.688; income=0.59, life expectancy=0.65]",
-      "cdif:physicalDataType": "xsd:double",
-      "schema:isPartOf": "Outcome (life expectancy) — TPZ0OA",
-      "prov:wasDerivedFrom": {
-        "@id": "https://doi.org/10.7910/DVN/TPZ0OA",
-        "column": "Percent age 10 to 64",
-        "transformation": "None"
-      }
-    },
-    {
-      "@id": "#Share_of_properties_at_risk_of_fire_in_30_years_percentile",
-      "@type": [
-        "cdi:InstanceVariable",
-        "schema:PropertyValue"
-      ],
-      "schema:name": "Share of properties at risk of fire in 30 years (percentile)",
-      "schema:alternateName": "Share of properties at risk of fire in 30 years (percentile)",
-      "schema:description": "Variable 'Share of properties at risk of fire in 30 years (percentile)' from dataset 'Climate and Economic Justice Screening Tool (CEJST)'. [GNN bridge=0.685; income=0.60, life expectancy=0.65]",
-      "cdif:physicalDataType": "xsd:double",
-      "schema:isPartOf": "Outcome (life expectancy) — B6ULET",
-      "prov:wasDerivedFrom": {
-        "@id": "https://doi.org/10.7910/DVN/B6ULET",
-        "column": "Share of properties at risk of fire in 30 years (percentile)",
-        "transformation": "None"
-      }
-    },
-    {
-      "@id": "#Percent_age_under_10",
-      "@type": [
-        "cdi:InstanceVariable",
-        "schema:PropertyValue"
-      ],
-      "schema:name": "Percent age under 10",
-      "schema:alternateName": "Percent age under 10",
-      "schema:description": "Variable 'Percent age under 10' from dataset 'Climate and Economic Justice Screening Tool (CEJST)'. [GNN bridge=0.684; income=0.60, life expectancy=0.64]",
-      "cdif:physicalDataType": "xsd:double",
-      "schema:isPartOf": "Outcome (life expectancy) — B6ULET",
-      "prov:wasDerivedFrom": {
-        "@id": "https://doi.org/10.7910/DVN/B6ULET",
-        "column": "Percent age under 10",
-        "transformation": "None"
-      }
-    },
-    {
-      "@id": "#SE",
-      "@type": [
-        "cdi:InstanceVariable",
-        "schema:PropertyValue"
-      ],
-      "schema:name": "SE",
-      "schema:alternateName": "SE",
-      "schema:description": "Variable 'SE' from dataset 'us-state-life-expectancy-by-sex-2020'. [GNN bridge=0.745; income=0.63, life expectancy=0.74]",
-      "cdif:physicalDataType": "xsd:string",
-      "schema:isPartOf": "Outcome (life expectancy) — us-state-life-expectancy-by-sex-2020",
-      "prov:wasDerivedFrom": {
-        "@id": "https://huggingface.co/datasets/HHS-Official/us-state-life-expectancy-by-sex-2020",
-        "column": "SE",
-        "transformation": "None"
-      }
-    },
-    {
-      "@id": "#Quartile",
-      "@type": [
-        "cdi:InstanceVariable",
-        "schema:PropertyValue"
-      ],
-      "schema:name": "Quartile",
-      "schema:alternateName": "Quartile",
-      "schema:description": "Variable 'Quartile' from dataset 'us-state-life-expectancy-by-sex-2020'. [GNN bridge=0.735; income=0.62, life expectancy=0.73]",
-      "cdif:physicalDataType": "xsd:string",
-      "schema:isPartOf": "Outcome (life expectancy) — us-state-life-expectancy-by-sex-2020",
-      "prov:wasDerivedFrom": {
-        "@id": "https://huggingface.co/datasets/HHS-Official/us-state-life-expectancy-by-sex-2020",
-        "column": "Quartile",
         "transformation": "None"
       }
     },
@@ -267,31 +205,41 @@
         "cdi:InstanceVariable",
         "schema:PropertyValue"
       ],
-      "schema:name": "LE",
+      "schema:name": "life_expectancy",
       "schema:alternateName": "LE",
-      "schema:description": "Variable 'LE' from dataset 'us-state-life-expectancy-by-sex-2020'. [GNN bridge=0.730; income=0.62, life expectancy=0.73]",
-      "cdif:physicalDataType": "xsd:string",
+      "schema:description": "The life expectancy value for the specific sex and state. [GNN bridge=0.730; income=0.62, life expectancy=0.73]",
+      "cdif:physicalDataType": "xsd:double",
+      "schema:unitText": "yr",
+      "schema:additionalProperty": [
+        {
+          "@type": "schema:PropertyValue",
+          "schema:name": "Second",
+          "schema:unitText": "s",
+          "schema:unitCode": "http://qudt.org/vocab/unit/SEC"
+        },
+        {
+          "@type": "schema:PropertyValue",
+          "schema:name": "Minute",
+          "schema:unitText": "min",
+          "schema:unitCode": "http://qudt.org/vocab/unit/MIN"
+        },
+        {
+          "@type": "schema:PropertyValue",
+          "schema:name": "Hour",
+          "schema:unitText": "h",
+          "schema:unitCode": "http://qudt.org/vocab/unit/HR"
+        },
+        {
+          "@type": "schema:PropertyValue",
+          "schema:name": "Day",
+          "schema:unitText": "d",
+          "schema:unitCode": "http://qudt.org/vocab/unit/DAY"
+        }
+      ],
       "schema:isPartOf": "Outcome (life expectancy) — us-state-life-expectancy-by-sex-2020",
       "prov:wasDerivedFrom": {
         "@id": "https://huggingface.co/datasets/HHS-Official/us-state-life-expectancy-by-sex-2020",
         "column": "LE",
-        "transformation": "None"
-      }
-    },
-    {
-      "@id": "#Sex",
-      "@type": [
-        "cdi:InstanceVariable",
-        "schema:PropertyValue"
-      ],
-      "schema:name": "Sex",
-      "schema:alternateName": "Sex",
-      "schema:description": "Variable 'Sex' from dataset 'us-state-life-expectancy-by-sex-2020'. [GNN bridge=0.719; income=0.60, life expectancy=0.72]",
-      "cdif:physicalDataType": "xsd:string",
-      "schema:isPartOf": "Outcome (life expectancy) — us-state-life-expectancy-by-sex-2020",
-      "prov:wasDerivedFrom": {
-        "@id": "https://huggingface.co/datasets/HHS-Official/us-state-life-expectancy-by-sex-2020",
-        "column": "Sex",
         "transformation": "None"
       }
     },
@@ -301,65 +249,14 @@
         "cdi:InstanceVariable",
         "schema:PropertyValue"
       ],
-      "schema:name": "Adult_Mortality",
+      "schema:name": "adult_mortality_rate",
       "schema:alternateName": "Adult_Mortality",
-      "schema:description": "Variable 'Adult_Mortality' from dataset 'life-expectancy'. [GNN bridge=0.708; income=0.53, life expectancy=0.71]",
-      "cdif:physicalDataType": "xsd:string",
+      "schema:description": "The death rate among adults, typically used as a component for calculating life expectancy. [GNN bridge=0.708; income=0.53, life expectancy=0.71]",
+      "cdif:physicalDataType": "xsd:double",
       "schema:isPartOf": "Outcome (life expectancy) — life-expectancy",
       "prov:wasDerivedFrom": {
         "@id": "https://huggingface.co/datasets/Deydeyi/life-expectancy",
         "column": "Adult_Mortality",
-        "transformation": "None"
-      }
-    },
-    {
-      "@id": "#thinness_5-9_years",
-      "@type": [
-        "cdi:InstanceVariable",
-        "schema:PropertyValue"
-      ],
-      "schema:name": "_thinness_5-9_years",
-      "schema:alternateName": "_thinness_5-9_years",
-      "schema:description": "Variable '_thinness_5-9_years' from dataset 'life-expectancy'. [GNN bridge=0.703; income=0.55, life expectancy=0.70]",
-      "cdif:physicalDataType": "xsd:string",
-      "schema:isPartOf": "Outcome (life expectancy) — life-expectancy",
-      "prov:wasDerivedFrom": {
-        "@id": "https://huggingface.co/datasets/Deydeyi/life-expectancy",
-        "column": "_thinness_5-9_years",
-        "transformation": "None"
-      }
-    },
-    {
-      "@id": "#Status",
-      "@type": [
-        "cdi:InstanceVariable",
-        "schema:PropertyValue"
-      ],
-      "schema:name": "Status",
-      "schema:alternateName": "Status",
-      "schema:description": "Variable 'Status' from dataset 'life-expectancy'. [GNN bridge=0.703; income=0.56, life expectancy=0.70]",
-      "cdif:physicalDataType": "xsd:string",
-      "schema:isPartOf": "Outcome (life expectancy) — life-expectancy",
-      "prov:wasDerivedFrom": {
-        "@id": "https://huggingface.co/datasets/Deydeyi/life-expectancy",
-        "column": "Status",
-        "transformation": "None"
-      }
-    },
-    {
-      "@id": "#Schooling",
-      "@type": [
-        "cdi:InstanceVariable",
-        "schema:PropertyValue"
-      ],
-      "schema:name": "Schooling",
-      "schema:alternateName": "Schooling",
-      "schema:description": "Variable 'Schooling' from dataset 'life-expectancy'. [GNN bridge=0.701; income=0.57, life expectancy=0.70]",
-      "cdif:physicalDataType": "xsd:string",
-      "schema:isPartOf": "Outcome (life expectancy) — life-expectancy",
-      "prov:wasDerivedFrom": {
-        "@id": "https://huggingface.co/datasets/Deydeyi/life-expectancy",
-        "column": "Schooling",
         "transformation": "None"
       }
     },
@@ -369,10 +266,11 @@
         "cdi:InstanceVariable",
         "schema:PropertyValue"
       ],
-      "schema:name": "GDP",
+      "schema:name": "gross_domestic_product",
       "schema:alternateName": "GDP",
-      "schema:description": "Variable 'GDP' from dataset 'life-expectancy'. [GNN bridge=0.698; income=0.58, life expectancy=0.70]",
-      "cdif:physicalDataType": "xsd:string",
+      "schema:description": "The total market value of all final goods and services produced within a country, serving as a measure of national income. [GNN bridge=0.698; income=0.58, life expectancy=0.70]",
+      "cdif:physicalDataType": "xsd:double",
+      "schema:unitText": "USD",
       "schema:isPartOf": "Outcome (life expectancy) — life-expectancy",
       "prov:wasDerivedFrom": {
         "@id": "https://huggingface.co/datasets/Deydeyi/life-expectancy",
@@ -381,19 +279,46 @@
       }
     },
     {
-      "@id": "#Population",
+      "@id": "#Healthy_life_expectancy_at_birth",
       "@type": [
         "cdi:InstanceVariable",
         "schema:PropertyValue"
       ],
-      "schema:name": "Population",
-      "schema:alternateName": "Population",
-      "schema:description": "Variable 'Population' from dataset 'life-expectancy'. [GNN bridge=0.695; income=0.53, life expectancy=0.69]",
-      "cdif:physicalDataType": "xsd:string",
-      "schema:isPartOf": "Outcome (life expectancy) — life-expectancy",
+      "schema:name": "healthy_life_expectancy_at_birth",
+      "schema:alternateName": "Healthy_life_expectancy_at_birth",
+      "schema:description": "The number of years a newborn is expected to live in good health. [GNN bridge=0.697; income=0.57, life expectancy=0.70]",
+      "cdif:physicalDataType": "xsd:double",
+      "schema:unitText": "yr",
+      "schema:additionalProperty": [
+        {
+          "@type": "schema:PropertyValue",
+          "schema:name": "Second",
+          "schema:unitText": "s",
+          "schema:unitCode": "http://qudt.org/vocab/unit/SEC"
+        },
+        {
+          "@type": "schema:PropertyValue",
+          "schema:name": "Minute",
+          "schema:unitText": "min",
+          "schema:unitCode": "http://qudt.org/vocab/unit/MIN"
+        },
+        {
+          "@type": "schema:PropertyValue",
+          "schema:name": "Hour",
+          "schema:unitText": "h",
+          "schema:unitCode": "http://qudt.org/vocab/unit/HR"
+        },
+        {
+          "@type": "schema:PropertyValue",
+          "schema:name": "Day",
+          "schema:unitText": "d",
+          "schema:unitCode": "http://qudt.org/vocab/unit/DAY"
+        }
+      ],
+      "schema:isPartOf": "Outcome (life expectancy) — WorldHappinessIndex_InflationDataset",
       "prov:wasDerivedFrom": {
-        "@id": "https://huggingface.co/datasets/Deydeyi/life-expectancy",
-        "column": "Population",
+        "@id": "https://huggingface.co/datasets/AgraResearchLab/WorldHappinessIndex_InflationDataset",
+        "column": "Healthy_life_expectancy_at_birth",
         "transformation": "None"
       }
     },
@@ -477,689 +402,569 @@
     },
     {
       "@type": "schema:DataDownload",
+      "@id": "https://huggingface.co/datasets/AgraResearchLab/WorldHappinessIndex_InflationDataset",
+      "schema:name": "WorldHappinessIndex_InflationDataset",
+      "schema:contentUrl": "https://huggingface.co/datasets/AgraResearchLab/WorldHappinessIndex_InflationDataset"
+    },
+    {
+      "@type": "schema:DataDownload",
+      "@id": "https://doi.org/10.17026/DANS-XA5-R4HY",
+      "schema:name": "Een fysisch anthropologisch onderzoek van begravenen bij het Minderbroedersklooster te Dordrecht, circa 1275-1572 AD",
+      "schema:description": "Discovered via Elasticsearch index 'dataverse' (score=61.51)",
+      "schema:contentUrl": "https://doi.org/10.17026/DANS-XA5-R4HY"
+    },
+    {
+      "@type": "schema:DataDownload",
       "@id": "https://huggingface.co/datasets/electricsheepafrica/Healthy-Life-Expectancy-At-Birth-Years-for-African-Countries",
       "schema:name": "Healthy-Life-Expectancy-At-Birth-Years-for-African-Countries",
-      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=195.46)",
+      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=205.03)",
       "schema:contentUrl": "https://huggingface.co/datasets/electricsheepafrica/Healthy-Life-Expectancy-At-Birth-Years-for-African-Countries"
     },
     {
       "@type": "schema:DataDownload",
-      "@id": "https://huggingface.co/datasets/rahulisivaram5/income",
-      "schema:name": "income",
-      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=146.39)",
-      "schema:contentUrl": "https://huggingface.co/datasets/rahulisivaram5/income"
-    },
-    {
-      "@type": "schema:DataDownload",
-      "@id": "https://huggingface.co/datasets/electricsheepafrica/life-expectancy-at-birthby-sex-for-african-countries",
-      "schema:name": "life-expectancy-at-birthby-sex-for-african-countries",
-      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=145.82)",
-      "schema:contentUrl": "https://huggingface.co/datasets/electricsheepafrica/life-expectancy-at-birthby-sex-for-african-countries"
-    },
-    {
-      "@type": "schema:DataDownload",
-      "@id": "https://huggingface.co/datasets/electricsheepafrica/life-expectancy-at-age-60by-sex-for-african-countries",
-      "schema:name": "life-expectancy-at-age-60by-sex-for-african-countries",
-      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=137.93)",
-      "schema:contentUrl": "https://huggingface.co/datasets/electricsheepafrica/life-expectancy-at-age-60by-sex-for-african-countries"
-    },
-    {
-      "@type": "schema:DataDownload",
-      "@id": "https://huggingface.co/datasets/Crodymi/Income",
-      "schema:name": "Income",
-      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=121.91)",
-      "schema:contentUrl": "https://huggingface.co/datasets/Crodymi/Income"
-    },
-    {
-      "@type": "schema:DataDownload",
-      "@id": "https://huggingface.co/datasets/electricsheepafrica/Total-Alcohol-Per-Capita-15-Years-Of-Age-Consumption-for-African-Countries",
-      "schema:name": "Total-Alcohol-Per-Capita-15-Years-Of-Age-Consumption-for-African-Countries",
-      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=107.4)",
-      "schema:contentUrl": "https://huggingface.co/datasets/electricsheepafrica/Total-Alcohol-Per-Capita-15-Years-Of-Age-Consumption-for-African-Countries"
-    },
-    {
-      "@type": "schema:DataDownload",
-      "@id": "https://huggingface.co/datasets/cestwc/census-income",
-      "schema:name": "census-income",
-      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=100.77)",
-      "schema:contentUrl": "https://huggingface.co/datasets/cestwc/census-income"
+      "@id": "https://huggingface.co/datasets/jlh/uci-census-income-94",
+      "schema:name": "uci-census-income-94",
+      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=123.3)",
+      "schema:contentUrl": "https://huggingface.co/datasets/jlh/uci-census-income-94"
     },
     {
       "@type": "schema:DataDownload",
       "@id": "https://huggingface.co/datasets/jlh/uci-adult-income",
       "schema:name": "uci-adult-income",
-      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=100.46)",
+      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=109.27)",
       "schema:contentUrl": "https://huggingface.co/datasets/jlh/uci-adult-income"
     },
     {
       "@type": "schema:DataDownload",
-      "@id": "https://huggingface.co/datasets/birkhoffg/folktables-acs-income",
-      "schema:name": "folktables-acs-income",
-      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=100.46)",
-      "schema:contentUrl": "https://huggingface.co/datasets/birkhoffg/folktables-acs-income"
+      "@id": "https://huggingface.co/datasets/Snap997/Adult-census-income",
+      "schema:name": "Adult-census-income",
+      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=103.22)",
+      "schema:contentUrl": "https://huggingface.co/datasets/Snap997/Adult-census-income"
+    },
+    {
+      "@type": "schema:DataDownload",
+      "@id": "https://huggingface.co/datasets/AiresPucrs/adult-census-income",
+      "schema:name": "adult-census-income",
+      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=100.79)",
+      "schema:contentUrl": "https://huggingface.co/datasets/AiresPucrs/adult-census-income"
+    },
+    {
+      "@type": "schema:DataDownload",
+      "@id": "https://huggingface.co/datasets/cestwc/census-income",
+      "schema:name": "census-income",
+      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=99.2)",
+      "schema:contentUrl": "https://huggingface.co/datasets/cestwc/census-income"
+    },
+    {
+      "@type": "schema:DataDownload",
+      "@id": "https://huggingface.co/datasets/mstz/adult",
+      "schema:name": "adult",
+      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=96.28)",
+      "schema:contentUrl": "https://huggingface.co/datasets/mstz/adult"
+    },
+    {
+      "@type": "schema:DataDownload",
+      "@id": "https://huggingface.co/datasets/ETdanR/adult_income",
+      "schema:name": "adult_income",
+      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=92.33)",
+      "schema:contentUrl": "https://huggingface.co/datasets/ETdanR/adult_income"
+    },
+    {
+      "@type": "schema:DataDownload",
+      "@id": "https://huggingface.co/datasets/electricsheepafrica/life-expectancy-at-birthby-sex-for-african-countries",
+      "schema:name": "life-expectancy-at-birthby-sex-for-african-countries",
+      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=91.31)",
+      "schema:contentUrl": "https://huggingface.co/datasets/electricsheepafrica/life-expectancy-at-birthby-sex-for-african-countries"
+    },
+    {
+      "@type": "schema:DataDownload",
+      "@id": "https://huggingface.co/datasets/scikit-learn/adult-census-income",
+      "schema:name": "adult-census-income",
+      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=90.75)",
+      "schema:contentUrl": "https://huggingface.co/datasets/scikit-learn/adult-census-income"
     },
     {
       "@type": "schema:DataDownload",
       "@id": "https://huggingface.co/datasets/tripathyShaswata/GDP-Per-Capita_Gov-Expenditure_Trade",
       "schema:name": "GDP-Per-Capita_Gov-Expenditure_Trade",
-      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=98.52)",
+      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=87.57)",
       "schema:contentUrl": "https://huggingface.co/datasets/tripathyShaswata/GDP-Per-Capita_Gov-Expenditure_Trade"
     },
     {
       "@type": "schema:DataDownload",
-      "@id": "https://huggingface.co/datasets/nonae10/life-style",
-      "schema:name": "life-style",
-      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=96.45)",
-      "schema:contentUrl": "https://huggingface.co/datasets/nonae10/life-style"
+      "@id": "https://huggingface.co/datasets/nprak26/insurance-campaign-data",
+      "schema:name": "insurance-campaign-data",
+      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=85.08)",
+      "schema:contentUrl": "https://huggingface.co/datasets/nprak26/insurance-campaign-data"
+    },
+    {
+      "@type": "schema:DataDownload",
+      "@id": "https://huggingface.co/datasets/electricsheepafrica/life-expectancy-at-age-60by-sex-for-african-countries",
+      "schema:name": "life-expectancy-at-age-60by-sex-for-african-countries",
+      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=79.66)",
+      "schema:contentUrl": "https://huggingface.co/datasets/electricsheepafrica/life-expectancy-at-age-60by-sex-for-african-countries"
+    },
+    {
+      "@type": "schema:DataDownload",
+      "@id": "https://huggingface.co/datasets/birkhoffg/folktables-acs-income",
+      "schema:name": "folktables-acs-income",
+      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=64.27)",
+      "schema:contentUrl": "https://huggingface.co/datasets/birkhoffg/folktables-acs-income"
+    },
+    {
+      "@type": "schema:DataDownload",
+      "@id": "https://huggingface.co/datasets/Crodymi/Income",
+      "schema:name": "Income",
+      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=59.79)",
+      "schema:contentUrl": "https://huggingface.co/datasets/Crodymi/Income"
+    },
+    {
+      "@type": "schema:DataDownload",
+      "@id": "https://huggingface.co/datasets/rahulisivaram5/income",
+      "schema:name": "income",
+      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=59.79)",
+      "schema:contentUrl": "https://huggingface.co/datasets/rahulisivaram5/income"
     },
     {
       "@type": "schema:DataDownload",
       "@id": "https://huggingface.co/datasets/diabolic6045/Adult-Income-Alpaca",
       "schema:name": "Adult-Income-Alpaca",
-      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=94.4)",
+      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=58.22)",
       "schema:contentUrl": "https://huggingface.co/datasets/diabolic6045/Adult-Income-Alpaca"
     },
     {
       "@type": "schema:DataDownload",
       "@id": "https://huggingface.co/datasets/Arindam0231/Adult-Income-Alpaca",
       "schema:name": "Adult-Income-Alpaca",
-      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=94.4)",
+      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=58.22)",
       "schema:contentUrl": "https://huggingface.co/datasets/Arindam0231/Adult-Income-Alpaca"
     },
     {
       "@type": "schema:DataDownload",
       "@id": "https://huggingface.co/datasets/diabolic6045/Adult-Income-Json",
       "schema:name": "Adult-Income-Json",
-      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=94.4)",
+      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=58.22)",
       "schema:contentUrl": "https://huggingface.co/datasets/diabolic6045/Adult-Income-Json"
-    },
-    {
-      "@type": "schema:DataDownload",
-      "@id": "https://huggingface.co/datasets/Snap997/Adult-census-income",
-      "schema:name": "Adult-census-income",
-      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=94.4)",
-      "schema:contentUrl": "https://huggingface.co/datasets/Snap997/Adult-census-income"
-    },
-    {
-      "@type": "schema:DataDownload",
-      "@id": "https://huggingface.co/datasets/jlh/uci-census-income-94",
-      "schema:name": "uci-census-income-94",
-      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=92.06)",
-      "schema:contentUrl": "https://huggingface.co/datasets/jlh/uci-census-income-94"
-    },
-    {
-      "@type": "schema:DataDownload",
-      "@id": "https://huggingface.co/datasets/AiresPucrs/adult-census-income",
-      "schema:name": "adult-census-income",
-      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=91.98)",
-      "schema:contentUrl": "https://huggingface.co/datasets/AiresPucrs/adult-census-income"
-    },
-    {
-      "@type": "schema:DataDownload",
-      "@id": "https://huggingface.co/datasets/electricsheepafrica/increase-in-poverty-gap-due-to-household-health-ex-for-african-countries",
-      "schema:name": "increase-in-poverty-gap-due-to-household-health-ex-for-african-countries",
-      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=90.95)",
-      "schema:contentUrl": "https://huggingface.co/datasets/electricsheepafrica/increase-in-poverty-gap-due-to-household-health-ex-for-african-countries"
-    },
-    {
-      "@type": "schema:DataDownload",
-      "@id": "https://huggingface.co/datasets/Swati1981/ETHICS-IN-LIFE",
-      "schema:name": "ETHICS-IN-LIFE",
-      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=85.85)",
-      "schema:contentUrl": "https://huggingface.co/datasets/Swati1981/ETHICS-IN-LIFE"
-    },
-    {
-      "@type": "schema:DataDownload",
-      "@id": "https://huggingface.co/datasets/scikit-learn/adult-census-income",
-      "schema:name": "adult-census-income",
-      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=81.93)",
-      "schema:contentUrl": "https://huggingface.co/datasets/scikit-learn/adult-census-income"
-    },
-    {
-      "@type": "schema:DataDownload",
-      "@id": "https://huggingface.co/datasets/electricsheepafrica/Research-and-development-expenditure-percentage-of-GDP-Africa",
-      "schema:name": "Research-and-development-expenditure-percentage-of-GDP-Africa",
-      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=80.39)",
-      "schema:contentUrl": "https://huggingface.co/datasets/electricsheepafrica/Research-and-development-expenditure-percentage-of-GDP-Africa"
-    },
-    {
-      "@type": "schema:DataDownload",
-      "@id": "https://huggingface.co/datasets/abken601/GDP",
-      "schema:name": "GDP",
-      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=78.52)",
-      "schema:contentUrl": "https://huggingface.co/datasets/abken601/GDP"
-    },
-    {
-      "@type": "schema:DataDownload",
-      "@id": "https://huggingface.co/datasets/yichenw3/real-life-scam-reachout",
-      "schema:name": "real-life-scam-reachout",
-      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=78.1)",
-      "schema:contentUrl": "https://huggingface.co/datasets/yichenw3/real-life-scam-reachout"
-    },
-    {
-      "@type": "schema:DataDownload",
-      "@id": "https://huggingface.co/datasets/m-a-p/CII-Bench",
-      "schema:name": "CII-Bench",
-      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=77.04)",
-      "schema:contentUrl": "https://huggingface.co/datasets/m-a-p/CII-Bench"
-    },
-    {
-      "@type": "schema:DataDownload",
-      "@id": "https://huggingface.co/datasets/0xnu/united-states-license-plate",
-      "schema:name": "united-states-license-plate",
-      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=76.62)",
-      "schema:contentUrl": "https://huggingface.co/datasets/0xnu/united-states-license-plate"
-    },
-    {
-      "@type": "schema:DataDownload",
-      "@id": "https://huggingface.co/datasets/trongkami/habit-productivity-life-coach-dataset",
-      "schema:name": "habit-productivity-life-coach-dataset",
-      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=72.15)",
-      "schema:contentUrl": "https://huggingface.co/datasets/trongkami/habit-productivity-life-coach-dataset"
-    },
-    {
-      "@type": "schema:DataDownload",
-      "@id": "https://huggingface.co/datasets/catpereira/us-s2-alphaearth",
-      "schema:name": "us-s2-alphaearth",
-      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=71.28)",
-      "schema:contentUrl": "https://huggingface.co/datasets/catpereira/us-s2-alphaearth"
-    },
-    {
-      "@type": "schema:DataDownload",
-      "@id": "https://huggingface.co/datasets/SonexaAI/Medium-Life-Dataset-ru-eng",
-      "schema:name": "Medium-Life-Dataset-ru-eng",
-      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=70.28)",
-      "schema:contentUrl": "https://huggingface.co/datasets/SonexaAI/Medium-Life-Dataset-ru-eng"
-    },
-    {
-      "@type": "schema:DataDownload",
-      "@id": "https://huggingface.co/datasets/AtulManjhi/healthcare-patient-doctor",
-      "schema:name": "healthcare-patient-doctor",
-      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=69.86)",
-      "schema:contentUrl": "https://huggingface.co/datasets/AtulManjhi/healthcare-patient-doctor"
-    },
-    {
-      "@type": "schema:DataDownload",
-      "@id": "https://huggingface.co/datasets/HHS-Official/nchs-injury-mortality-united-states",
-      "schema:name": "nchs-injury-mortality-united-states",
-      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=68.59)",
-      "schema:contentUrl": "https://huggingface.co/datasets/HHS-Official/nchs-injury-mortality-united-states"
-    },
-    {
-      "@type": "schema:DataDownload",
-      "@id": "https://huggingface.co/datasets/oliverkinch/life-in-the-uk-multiple-choice",
-      "schema:name": "life-in-the-uk-multiple-choice",
-      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=67.4)",
-      "schema:contentUrl": "https://huggingface.co/datasets/oliverkinch/life-in-the-uk-multiple-choice"
-    },
-    {
-      "@type": "schema:DataDownload",
-      "@id": "https://huggingface.co/datasets/vicaloy/gpt35-raft-software-life-cycle-models",
-      "schema:name": "gpt35-raft-software-life-cycle-models",
-      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=67.4)",
-      "schema:contentUrl": "https://huggingface.co/datasets/vicaloy/gpt35-raft-software-life-cycle-models"
     },
     {
       "@type": "schema:DataDownload",
       "@id": "https://huggingface.co/datasets/transitionGap/indian-income-tax-filing-preference-dataset-prep-small",
       "schema:name": "indian-income-tax-filing-preference-dataset-prep-small",
-      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=67.26)",
+      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=54.75)",
       "schema:contentUrl": "https://huggingface.co/datasets/transitionGap/indian-income-tax-filing-preference-dataset-prep-small"
     },
     {
       "@type": "schema:DataDownload",
-      "@id": "https://huggingface.co/datasets/SciKnowOrg/ontolearner-biology_and_life_sciences",
-      "schema:name": "ontolearner-biology_and_life_sciences",
-      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=66.89)",
-      "schema:contentUrl": "https://huggingface.co/datasets/SciKnowOrg/ontolearner-biology_and_life_sciences"
+      "@id": "https://huggingface.co/datasets/mstz/nbfi",
+      "schema:name": "nbfi",
+      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=53.61)",
+      "schema:contentUrl": "https://huggingface.co/datasets/mstz/nbfi"
     },
     {
       "@type": "schema:DataDownload",
-      "@id": "https://huggingface.co/datasets/SceneCoach-AI/The-Life-of-Henry-the-Fifth",
-      "schema:name": "The-Life-of-Henry-the-Fifth",
-      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=66.83)",
-      "schema:contentUrl": "https://huggingface.co/datasets/SceneCoach-AI/The-Life-of-Henry-the-Fifth"
-    },
-    {
-      "@type": "schema:DataDownload",
-      "@id": "https://huggingface.co/datasets/SceneCoach-AI/The-Life-of-Timon-of-Athens",
-      "schema:name": "The-Life-of-Timon-of-Athens",
-      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=66.83)",
-      "schema:contentUrl": "https://huggingface.co/datasets/SceneCoach-AI/The-Life-of-Timon-of-Athens"
-    },
-    {
-      "@type": "schema:DataDownload",
-      "@id": "https://huggingface.co/datasets/HHS-Official/selected-trend-table-from-health-united-states-201",
-      "schema:name": "selected-trend-table-from-health-united-states-201",
-      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=66.83)",
-      "schema:contentUrl": "https://huggingface.co/datasets/HHS-Official/selected-trend-table-from-health-united-states-201"
-    },
-    {
-      "@type": "schema:DataDownload",
-      "@id": "https://huggingface.co/datasets/deerfieldgreen/gdp",
-      "schema:name": "gdp",
-      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=65.77)",
-      "schema:contentUrl": "https://huggingface.co/datasets/deerfieldgreen/gdp"
-    },
-    {
-      "@type": "schema:DataDownload",
-      "@id": "https://huggingface.co/datasets/thanhnew2001/healthcare",
-      "schema:name": "healthcare",
-      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=65.21)",
-      "schema:contentUrl": "https://huggingface.co/datasets/thanhnew2001/healthcare"
-    },
-    {
-      "@type": "schema:DataDownload",
-      "@id": "https://huggingface.co/datasets/p1604/healthcare",
-      "schema:name": "healthcare",
-      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=65.21)",
-      "schema:contentUrl": "https://huggingface.co/datasets/p1604/healthcare"
-    },
-    {
-      "@type": "schema:DataDownload",
-      "@id": "https://huggingface.co/datasets/kim400/healthcare",
-      "schema:name": "healthcare",
-      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=65.21)",
-      "schema:contentUrl": "https://huggingface.co/datasets/kim400/healthcare"
-    },
-    {
-      "@type": "schema:DataDownload",
-      "@id": "https://huggingface.co/datasets/HHS-Official/covid-19-associated-school-closures-united-states",
-      "schema:name": "covid-19-associated-school-closures-united-states",
-      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=65.16)",
-      "schema:contentUrl": "https://huggingface.co/datasets/HHS-Official/covid-19-associated-school-closures-united-states"
-    },
-    {
-      "@type": "schema:DataDownload",
-      "@id": "https://huggingface.co/datasets/guantou-li/healthcare",
-      "schema:name": "healthcare",
-      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=64.87)",
-      "schema:contentUrl": "https://huggingface.co/datasets/guantou-li/healthcare"
-    },
-    {
-      "@type": "schema:DataDownload",
-      "@id": "https://huggingface.co/datasets/HHS-Official/nchs-births-and-general-fertility-rates-united-sta",
-      "schema:name": "nchs-births-and-general-fertility-rates-united-sta",
-      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=64.58)",
-      "schema:contentUrl": "https://huggingface.co/datasets/HHS-Official/nchs-births-and-general-fertility-rates-united-sta"
-    },
-    {
-      "@type": "schema:DataDownload",
-      "@id": "https://huggingface.co/datasets/vicaloy/llama-2-raft-software-life-cycle-models",
-      "schema:name": "llama-2-raft-software-life-cycle-models",
-      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=63.5)",
-      "schema:contentUrl": "https://huggingface.co/datasets/vicaloy/llama-2-raft-software-life-cycle-models"
-    },
-    {
-      "@type": "schema:DataDownload",
-      "@id": "https://huggingface.co/datasets/vicaloy/llama2-chat-raft-software-life-cycle-models",
-      "schema:name": "llama2-chat-raft-software-life-cycle-models",
-      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=63.5)",
-      "schema:contentUrl": "https://huggingface.co/datasets/vicaloy/llama2-chat-raft-software-life-cycle-models"
-    },
-    {
-      "@type": "schema:DataDownload",
-      "@id": "https://huggingface.co/datasets/SceneCoach-AI/The-Life-and-Death-of-King-John",
-      "schema:name": "The-Life-and-Death-of-King-John",
-      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=62.95)",
-      "schema:contentUrl": "https://huggingface.co/datasets/SceneCoach-AI/The-Life-and-Death-of-King-John"
-    },
-    {
-      "@type": "schema:DataDownload",
-      "@id": "https://huggingface.co/datasets/HHS-Official/weekly-united-states-covid-19-hospitalization-metr",
-      "schema:name": "weekly-united-states-covid-19-hospitalization-metr",
-      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=62.16)",
-      "schema:contentUrl": "https://huggingface.co/datasets/HHS-Official/weekly-united-states-covid-19-hospitalization-metr"
-    },
-    {
-      "@type": "schema:DataDownload",
-      "@id": "https://huggingface.co/datasets/InternScience/SFE",
-      "schema:name": "SFE",
-      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=60.88)",
-      "schema:contentUrl": "https://huggingface.co/datasets/InternScience/SFE"
-    },
-    {
-      "@type": "schema:DataDownload",
-      "@id": "https://huggingface.co/datasets/violetzzzz/per",
-      "schema:name": "per",
-      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=59.99)",
-      "schema:contentUrl": "https://huggingface.co/datasets/violetzzzz/per"
-    },
-    {
-      "@type": "schema:DataDownload",
-      "@id": "https://huggingface.co/datasets/tmp95077/per",
-      "schema:name": "per",
-      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=59.99)",
-      "schema:contentUrl": "https://huggingface.co/datasets/tmp95077/per"
-    },
-    {
-      "@type": "schema:DataDownload",
-      "@id": "https://huggingface.co/datasets/yuvarajvelmurugan/thirukkural",
-      "schema:name": "thirukkural",
-      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=59.3)",
-      "schema:contentUrl": "https://huggingface.co/datasets/yuvarajvelmurugan/thirukkural"
-    },
-    {
-      "@type": "schema:DataDownload",
-      "@id": "https://huggingface.co/datasets/cfahlgren1/us-ev-charging-locations",
-      "schema:name": "us-ev-charging-locations",
-      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=58.84)",
-      "schema:contentUrl": "https://huggingface.co/datasets/cfahlgren1/us-ev-charging-locations"
-    },
-    {
-      "@type": "schema:DataDownload",
-      "@id": "https://huggingface.co/datasets/electricsheepafrica/Population-With-Household-Expenditures-On-Health-10-for-African-Countries",
-      "schema:name": "Population-With-Household-Expenditures-On-Health-10-for-African-Countries",
-      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=58.81)",
-      "schema:contentUrl": "https://huggingface.co/datasets/electricsheepafrica/Population-With-Household-Expenditures-On-Health-10-for-African-Countries"
-    },
-    {
-      "@type": "schema:DataDownload",
-      "@id": "https://huggingface.co/datasets/electricsheepafrica/Population-With-Household-Expenditures-On-Health-25-for-African-Countries",
-      "schema:name": "Population-With-Household-Expenditures-On-Health-25-for-African-Countries",
-      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=58.81)",
-      "schema:contentUrl": "https://huggingface.co/datasets/electricsheepafrica/Population-With-Household-Expenditures-On-Health-25-for-African-Countries"
-    },
-    {
-      "@type": "schema:DataDownload",
-      "@id": "https://huggingface.co/datasets/Sonish/gdp-dummy",
-      "schema:name": "gdp-dummy",
-      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=57.29)",
-      "schema:contentUrl": "https://huggingface.co/datasets/Sonish/gdp-dummy"
-    },
-    {
-      "@type": "schema:DataDownload",
-      "@id": "https://huggingface.co/datasets/SceneCoach-AI/The-Life-and-Death-of-King-Richard-the-second",
-      "schema:name": "The-Life-and-Death-of-King-Richard-the-second",
-      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=56.91)",
-      "schema:contentUrl": "https://huggingface.co/datasets/SceneCoach-AI/The-Life-and-Death-of-King-Richard-the-second"
-    },
-    {
-      "@type": "schema:DataDownload",
-      "@id": "https://huggingface.co/datasets/huggan/few-shot-fauvism-still-life",
-      "schema:name": "few-shot-fauvism-still-life",
-      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=56.81)",
-      "schema:contentUrl": "https://huggingface.co/datasets/huggan/few-shot-fauvism-still-life"
-    },
-    {
-      "@type": "schema:DataDownload",
-      "@id": "https://huggingface.co/datasets/pradanaadn/household-waste",
-      "schema:name": "household-waste",
-      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=56.7)",
-      "schema:contentUrl": "https://huggingface.co/datasets/pradanaadn/household-waste"
-    },
-    {
-      "@type": "schema:DataDownload",
-      "@id": "https://huggingface.co/datasets/FunDialogues/healthcare-minor-consultation",
-      "schema:name": "healthcare-minor-consultation",
-      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=56.64)",
-      "schema:contentUrl": "https://huggingface.co/datasets/FunDialogues/healthcare-minor-consultation"
-    },
-    {
-      "@type": "schema:DataDownload",
-      "@id": "https://huggingface.co/datasets/boettiger-lab/pad-us-3",
-      "schema:name": "pad-us-3",
-      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=56.1)",
-      "schema:contentUrl": "https://huggingface.co/datasets/boettiger-lab/pad-us-3"
-    },
-    {
-      "@type": "schema:DataDownload",
-      "@id": "https://huggingface.co/datasets/Rammen/states",
-      "schema:name": "states",
-      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=55.4)",
-      "schema:contentUrl": "https://huggingface.co/datasets/Rammen/states"
-    },
-    {
-      "@type": "schema:DataDownload",
-      "@id": "https://huggingface.co/datasets/SonexaAI/Small-Life-Dataset-ru-eng",
-      "schema:name": "Small-Life-Dataset-ru-eng",
-      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=54.81)",
-      "schema:contentUrl": "https://huggingface.co/datasets/SonexaAI/Small-Life-Dataset-ru-eng"
-    },
-    {
-      "@type": "schema:DataDownload",
-      "@id": "https://huggingface.co/datasets/HHS-Official/dqs-hypertension-in-adults-age-20-and-older-by-sel",
-      "schema:name": "dqs-hypertension-in-adults-age-20-and-older-by-sel",
-      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=54.77)",
-      "schema:contentUrl": "https://huggingface.co/datasets/HHS-Official/dqs-hypertension-in-adults-age-20-and-older-by-sel"
-    },
-    {
-      "@type": "schema:DataDownload",
-      "@id": "https://huggingface.co/datasets/HHS-Official/dqs-cholesterol-in-adults-age-20-and-older-by-sele",
-      "schema:name": "dqs-cholesterol-in-adults-age-20-and-older-by-sele",
-      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=54.29)",
-      "schema:contentUrl": "https://huggingface.co/datasets/HHS-Official/dqs-cholesterol-in-adults-age-20-and-older-by-sele"
-    },
-    {
-      "@type": "schema:DataDownload",
-      "@id": "https://huggingface.co/datasets/ud-smart-city/united-states-license-plate-dataset",
-      "schema:name": "united-states-license-plate-dataset",
-      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=54.25)",
-      "schema:contentUrl": "https://huggingface.co/datasets/ud-smart-city/united-states-license-plate-dataset"
-    },
-    {
-      "@type": "schema:DataDownload",
-      "@id": "https://huggingface.co/datasets/MinhTrung/Healthcare",
-      "schema:name": "Healthcare",
-      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=53.76)",
-      "schema:contentUrl": "https://huggingface.co/datasets/MinhTrung/Healthcare"
-    },
-    {
-      "@type": "schema:DataDownload",
-      "@id": "https://huggingface.co/datasets/twuan/HealthCare",
-      "schema:name": "HealthCare",
-      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=53.76)",
-      "schema:contentUrl": "https://huggingface.co/datasets/twuan/HealthCare"
-    },
-    {
-      "@type": "schema:DataDownload",
-      "@id": "https://huggingface.co/datasets/PIISA/Healthcare",
-      "schema:name": "Healthcare",
-      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=53.76)",
-      "schema:contentUrl": "https://huggingface.co/datasets/PIISA/Healthcare"
-    },
-    {
-      "@type": "schema:DataDownload",
-      "@id": "https://huggingface.co/datasets/rohanbalkondekar/HealthCare",
-      "schema:name": "HealthCare",
-      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=53.76)",
-      "schema:contentUrl": "https://huggingface.co/datasets/rohanbalkondekar/HealthCare"
-    },
-    {
-      "@type": "schema:DataDownload",
-      "@id": "https://huggingface.co/datasets/electricsheepafrica/healthy-life-expectancyat-birthby-sex-for-african-countries",
-      "schema:name": "healthy-life-expectancyat-birthby-sex-for-african-countries",
-      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=53.24)",
-      "schema:contentUrl": "https://huggingface.co/datasets/electricsheepafrica/healthy-life-expectancyat-birthby-sex-for-african-countries"
-    },
-    {
-      "@type": "schema:DataDownload",
-      "@id": "https://huggingface.co/datasets/UniDataPro/united-states-license-plate-dataset",
-      "schema:name": "united-states-license-plate-dataset",
-      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=53.2)",
-      "schema:contentUrl": "https://huggingface.co/datasets/UniDataPro/united-states-license-plate-dataset"
-    },
-    {
-      "@type": "schema:DataDownload",
-      "@id": "https://huggingface.co/datasets/asyraffucl/population-us",
-      "schema:name": "population-us",
-      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=53.12)",
-      "schema:contentUrl": "https://huggingface.co/datasets/asyraffucl/population-us"
-    },
-    {
-      "@type": "schema:DataDownload",
-      "@id": "https://huggingface.co/datasets/HHS-Official/vaccination-coverage-among-adolescents-13-17-years",
-      "schema:name": "vaccination-coverage-among-adolescents-13-17-years",
-      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=53.12)",
-      "schema:contentUrl": "https://huggingface.co/datasets/HHS-Official/vaccination-coverage-among-adolescents-13-17-years"
-    },
-    {
-      "@type": "schema:DataDownload",
-      "@id": "https://huggingface.co/datasets/HHS-Official/medicaid-cms-64-ffcra-increased-fmap-expenditure",
-      "schema:name": "medicaid-cms-64-ffcra-increased-fmap-expenditure",
-      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=52.91)",
-      "schema:contentUrl": "https://huggingface.co/datasets/HHS-Official/medicaid-cms-64-ffcra-increased-fmap-expenditure"
+      "@id": "https://huggingface.co/datasets/mstz/pums",
+      "schema:name": "pums",
+      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=52.36)",
+      "schema:contentUrl": "https://huggingface.co/datasets/mstz/pums"
     },
     {
       "@type": "schema:DataDownload",
       "@id": "https://huggingface.co/datasets/electricsheepafrica/average-income-of-small-scale-food-producers-ppp-for-african-countries",
       "schema:name": "average-income-of-small-scale-food-producers-ppp-for-african-countries",
-      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=52.16)",
+      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=45.75)",
       "schema:contentUrl": "https://huggingface.co/datasets/electricsheepafrica/average-income-of-small-scale-food-producers-ppp-for-african-countries"
     },
     {
       "@type": "schema:DataDownload",
       "@id": "https://huggingface.co/datasets/electricsheepafrica/average-income-of-large-scale-food-producers-ppp-for-african-countries",
       "schema:name": "average-income-of-large-scale-food-producers-ppp-for-african-countries",
-      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=52.16)",
+      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=45.75)",
       "schema:contentUrl": "https://huggingface.co/datasets/electricsheepafrica/average-income-of-large-scale-food-producers-ppp-for-african-countries"
     },
     {
       "@type": "schema:DataDownload",
-      "@id": "https://huggingface.co/datasets/HHS-Official/united-states-covid-19-county-level-data-sources",
-      "schema:name": "united-states-covid-19-county-level-data-sources",
-      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=51.49)",
-      "schema:contentUrl": "https://huggingface.co/datasets/HHS-Official/united-states-covid-19-county-level-data-sources"
+      "@id": "https://huggingface.co/datasets/HHS-Official/medicaid-and-chip-eligibility-levels",
+      "schema:name": "medicaid-and-chip-eligibility-levels",
+      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=44.75)",
+      "schema:contentUrl": "https://huggingface.co/datasets/HHS-Official/medicaid-and-chip-eligibility-levels"
     },
     {
       "@type": "schema:DataDownload",
-      "@id": "https://huggingface.co/datasets/electricsheepafrica/Adolescent-Birth-Rate-Per-1000-Women-for-African-Countries",
-      "schema:name": "Adolescent-Birth-Rate-Per-1000-Women-for-African-Countries",
-      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=51.46)",
-      "schema:contentUrl": "https://huggingface.co/datasets/electricsheepafrica/Adolescent-Birth-Rate-Per-1000-Women-for-African-Countries"
+      "@id": "https://huggingface.co/datasets/mstz/muskV2",
+      "schema:name": "muskV2",
+      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=44.12)",
+      "schema:contentUrl": "https://huggingface.co/datasets/mstz/muskV2"
     },
     {
       "@type": "schema:DataDownload",
-      "@id": "https://huggingface.co/datasets/benefitpredict/rates",
-      "schema:name": "rates",
-      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=51.2)",
-      "schema:contentUrl": "https://huggingface.co/datasets/benefitpredict/rates"
+      "@id": "https://huggingface.co/datasets/mstz/musk",
+      "schema:name": "musk",
+      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=43.46)",
+      "schema:contentUrl": "https://huggingface.co/datasets/mstz/musk"
     },
     {
       "@type": "schema:DataDownload",
-      "@id": "https://huggingface.co/datasets/MikeShoss/GTA-Healthcare",
-      "schema:name": "GTA-Healthcare",
-      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=51.0)",
-      "schema:contentUrl": "https://huggingface.co/datasets/MikeShoss/GTA-Healthcare"
+      "@id": "https://huggingface.co/datasets/mstz/blood",
+      "schema:name": "blood",
+      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=42.24)",
+      "schema:contentUrl": "https://huggingface.co/datasets/mstz/blood"
     },
     {
       "@type": "schema:DataDownload",
-      "@id": "https://huggingface.co/datasets/electricsheepafrica/healthy-life-expectancyat-age-60by-sex-for-african-countries",
-      "schema:name": "healthy-life-expectancyat-age-60by-sex-for-african-countries",
-      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=50.97)",
-      "schema:contentUrl": "https://huggingface.co/datasets/electricsheepafrica/healthy-life-expectancyat-age-60by-sex-for-african-countries"
+      "@id": "https://huggingface.co/datasets/tarunK222/caprae_capital",
+      "schema:name": "caprae_capital",
+      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=41.7)",
+      "schema:contentUrl": "https://huggingface.co/datasets/tarunK222/caprae_capital"
     },
     {
       "@type": "schema:DataDownload",
-      "@id": "https://huggingface.co/datasets/PleIAs/US-PD-Newspapers",
-      "schema:name": "US-PD-Newspapers",
-      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=50.92)",
-      "schema:contentUrl": "https://huggingface.co/datasets/PleIAs/US-PD-Newspapers"
+      "@id": "https://huggingface.co/datasets/Andyrasika/banking-marketing",
+      "schema:name": "banking-marketing",
+      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=34.44)",
+      "schema:contentUrl": "https://huggingface.co/datasets/Andyrasika/banking-marketing"
     },
     {
       "@type": "schema:DataDownload",
-      "@id": "https://huggingface.co/datasets/eco-kgml/LakeBeD-US-CSE",
-      "schema:name": "LakeBeD-US-CSE",
-      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=50.89)",
-      "schema:contentUrl": "https://huggingface.co/datasets/eco-kgml/LakeBeD-US-CSE"
+      "@id": "https://huggingface.co/datasets/saifhmb/CreditCardRisk",
+      "schema:name": "CreditCardRisk",
+      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=34.03)",
+      "schema:contentUrl": "https://huggingface.co/datasets/saifhmb/CreditCardRisk"
     },
     {
       "@type": "schema:DataDownload",
-      "@id": "https://huggingface.co/datasets/mstz/adult",
-      "schema:name": "adult",
-      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=50.28)",
-      "schema:contentUrl": "https://huggingface.co/datasets/mstz/adult"
+      "@id": "https://huggingface.co/datasets/MudassirFayaz/financial_statements",
+      "schema:name": "financial_statements",
+      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=32.18)",
+      "schema:contentUrl": "https://huggingface.co/datasets/MudassirFayaz/financial_statements"
     },
     {
       "@type": "schema:DataDownload",
-      "@id": "https://huggingface.co/datasets/wendys-llc/household-recipes-sharegpt",
-      "schema:name": "household-recipes-sharegpt",
-      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=50.25)",
-      "schema:contentUrl": "https://huggingface.co/datasets/wendys-llc/household-recipes-sharegpt"
+      "@id": "https://huggingface.co/datasets/mariakmurphy55/testingdatasetcards",
+      "schema:name": "testingdatasetcards",
+      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=26.24)",
+      "schema:contentUrl": "https://huggingface.co/datasets/mariakmurphy55/testingdatasetcards"
     },
     {
       "@type": "schema:DataDownload",
-      "@id": "https://huggingface.co/datasets/HHS-Official/nchs-nonmarital-birth-rates-by-age-group-for-all-w",
-      "schema:name": "nchs-nonmarital-birth-rates-by-age-group-for-all-w",
-      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=49.65)",
-      "schema:contentUrl": "https://huggingface.co/datasets/HHS-Official/nchs-nonmarital-birth-rates-by-age-group-for-all-w"
+      "@id": "https://huggingface.co/datasets/electricsheepafrica/increase-in-poverty-gap-due-to-household-health-ex-for-african-countries",
+      "schema:name": "increase-in-poverty-gap-due-to-household-health-ex-for-african-countries",
+      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=22.82)",
+      "schema:contentUrl": "https://huggingface.co/datasets/electricsheepafrica/increase-in-poverty-gap-due-to-household-health-ex-for-african-countries"
     },
     {
       "@type": "schema:DataDownload",
-      "@id": "https://huggingface.co/datasets/nijdarshan/us-employment-discrimination",
-      "schema:name": "us-employment-discrimination",
-      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=49.45)",
-      "schema:contentUrl": "https://huggingface.co/datasets/nijdarshan/us-employment-discrimination"
+      "@id": "https://huggingface.co/datasets/radiogenomics/lung_sarg_nsclc_radiogenomics",
+      "schema:name": "lung_sarg_nsclc_radiogenomics",
+      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=21.08)",
+      "schema:contentUrl": "https://huggingface.co/datasets/radiogenomics/lung_sarg_nsclc_radiogenomics"
     },
     {
       "@type": "schema:DataDownload",
-      "@id": "https://huggingface.co/datasets/Andres12an/AT",
-      "schema:name": "AT",
-      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=49.33)",
-      "schema:contentUrl": "https://huggingface.co/datasets/Andres12an/AT"
+      "@id": "https://huggingface.co/datasets/Omarrran/fairness_benchmark_data_HNM",
+      "schema:name": "fairness_benchmark_data_HNM",
+      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=21.08)",
+      "schema:contentUrl": "https://huggingface.co/datasets/Omarrran/fairness_benchmark_data_HNM"
     },
     {
       "@type": "schema:DataDownload",
-      "@id": "https://huggingface.co/datasets/HHS-Official/united-states-covid-19-county-level-of-community-t",
-      "schema:name": "united-states-covid-19-county-level-of-community-t",
-      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=49.19)",
-      "schema:contentUrl": "https://huggingface.co/datasets/HHS-Official/united-states-covid-19-county-level-of-community-t"
+      "@id": "https://huggingface.co/datasets/DBQ/My.Theresa.Product.prices.United.Kingdom",
+      "schema:name": "My.Theresa.Product.prices.United.Kingdom",
+      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=20.35)",
+      "schema:contentUrl": "https://huggingface.co/datasets/DBQ/My.Theresa.Product.prices.United.Kingdom"
     },
     {
       "@type": "schema:DataDownload",
-      "@id": "https://huggingface.co/datasets/EarthnDusk/SL_SDXL",
-      "schema:name": "SL_SDXL",
-      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=49.06)",
-      "schema:contentUrl": "https://huggingface.co/datasets/EarthnDusk/SL_SDXL"
+      "@id": "https://huggingface.co/datasets/SivaMallikarjun/secure_retirement_dataset",
+      "schema:name": "secure_retirement_dataset",
+      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=20.35)",
+      "schema:contentUrl": "https://huggingface.co/datasets/SivaMallikarjun/secure_retirement_dataset"
     },
     {
       "@type": "schema:DataDownload",
-      "@id": "https://huggingface.co/datasets/electricsheepafrica/Merchandise-trade-percentage-of-GDP-Africa",
-      "schema:name": "Merchandise-trade-percentage-of-GDP-Africa",
-      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=48.51)",
-      "schema:contentUrl": "https://huggingface.co/datasets/electricsheepafrica/Merchandise-trade-percentage-of-GDP-Africa"
+      "@id": "https://huggingface.co/datasets/ciol-research/Dhoroni",
+      "schema:name": "Dhoroni",
+      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=20.35)",
+      "schema:contentUrl": "https://huggingface.co/datasets/ciol-research/Dhoroni"
     },
     {
       "@type": "schema:DataDownload",
-      "@id": "https://huggingface.co/datasets/HHS-Official/nchs-infant-and-neonatal-mortality-rates-united-st",
-      "schema:name": "nchs-infant-and-neonatal-mortality-rates-united-st",
-      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=48.1)",
-      "schema:contentUrl": "https://huggingface.co/datasets/HHS-Official/nchs-infant-and-neonatal-mortality-rates-united-st"
+      "@id": "https://huggingface.co/datasets/buthaya/payslips",
+      "schema:name": "payslips",
+      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=20.35)",
+      "schema:contentUrl": "https://huggingface.co/datasets/buthaya/payslips"
     },
     {
       "@type": "schema:DataDownload",
-      "@id": "https://huggingface.co/datasets/HHS-Official/weekly-united-states-covid-19-cases-and-deaths-by",
-      "schema:name": "weekly-united-states-covid-19-cases-and-deaths-by",
-      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=48.04)",
-      "schema:contentUrl": "https://huggingface.co/datasets/HHS-Official/weekly-united-states-covid-19-cases-and-deaths-by"
+      "@id": "https://huggingface.co/datasets/DBQ/Gucci.Product.prices.Romania",
+      "schema:name": "Gucci.Product.prices.Romania",
+      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=19.67)",
+      "schema:contentUrl": "https://huggingface.co/datasets/DBQ/Gucci.Product.prices.Romania"
     },
     {
       "@type": "schema:DataDownload",
-      "@id": "https://huggingface.co/datasets/Pollicy/Uganda_HealthCare_Facilities",
-      "schema:name": "Uganda_HealthCare_Facilities",
-      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=47.85)",
-      "schema:contentUrl": "https://huggingface.co/datasets/Pollicy/Uganda_HealthCare_Facilities"
+      "@id": "https://huggingface.co/datasets/agentlans/ocr-correction",
+      "schema:name": "ocr-correction",
+      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=19.67)",
+      "schema:contentUrl": "https://huggingface.co/datasets/agentlans/ocr-correction"
     },
     {
       "@type": "schema:DataDownload",
-      "@id": "https://huggingface.co/datasets/electricsheepafrica/Africa-Broad-Money-percentage-of-GDP",
-      "schema:name": "Africa-Broad-Money-percentage-of-GDP",
-      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=47.77)",
-      "schema:contentUrl": "https://huggingface.co/datasets/electricsheepafrica/Africa-Broad-Money-percentage-of-GDP"
+      "@id": "https://huggingface.co/datasets/dvdijcke/frechesTest_replication",
+      "schema:name": "frechesTest_replication",
+      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=19.67)",
+      "schema:contentUrl": "https://huggingface.co/datasets/dvdijcke/frechesTest_replication"
     },
     {
       "@type": "schema:DataDownload",
-      "@id": "https://huggingface.co/datasets/Shamus/united-test",
-      "schema:name": "united-test",
-      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=47.62)",
-      "schema:contentUrl": "https://huggingface.co/datasets/Shamus/united-test"
+      "@id": "https://huggingface.co/datasets/income/nfcorpus-top-20-gen-queries",
+      "schema:name": "nfcorpus-top-20-gen-queries",
+      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=19.03)",
+      "schema:contentUrl": "https://huggingface.co/datasets/income/nfcorpus-top-20-gen-queries"
     },
     {
       "@type": "schema:DataDownload",
-      "@id": "https://huggingface.co/datasets/neutralboy/indian_states_gdp",
-      "schema:name": "indian_states_gdp",
-      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=47.61)",
-      "schema:contentUrl": "https://huggingface.co/datasets/neutralboy/indian_states_gdp"
+      "@id": "https://huggingface.co/datasets/income/cqadupstack-android-top-20-gen-queries",
+      "schema:name": "cqadupstack-android-top-20-gen-queries",
+      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=19.03)",
+      "schema:contentUrl": "https://huggingface.co/datasets/income/cqadupstack-android-top-20-gen-queries"
+    },
+    {
+      "@type": "schema:DataDownload",
+      "@id": "https://huggingface.co/datasets/income/climate-fever-top-20-gen-queries",
+      "schema:name": "climate-fever-top-20-gen-queries",
+      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=19.03)",
+      "schema:contentUrl": "https://huggingface.co/datasets/income/climate-fever-top-20-gen-queries"
+    },
+    {
+      "@type": "schema:DataDownload",
+      "@id": "https://huggingface.co/datasets/income/cqadupstack-programmers-top-20-gen-queries",
+      "schema:name": "cqadupstack-programmers-top-20-gen-queries",
+      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=19.03)",
+      "schema:contentUrl": "https://huggingface.co/datasets/income/cqadupstack-programmers-top-20-gen-queries"
+    },
+    {
+      "@type": "schema:DataDownload",
+      "@id": "https://huggingface.co/datasets/income/cqadupstack-wordpress-top-20-gen-queries",
+      "schema:name": "cqadupstack-wordpress-top-20-gen-queries",
+      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=19.03)",
+      "schema:contentUrl": "https://huggingface.co/datasets/income/cqadupstack-wordpress-top-20-gen-queries"
+    },
+    {
+      "@type": "schema:DataDownload",
+      "@id": "https://huggingface.co/datasets/DBQ/Hermes.Product.prices.South.Korea",
+      "schema:name": "Hermes.Product.prices.South.Korea",
+      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=19.03)",
+      "schema:contentUrl": "https://huggingface.co/datasets/DBQ/Hermes.Product.prices.South.Korea"
+    },
+    {
+      "@type": "schema:DataDownload",
+      "@id": "https://huggingface.co/datasets/income/cqadupstack-mathematica-top-20-gen-queries",
+      "schema:name": "cqadupstack-mathematica-top-20-gen-queries",
+      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=19.03)",
+      "schema:contentUrl": "https://huggingface.co/datasets/income/cqadupstack-mathematica-top-20-gen-queries"
+    },
+    {
+      "@type": "schema:DataDownload",
+      "@id": "https://huggingface.co/datasets/beccabai/slimpajama_labeled",
+      "schema:name": "slimpajama_labeled",
+      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=19.03)",
+      "schema:contentUrl": "https://huggingface.co/datasets/beccabai/slimpajama_labeled"
+    },
+    {
+      "@type": "schema:DataDownload",
+      "@id": "https://huggingface.co/datasets/income/robust04-top-20-gen-queries",
+      "schema:name": "robust04-top-20-gen-queries",
+      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=19.03)",
+      "schema:contentUrl": "https://huggingface.co/datasets/income/robust04-top-20-gen-queries"
+    },
+    {
+      "@type": "schema:DataDownload",
+      "@id": "https://huggingface.co/datasets/income/webis-touche2020-top-20-gen-queries",
+      "schema:name": "webis-touche2020-top-20-gen-queries",
+      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=19.03)",
+      "schema:contentUrl": "https://huggingface.co/datasets/income/webis-touche2020-top-20-gen-queries"
+    },
+    {
+      "@type": "schema:DataDownload",
+      "@id": "https://huggingface.co/datasets/income/scifact-top-20-gen-queries",
+      "schema:name": "scifact-top-20-gen-queries",
+      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=19.03)",
+      "schema:contentUrl": "https://huggingface.co/datasets/income/scifact-top-20-gen-queries"
+    },
+    {
+      "@type": "schema:DataDownload",
+      "@id": "https://huggingface.co/datasets/income/dbpedia-entity-top-20-gen-queries",
+      "schema:name": "dbpedia-entity-top-20-gen-queries",
+      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=19.03)",
+      "schema:contentUrl": "https://huggingface.co/datasets/income/dbpedia-entity-top-20-gen-queries"
+    },
+    {
+      "@type": "schema:DataDownload",
+      "@id": "https://huggingface.co/datasets/income/cqadupstack-gaming-top-20-gen-queries",
+      "schema:name": "cqadupstack-gaming-top-20-gen-queries",
+      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=19.03)",
+      "schema:contentUrl": "https://huggingface.co/datasets/income/cqadupstack-gaming-top-20-gen-queries"
+    },
+    {
+      "@type": "schema:DataDownload",
+      "@id": "https://huggingface.co/datasets/income/bioasq-top-20-gen-queries",
+      "schema:name": "bioasq-top-20-gen-queries",
+      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=19.03)",
+      "schema:contentUrl": "https://huggingface.co/datasets/income/bioasq-top-20-gen-queries"
+    },
+    {
+      "@type": "schema:DataDownload",
+      "@id": "https://huggingface.co/datasets/income/quora-top-20-gen-queries",
+      "schema:name": "quora-top-20-gen-queries",
+      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=19.03)",
+      "schema:contentUrl": "https://huggingface.co/datasets/income/quora-top-20-gen-queries"
+    },
+    {
+      "@type": "schema:DataDownload",
+      "@id": "https://huggingface.co/datasets/income/signal1m-top-20-gen-queries",
+      "schema:name": "signal1m-top-20-gen-queries",
+      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=19.03)",
+      "schema:contentUrl": "https://huggingface.co/datasets/income/signal1m-top-20-gen-queries"
+    },
+    {
+      "@type": "schema:DataDownload",
+      "@id": "https://huggingface.co/datasets/income/cqadupstack-gis-top-20-gen-queries",
+      "schema:name": "cqadupstack-gis-top-20-gen-queries",
+      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=19.03)",
+      "schema:contentUrl": "https://huggingface.co/datasets/income/cqadupstack-gis-top-20-gen-queries"
+    },
+    {
+      "@type": "schema:DataDownload",
+      "@id": "https://huggingface.co/datasets/income/scidocs-top-20-gen-queries",
+      "schema:name": "scidocs-top-20-gen-queries",
+      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=19.03)",
+      "schema:contentUrl": "https://huggingface.co/datasets/income/scidocs-top-20-gen-queries"
+    },
+    {
+      "@type": "schema:DataDownload",
+      "@id": "https://huggingface.co/datasets/income/fever-top-20-gen-queries",
+      "schema:name": "fever-top-20-gen-queries",
+      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=19.03)",
+      "schema:contentUrl": "https://huggingface.co/datasets/income/fever-top-20-gen-queries"
+    },
+    {
+      "@type": "schema:DataDownload",
+      "@id": "https://huggingface.co/datasets/income/trec-covid-top-20-gen-queries",
+      "schema:name": "trec-covid-top-20-gen-queries",
+      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=19.03)",
+      "schema:contentUrl": "https://huggingface.co/datasets/income/trec-covid-top-20-gen-queries"
+    },
+    {
+      "@type": "schema:DataDownload",
+      "@id": "https://huggingface.co/datasets/income/hotpotqa-top-20-gen-queries",
+      "schema:name": "hotpotqa-top-20-gen-queries",
+      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=19.03)",
+      "schema:contentUrl": "https://huggingface.co/datasets/income/hotpotqa-top-20-gen-queries"
+    },
+    {
+      "@type": "schema:DataDownload",
+      "@id": "https://huggingface.co/datasets/income/arguana-top-20-gen-queries",
+      "schema:name": "arguana-top-20-gen-queries",
+      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=19.03)",
+      "schema:contentUrl": "https://huggingface.co/datasets/income/arguana-top-20-gen-queries"
+    },
+    {
+      "@type": "schema:DataDownload",
+      "@id": "https://huggingface.co/datasets/income/cqadupstack-tex-top-20-gen-queries",
+      "schema:name": "cqadupstack-tex-top-20-gen-queries",
+      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=19.03)",
+      "schema:contentUrl": "https://huggingface.co/datasets/income/cqadupstack-tex-top-20-gen-queries"
+    },
+    {
+      "@type": "schema:DataDownload",
+      "@id": "https://huggingface.co/datasets/income/trec-news-top-20-gen-queries",
+      "schema:name": "trec-news-top-20-gen-queries",
+      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=19.03)",
+      "schema:contentUrl": "https://huggingface.co/datasets/income/trec-news-top-20-gen-queries"
+    },
+    {
+      "@type": "schema:DataDownload",
+      "@id": "https://huggingface.co/datasets/income/cqadupstack-stats-top-20-gen-queries",
+      "schema:name": "cqadupstack-stats-top-20-gen-queries",
+      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=19.03)",
+      "schema:contentUrl": "https://huggingface.co/datasets/income/cqadupstack-stats-top-20-gen-queries"
+    },
+    {
+      "@type": "schema:DataDownload",
+      "@id": "https://huggingface.co/datasets/income/nq-top-20-gen-queries",
+      "schema:name": "nq-top-20-gen-queries",
+      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=19.03)",
+      "schema:contentUrl": "https://huggingface.co/datasets/income/nq-top-20-gen-queries"
+    },
+    {
+      "@type": "schema:DataDownload",
+      "@id": "https://huggingface.co/datasets/income/fiqa-top-20-gen-queries",
+      "schema:name": "fiqa-top-20-gen-queries",
+      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=19.03)",
+      "schema:contentUrl": "https://huggingface.co/datasets/income/fiqa-top-20-gen-queries"
+    },
+    {
+      "@type": "schema:DataDownload",
+      "@id": "https://huggingface.co/datasets/income/cqadupstack-english-top-20-gen-queries",
+      "schema:name": "cqadupstack-english-top-20-gen-queries",
+      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=19.03)",
+      "schema:contentUrl": "https://huggingface.co/datasets/income/cqadupstack-english-top-20-gen-queries"
+    },
+    {
+      "@type": "schema:DataDownload",
+      "@id": "https://huggingface.co/datasets/income/cqadupstack-physics-top-20-gen-queries",
+      "schema:name": "cqadupstack-physics-top-20-gen-queries",
+      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=19.03)",
+      "schema:contentUrl": "https://huggingface.co/datasets/income/cqadupstack-physics-top-20-gen-queries"
+    },
+    {
+      "@type": "schema:DataDownload",
+      "@id": "https://huggingface.co/datasets/income/cqadupstack-unix-top-20-gen-queries",
+      "schema:name": "cqadupstack-unix-top-20-gen-queries",
+      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=19.03)",
+      "schema:contentUrl": "https://huggingface.co/datasets/income/cqadupstack-unix-top-20-gen-queries"
+    },
+    {
+      "@type": "schema:DataDownload",
+      "@id": "https://huggingface.co/datasets/income/cqadupstack-webmasters-top-20-gen-queries",
+      "schema:name": "cqadupstack-webmasters-top-20-gen-queries",
+      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=19.03)",
+      "schema:contentUrl": "https://huggingface.co/datasets/income/cqadupstack-webmasters-top-20-gen-queries"
+    },
+    {
+      "@type": "schema:DataDownload",
+      "@id": "https://huggingface.co/datasets/Anon30241/model_kd_llm",
+      "schema:name": "model_kd_llm",
+      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=18.75)",
+      "schema:contentUrl": "https://huggingface.co/datasets/Anon30241/model_kd_llm"
+    },
+    {
+      "@type": "schema:DataDownload",
+      "@id": "https://huggingface.co/datasets/DBQ/Prada.Product.prices.Hong.Kong",
+      "schema:name": "Prada.Product.prices.Hong.Kong",
+      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=18.44)",
+      "schema:contentUrl": "https://huggingface.co/datasets/DBQ/Prada.Product.prices.Hong.Kong"
+    },
+    {
+      "@type": "schema:DataDownload",
+      "@id": "https://huggingface.co/datasets/HHS-Official/continuous-eligibility-for-medicaid-and-chip-cover",
+      "schema:name": "continuous-eligibility-for-medicaid-and-chip-cover",
+      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=18.44)",
+      "schema:contentUrl": "https://huggingface.co/datasets/HHS-Official/continuous-eligibility-for-medicaid-and-chip-cover"
+    },
+    {
+      "@type": "schema:DataDownload",
+      "@id": "https://huggingface.co/datasets/HHS-Official/dqs-hypertension-in-adults-age-20-and-older-by-sel",
+      "schema:name": "dqs-hypertension-in-adults-age-20-and-older-by-sel",
+      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=12.37)",
+      "schema:contentUrl": "https://huggingface.co/datasets/HHS-Official/dqs-hypertension-in-adults-age-20-and-older-by-sel"
+    },
+    {
+      "@type": "schema:DataDownload",
+      "@id": "https://huggingface.co/datasets/HHS-Official/dqs-cholesterol-in-adults-age-20-and-older-by-sele",
+      "schema:name": "dqs-cholesterol-in-adults-age-20-and-older-by-sele",
+      "schema:description": "Discovered via Elasticsearch index 'huggingface' (score=12.13)",
+      "schema:contentUrl": "https://huggingface.co/datasets/HHS-Official/dqs-cholesterol-in-adults-age-20-and-older-by-sele"
     }
   ],
   "schema:creativeWorkStatus": "Draft",
@@ -1245,6 +1050,14 @@
         "boundary_vintage": "unspecified"
       },
       {
+        "variable": "State",
+        "geo_level": "state_province",
+        "hierarchy_rank": 1,
+        "standard_scheme": "US State FIPS (2-digit) / ISO 3166-2",
+        "representation": "name_or_label",
+        "boundary_vintage": "unspecified"
+      },
+      {
         "variable": "Country",
         "geo_level": "country",
         "hierarchy_rank": 0,
@@ -1253,7 +1066,15 @@
         "boundary_vintage": "unspecified"
       },
       {
-        "variable": "State",
+        "variable": "Country",
+        "geo_level": "country",
+        "hierarchy_rank": 0,
+        "standard_scheme": "ISO 3166-1 (alpha-2 / alpha-3 / numeric)",
+        "representation": "name_or_label",
+        "boundary_vintage": "unspecified"
+      },
+      {
+        "variable": "Continent_Region",
         "geo_level": "state_province",
         "hierarchy_rank": 1,
         "standard_scheme": "US State FIPS (2-digit) / ISO 3166-2",
@@ -1262,6 +1083,16 @@
       }
     ],
     "pair_validations": [
+      {
+        "left": "Country",
+        "right": "Country",
+        "gnn_similarity": 1.0,
+        "left_level": "country",
+        "right_level": "country",
+        "verdict": "CANDIDATE_DIRECT_KEY_PENDING_VINTAGE_CHECK",
+        "is_valid_direct_integration_key": true,
+        "required_action": "Compatible level (country); verify identical ISO 3166-1 (alpha-2 / alpha-3 / numeric) coding and temporal validity."
+      },
       {
         "left": "State/Territory",
         "right": "State",
@@ -1283,6 +1114,16 @@
         "required_action": "Semantically related (state_province vs country) but NOT interchangeable 1-to-1 keys. Link only via explicit geographic hierarchy roll-up/aggregation (Country > State > County > Census Tract)."
       },
       {
+        "left": "Country",
+        "right": "Continent_Region",
+        "gnn_similarity": 0.88,
+        "left_level": "country",
+        "right_level": "state_province",
+        "verdict": "NOT_INTERCHANGEABLE_HIERARCHY_MISMATCH",
+        "is_valid_direct_integration_key": false,
+        "required_action": "Semantically related (country vs state_province) but NOT interchangeable 1-to-1 keys. Link only via explicit geographic hierarchy roll-up/aggregation (Country > State > County > Census Tract)."
+      },
+      {
         "left": "County Name",
         "right": "Country",
         "gnn_similarity": 0.866,
@@ -1293,14 +1134,24 @@
         "required_action": "Semantically related (county_municipality vs country) but NOT interchangeable 1-to-1 keys. Link only via explicit geographic hierarchy roll-up/aggregation (Country > State > County > Census Tract)."
       },
       {
-        "left": "Country",
-        "right": "State",
+        "left": "State",
+        "right": "Country",
         "gnn_similarity": 0.854,
-        "left_level": "country",
-        "right_level": "state_province",
+        "left_level": "state_province",
+        "right_level": "country",
         "verdict": "NOT_INTERCHANGEABLE_HIERARCHY_MISMATCH",
         "is_valid_direct_integration_key": false,
-        "required_action": "Semantically related (country vs state_province) but NOT interchangeable 1-to-1 keys. Link only via explicit geographic hierarchy roll-up/aggregation (Country > State > County > Census Tract)."
+        "required_action": "Semantically related (state_province vs country) but NOT interchangeable 1-to-1 keys. Link only via explicit geographic hierarchy roll-up/aggregation (Country > State > County > Census Tract)."
+      },
+      {
+        "left": "State/Territory",
+        "right": "Continent_Region",
+        "gnn_similarity": 0.835,
+        "left_level": "state_province",
+        "right_level": "state_province",
+        "verdict": "CANDIDATE_DIRECT_KEY_PENDING_VINTAGE_CHECK",
+        "is_valid_direct_integration_key": true,
+        "required_action": "Compatible level (state_province); verify identical US State FIPS (2-digit) / ISO 3166-2 coding and temporal validity."
       },
       {
         "left": "County Name",
@@ -1311,6 +1162,26 @@
         "verdict": "NOT_INTERCHANGEABLE_HIERARCHY_MISMATCH",
         "is_valid_direct_integration_key": false,
         "required_action": "Semantically related (county_municipality vs state_province) but NOT interchangeable 1-to-1 keys. Link only via explicit geographic hierarchy roll-up/aggregation (Country > State > County > Census Tract)."
+      },
+      {
+        "left": "County Name",
+        "right": "Continent_Region",
+        "gnn_similarity": 0.807,
+        "left_level": "county_municipality",
+        "right_level": "state_province",
+        "verdict": "NOT_INTERCHANGEABLE_HIERARCHY_MISMATCH",
+        "is_valid_direct_integration_key": false,
+        "required_action": "Semantically related (county_municipality vs state_province) but NOT interchangeable 1-to-1 keys. Link only via explicit geographic hierarchy roll-up/aggregation (Country > State > County > Census Tract)."
+      },
+      {
+        "left": "State",
+        "right": "Continent_Region",
+        "gnn_similarity": 0.8,
+        "left_level": "state_province",
+        "right_level": "state_province",
+        "verdict": "CANDIDATE_DIRECT_KEY_PENDING_VINTAGE_CHECK",
+        "is_valid_direct_integration_key": true,
+        "required_action": "Compatible level (state_province); verify identical US State FIPS (2-digit) / ISO 3166-2 coding and temporal validity."
       },
       {
         "left": "Census tract 2010 ID",
