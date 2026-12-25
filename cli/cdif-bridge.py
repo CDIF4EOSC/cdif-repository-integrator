@@ -905,6 +905,14 @@ def main() -> None:
                     if sem_pairs:
                         p_str = "; ".join(f"`{a}` ↔ `{b}` ({role}, sim={sc:.2f})" for sc, a, b, role in sem_pairs[:8])
                         join_lines.append(f"- **Semantic / Cross-Name Join Key Candidates (GNN):** {p_str}")
+            join_lines.append(
+                "\n**To Do — Must Be Established Before Joining:**\n"
+                "- Whether geographic/census tract identifiers refer to the same boundaries and vintage.\n"
+                "- Whether the observations refer to comparable years.\n"
+                "- Whether the variables have compatible definitions.\n"
+                "- Whether the two records contain independent information or are derived from the same underlying source.\n"
+                "- *Note:* The fact that two datasets share a field name does not automatically make that field a valid join key."
+            )
             join_section_md = "\n".join(join_lines) + "\n"
 
             r_path = Path(args.report_output)

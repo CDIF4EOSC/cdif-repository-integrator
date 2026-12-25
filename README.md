@@ -217,3 +217,12 @@ python3 cli/cdif-hf-restore.py \
   --markdown-output /tmp/rho_bench.md \
   --cdif-output /tmp/rho_bench.cdif.jsonld
 ```
+
+## To Do
+
+### Join Keys Validation
+The fact that two datasets share a field name does not automatically make that field a valid join key. Before joining cross-file variables, the following need to be established:
+- Whether census tract (or geographic) identifiers refer to the same geographic boundaries and vintage.
+- Whether the observations refer to comparable years.
+- Whether the variables have compatible definitions.
+- Whether the two records contain independent information or are derived from the same underlying source.
