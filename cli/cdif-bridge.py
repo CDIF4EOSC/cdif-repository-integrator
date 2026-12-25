@@ -852,24 +852,58 @@ def main() -> None:
             ontopic_ds_list = sorted({b["dataset_id"] for b in bridges})
             struct_list = cov_stats.get("structural_variables") or []
             min_ds = 2 if len(ontopic_ds_list) >= 2 else 1
-            sp_keys = [sv for sv in struct_list if sv.get("cdif:structuralRole") == "spatial" and int(sv.get("cdif:datasetCount", 0)) >= min_ds]
-            tm_keys = [sv for sv in struct_list if sv.get("cdif:structuralRole") == "temporal" and int(sv.get("cdif:datasetCount", 0)) >= min_ds]
+            sp_exact = [sv for sv in struct_list if sv.get("cdif:structuralRole") == "spatial" and int(sv.get("cdif:datasetCount", 0)) >= min_ds]
+            tm_exact = [sv for sv in struct_list if sv.get("cdif:structuralRole") == "temporal" and int(sv.get("cdif:datasetCount", 0)) >= min_ds]
             if len(ontopic_ds_list) <= 1:
                 join_lines.append("- **Unit of Analysis:** Single dataset — no cross-file join required.")
             else:
                 join_lines.append(f"- **Source Datasets Referenced ({len(ontopic_ds_list)}):** " + ", ".join(f"`{d.rsplit('/', 1)[-1]}`" for d in ontopic_ds_list))
             join_lines.append(
-                "- **Spatial Join Keys:** " + (
-                    ", ".join(f"`{sv['schema:name']}` (in {sv['cdif:datasetCount']} dataset(s))" for sv in sp_keys[:8])
-                    if sp_keys else "**None detected** — verify a shared geographic ID (e.g., Census tract ID, FIPS, or country code)."
+                "- **Exact Shared Spatial Join Keys:** " + (
+                    ", ".join(f"`{sv['schema:name']}` (in {sv['cdif:datasetCount']} dataset(s))" for sv in sp_exact[:10])
+                    if sp_exact else "**None detected**"
                 )
             )
             join_lines.append(
-                "- **Temporal Join Keys:** " + (
-                    ", ".join(f"`{sv['schema:name']}` (in {sv['cdif:datasetCount']} dataset(s))" for sv in tm_keys[:8])
-                    if tm_keys else "**None detected** — verify that observation years/survey waves align before joining."
+                "- **Exact Shared Temporal Join Keys:** " + (
+                    ", ".join(f"`{sv['schema:name']}` (in {sv['cdif:datasetCount']} dataset(s))" for sv in tm_exact[:10])
+                    if tm_exact else "**None detected** — verify that observation years/survey waves align before joining."
                 )
             )
+            # Check semantic/cross-name join key possibilities across datasets (e.g. GEOID <-> Census tract ID, Year <-> survey_year)
+            if len(ontopic_ds_list) >= 2 and struct_list:
+                # Per-dataset inventory of all spatial & temporal keys
+                by_ds_keys: Dict[str, List[str]] = {d: [] for d in ontopic_ds_list}
+                for sv in struct_list:
+                    for u in (sv.get("prov:wasDerivedFrom") or []):
+                        if u in by_ds_keys:
+                            by_ds_keys[u].append(f"`{sv['schema:name']}` ({sv['cdif:structuralRole']})")
+                join_lines.append("- **Per-Dataset Available Space/Time Keys (all join possibilities):**")
+                for d in ontopic_ds_list:
+                    k_list = ", ".join(by_ds_keys[d][:10]) if by_ds_keys[d] else "*(none detected)*"
+                    join_lines.append(f"  - `{d.rsplit('/', 1)[-1]}`: {k_list}")
+
+                # Semantic cross-name join pairs via H_raw embedding similarity >= 0.78
+                if len(struct_list) >= 2:
+                    sk_texts = [f"search_query: {sv['schema:name']} ({sv['cdif:structuralRole']} join key)" for sv in struct_list]
+                    sk_vecs = embed_texts_local(session, sk_texts, args.ollama_url)
+                    sk_sims = sk_vecs @ sk_vecs.T
+                    sem_pairs = []
+                    for i in range(len(struct_list)):
+                        for j in range(i + 1, len(struct_list)):
+                            if struct_list[i]["cdif:structuralRole"] != struct_list[j]["cdif:structuralRole"]:
+                                continue
+                            ds_i = set(struct_list[i].get("prov:wasDerivedFrom") or [])
+                            ds_j = set(struct_list[j].get("prov:wasDerivedFrom") or [])
+                            if ds_i == ds_j:
+                                continue
+                            sc = float(sk_sims[i, j])
+                            if sc >= 0.78:
+                                sem_pairs.append((sc, struct_list[i]["schema:name"], struct_list[j]["schema:name"], struct_list[i]["cdif:structuralRole"]))
+                    sem_pairs.sort(reverse=True)
+                    if sem_pairs:
+                        p_str = "; ".join(f"`{a}` ↔ `{b}` ({role}, sim={sc:.2f})" for sc, a, b, role in sem_pairs[:8])
+                        join_lines.append(f"- **Semantic / Cross-Name Join Key Candidates (GNN):** {p_str}")
             join_section_md = "\n".join(join_lines) + "\n"
 
             r_path = Path(args.report_output)
