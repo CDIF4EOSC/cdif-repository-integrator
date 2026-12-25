@@ -1,0 +1,262 @@
+{
+  "@context": {
+    "schema": "http://schema.org/",
+    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+    "cdif": "https://w3id.org/cdif/core/1.1/",
+    "dct": "http://purl.org/dc/terms/",
+    "dcat": "http://www.w3.org/ns/dcat#",
+    "prov": "http://www.w3.org/ns/prov#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#"
+  },
+  "@type": [
+    "schema:Dataset",
+    "dcat:Dataset"
+  ],
+  "dct:conformsTo": "https://w3id.org/cdif/core/1.1",
+  "schema:name": "Curated CDIF Study Variables: Cross-Domain Bridges: glacier melting -> hydrology -> public health",
+  "schema:description": "GNN-clustered and LLM-curated CDIF 1.1 variable schema for 'Cross-Domain Bridges: glacier melting -> hydrology -> public health' (5 variables).",
+  "schema:dateModified": "2026-12-25T00:03:45.022316+00:00",
+  "schema:keywords": [
+    "Cross-Domain Bridges: glacier melting -> hydrology -> public health",
+    "CDIF",
+    "GNN",
+    "study-design"
+  ],
+  "schema:variableMeasured": [
+    {
+      "@id": "#Glacial_Flour_Turbidity-Pathogen_Shielding_Coefficient",
+      "@type": [
+        "cdi:ConceptualVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "Glacial Flour Turbidity-Pathogen Shielding Coefficient",
+      "schema:alternateName": "Glacial Flour Turbidity-Pathogen Shielding Coefficient",
+      "schema:description": "[PROPOSED / UNMEASURED] The ratio of suspended mineral particles to UV-C penetration depth influencing the survival rate of waterborne pathogens. (TRIZ: #1 Parameter Change; best H_raw sim=0.620)",
+      "cdif:physicalDataType": "xsd:double",
+      "schema:unitText": "dimensionless",
+      "schema:isPartOf": "TRIZ NOVEL_GAP (#1 Parameter Change)",
+      "cdif:variableStatus": "proposed_unmeasured"
+    },
+    {
+      "@id": "#Pulsed-Release_Contaminant_Flux",
+      "@type": [
+        "cdi:ConceptualVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "Pulsed-Release Contaminant Flux",
+      "schema:alternateName": "Pulsed-Release Contaminant Flux",
+      "schema:description": "[PROPOSED / UNMEASURED] The mass of liberated legacy pollutants (e.g., DDT, mercury) per unit time during high-velocity meltwater pulses. (TRIZ: #15 Dynamization; best H_raw sim=0.690)",
+      "cdif:physicalDataType": "xsd:double",
+      "schema:unitText": "mg/s",
+      "schema:unitCode": "http://qudt.org/vocab/unit/MilliGM-PER-SEC",
+      "schema:additionalProperty": [
+        {
+          "@type": "schema:PropertyValue",
+          "schema:name": "SI base (kg/s)",
+          "schema:unitText": "kg/s",
+          "schema:unitCode": "http://qudt.org/vocab/unit/KiloGM-PER-SEC"
+        }
+      ],
+      "schema:isPartOf": "TRIZ NOVEL_GAP (#15 Dynamization)",
+      "cdif:variableStatus": "proposed_unmeasured"
+    },
+    {
+      "@id": "#Hydro-Chemical_Buffer_Capacity_Variance",
+      "@type": [
+        "cdi:ConceptualVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "Hydro-Chemical Buffer Capacity Variance",
+      "schema:alternateName": "Hydro-Chemical Buffer Capacity Variance",
+      "schema:description": "[PROPOSED / UNMEASURED] The change in alkalinity and pH stability of downstream drinking water sources relative to the rate of glacial retreat. (TRIZ: #23 Feedback; best H_raw sim=0.667)",
+      "cdif:physicalDataType": "xsd:double",
+      "schema:unitText": "meq/L",
+      "schema:unitCode": "http://qudt.org/vocab/unit/MilliEQ-PER-L",
+      "schema:isPartOf": "TRIZ NOVEL_GAP (#23 Feedback)",
+      "cdif:variableStatus": "proposed_unmeasured"
+    },
+    {
+      "@id": "#Cryosphere-Aquifer_Connectivity_Index",
+      "@type": [
+        "cdi:ConceptualVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "Cryosphere-Aquifer Connectivity Index",
+      "schema:alternateName": "Cryosphere-Aquifer Connectivity Index",
+      "schema:description": "[PROPOSED / UNMEASURED] The volumetric ratio of glacier meltwater infiltrating deep aquifers versus surface runoff losses. (TRIZ: #10 Preliminary Action; best H_raw sim=0.624)",
+      "cdif:physicalDataType": "xsd:double",
+      "schema:unitText": "dimensionless",
+      "schema:isPartOf": "TRIZ NOVEL_GAP (#10 Preliminary Action)",
+      "cdif:variableStatus": "proposed_unmeasured"
+    },
+    {
+      "@id": "#Thermal-Hydraulic_Pathogen_Incubation_Window",
+      "@type": [
+        "cdi:ConceptualVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "Thermal-Hydraulic Pathogen Incubation Window",
+      "schema:alternateName": "Thermal-Hydraulic Pathogen Incubation Window",
+      "schema:description": "[PROPOSED / UNMEASURED] The integrated time-temperature product (degree-hours) experienced by waterborne microbes moving from the glacier snout to the point of use. (TRIZ: #2 Separation in Time; best H_raw sim=0.672)",
+      "cdif:physicalDataType": "xsd:double",
+      "schema:unitText": "°C·h",
+      "schema:unitCode": "http://qudt.org/vocab/unit/DEG_C-HR",
+      "schema:additionalProperty": [
+        {
+          "@type": "schema:PropertyValue",
+          "schema:name": "SI base (K⋅s)",
+          "schema:unitText": "K⋅s"
+        }
+      ],
+      "schema:isPartOf": "TRIZ NOVEL_GAP (#2 Separation in Time)",
+      "cdif:variableStatus": "proposed_unmeasured"
+    }
+  ],
+  "schema:distribution": [
+    {
+      "@type": "schema:DataDownload",
+      "@id": "https://doi.org/10.18710/0NGBMI",
+      "schema:name": "https://doi.org/10.18710/0NGBMI",
+      "schema:contentUrl": "https://doi.org/10.18710/0NGBMI"
+    },
+    {
+      "@type": "schema:DataDownload",
+      "@id": "https://doi.org/10.18710/ERQETH",
+      "schema:name": "https://doi.org/10.18710/ERQETH",
+      "schema:contentUrl": "https://doi.org/10.18710/ERQETH"
+    },
+    {
+      "@type": "schema:DataDownload",
+      "@id": "https://doi.org/10.18710/KRYLXN",
+      "schema:name": "https://doi.org/10.18710/KRYLXN",
+      "schema:contentUrl": "https://doi.org/10.18710/KRYLXN"
+    },
+    {
+      "@type": "schema:DataDownload",
+      "@id": "https://doi.org/10.18710/LDMHDX",
+      "schema:name": "https://doi.org/10.18710/LDMHDX",
+      "schema:contentUrl": "https://doi.org/10.18710/LDMHDX"
+    },
+    {
+      "@type": "schema:DataDownload",
+      "@id": "https://doi.org/10.18710/SERI9J",
+      "schema:name": "https://doi.org/10.18710/SERI9J",
+      "schema:contentUrl": "https://doi.org/10.18710/SERI9J"
+    }
+  ],
+  "schema:spatialCoverage": {
+    "@type": "schema:Place",
+    "schema:name": "Norway,Norwegian"
+  },
+  "schema:temporalCoverage": "2018/2026",
+  "cdif:structuralVariables": [
+    {
+      "@type": [
+        "cdi:IdentifierComponent",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "Number_of_children",
+      "cdif:structuralRole": "identifier",
+      "cdif:datasetCount": 1,
+      "prov:wasDerivedFrom": [
+        "https://doi.org/10.18710/LDMHDX"
+      ]
+    },
+    {
+      "@type": [
+        "cdi:IdentifierComponent",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "Ship Name",
+      "cdif:structuralRole": "identifier",
+      "cdif:datasetCount": 1,
+      "prov:wasDerivedFrom": [
+        "https://doi.org/10.18710/0NGBMI"
+      ]
+    },
+    {
+      "@type": [
+        "cdi:DimensionComponent",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "Country",
+      "cdif:structuralRole": "spatial",
+      "cdif:datasetCount": 1,
+      "prov:wasDerivedFrom": [
+        "https://doi.org/10.18710/0NGBMI"
+      ]
+    },
+    {
+      "@type": [
+        "cdi:DimensionComponent",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "Latitude °N",
+      "cdif:structuralRole": "spatial",
+      "cdif:datasetCount": 1,
+      "prov:wasDerivedFrom": [
+        "https://doi.org/10.18710/0NGBMI"
+      ]
+    },
+    {
+      "@type": [
+        "cdi:DimensionComponent",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "Longitude °E",
+      "cdif:structuralRole": "spatial",
+      "cdif:datasetCount": 1,
+      "prov:wasDerivedFrom": [
+        "https://doi.org/10.18710/0NGBMI"
+      ]
+    },
+    {
+      "@type": [
+        "cdi:DimensionComponent",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "Station Name",
+      "cdif:structuralRole": "spatial",
+      "cdif:datasetCount": 1,
+      "prov:wasDerivedFrom": [
+        "https://doi.org/10.18710/0NGBMI"
+      ]
+    },
+    {
+      "@type": [
+        "cdi:DimensionComponent",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "station_number",
+      "cdif:structuralRole": "spatial",
+      "cdif:datasetCount": 1,
+      "prov:wasDerivedFrom": [
+        "https://doi.org/10.18710/0NGBMI"
+      ]
+    },
+    {
+      "@type": [
+        "cdi:DimensionComponent",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "Corr_Completion_date",
+      "cdif:structuralRole": "temporal",
+      "cdif:datasetCount": 1,
+      "prov:wasDerivedFrom": [
+        "https://doi.org/10.18710/ERQETH"
+      ]
+    },
+    {
+      "@type": [
+        "cdi:DimensionComponent",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "Tomato_times_a_day_score",
+      "cdif:structuralRole": "temporal",
+      "cdif:datasetCount": 1,
+      "prov:wasDerivedFrom": [
+        "https://doi.org/10.18710/LDMHDX"
+      ]
+    }
+  ]
+}
