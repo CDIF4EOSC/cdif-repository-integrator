@@ -4,7 +4,8 @@
     "indexes": [
       "dataverse",
       "huggingface",
-      "openml"
+      "openml",
+      "croissant"
     ],
     "timeout": 15,
     "max_hits_per_index": 10
