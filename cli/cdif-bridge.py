@@ -111,17 +111,23 @@ def search_es_datasets(
     if region:
         parts.append(region.strip())
     q_str = " ".join(parts)
+    q_terms = [t.lower() for p in parts for t in re.split(r"[\s,/()_-]+", p) if len(t) >= 3]
     by_index: Dict[str, Any] = {}
     total_hits = 0
     for idx in indexes:
         body = {
             "size": max_hits,
             "track_total_hits": True,
-            "_source": ["name", "title", "url", "doi", "id", "description", "datePublished", "dateModified"],
+            "_source": [
+                "name", "title", "url", "doi", "id", "@id", "description", "keywords",
+                "recordSet",
+                "ore:describes.title", "ore:describes.@id", "ore:describes.citation:keyword",
+                "ore:describes.variableMeasured", "ore:describes.ore:aggregates",
+            ],
             "query": {
                 "simple_query_string": {
                     "query": q_str,
-                    "fields": ["name^3", "title^3", "description^2", "keywords^2", "*"],
+                    "fields": ["name^3", "title^3", "ore:describes.title^3", "description^2", "keywords^2", "*"],
                     "default_operator": "or",
                 }
             },
@@ -138,13 +144,75 @@ def search_es_datasets(
             items = []
             for h in (data.get("hits") or []):
                 src = h.get("_source") or {}
-                title = str(src.get("name") or src.get("title") or h.get("_id") or "").strip()
-                url = _norm_url(str(src.get("url") or src.get("doi") or h.get("_id") or "").strip())
+                ore = src.get("ore:describes") if isinstance(src.get("ore:describes"), dict) else {}
+                title = str(
+                    src.get("name")
+                    or src.get("title")
+                    or ore.get("title")
+                    or h.get("_id")
+                    or ""
+                ).strip()
+                url = _norm_url(str(
+                    src.get("url")
+                    or src.get("doi")
+                    or ore.get("@id")
+                    or src.get("@id")
+                    or h.get("_id")
+                    or ""
+                ).strip())
+
+                # Extract variables/fields from Croissant recordSet or Dataverse ORE metadata
+                raw_vars: List[str] = []
+                rsets = src.get("recordSet")
+                if isinstance(rsets, list):
+                    for rs in rsets:
+                        if not isinstance(rs, dict) or rs.get("dataType") == "cr:Split":
+                            continue
+                        flds = rs.get("field") or []
+                        if isinstance(flds, dict):
+                            flds = [flds]
+                        for fl in flds:
+                            if not isinstance(fl, dict):
+                                continue
+                            fn = str(fl.get("name") or fl.get("@id") or "").strip()
+                            if "/" in fn:
+                                fn = fn.rsplit("/", 1)[-1]
+                            if fn and fn not in raw_vars:
+                                raw_vars.append(fn)
+                if not raw_vars and ore:
+                    vm = ore.get("variableMeasured") or []
+                    if isinstance(vm, dict):
+                        vm = [vm]
+                    for v in (vm if isinstance(vm, list) else []):
+                        vn = str(v.get("name") or v.get("schema:name") or v) if isinstance(v, dict) else str(v)
+                        vn = vn.strip()
+                        if vn and vn not in raw_vars:
+                            raw_vars.append(vn)
+                    if not raw_vars:
+                        kws = ore.get("citation:keyword") or []
+                        if isinstance(kws, dict):
+                            kws = [kws]
+                        for kw in (kws if isinstance(kws, list) else []):
+                            kn = str(kw.get("citation:keywordValue") or kw) if isinstance(kw, dict) else str(kw)
+                            kn = kn.strip()
+                            if kn and kn not in raw_vars:
+                                raw_vars.append(kn)
+                    if not raw_vars:
+                        aggs = ore.get("ore:aggregates") or []
+                        for ag in (aggs if isinstance(aggs, list) else [])[:15]:
+                            if isinstance(ag, dict):
+                                an = str(ag.get("schema:name") or "").strip()
+                                if an and an not in raw_vars:
+                                    raw_vars.append(an)
+
+                rel_vars = [v for v in raw_vars if any(t in v.lower() for t in q_terms)]
                 items.append({
                     "id": str(h.get("_id") or ""),
                     "title": title[:160],
                     "url": url,
                     "score": round(float(h.get("_score") or 0.0), 2),
+                    "variables": raw_vars[:20],
+                    "relevant_variables": rel_vars[:10],
                 })
             by_index[idx] = {"total": tot, "hits": items}
         except Exception as exc:
@@ -1045,7 +1113,7 @@ def main() -> None:
     p.add_argument("--es-url", default="", help="Override Elasticsearch URL from config.json (e.g. http://10.147.18.186:9201)")
     p.add_argument("--no-es", action="store_true", help="Skip Elasticsearch repository dataset check")
     p.add_argument("--no-inspect-hf", action="store_true", help="Skip fetching & analyzing Croissant columns of top Elasticsearch Hugging Face datasets")
-    p.add_argument("--hf-inspect-limit", type=int, default=5, help="Max top Hugging Face datasets from ES to inspect via Croissant API (default: 5)")
+    p.add_argument("--hf-inspect-limit", type=int, default=20, help="Max top Hugging Face datasets from ES to inspect via Croissant API (default: 20)")
     p.add_argument("--github", default="", help="Optional raw GitHub base URL for research/ folder (e.g. https://raw.githubusercontent.com/CDIF4EOSC/cdif-repository-integrator/refs/heads/develop/research)")
     p.add_argument("--cdif-output", default="", help="Optional CDIF 1.1 JSON-LD output path")
     p.add_argument("--croissant-output", default="", help="Optional Semantic Croissant 1.0 JSON-LD export incorporating Markdown report + CDIF output")
@@ -1386,10 +1454,29 @@ def main() -> None:
                     if idx_data.get("error"):
                         es_lines.append(f"- **`{idx_name}`**: *(unavailable: {idx_data['error']})*")
                         continue
-                    es_lines.append(f"- **`{idx_name}`**: **{idx_data.get('total', 0):,}** matching datasets")
-                    for h in (idx_data.get("hits") or []):
-                        link = f"[{h['title']}]({h['url']})" if h["url"].startswith(("http://", "https://")) else f"`{h['title']}`"
-                        es_lines.append(f"  - {link} (score={h['score']})")
+                    hits = idx_data.get("hits") or []
+                    es_lines.append(
+                        f"\n### `{idx_name}` — **{idx_data.get('total', 0):,}** matching datasets (showing top {len(hits)})\n"
+                    )
+                    if hits:
+                        es_lines.append("| Dataset | Score | Relevant Variables / Fields |")
+                        es_lines.append("|---|---:|---|")
+                        for h in hits:
+                            t_clean = str(h.get("title") or h.get("id") or "").replace("|", "\\|")
+                            u = str(h.get("url") or "")
+                            link = f"[{t_clean}]({u})" if u.startswith(("http://", "https://")) else f"`{t_clean}`"
+                            rel_v = h.get("relevant_variables") or []
+                            all_v = h.get("variables") or []
+                            if rel_v:
+                                shown = [f"**`{v}`**" for v in rel_v[:6]]
+                                extras = [f"`{v}`" for v in all_v if v not in rel_v][:3]
+                                v_str = ", ".join(shown + extras)
+                            elif all_v:
+                                v_str = ", ".join(f"`{v}`" for v in all_v[:6])
+                            else:
+                                v_str = "*(no variables indexed in ES metadata)*"
+                            v_str = v_str.replace("|", "\\|")
+                            es_lines.append(f"| {link} | {h.get('score', 0)} | {v_str} |")
                 es_section_md = "\n".join(es_lines) + "\n"
 
             r_path = Path(args.report_output)
