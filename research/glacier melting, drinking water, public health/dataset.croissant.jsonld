@@ -1,0 +1,78 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "cr": "http://mlcommons.org/croissant/",
+    "dct": "http://purl.org/dc/terms/",
+    "sc": "https://schema.org/",
+    "conformsTo": "dct:conformsTo",
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileObject": "cr:fileObject",
+    "recordSet": "cr:recordSet",
+    "source": "cr:source"
+  },
+  "@type": "sc:Dataset",
+  "conformsTo": "http://mlcommons.org/croissant/1.0",
+  "name": "Curated Study Variables: Cross-Domain Bridges: glacier melting -> drinking water -> public health",
+  "description": "GNN-clustered and LLM-curated Croissant 1.0 variable schema for 'Cross-Domain Bridges: glacier melting -> drinking water -> public health' (1 variables across 1 groups).",
+  "datePublished": "2026-12-25T00:14:58.689824+00:00",
+  "keywords": [
+    "Cross-Domain Bridges: glacier melting -> drinking water -> public health",
+    "GNN",
+    "Croissant",
+    "study-design"
+  ],
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "triz-hypotheses-report-md",
+      "name": "report.md",
+      "description": "TRIZ & GNN Cross-Domain Hypothesis Report (glacier melting -> drinking water -> public health)",
+      "contentUrl": "report.md",
+      "encodingFormat": "text/markdown"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "cdif-bridge-schema-jsonld",
+      "name": "schema.cdif.jsonld",
+      "description": "CDIF 1.1 JSON-LD Variable Schema (1 variables)",
+      "contentUrl": "schema.cdif.jsonld",
+      "encodingFormat": "application/ld+json",
+      "conformsTo": "https://w3id.org/cdif/core/1.1"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "@id": "group_1",
+      "name": "Required External Outcome (glacier melting, drinking water, public health)",
+      "description": "Curated variable group for 'Cross-Domain Bridges: glacier melting -> drinking water -> public health': Required External Outcome (glacier melting, drinking water, public health)",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "group_1/Incidence_of_gastrointestinal_infections",
+          "name": "Incidence of gastrointestinal infections",
+          "alternateName": "Incidence of gastrointestinal infections",
+          "description": "[REQUIRED EXTERNAL OUTCOME — not found in index] The number of laboratory-confirmed cases of waterborne gastrointestinal diseases per 100,000 inhabitants in Norwegian municipalities, sourced from the Norwegian Institute of Public Health (MSIS registry).",
+          "dataType": "sc:Text",
+          "unitText": "cases/100,000 inhabitants",
+          "transform": [
+            {
+              "description": "External registry / surveillance data required"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "spatialCoverage": {
+    "@type": "Place",
+    "name": "Norway,Norwegian"
+  },
+  "temporalCoverage": "2018/2026"
+}
