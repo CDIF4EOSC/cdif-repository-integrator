@@ -3,7 +3,8 @@
     "url": "http://localhost:9200",
     "indexes": [
       "dataverse",
-      "huggingface"
+      "huggingface",
+      "openml"
     ],
     "timeout": 15,
     "max_hits_per_index": 10
