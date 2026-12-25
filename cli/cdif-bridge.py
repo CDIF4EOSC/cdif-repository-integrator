@@ -142,45 +142,53 @@ def find_bridging_variables(
     suitable_datasets = set()
     per_domain_ds = [set() for _ in range(n_dom)]
 
-    # Collect top candidate rows across chunks
-    cand_k = min(top_bridges * 25, len(valid_arr))
-    best_scores = np.full(cand_k, -1.0, dtype=np.float32)
-    best_rows = np.full(cand_k, -1, dtype=np.int64)
-    best_dom_sims = np.zeros((cand_k, n_dom), dtype=np.float32)
+    # 1. Score every dataset by its best-matching variable for EACH domain (dataset-level bridge):
+    #    a true bridging dataset measures BOTH/ALL domains (e.g. an income column AND a life expectancy column).
+    ds_list = sorted(scope_datasets.keys())
+    ds_to_idx = {did: idx for idx, did in enumerate(ds_list)}
+    ds_best = np.full((len(ds_list), n_dom), -1.0, dtype=np.float32)
+
+    # Also track per-variable best domain score and per-variable domain scores
+    var_max_sim = np.full(len(valid_arr), -1.0, dtype=np.float32)
+    var_best_dom = np.zeros(len(valid_arr), dtype=np.int32)
+    var_dom_sims = np.zeros((len(valid_arr), n_dom), dtype=np.float32)
 
     for start in range(0, len(valid_arr), 100_000):
         sl = valid_arr[start : start + 100_000]
         sims = H_ref_gnn[sl] @ domain_vecs.T  # (chunk, n_dom)
-        min_s = sims.min(axis=1)
-        pos_s = np.clip(sims, 1e-6, None)
-        geo_s = np.exp(np.log(pos_s).mean(axis=1))
-        b_score = 0.60 * min_s + 0.40 * geo_s
+        var_dom_sims[start : start + len(sl)] = sims
+        var_max_sim[start : start + len(sl)] = sims.max(axis=1)
+        var_best_dom[start : start + len(sl)] = sims.argmax(axis=1)
 
-        # Count unique suitable datasets across the GNN network
-        for loc_i in np.flatnonzero(b_score >= suitable_threshold):
-            suitable_datasets.add(ds_ids[int(sl[loc_i])])
+        d_idx_chunk = np.asarray([ds_to_idx[ds_ids[int(r)]] for r in sl], dtype=np.int64)
+        np.maximum.at(ds_best, d_idx_chunk, sims)
+
         for di in range(n_dom):
             for loc_i in np.flatnonzero(sims[:, di] >= suitable_threshold):
                 per_domain_ds[di].add(ds_ids[int(sl[loc_i])])
 
-        ck = min(cand_k, len(b_score))
-        part_idx = np.argpartition(b_score, -ck)[-ck:]
-        comb_scores = np.concatenate([best_scores, b_score[part_idx]])
-        comb_rows = np.concatenate([best_rows, sl[part_idx]])
-        comb_dsims = np.vstack([best_dom_sims, sims[part_idx]])
+    ds_min = ds_best.min(axis=1)
+    ds_bridge_score = 0.60 * ds_min + 0.40 * ds_best.mean(axis=1)
+    for d_i in np.flatnonzero(ds_min >= suitable_threshold):
+        suitable_datasets.add(ds_list[int(d_i)])
 
-        top_loc = np.argpartition(comb_scores, -cand_k)[-cand_k:]
-        best_scores = comb_scores[top_loc]
-        best_rows = comb_rows[top_loc]
-        best_dom_sims = comb_dsims[top_loc]
+    # Rank variables by: dataset's multi-domain bridge score + variable's own max domain relevance
+    ds_score_per_var = np.asarray([ds_bridge_score[ds_to_idx[ds_ids[int(r)]]] for r in valid_arr], dtype=np.float32)
+    combined_var_score = 0.50 * ds_score_per_var + 0.50 * var_max_sim
+    order = np.argsort(-combined_var_score)
 
-    order = np.argsort(-best_scores)
     bridges: List[Dict[str, Any]] = []
     seen = set()
+    # Balanced selection across domains so every domain gets its top indicator variables
+    per_dom_cap = max(3, (top_bridges + n_dom - 1) // n_dom)
+    dom_counts = [0] * n_dom
 
-    for idx in order:
-        r_i = int(best_rows[idx])
-        if r_i < 0:
+    for loc in order:
+        r_i = int(valid_arr[loc])
+        if len(bridges) >= top_bridges:
+            break
+        b_dom = int(var_best_dom[loc])
+        if dom_counts[b_dom] >= per_dom_cap and sum(dom_counts) < top_bridges:
             continue
         lbl = (var_names[r_i] or "").strip()
         if not lbl or len(lbl) > 65 or ";" in lbl:
@@ -189,6 +197,7 @@ def find_bridging_variables(
         if not n_lbl or len(n_lbl) <= 2 or n_lbl in _GENERIC_COLS or _GENERIC_BRIDGE_RE.search(n_lbl) or n_lbl in seen:
             continue
         seen.add(n_lbl)
+        dom_counts[b_dom] += 1
         u_str = (units_col[r_i] or "").strip()
         raw_txt = texts_col[r_i] or ""
         desc_str = ""
@@ -199,16 +208,15 @@ def find_bridging_variables(
         bridges.append({
             "rank": len(bridges) + 1,
             "variable": lbl,
+            "primary_domain": domains[b_dom],
             "description": desc_str,
             "dataset_name": ds_title,
-            "bridge_score": round(float(best_scores[idx]), 4),
-            "domain_scores": {d: round(float(best_dom_sims[idx, di]), 3) for di, d in enumerate(domains)},
+            "bridge_score": round(float(combined_var_score[loc]), 4),
+            "domain_scores": {d: round(float(var_dom_sims[loc, di]), 3) for di, d in enumerate(domains)},
             "unit": u_str or None,
             "unit_code": _lookup_qudt_uri(u_str) if u_str else None,
             "dataset_id": _norm_url(ds_ids[r_i]),
         })
-        if len(bridges) >= top_bridges:
-            break
 
     # Collect structural integration variables (spatial, temporal, identifier) from suitable datasets
     struct_map: Dict[str, Dict[str, Any]] = {}
