@@ -860,46 +860,13 @@ def main() -> None:
     session = make_session()
     t0 = time.perf_counter()
 
-    print(f"[1/3] Loading H_gnn & H_raw weights from {args.hf_repo or args.weights_dir}...", flush=True)
-    H_ref_gnn, H_ref_raw, ref_meta, _ = load_hf_weights(
-        weights_dir=None if args.hf_repo else args.weights_dir,
-        hf_repo=args.hf_repo or None,
-        repo_type=args.repo_type,
-        need_gnn=True,
-        need_raw=True,
-    )
-    print(f"  Loaded {len(ref_meta):,} vectors in {time.perf_counter()-t0:.2f}s", flush=True)
-
-    t1 = time.perf_counter()
-    scope_parts = []
-    if args.region:
-        scope_parts.append(f"region={args.region}")
-    if args.start_date or args.end_date:
-        scope_parts.append(f"time={args.start_date or '..'}/{args.end_date or '..'}")
-    scope_tag = f" ({', '.join(scope_parts)})" if scope_parts else ""
-    print(f"[2/3] Discovering GNN bridging variables across {' -> '.join(domains)}{scope_tag}...", flush=True)
+    # Step 1: Check Elasticsearch repositories first (dataverse, huggingface, etc.) + inspect top HF datasets
     d_texts = [f"search_query: {d} {args.region} scientific variables measurements observations".strip() for d in domains]
     D_vecs = embed_texts_local(session, d_texts, args.ollama_url)
-    bridges, cov_stats = find_bridging_variables(
-        H_ref_gnn, ref_meta, D_vecs, domains,
-        top_bridges=args.top_bridges,
-        region=args.region,
-        start_date=args.start_date,
-        end_date=args.end_date,
-        dataset_filter=args.dataset,
-        min_relevance=args.min_relevance,
-        single_dataset=args.single_dataset,
-    )
-    print(
-        f"  GNN Network Coverage: {cov_stats['suitable_datasets_count']:,} / {cov_stats['total_datasets_in_scope']:,} datasets "
-        f"suitable for {' -> '.join(domains)} (score >= {cov_stats['suitable_threshold']}) | "
-        f"per-domain: {cov_stats['per_domain_datasets']}",
-        flush=True,
-    )
-    print(f"  Found {len(bridges)} bridging variables in {time.perf_counter()-t1:.2f}s:\n", flush=True)
 
-    # Extra step: check configured Elasticsearch indexes (dataverse, huggingface, etc.) for additional datasets
     es_results: Dict[str, Any] = {}
+    hf_bridges: List[Dict[str, Any]] = []
+    hf_struct: List[Dict[str, Any]] = []
     if not args.no_es:
         cfg = load_config(args.config or None)
         es_cfg = cfg.get("elasticsearch") or {}
@@ -907,7 +874,7 @@ def main() -> None:
         es_indexes = es_cfg.get("indexes") or ["dataverse", "huggingface"]
         if es_url:
             t_es = time.perf_counter()
-            print(f"[2b/4] Checking Elasticsearch ({es_url}) indexes {es_indexes} for datasets...", flush=True)
+            print(f"[1/4] Checking Elasticsearch ({es_url}) indexes {es_indexes} for datasets...", flush=True)
             es_results = search_es_datasets(
                 session, es_url, es_indexes, domains,
                 region=args.region,
@@ -921,31 +888,72 @@ def main() -> None:
 
             if not args.no_inspect_hf and not args.dataset:
                 t_hf = time.perf_counter()
-                existing_lbls = {_norm_label(b["variable"]) for b in bridges}
                 hf_bridges, hf_struct = inspect_hf_es_hits(
                     session, es_results, D_vecs, domains, args.ollama_url,
                     min_relevance=args.min_relevance,
                     max_datasets=args.hf_inspect_limit,
-                    existing_labels=existing_lbls,
                 )
                 if hf_bridges:
-                    existing_suit = {sd["dataset_id"] for sd in cov_stats.get("suitable_datasets", [])}
-                    for hb in hf_bridges:
-                        hb["rank"] = len(bridges) + 1
-                        bridges.append(hb)
-                        if hb["dataset_id"] not in existing_suit:
-                            existing_suit.add(hb["dataset_id"])
-                            cov_stats.setdefault("suitable_datasets", []).append({
-                                "dataset_id": hb["dataset_id"],
-                                "dataset_name": f"{hb['dataset_name']} (Hugging Face)",
-                            })
-                    cov_stats["suitable_datasets_count"] = len(cov_stats.get("suitable_datasets", []))
-                    cov_stats.setdefault("structural_variables", []).extend(hf_struct)
                     print(
                         f"  Inspected top-{args.hf_inspect_limit} Hugging Face datasets via Croissant API in "
-                        f"{time.perf_counter()-t_hf:.2f}s -> added {len(hf_bridges)} HF variables",
+                        f"{time.perf_counter()-t_hf:.2f}s -> found {len(hf_bridges)} HF variables",
                         flush=True,
                     )
+
+    # Step 2: Load GNN weights & discover bridging variables, merging ES/HF variables
+    t1 = time.perf_counter()
+    print(f"[2/4] Loading H_gnn & H_raw weights from {args.hf_repo or args.weights_dir}...", flush=True)
+    H_ref_gnn, H_ref_raw, ref_meta, _ = load_hf_weights(
+        weights_dir=None if args.hf_repo else args.weights_dir,
+        hf_repo=args.hf_repo or None,
+        repo_type=args.repo_type,
+        need_gnn=True,
+        need_raw=True,
+    )
+    print(f"  Loaded {len(ref_meta):,} vectors in {time.perf_counter()-t1:.2f}s", flush=True)
+
+    t2_g = time.perf_counter()
+    scope_parts = []
+    if args.region:
+        scope_parts.append(f"region={args.region}")
+    if args.start_date or args.end_date:
+        scope_parts.append(f"time={args.start_date or '..'}/{args.end_date or '..'}")
+    scope_tag = f" ({', '.join(scope_parts)})" if scope_parts else ""
+    print(f"  Discovering GNN bridging variables across {' -> '.join(domains)}{scope_tag}...", flush=True)
+    bridges, cov_stats = find_bridging_variables(
+        H_ref_gnn, ref_meta, D_vecs, domains,
+        top_bridges=args.top_bridges,
+        region=args.region,
+        start_date=args.start_date,
+        end_date=args.end_date,
+        dataset_filter=args.dataset,
+        min_relevance=args.min_relevance,
+        single_dataset=args.single_dataset,
+    )
+    if hf_bridges:
+        existing_lbls = {_norm_label(b["variable"]) for b in bridges}
+        existing_suit = {sd["dataset_id"] for sd in cov_stats.get("suitable_datasets", [])}
+        for hb in hf_bridges:
+            if _norm_label(hb["variable"]) not in existing_lbls:
+                existing_lbls.add(_norm_label(hb["variable"]))
+                hb["rank"] = len(bridges) + 1
+                bridges.append(hb)
+            if hb["dataset_id"] not in existing_suit:
+                existing_suit.add(hb["dataset_id"])
+                cov_stats.setdefault("suitable_datasets", []).append({
+                    "dataset_id": hb["dataset_id"],
+                    "dataset_name": f"{hb['dataset_name']} (Hugging Face)",
+                })
+        cov_stats["suitable_datasets_count"] = len(cov_stats.get("suitable_datasets", []))
+        cov_stats.setdefault("structural_variables", []).extend(hf_struct)
+
+    print(
+        f"  GNN + ES Coverage: {cov_stats['suitable_datasets_count']:,} / {cov_stats['total_datasets_in_scope']:,} datasets "
+        f"suitable for {' -> '.join(domains)} (score >= {cov_stats['suitable_threshold']}) | "
+        f"per-domain: {cov_stats['per_domain_datasets']}",
+        flush=True,
+    )
+    print(f"  Found {len(bridges)} bridging variables in {time.perf_counter()-t2_g:.2f}s:\n", flush=True)
 
     for b in bridges:
         u_tag = f" [{b['unit']}]" if b.get("unit") else ""
