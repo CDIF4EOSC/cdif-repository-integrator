@@ -1138,6 +1138,199 @@ def validate_geographic_harmonization(
     }
 
 
+def score_es_variables_with_gnn(
+    session: Any,
+    es_results: Dict[str, Any],
+    hf_bridges: List[Dict[str, Any]],
+    H_ref_gnn: np.ndarray,
+    H_ref_raw: np.ndarray,
+    ref_meta: Any,
+    D_vecs: np.ndarray,
+    domains: List[str],
+    ollama_url: str,
+    min_relevance: float = 0.60,
+    top_k_neighbors: int = 5,
+    max_es_vars: int = 120,
+) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]]]:
+    """Project all extracted Elasticsearch variables (huggingface, croissant, dataverse, openml) through
+    codata/cdif-leppard H_ref_gnn (k-NN graph propagation + GNN bridge scoring + schema:sameAs linking)."""
+    _file_ext_re = re.compile(r"\.(pdf|xml|zip|tar|gz|jpg|jpeg|png|tif|tiff|doc|docx|xls|xlsx|txt|md|html)$", re.I)
+
+    candidates: List[Dict[str, Any]] = []
+    seen_keys = set()
+
+    # 1. Seed from hf_bridges (Croissant API inspected variables)
+    for hb in (hf_bridges or []):
+        vname = str(hb.get("variable") or "").strip()
+        ds_id = str(hb.get("dataset_id") or "").strip()
+        if not vname or _file_ext_re.search(vname):
+            continue
+        key = (ds_id, _norm_label(vname))
+        if key in seen_keys:
+            continue
+        seen_keys.add(key)
+        candidates.append({
+            "variable": vname,
+            "dataset_id": ds_id,
+            "dataset_name": str(hb.get("dataset_name") or ds_id),
+            "source_index": "huggingface",
+            "unit": str(hb.get("unit") or ""),
+            "description": str(hb.get("description") or ""),
+        })
+
+    # 2. Gather extracted variables from ALL Elasticsearch indexes (huggingface, croissant, dataverse, openml, ...)
+    for idx_name, idx_data in (es_results.get("by_index") or {}).items():
+        if idx_data.get("error"):
+            continue
+        for h in (idx_data.get("hits") or [])[:25]:
+            ds_id = str(h.get("url") or h.get("id") or "").strip()
+            ds_title = str(h.get("title") or ds_id).strip()
+            # Prefer relevant_variables first, then remaining variables
+            v_pool = list(h.get("relevant_variables") or []) + [
+                v for v in (h.get("variables") or []) if v not in (h.get("relevant_variables") or [])
+            ]
+            for vname in v_pool:
+                vname = str(vname or "").strip()
+                if not vname or len(vname) < 2 or _file_ext_re.search(vname):
+                    continue
+                key = (ds_id, _norm_label(vname))
+                if key in seen_keys:
+                    continue
+                seen_keys.add(key)
+                candidates.append({
+                    "variable": vname,
+                    "dataset_id": ds_id,
+                    "dataset_name": ds_title,
+                    "source_index": idx_name,
+                    "unit": "",
+                    "description": "",
+                })
+                if len(candidates) >= max_es_vars:
+                    break
+            if len(candidates) >= max_es_vars:
+                break
+        if len(candidates) >= max_es_vars:
+            break
+
+    if not candidates or H_ref_gnn.size == 0 or H_ref_raw.size == 0:
+        return [], []
+
+    # Separate structural (space/time/ID) variables from scientific candidate variables
+    sci_cands: List[Dict[str, Any]] = []
+    es_struct: List[Dict[str, Any]] = []
+    struct_by_lbl: Dict[str, Dict[str, Any]] = {}
+    for c in candidates:
+        s_role = _classify_structural(c["variable"])
+        if s_role:
+            nl = _norm_label(c["variable"])
+            if nl not in struct_by_lbl:
+                struct_by_lbl[nl] = {
+                    "@id": f"#{_safe_id(c['variable'])}",
+                    "@type": ["cdi:InstanceVariable", "schema:PropertyValue"],
+                    "schema:name": c["variable"],
+                    "cdif:structuralRole": s_role,
+                    "prov:wasDerivedFrom": [c["dataset_id"]],
+                    "cdif:datasetCount": 1,
+                }
+            else:
+                if c["dataset_id"] not in struct_by_lbl[nl]["prov:wasDerivedFrom"]:
+                    struct_by_lbl[nl]["prov:wasDerivedFrom"].append(c["dataset_id"])
+                    struct_by_lbl[nl]["cdif:datasetCount"] = len(struct_by_lbl[nl]["prov:wasDerivedFrom"])
+        else:
+            sci_cands.append(c)
+    es_struct = list(struct_by_lbl.values())
+
+    if not sci_cands:
+        return [], es_struct
+
+    # 3. Embed all scientific ES variables via Ollama
+    q_texts = [f"search_document: {c['variable']} ({c['dataset_name']})" for c in sci_cands]
+    Q_raw = embed_texts_local(session, q_texts, ollama_url)
+    M = Q_raw.shape[0]
+    N = H_ref_raw.shape[0]
+    k = min(top_k_neighbors, N)
+
+    # 4. Chunked top-k nearest neighbor lookup in codata/cdif-leppard H_ref_raw
+    best_sims = np.full((M, k), -1e9, dtype=np.float32)
+    best_idxs = np.zeros((M, k), dtype=np.int64)
+    chunk_size = 100_000
+    for start in range(0, N, chunk_size):
+        end = min(start + chunk_size, N)
+        sims_chunk = Q_raw @ H_ref_raw[start:end].T  # (M, chunk)
+        k_c = min(k, end - start)
+        part_idx = np.argpartition(-sims_chunk, k_c - 1, axis=1)[:, :k_c]
+        part_sims = np.take_along_axis(sims_chunk, part_idx, axis=1)
+        part_global = part_idx + start
+
+        comb_sims = np.concatenate([best_sims, part_sims], axis=1)
+        comb_idxs = np.concatenate([best_idxs, part_global], axis=1)
+        top_sel = np.argpartition(-comb_sims, k - 1, axis=1)[:, :k]
+        best_sims = np.take_along_axis(comb_sims, top_sel, axis=1)
+        best_idxs = np.take_along_axis(comb_idxs, top_sel, axis=1)
+
+    # Sort each row's top-k descending
+    order = np.argsort(-best_sims, axis=1)
+    best_sims = np.take_along_axis(best_sims, order, axis=1)
+    best_idxs = np.take_along_axis(best_idxs, order, axis=1)
+
+    # 5. k-NN GNN propagation (APPNP-style residual blend with top-k H_ref_gnn neighbors)
+    H_es_gnn = np.zeros_like(Q_raw, dtype=np.float32)
+    for i in range(M):
+        w = np.clip(best_sims[i], 0.0, 1.0)
+        w_sum = float(w.sum())
+        if w_sum > 1e-6:
+            neigh_gnn = (w[:, None] * H_ref_gnn[best_idxs[i]]).sum(axis=0) / w_sum
+            vec = 0.5 * Q_raw[i] + 0.5 * neigh_gnn
+        else:
+            vec = Q_raw[i]
+        norm = float(np.linalg.norm(vec))
+        H_es_gnn[i] = vec / norm if norm > 1e-9 else vec
+
+    # 6. Score GNN-propagated ES variables against domain vectors D_vecs
+    dom_sims = H_es_gnn @ D_vecs.T  # (M, num_domains)
+    gnn_es_bridges: List[Dict[str, Any]] = []
+    for i, c in enumerate(sci_cands):
+        s_row = dom_sims[i]
+        max_s = float(np.max(s_row))
+        if max_s < min_relevance:
+            continue
+        min_s = float(np.min(s_row))
+        pos_s = np.clip(s_row, 1e-6, 1.0)
+        gmean_s = float(np.exp(np.mean(np.log(pos_s))))
+        b_score = round(0.60 * min_s + 0.40 * gmean_s, 4)
+
+        top_raw_sim = float(best_sims[i, 0])
+        top_ref_idx = int(best_idxs[i, 0])
+        ref_row = ref_meta[top_ref_idx] if hasattr(ref_meta, "__getitem__") else {}
+        same_as = ""
+        unit = c["unit"]
+        if isinstance(ref_row, dict):
+            if top_raw_sim >= 0.80:
+                same_as = str(ref_row.get("node_id") or ref_row.get("uri") or ref_row.get("dataset_id") or "")
+            if not unit and top_raw_sim >= 0.72:
+                unit = str(ref_row.get("unit") or "")
+
+        p_idx = int(np.argmax(s_row))
+        gnn_es_bridges.append({
+            "rank": 0,
+            "variable": c["variable"],
+            "unit": unit,
+            "dataset_id": c["dataset_id"],
+            "dataset_name": c["dataset_name"],
+            "source_index": c["source_index"],
+            "description": c["description"],
+            "bridge_score": b_score,
+            "domain_scores": {domains[d]: round(float(s_row[d]), 4) for d in range(len(domains))},
+            "primary_domain": domains[p_idx],
+            "gnn_scored": True,
+            "gnn_neighbor_sim": round(top_raw_sim, 3),
+            "same_as": same_as,
+        })
+
+    gnn_es_bridges.sort(key=lambda x: x["bridge_score"], reverse=True)
+    return gnn_es_bridges, es_struct
+
+
 def main() -> None:
     p = argparse.ArgumentParser(
         description="Discover multi-hop bridging variables across scientific domains using GNN (codata/cdif-leppard) and synthesize hypotheses & confounders."
@@ -1260,22 +1453,38 @@ def main() -> None:
         min_relevance=args.min_relevance,
         single_dataset=args.single_dataset,
     )
-    if hf_bridges:
+    # Wire ALL extracted Elasticsearch variables (huggingface, croissant, dataverse, openml)
+    # through codata/cdif-leppard H_ref_gnn (k-NN propagation + GNN bridge scoring + schema:sameAs)
+    if (es_results or hf_bridges) and not args.dataset:
+        t_gnn_es = time.perf_counter()
+        gnn_es_bridges, gnn_es_struct = score_es_variables_with_gnn(
+            session, es_results, hf_bridges,
+            H_ref_gnn, H_ref_raw, ref_meta,
+            D_vecs, domains, args.ollama_url,
+            min_relevance=args.min_relevance,
+        )
+        print(
+            f"  GNN-scored ES variables (k-NN H_ref_gnn propagation + schema:sameAs) in "
+            f"{time.perf_counter()-t_gnn_es:.2f}s -> {len(gnn_es_bridges)} bridged variables",
+            flush=True,
+        )
         existing_lbls = {_norm_label(b["variable"]) for b in bridges}
         existing_suit = {sd["dataset_id"] for sd in cov_stats.get("suitable_datasets", [])}
-        for hb in hf_bridges:
-            if _norm_label(hb["variable"]) not in existing_lbls:
-                existing_lbls.add(_norm_label(hb["variable"]))
-                hb["rank"] = len(bridges) + 1
-                bridges.append(hb)
-            if hb["dataset_id"] not in existing_suit:
-                existing_suit.add(hb["dataset_id"])
+        for eb in gnn_es_bridges:
+            if _norm_label(eb["variable"]) not in existing_lbls:
+                existing_lbls.add(_norm_label(eb["variable"]))
+                eb["rank"] = len(bridges) + 1
+                bridges.append(eb)
+            if eb["dataset_id"] not in existing_suit:
+                existing_suit.add(eb["dataset_id"])
+                src_tag = eb.get("source_index", "ES")
                 cov_stats.setdefault("suitable_datasets", []).append({
-                    "dataset_id": hb["dataset_id"],
-                    "dataset_name": f"{hb['dataset_name']} (Hugging Face)",
+                    "dataset_id": eb["dataset_id"],
+                    "dataset_name": f"{eb['dataset_name']} ({src_tag})",
                 })
         cov_stats["suitable_datasets_count"] = len(cov_stats.get("suitable_datasets", []))
         cov_stats.setdefault("structural_variables", []).extend(hf_struct)
+        cov_stats.setdefault("structural_variables", []).extend(gnn_es_struct)
 
     print(
         f"  GNN + ES Coverage: {cov_stats['suitable_datasets_count']:,} / {cov_stats['total_datasets_in_scope']:,} datasets "
