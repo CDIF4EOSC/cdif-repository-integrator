@@ -19,8 +19,8 @@
   "@type": "sc:Dataset",
   "conformsTo": "http://mlcommons.org/croissant/1.0",
   "name": "Curated Study Variables: Cross-Domain Bridges: income -> life expectancy",
-  "description": "GNN-clustered and LLM-curated Croissant 1.0 variable schema for 'Cross-Domain Bridges: income -> life expectancy' (13 variables across 3 groups).",
-  "datePublished": "2026-12-25T00:35:55.731722+00:00",
+  "description": "GNN-clustered and LLM-curated Croissant 1.0 variable schema for 'Cross-Domain Bridges: income -> life expectancy' (15 variables across 5 groups).",
+  "datePublished": "2026-12-25T00:38:56.071767+00:00",
   "keywords": [
     "Cross-Domain Bridges: income -> life expectancy",
     "GNN",
@@ -33,14 +33,16 @@
       "@id": "https://doi.org/10.7910/DVN/B6ULET",
       "name": "B6ULET",
       "contentUrl": "https://doi.org/10.7910/DVN/B6ULET",
-      "encodingFormat": "text/csv"
+      "encodingFormat": "text/html",
+      "description": "Dataset DOI landing page — resolve downloadable tabular file before loading"
     },
     {
       "@type": "cr:FileObject",
       "@id": "https://doi.org/10.7910/DVN/TPZ0OA",
       "name": "TPZ0OA",
       "contentUrl": "https://doi.org/10.7910/DVN/TPZ0OA",
-      "encodingFormat": "text/csv"
+      "encodingFormat": "text/html",
+      "description": "Dataset DOI landing page — resolve downloadable tabular file before loading"
     },
     {
       "@type": "cr:FileObject",
@@ -49,33 +51,33 @@
       "description": "TRIZ & GNN Cross-Domain Hypothesis Report (income -> life expectancy)",
       "contentUrl": "https://raw.githubusercontent.com/CDIF4EOSC/cdif-repository-integrator/refs/heads/develop/research/income%2C%20life%20expectancy/report.md",
       "encodingFormat": "text/markdown",
-      "sha256": "b4f6b01283873633c4a6661cb770b49a7b83b0c0c2cec2a92c32536f22bde77a"
+      "sha256": "9661eee9bf4b62110f8252093a7ea6dcbf1549e98fadd46c294ae78eb75cb56a"
     },
     {
       "@type": "cr:FileObject",
       "@id": "cdif-bridge-schema-jsonld",
       "name": "schema.cdif.jsonld",
-      "description": "CDIF 1.1 JSON-LD Variable Schema (13 variables)",
+      "description": "CDIF 1.1 JSON-LD Variable Schema (15 variables)",
       "contentUrl": "https://raw.githubusercontent.com/CDIF4EOSC/cdif-repository-integrator/refs/heads/develop/research/income%2C%20life%20expectancy/schema.cdif.jsonld",
       "encodingFormat": "application/ld+json",
       "conformsTo": "https://w3id.org/cdif/core/1.1",
-      "sha256": "794e7f99a684406d65387e827974197a30119721c75de6a865b22fbcc7ba3cb1"
+      "sha256": "8b8dfea3b2ff96e8ebf8bc077b034233cf0214827ea0d9e2717ee36e9bb8612c"
     }
   ],
   "recordSet": [
     {
       "@type": "cr:RecordSet",
       "@id": "group_1",
-      "name": "Cross-Domain Bridge (income -> life expectancy)",
-      "description": "Curated variable group for 'Cross-Domain Bridges: income -> life expectancy': Cross-Domain Bridge (income -> life expectancy)",
+      "name": "Outcome (life expectancy) — B6ULET",
+      "description": "Curated variable group for 'Cross-Domain Bridges: income -> life expectancy': Outcome (life expectancy) — B6ULET",
       "field": [
         {
           "@type": "cr:Field",
           "@id": "group_1/Life_expectancy_years_",
           "name": "life_expectancy",
           "alternateName": "Life expectancy (years)",
-          "description": "The average number of years a person is expected to live based on regional data. [GNN bridge=0.728; income=0.60, life expectancy=0.74]",
-          "dataType": "sc:Text",
+          "description": "The average number of years a person is expected to live. [GNN bridge=0.728; income=0.60, life expectancy=0.74]",
+          "dataType": "sc:Float",
           "unitText": "years",
           "source": {
             "fileObject": {
@@ -91,8 +93,8 @@
           "@id": "group_1/Low_life_expectancy_percentile_",
           "name": "low_life_expectancy_percentile",
           "alternateName": "Low life expectancy (percentile)",
-          "description": "The relative rank of a region's life expectancy compared to others, highlighting areas with lower expectancy. [GNN bridge=0.727; income=0.61, life expectancy=0.74]",
-          "dataType": "sc:Text",
+          "description": "The percentile rank of a region's life expectancy relative to others, highlighting lower longevity. [GNN bridge=0.727; income=0.61, life expectancy=0.74]",
+          "dataType": "sc:Float",
           "unitText": "%",
           "source": {
             "fileObject": {
@@ -105,11 +107,53 @@
         },
         {
           "@type": "cr:Field",
-          "@id": "group_1/Median_household_income_as_a_percent_of_area_median_income",
-          "name": "median_household_income_percentage",
+          "@id": "group_1/Percent_age_over_64",
+          "name": "percent_population_over_64",
+          "alternateName": "Percent age over 64",
+          "description": "The percentage of the population aged 65 years and older. [GNN bridge=0.679; income=0.58, life expectancy=0.64]",
+          "dataType": "sc:Float",
+          "unitText": "%",
+          "source": {
+            "fileObject": {
+              "@id": "https://doi.org/10.7910/DVN/B6ULET"
+            },
+            "extract": {
+              "column": "Percent age over 64"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "group_1/Percent_age_under_10",
+          "name": "percent_population_under_10",
+          "alternateName": "Percent age under 10",
+          "description": "The percentage of the population under the age of 10. [GNN bridge=0.670; income=0.58, life expectancy=0.62]",
+          "dataType": "sc:Float",
+          "unitText": "%",
+          "source": {
+            "fileObject": {
+              "@id": "https://doi.org/10.7910/DVN/B6ULET"
+            },
+            "extract": {
+              "column": "Percent age under 10"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "group_2",
+      "name": "Predictor (income) — TPZ0OA",
+      "description": "Curated variable group for 'Cross-Domain Bridges: income -> life expectancy': Predictor (income) — TPZ0OA",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "group_2/Median_household_income_as_a_percent_of_area_median_income",
+          "name": "median_household_income_relative_to_ami",
           "alternateName": "Median household income as a percent of area median income",
-          "description": "The median household income expressed as a percentage of the overall median income for the surrounding area. [GNN bridge=0.704; income=0.69, life expectancy=0.59]",
-          "dataType": "sc:Text",
+          "description": "The median household income expressed as a percentage of the area median income. [GNN bridge=0.704; income=0.69, life expectancy=0.59]",
+          "dataType": "sc:Float",
           "unitText": "%",
           "source": {
             "fileObject": {
@@ -119,14 +163,22 @@
               "column": "Median household income as a percent of area median income"
             }
           }
-        },
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "group_3",
+      "name": "Predictor (income) — B6ULET",
+      "description": "Curated variable group for 'Cross-Domain Bridges: income -> life expectancy': Predictor (income) — B6ULET",
+      "field": [
         {
           "@type": "cr:Field",
-          "@id": "group_1/Adjusted_percent_of_individuals_below_200_Federal_Poverty_Line",
-          "name": "percent_below_200_poverty_line",
+          "@id": "group_3/Adjusted_percent_of_individuals_below_200_Federal_Poverty_Line",
+          "name": "percent_below_200_percent_fpl",
           "alternateName": "Adjusted percent of individuals below 200% Federal Poverty Line",
-          "description": "The percentage of the population living on less than 200% of the Federal Poverty Line. [GNN bridge=0.687; income=0.66, life expectancy=0.59]",
-          "dataType": "sc:Text",
+          "description": "The adjusted percentage of the population living below twice the federal poverty threshold. [GNN bridge=0.687; income=0.66, life expectancy=0.59]",
+          "dataType": "sc:Float",
           "unitText": "%",
           "source": {
             "fileObject": {
@@ -139,11 +191,11 @@
         },
         {
           "@type": "cr:Field",
-          "@id": "group_1/Median_value_of_owner-occupied_housing_units_percentile_",
+          "@id": "group_3/Median_value_of_owner-occupied_housing_units_percentile_",
           "name": "median_housing_value_percentile",
           "alternateName": "Median value ($) of owner-occupied housing units (percentile)",
-          "description": "The relative rank of the median value of owner-occupied homes as a proxy for household wealth. [GNN bridge=0.684; income=0.65, life expectancy=0.60]",
-          "dataType": "sc:Text",
+          "description": "The percentile rank of the median value of owner-occupied housing units. [GNN bridge=0.684; income=0.65, life expectancy=0.60]",
+          "dataType": "sc:Float",
           "unitText": "%",
           "source": {
             "fileObject": {
@@ -156,11 +208,11 @@
         },
         {
           "@type": "cr:Field",
-          "@id": "group_1/Median_value_of_owner-occupied_housing_units",
+          "@id": "group_3/Median_value_of_owner-occupied_housing_units",
           "name": "median_housing_value",
           "alternateName": "Median value ($) of owner-occupied housing units",
-          "description": "The median monetary value of homes owned by the residents in the area. [GNN bridge=0.682; income=0.65, life expectancy=0.59]",
-          "dataType": "sc:Text",
+          "description": "The median market value of housing units owned by the occupants. [GNN bridge=0.682; income=0.65, life expectancy=0.59]",
+          "dataType": "sc:Float",
           "unitText": "USD",
           "source": {
             "fileObject": {
@@ -173,10 +225,10 @@
         },
         {
           "@type": "cr:Field",
-          "@id": "group_1/Is_low_income_",
+          "@id": "group_3/Is_low_income_",
           "name": "low_income_indicator",
           "alternateName": "Is low income?",
-          "description": "A binary indicator identifying whether an area is classified as low income. [GNN bridge=0.679; income=0.64, life expectancy=0.57]",
+          "description": "Binary indicator identifying whether a region is classified as low income. [GNN bridge=0.679; income=0.64, life expectancy=0.57]",
           "dataType": "sc:Text",
           "source": {
             "fileObject": {
@@ -189,11 +241,11 @@
         },
         {
           "@type": "cr:Field",
-          "@id": "group_1/Percent_of_individuals_100_Federal_Poverty_Line_percentile_",
-          "name": "percent_below_100_poverty_line_percentile",
+          "@id": "group_3/Percent_of_individuals_100_Federal_Poverty_Line_percentile_",
+          "name": "percent_below_100_percent_fpl_percentile",
           "alternateName": "Percent of individuals < 100% Federal Poverty Line (percentile)",
-          "description": "The relative rank of the percentage of individuals living below the Federal Poverty Line. [GNN bridge=0.675; income=0.63, life expectancy=0.58]",
-          "dataType": "sc:Text",
+          "description": "The percentile rank of the percentage of individuals living below the federal poverty line. [GNN bridge=0.675; income=0.63, life expectancy=0.58]",
+          "dataType": "sc:Float",
           "unitText": "%",
           "source": {
             "fileObject": {
@@ -208,81 +260,84 @@
     },
     {
       "@type": "cr:RecordSet",
-      "@id": "group_2",
-      "name": "Exposure Variable",
-      "description": "Curated variable group for 'Cross-Domain Bridges: income -> life expectancy': Exposure Variable",
+      "@id": "group_4",
+      "name": "Outcome (life expectancy) — TPZ0OA",
+      "description": "Curated variable group for 'Cross-Domain Bridges: income -> life expectancy': Outcome (life expectancy) — TPZ0OA",
       "field": [
         {
           "@type": "cr:Field",
-          "@id": "group_2/GDP_per_capita",
-          "name": "GDP per capita",
-          "alternateName": "GDP per capita",
-          "description": "[STUDY EXPOSURE] User-specified exposure/predictor variable 'GDP per capita' for income -> life expectancy.",
-          "dataType": "sc:Text",
-          "transform": [
-            {
-              "description": "External / harmonized exposure variable"
+          "@id": "group_4/Percent_age_10_to_64",
+          "name": "percent_population_10_to_64",
+          "alternateName": "Percent age 10 to 64",
+          "description": "The percentage of the population between the ages of 10 and 64. [GNN bridge=0.673; income=0.57, life expectancy=0.63]",
+          "dataType": "sc:Float",
+          "unitText": "%",
+          "source": {
+            "fileObject": {
+              "@id": "https://doi.org/10.7910/DVN/TPZ0OA"
+            },
+            "extract": {
+              "column": "Percent age 10 to 64"
             }
-          ]
-        },
-        {
-          "@type": "cr:Field",
-          "@id": "group_2/household_income",
-          "name": "household income",
-          "alternateName": "household income",
-          "description": "[STUDY EXPOSURE] User-specified exposure/predictor variable 'household income' for income -> life expectancy.",
-          "dataType": "sc:Text",
-          "transform": [
-            {
-              "description": "External / harmonized exposure variable"
-            }
-          ]
-        },
-        {
-          "@type": "cr:Field",
-          "@id": "group_2/healthcare_expenditure",
-          "name": "healthcare expenditure",
-          "alternateName": "healthcare expenditure",
-          "description": "[STUDY EXPOSURE] User-specified exposure/predictor variable 'healthcare expenditure' for income -> life expectancy.",
-          "dataType": "sc:Text",
-          "transform": [
-            {
-              "description": "External / harmonized exposure variable"
-            }
-          ]
-        },
-        {
-          "@type": "cr:Field",
-          "@id": "group_2/schooling",
-          "name": "schooling",
-          "alternateName": "schooling",
-          "description": "[STUDY EXPOSURE] User-specified exposure/predictor variable 'schooling' for income -> life expectancy.",
-          "dataType": "sc:Text",
-          "transform": [
-            {
-              "description": "External / harmonized exposure variable"
-            }
-          ]
+          }
         }
       ]
     },
     {
       "@type": "cr:RecordSet",
-      "@id": "group_3",
-      "name": "Required External Outcome (life expectancy)",
-      "description": "Curated variable group for 'Cross-Domain Bridges: income -> life expectancy': Required External Outcome (life expectancy)",
+      "@id": "group_5",
+      "name": "Exposure Variable",
+      "description": "Curated variable group for 'Cross-Domain Bridges: income -> life expectancy': Exposure Variable",
       "field": [
         {
           "@type": "cr:Field",
-          "@id": "group_3/Life_expectancy_at_birth",
-          "name": "Life expectancy at birth",
-          "alternateName": "Life expectancy at birth",
-          "description": "[REQUIRED EXTERNAL OUTCOME — not found in index] The average number of years a newborn is expected to live if current mortality patterns persist, measured per country/region via the World Bank Open Data or WHO Global Health Observatory.",
-          "dataType": "sc:Text",
-          "unitText": "years",
+          "@id": "group_5/GDP_per_capita",
+          "name": "GDP per capita",
+          "alternateName": "GDP per capita",
+          "description": "[STUDY EXPOSURE] User-specified exposure/predictor variable 'GDP per capita' for income -> life expectancy.",
+          "dataType": "sc:Float",
           "transform": [
             {
-              "description": "External registry / surveillance data required"
+              "description": "External / harmonized exposure variable"
+            }
+          ]
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "group_5/household_income",
+          "name": "household income",
+          "alternateName": "household income",
+          "description": "[STUDY EXPOSURE] User-specified exposure/predictor variable 'household income' for income -> life expectancy.",
+          "dataType": "sc:Float",
+          "transform": [
+            {
+              "description": "External / harmonized exposure variable"
+            }
+          ]
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "group_5/healthcare_expenditure",
+          "name": "healthcare expenditure",
+          "alternateName": "healthcare expenditure",
+          "description": "[STUDY EXPOSURE] User-specified exposure/predictor variable 'healthcare expenditure' for income -> life expectancy.",
+          "dataType": "sc:Float",
+          "transform": [
+            {
+              "description": "External / harmonized exposure variable"
+            }
+          ]
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "group_5/schooling",
+          "name": "schooling",
+          "alternateName": "schooling",
+          "description": "[STUDY EXPOSURE] User-specified exposure/predictor variable 'schooling' for income -> life expectancy.",
+          "dataType": "sc:Float",
+          "transform": [
+            {
+              "description": "External / harmonized exposure variable"
             }
           ]
         }

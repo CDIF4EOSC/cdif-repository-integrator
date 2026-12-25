@@ -24,49 +24,58 @@
 
 # Interdisciplinary Analysis Report: Income $\rightarrow$ Life Expectancy
 
-## 1. Multi-Hop Pathways (income $\rightarrow$ life expectancy)
-The GNN identifies a complex architecture where income does not merely "cause" longevity, but operates through structural and socio-economic proxies. We can map the mechanical links as follows:
+## 1. Multi-Hop Pathways (Income $\rightarrow$ Life Expectancy)
+The GNN identifies that the relationship between income and life expectancy is not a simple linear correlation but a multi-dimensional pathway mediated by socio-economic stability and demographic composition. We can map three primary mechanical pathways:
 
-*   **The Absolute Poverty Pathway:** 
-    $\text{Income} \rightarrow \text{Percent below 100\%/200\% FPL} \rightarrow \text{Low Life Expectancy (Percentile)} \rightarrow \text{Life Expectancy (years)}$
-    *   *Mechanism:* Absolute poverty acts as a threshold effect. Falling below the Federal Poverty Line (FPL) triggers acute deprivation in nutrition, sanitation, and primary healthcare, which creates a non-linear drop in life expectancy.
+*   **The Material Deprivation Pathway (Direct Poverty $\rightarrow$ Health):**
+    $\text{Income} \rightarrow \text{Federal Poverty Line \%} \rightarrow \text{Low Life Expectancy (Percentile)} \rightarrow \text{Life Expectancy}$
+    This pathway suggests a "floor effect," where falling below 100% or 200% of the Federal Poverty Line triggers a cascade of health deficits (malnutrition, lack of preventative care) that directly lowers life expectancy.
 
-*   **The Wealth-Stability Pathway (Asset-Based):**
-    $\text{Income} \rightarrow \text{Median Value of Owner-Occupied Housing} \rightarrow \text{Life Expectancy (years)}$
-    *   *Mechanism:* Housing value serves as a proxy for generational wealth and neighborhood quality. High-value housing correlates with lower environmental toxins (lead, smog), better access to green spaces, and higher psychological stability, all of which extend longevity.
+*   **The Asset-Based Stability Pathway (Wealth $\rightarrow$ Environment):**
+    $\text{Income} \rightarrow \text{Median Owner-Occupied Housing Value} \rightarrow \text{Life Expectancy}$
+    The high bridge scores for housing value suggest that income is converted into residential equity. This acts as a proxy for "neighborhood effects"—higher housing values correlate with better air quality, lower crime, and proximity to high-quality healthcare providers, which indirectly extend life.
 
-*   **The Relative Deprivation Pathway:**
-    $\text{Income} \rightarrow \text{Median Household Income as \% of Area Median Income (AMI)} \rightarrow \text{Life Expectancy (years)}$
-    *   *Mechanism:* This reflects "relative poverty." Living in a high-cost area with a low percentage of the AMI suggests higher stress levels and decreased purchasing power for health-promoting services, regardless of the nominal income figure.
+*   **The Demographic Distribution Pathway (Age Structure $\rightarrow$ Health Outcomes):**
+    $\text{Income} \rightarrow \text{Age Distribution (\% under 10, 10-64, 64+)} \rightarrow \text{Life Expectancy}$
+    The presence of age-specific bridging variables indicates that income levels correlate with the demographic makeup of a region. Higher-income areas may attract older, healthier retirees (64+) or support healthier developmental trajectories for children (under 10), shifting the aggregate life expectancy of the cohort.
 
 ---
 
 ## 2. Testable Cross-Domain Hypotheses
-Based on the bridging variables, the following hypotheses are proposed for empirical validation:
 
-*   **H1 (The Wealth Buffer Hypothesis):** In cohorts with identical annual incomes, individuals in the top percentile of *Median Owner-Occupied Housing Value* will exhibit significantly higher life expectancy than those in the bottom percentile, suggesting that accumulated assets provide a "health buffer" against income volatility.
-*   **H2 (The Poverty Threshold Nonlinearity):** The correlation between income and life expectancy is significantly stronger (steeper slope) for populations below the *200% Federal Poverty Line* than for those above it, indicating a "floor effect" where basic needs must be met before income gains yield marginal longevity returns.
-*   **H3 (Relative vs. Absolute Deprivation):** *Median Household Income as a \% of AMI* is a more accurate predictor of "Low Life Expectancy Percentiles" than absolute nominal income, suggesting that regional socio-economic disparities drive health outcomes more than raw currency totals.
+*   **H1: The Housing Buffer Hypothesis.** 
+    *   *Statement:* In areas with identical median household incomes, populations with higher median owner-occupied housing values will exhibit significantly higher life expectancy than those in rental-dominant areas.
+    *   *Falsification:* If life expectancy remains constant across varying housing equity levels when income is controlled, the "Asset-Based Stability" pathway is invalidated.
+
+*   **H2: The Poverty Threshold Non-Linearity Hypothesis.** 
+    *   *Statement:* The negative impact on life expectancy is significantly more pronounced when moving from 200% to <100% of the Federal Poverty Line than when moving from 400% to 200%.
+    *   *Falsification:* If the decrease in life expectancy is linear across all income percentiles regardless of the poverty line threshold.
+
+*   **H3: The Developmental Lifecycle Hypothesis.** 
+    *   *Statement:* The correlation between income and life expectancy is strongest in populations with a higher percentage of individuals under age 10, suggesting that early-life income is a stronger predictor of ultimate life expectancy than mid-life income.
+    *   *Falsification:* If the income $\rightarrow$ life expectancy bridge score is uniform across all age brackets (under 10, 10-64, 64+).
 
 ---
 
 ## 3. Likely Confounders & Missing Covariates
-To avoid collider bias and spurious correlations, the following must be controlled:
 
-*   **Environmental Co-factors:** Air quality (PM2.5) and water safety. Housing value often clusters by geography; high-value homes are typically far from industrial zones.
-*   **Healthcare Access/Infrastructure:** The density of primary care physicians and hospitals per capita in the area. Income may drive health, but only if the infrastructure exists to convert that income into care.
-*   **Behavioral/Lifestyle Mediators:** Rates of smoking, obesity, and physical activity. These are often co-linear with both income and life expectancy.
-*   **Education Level:** Educational attainment is a strong confounder that influences both the *Income* domain (earning potential) and the *Life Expectancy* domain (health literacy).
+To avoid spurious correlations or collider bias, the following must be controlled:
+
+*   **Healthcare Access/Insurance Density:** Income provides the *means* to pay for healthcare, but the *availability* of clinics (healthcare deserts) is a critical mediator. Without this, we may overattribute life expectancy to income itself rather than infrastructure.
+*   **Environmental Toxins (Pollution/Lead):** High-income areas often have lower exposure to industrial pollutants. This is a confounder that correlates with both housing value and life expectancy.
+*   **Educational Attainment:** Education often mediates the relationship between income and health behaviors (diet, smoking, exercise), potentially acting as a hidden driver for both variables.
+*   **Race and Systemic Bias:** In many datasets, income and housing value are proxies for systemic racial disparities, which independently influence health outcomes via stress (allostatic load) and quality of care.
 
 ---
 
 ## 4. Reusable Datasets
+
 The following data sources provided the bridging variables for this analysis:
 
-*   **Socio-Economic & Health Metrics (Life Expectancy, FPL, Housing Value):**
-    [https://doi.org/10.7910/DVN/B6ULET](https://doi.org/10.7910/DVN/B6ULET)
-*   **Income Distribution & Area Median Income (AMI):**
-    [https://doi.org/10.7910/DVN/TPZ0OA](https://doi.org/10.7910/DVN/TPZ0OA)
+*   **Socio-Economic and Health Metrics (Life Expectancy, Poverty Line, Housing Value):**
+    *   DOI: [https://doi.org/10.7910/DVN/B6ULET](https://doi.org/10.7910/DVN/B6ULET)
+*   **Income and Demographic Distribution (Area Median Income, Age Brackets):**
+    *   DOI: [https://doi.org/10.7910/DVN/TPZ0OA](https://doi.org/10.7910/DVN/TPZ0OA)
 
 ---
 

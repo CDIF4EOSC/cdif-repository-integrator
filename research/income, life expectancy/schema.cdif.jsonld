@@ -14,8 +14,8 @@
   ],
   "dct:conformsTo": "https://w3id.org/cdif/core/1.1",
   "schema:name": "Curated CDIF Study Variables: Cross-Domain Bridges: income -> life expectancy",
-  "schema:description": "GNN-clustered and LLM-curated CDIF 1.1 variable schema for 'Cross-Domain Bridges: income -> life expectancy' (13 variables).",
-  "schema:dateModified": "2026-12-25T00:35:55.725277+00:00",
+  "schema:description": "GNN-clustered and LLM-curated CDIF 1.1 variable schema for 'Cross-Domain Bridges: income -> life expectancy' (15 variables).",
+  "schema:dateModified": "2026-12-25T00:38:56.058399+00:00",
   "schema:keywords": [
     "Cross-Domain Bridges: income -> life expectancy",
     "CDIF",
@@ -31,7 +31,7 @@
       ],
       "schema:name": "life_expectancy",
       "schema:alternateName": "Life expectancy (years)",
-      "schema:description": "The average number of years a person is expected to live based on regional data. [GNN bridge=0.728; income=0.60, life expectancy=0.74]",
+      "schema:description": "The average number of years a person is expected to live. [GNN bridge=0.728; income=0.60, life expectancy=0.74]",
       "cdif:physicalDataType": "xsd:double",
       "schema:unitText": "yr",
       "schema:additionalProperty": [
@@ -60,7 +60,7 @@
           "schema:unitCode": "http://qudt.org/vocab/unit/DAY"
         }
       ],
-      "schema:isPartOf": "Cross-Domain Bridge (income -> life expectancy)",
+      "schema:isPartOf": "Outcome (life expectancy) — B6ULET",
       "prov:wasDerivedFrom": {
         "@id": "https://doi.org/10.7910/DVN/B6ULET",
         "column": "Life expectancy (years)",
@@ -75,11 +75,11 @@
       ],
       "schema:name": "low_life_expectancy_percentile",
       "schema:alternateName": "Low life expectancy (percentile)",
-      "schema:description": "The relative rank of a region's life expectancy compared to others, highlighting areas with lower expectancy. [GNN bridge=0.727; income=0.61, life expectancy=0.74]",
+      "schema:description": "The percentile rank of a region's life expectancy relative to others, highlighting lower longevity. [GNN bridge=0.727; income=0.61, life expectancy=0.74]",
       "cdif:physicalDataType": "xsd:double",
       "schema:unitText": "%",
       "schema:unitCode": "http://qudt.org/vocab/unit/PERCENT",
-      "schema:isPartOf": "Cross-Domain Bridge (income -> life expectancy)",
+      "schema:isPartOf": "Outcome (life expectancy) — B6ULET",
       "prov:wasDerivedFrom": {
         "@id": "https://doi.org/10.7910/DVN/B6ULET",
         "column": "Low life expectancy (percentile)",
@@ -92,13 +92,13 @@
         "cdi:InstanceVariable",
         "schema:PropertyValue"
       ],
-      "schema:name": "median_household_income_percentage",
+      "schema:name": "median_household_income_relative_to_ami",
       "schema:alternateName": "Median household income as a percent of area median income",
-      "schema:description": "The median household income expressed as a percentage of the overall median income for the surrounding area. [GNN bridge=0.704; income=0.69, life expectancy=0.59]",
+      "schema:description": "The median household income expressed as a percentage of the area median income. [GNN bridge=0.704; income=0.69, life expectancy=0.59]",
       "cdif:physicalDataType": "xsd:double",
       "schema:unitText": "%",
       "schema:unitCode": "http://qudt.org/vocab/unit/PERCENT",
-      "schema:isPartOf": "Cross-Domain Bridge (income -> life expectancy)",
+      "schema:isPartOf": "Predictor (income) — TPZ0OA",
       "prov:wasDerivedFrom": {
         "@id": "https://doi.org/10.7910/DVN/TPZ0OA",
         "column": "Median household income as a percent of area median income",
@@ -111,13 +111,13 @@
         "cdi:InstanceVariable",
         "schema:PropertyValue"
       ],
-      "schema:name": "percent_below_200_poverty_line",
+      "schema:name": "percent_below_200_percent_fpl",
       "schema:alternateName": "Adjusted percent of individuals below 200% Federal Poverty Line",
-      "schema:description": "The percentage of the population living on less than 200% of the Federal Poverty Line. [GNN bridge=0.687; income=0.66, life expectancy=0.59]",
+      "schema:description": "The adjusted percentage of the population living below twice the federal poverty threshold. [GNN bridge=0.687; income=0.66, life expectancy=0.59]",
       "cdif:physicalDataType": "xsd:double",
       "schema:unitText": "%",
       "schema:unitCode": "http://qudt.org/vocab/unit/PERCENT",
-      "schema:isPartOf": "Cross-Domain Bridge (income -> life expectancy)",
+      "schema:isPartOf": "Predictor (income) — B6ULET",
       "prov:wasDerivedFrom": {
         "@id": "https://doi.org/10.7910/DVN/B6ULET",
         "column": "Adjusted percent of individuals below 200% Federal Poverty Line",
@@ -132,11 +132,11 @@
       ],
       "schema:name": "median_housing_value_percentile",
       "schema:alternateName": "Median value ($) of owner-occupied housing units (percentile)",
-      "schema:description": "The relative rank of the median value of owner-occupied homes as a proxy for household wealth. [GNN bridge=0.684; income=0.65, life expectancy=0.60]",
+      "schema:description": "The percentile rank of the median value of owner-occupied housing units. [GNN bridge=0.684; income=0.65, life expectancy=0.60]",
       "cdif:physicalDataType": "xsd:double",
       "schema:unitText": "%",
       "schema:unitCode": "http://qudt.org/vocab/unit/PERCENT",
-      "schema:isPartOf": "Cross-Domain Bridge (income -> life expectancy)",
+      "schema:isPartOf": "Predictor (income) — B6ULET",
       "prov:wasDerivedFrom": {
         "@id": "https://doi.org/10.7910/DVN/B6ULET",
         "column": "Median value ($) of owner-occupied housing units (percentile)",
@@ -151,10 +151,10 @@
       ],
       "schema:name": "median_housing_value",
       "schema:alternateName": "Median value ($) of owner-occupied housing units",
-      "schema:description": "The median monetary value of homes owned by the residents in the area. [GNN bridge=0.682; income=0.65, life expectancy=0.59]",
+      "schema:description": "The median market value of housing units owned by the occupants. [GNN bridge=0.682; income=0.65, life expectancy=0.59]",
       "cdif:physicalDataType": "xsd:double",
       "schema:unitText": "USD",
-      "schema:isPartOf": "Cross-Domain Bridge (income -> life expectancy)",
+      "schema:isPartOf": "Predictor (income) — B6ULET",
       "prov:wasDerivedFrom": {
         "@id": "https://doi.org/10.7910/DVN/B6ULET",
         "column": "Median value ($) of owner-occupied housing units",
@@ -169,12 +169,31 @@
       ],
       "schema:name": "low_income_indicator",
       "schema:alternateName": "Is low income?",
-      "schema:description": "A binary indicator identifying whether an area is classified as low income. [GNN bridge=0.679; income=0.64, life expectancy=0.57]",
+      "schema:description": "Binary indicator identifying whether a region is classified as low income. [GNN bridge=0.679; income=0.64, life expectancy=0.57]",
       "cdif:physicalDataType": "xsd:string",
-      "schema:isPartOf": "Cross-Domain Bridge (income -> life expectancy)",
+      "schema:isPartOf": "Predictor (income) — B6ULET",
       "prov:wasDerivedFrom": {
         "@id": "https://doi.org/10.7910/DVN/B6ULET",
         "column": "Is low income?",
+        "transformation": "None"
+      }
+    },
+    {
+      "@id": "#Percent_age_over_64",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "percent_population_over_64",
+      "schema:alternateName": "Percent age over 64",
+      "schema:description": "The percentage of the population aged 65 years and older. [GNN bridge=0.679; income=0.58, life expectancy=0.64]",
+      "cdif:physicalDataType": "xsd:double",
+      "schema:unitText": "%",
+      "schema:unitCode": "http://qudt.org/vocab/unit/PERCENT",
+      "schema:isPartOf": "Outcome (life expectancy) — B6ULET",
+      "prov:wasDerivedFrom": {
+        "@id": "https://doi.org/10.7910/DVN/B6ULET",
+        "column": "Percent age over 64",
         "transformation": "None"
       }
     },
@@ -184,16 +203,54 @@
         "cdi:InstanceVariable",
         "schema:PropertyValue"
       ],
-      "schema:name": "percent_below_100_poverty_line_percentile",
+      "schema:name": "percent_below_100_percent_fpl_percentile",
       "schema:alternateName": "Percent of individuals < 100% Federal Poverty Line (percentile)",
-      "schema:description": "The relative rank of the percentage of individuals living below the Federal Poverty Line. [GNN bridge=0.675; income=0.63, life expectancy=0.58]",
+      "schema:description": "The percentile rank of the percentage of individuals living below the federal poverty line. [GNN bridge=0.675; income=0.63, life expectancy=0.58]",
       "cdif:physicalDataType": "xsd:double",
       "schema:unitText": "%",
       "schema:unitCode": "http://qudt.org/vocab/unit/PERCENT",
-      "schema:isPartOf": "Cross-Domain Bridge (income -> life expectancy)",
+      "schema:isPartOf": "Predictor (income) — B6ULET",
       "prov:wasDerivedFrom": {
         "@id": "https://doi.org/10.7910/DVN/B6ULET",
         "column": "Percent of individuals < 100% Federal Poverty Line (percentile)",
+        "transformation": "None"
+      }
+    },
+    {
+      "@id": "#Percent_age_10_to_64",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "percent_population_10_to_64",
+      "schema:alternateName": "Percent age 10 to 64",
+      "schema:description": "The percentage of the population between the ages of 10 and 64. [GNN bridge=0.673; income=0.57, life expectancy=0.63]",
+      "cdif:physicalDataType": "xsd:double",
+      "schema:unitText": "%",
+      "schema:unitCode": "http://qudt.org/vocab/unit/PERCENT",
+      "schema:isPartOf": "Outcome (life expectancy) — TPZ0OA",
+      "prov:wasDerivedFrom": {
+        "@id": "https://doi.org/10.7910/DVN/TPZ0OA",
+        "column": "Percent age 10 to 64",
+        "transformation": "None"
+      }
+    },
+    {
+      "@id": "#Percent_age_under_10",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "percent_population_under_10",
+      "schema:alternateName": "Percent age under 10",
+      "schema:description": "The percentage of the population under the age of 10. [GNN bridge=0.670; income=0.58, life expectancy=0.62]",
+      "cdif:physicalDataType": "xsd:double",
+      "schema:unitText": "%",
+      "schema:unitCode": "http://qudt.org/vocab/unit/PERCENT",
+      "schema:isPartOf": "Outcome (life expectancy) — B6ULET",
+      "prov:wasDerivedFrom": {
+        "@id": "https://doi.org/10.7910/DVN/B6ULET",
+        "column": "Percent age under 10",
         "transformation": "None"
       }
     },
@@ -248,46 +305,6 @@
       "cdif:physicalDataType": "xsd:double",
       "schema:isPartOf": "Exposure Variable",
       "cdif:variableStatus": "required_exposure"
-    },
-    {
-      "@id": "#Life_expectancy_at_birth",
-      "@type": [
-        "cdi:ConceptualVariable",
-        "schema:PropertyValue"
-      ],
-      "schema:name": "Life expectancy at birth",
-      "schema:alternateName": "Life expectancy at birth",
-      "schema:description": "[REQUIRED EXTERNAL OUTCOME — not found in index] The average number of years a newborn is expected to live if current mortality patterns persist, measured per country/region via the World Bank Open Data or WHO Global Health Observatory.",
-      "cdif:physicalDataType": "xsd:double",
-      "schema:unitText": "yr",
-      "schema:additionalProperty": [
-        {
-          "@type": "schema:PropertyValue",
-          "schema:name": "Second",
-          "schema:unitText": "s",
-          "schema:unitCode": "http://qudt.org/vocab/unit/SEC"
-        },
-        {
-          "@type": "schema:PropertyValue",
-          "schema:name": "Minute",
-          "schema:unitText": "min",
-          "schema:unitCode": "http://qudt.org/vocab/unit/MIN"
-        },
-        {
-          "@type": "schema:PropertyValue",
-          "schema:name": "Hour",
-          "schema:unitText": "h",
-          "schema:unitCode": "http://qudt.org/vocab/unit/HR"
-        },
-        {
-          "@type": "schema:PropertyValue",
-          "schema:name": "Day",
-          "schema:unitText": "d",
-          "schema:unitCode": "http://qudt.org/vocab/unit/DAY"
-        }
-      ],
-      "schema:isPartOf": "Required External Outcome (life expectancy)",
-      "cdif:variableStatus": "required_external_outcome"
     }
   ],
   "schema:distribution": [
