@@ -398,7 +398,7 @@ def verify_triz_variables_in_gnn(
     TRIZ variable to check whether someone already measured it. Only attaches matches
     above `validate_threshold` (0.80) as schema:sameAs to prevent false equivalences.
     """
-    if not triz_vars or H_ref_gnn.size == 0:
+    if not triz_vars or H_ref_raw.size == 0:
         return triz_vars
 
     node_types = ref_meta.col_list("node_types")
