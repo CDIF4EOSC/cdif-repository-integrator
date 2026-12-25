@@ -850,9 +850,31 @@ def main() -> None:
                 f"- **Suitable cross-domain datasets** (bridge score >= {cov_stats['suitable_threshold']}): **{cov_stats['suitable_datasets_count']:,}**\n"
                 f"- **Per-domain dataset coverage:**\n{per_dom_md}{suit_list_md}\n---\n\n"
             )
+            join_lines = ["\n---\n\n## Join Keys & Cross-File Linkage Status\n"]
+            ontopic_ds_list = sorted({b["dataset_id"] for b in bridges})
+            struct_list = cov_stats.get("structural_variables") or []
+            shared_keys = [sv for sv in struct_list if int(sv.get("cdif:datasetCount", 0)) >= 2]
+            if len(ontopic_ds_list) <= 1:
+                join_lines.append("- **Unit of Analysis:** Single dataset — no cross-file join required.")
+                if struct_list:
+                    k_str = ", ".join(f"`{sv['schema:name']}` ({sv['cdif:structuralRole']})" for sv in struct_list[:8])
+                    join_lines.append(f"- **Detected Structural / ID Keys:** {k_str}")
+            else:
+                join_lines.append(f"- **Source Datasets Referenced ({len(ontopic_ds_list)}):** " + ", ".join(f"`{d.rsplit('/', 1)[-1]}`" for d in ontopic_ds_list))
+                if shared_keys:
+                    k_str = ", ".join(f"`{sv['schema:name']}` ({sv['cdif:structuralRole']}, in {sv['cdif:datasetCount']} datasets)" for sv in shared_keys[:8])
+                    join_lines.append(f"- **Detected Shared Join Keys:** {k_str}")
+                else:
+                    join_lines.append(
+                        "- **Warning — Missing Shared Join Key:** Variables from separate datasets "
+                        "(" + ", ".join(f"`{d.rsplit('/', 1)[-1]}`" for d in ontopic_ds_list) + ") "
+                        "cannot be linked row-by-row without verifying a shared identifier (e.g., census tract ID, FIPS code, or country/year key)."
+                    )
+            join_section_md = "\n".join(join_lines) + "\n"
+
             r_path = Path(args.report_output)
             r_path.parent.mkdir(parents=True, exist_ok=True)
-            r_path.write_text(cov_header + report_md + triz_verify_md + "\n\n" + _VARIABLE_INTEGRATION_GUIDE_MD.strip() + "\n", encoding="utf-8")
+            r_path.write_text(cov_header + report_md + triz_verify_md + join_section_md + "\n\n" + _VARIABLE_INTEGRATION_GUIDE_MD.strip() + "\n", encoding="utf-8")
             print(f"Saved Markdown report to {r_path}")
 
     if args.cdif_output or args.croissant_output:
