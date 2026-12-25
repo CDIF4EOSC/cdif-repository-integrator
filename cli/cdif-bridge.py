@@ -853,11 +853,11 @@ def main() -> None:
                     "group": "Exposure Variable",
                     "original_field": exp_name,
                     "canonical_variable": exp_name,
-                    "definition": f"[STUDY EXPOSURE] Hydrological/environmental exposure variable '{exp_name}' for evaluating lag effects.",
+                    "definition": f"[STUDY EXPOSURE] User-specified exposure/predictor variable '{exp_name}' for {chain}.",
                     "unit": "",
                     "data_type": "xsd:double",
                     "source_dataset": "",
-                    "transformation": "Temporal alignment / lag analysis",
+                    "transformation": "External / harmonized exposure variable",
                     "variable_status": "required_exposure",
                 })
 
