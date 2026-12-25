@@ -1138,6 +1138,89 @@ def validate_geographic_harmonization(
     }
 
 
+def build_join_key_taxonomy(struct_list: List[Dict[str, Any]]) -> Dict[str, Any]:
+    """Classify detected candidate join-key variables into 5 distinct categories:
+    1. Entity identifiers
+    2. Geographic attributes
+    3. Geographic classifications
+    4. Survey questions
+    5. Spatial coordinates
+    """
+    _coord_re = re.compile(r"\b(lat|lon|lng|latitude|longitude|coord|geom|wkt|easting|northing)\b", re.I)
+    _entity_id_re = re.compile(r"\b(geoid|fips|tract.*id|iso[\s_-]?3166|iso[\s_-]?[23]|id|code|uuid|key|identifier)\b", re.I)
+    _geo_class_re = re.compile(
+        r"\b(urban|rural|metro|micropolitan|region|division|zone|tribal|quartile|tier|class|category|stratum|status)\b",
+        re.I,
+    )
+    _survey_q_re = re.compile(
+        r"\b(number of|percent|rate|expected|loss|score|index|risk|question|survey|response|self[\s_-]?report|enroll|how many|do you)\b",
+        re.I,
+    )
+    _geo_attr_re = re.compile(
+        r"\b(country|state|province|county|municipality|borough|parish|city|town|village|place|location|territory|nation)\b",
+        re.I,
+    )
+
+    buckets: Dict[str, List[Dict[str, Any]]] = {
+        "1. Entity identifiers": [],
+        "2. Geographic attributes": [],
+        "3. Geographic classifications": [],
+        "4. Survey questions": [],
+        "5. Spatial coordinates": [],
+    }
+    suitability = {
+        "1. Entity identifiers": ("Primary join-key candidate", "Verify identical coding standard, vintage, and 1-to-1 cardinality."),
+        "2. Geographic attributes": ("Requires normalization", "Standardize labels to ISO 3166 / FIPS codes before joining."),
+        "3. Geographic classifications": ("**Not a 1-to-1 join key**", "Use only for stratification, filtering, or many-to-many grouping."),
+        "4. Survey questions": ("**Not a join key**", "Analytical/measurement item — never use as a cross-file linkage key."),
+        "5. Spatial coordinates": ("Spatial join only", "Requires point-in-polygon or distance join (WGS84 / EPSG:4326), not string equality."),
+    }
+
+    seen = set()
+    for sv in (struct_list or []):
+        name = str(sv.get("schema:name") or "").strip()
+        if not name or name.lower() in seen:
+            continue
+        seen.add(name.lower())
+        norm = re.sub(r"[_\-]+", " ", name)
+        if _coord_re.search(norm):
+            cat = "5. Spatial coordinates"
+        elif _survey_q_re.search(norm):
+            cat = "4. Survey questions"
+        elif _entity_id_re.search(norm):
+            cat = "1. Entity identifiers"
+        elif _geo_class_re.search(norm):
+            cat = "3. Geographic classifications"
+        elif _geo_attr_re.search(norm):
+            cat = "2. Geographic attributes"
+        else:
+            # Temporal or generic structural columns fall into Entity identifiers if ID-like, else Geographic attributes
+            cat = "1. Entity identifiers" if sv.get("cdif:structuralRole") == "temporal" else "2. Geographic attributes"
+        buckets[cat].append({
+            "variable": name,
+            "role": sv.get("cdif:structuralRole", ""),
+            "dataset_count": int(sv.get("cdif:datasetCount", 1)),
+        })
+
+    lines = [
+        "\n---\n\n## Initial Join-Key Detection & Variable Taxonomy\n",
+        "To prevent false cross-file linkage, initial join-key detection separates candidate structural fields into five distinct classes:\n",
+        "| Category | Join-Key Suitability | Detected Variables | Recommended Handling |",
+        "|---|---|---|---|",
+    ]
+    for cat, items in buckets.items():
+        suit, handling = suitability[cat]
+        v_list = ", ".join(f"`{it['variable']}`" for it in items[:8]) if items else "*(none detected)*"
+        if len(items) > 8:
+            v_list += f" *(+{len(items) - 8} more)*"
+        lines.append(f"| **{cat}** | {suit} | {v_list} | {handling} |")
+
+    return {
+        "categories": buckets,
+        "markdown": "\n".join(lines) + "\n",
+    }
+
+
 def score_es_variables_with_gnn(
     session: Any,
     es_results: Dict[str, Any],
@@ -1696,6 +1779,8 @@ def main() -> None:
                         join_lines.append(f"- **Semantic / Cross-Name Join Key Candidates (GNN):** {p_str}")
             else:
                 sem_pairs = []
+            join_key_taxonomy = build_join_key_taxonomy(struct_list)
+            taxonomy_section_md = join_key_taxonomy["markdown"]
             geo_validation = validate_geographic_harmonization(
                 struct_list=struct_list,
                 sem_pairs=sem_pairs,
@@ -1749,7 +1834,7 @@ def main() -> None:
             r_path = Path(args.report_output)
             r_path.parent.mkdir(parents=True, exist_ok=True)
             r_path.write_text(
-                cov_header + report_md + triz_verify_md + es_section_md + join_section_md + harmonization_section_md + "\n\n" + _VARIABLE_INTEGRATION_GUIDE_MD.strip() + "\n",
+                cov_header + report_md + triz_verify_md + es_section_md + join_section_md + taxonomy_section_md + harmonization_section_md + "\n\n" + _VARIABLE_INTEGRATION_GUIDE_MD.strip() + "\n",
                 encoding="utf-8",
             )
             print(f"Saved Markdown report to {r_path}")
@@ -1864,6 +1949,8 @@ def main() -> None:
                 cdif_doc["cdif:queryTemporalFilter"] = f"{args.start_date or '..'}/{args.end_date or '..'}"
             if not args.no_structural and cov_stats.get("structural_variables"):
                 cdif_doc["cdif:structuralVariables"] = cov_stats["structural_variables"]
+            if "join_key_taxonomy" in locals() and join_key_taxonomy:
+                cdif_doc["cdif:joinKeyTaxonomy"] = join_key_taxonomy["categories"]
             if "geo_validation" in locals() and geo_validation:
                 cdif_doc["cdif:harmonizationValidation"] = {
                     k: v for k, v in geo_validation.items() if k != "markdown"
