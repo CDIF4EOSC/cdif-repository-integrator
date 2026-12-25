@@ -20,7 +20,7 @@
   "conformsTo": "http://mlcommons.org/croissant/1.0",
   "name": "Automated Candidate Variable Discovery (Unreviewed Draft): income -> life expectancy",
   "description": "GNN-clustered and LLM-curated Croissant 1.0 variable schema for 'Cross-Domain Bridges: income -> life expectancy' (12 variables across 4 groups).",
-  "datePublished": "2026-12-25T00:48:57.178710+00:00",
+  "datePublished": "2026-12-25T00:55:38.442659+00:00",
   "keywords": [
     "Cross-Domain Bridges: income -> life expectancy",
     "GNN",
@@ -51,7 +51,7 @@
       "description": "TRIZ & GNN Cross-Domain Hypothesis Report (income -> life expectancy)",
       "contentUrl": "https://raw.githubusercontent.com/CDIF4EOSC/cdif-repository-integrator/refs/heads/develop/research/income%2C%20life%20expectancy/report.md",
       "encodingFormat": "text/markdown",
-      "sha256": "635fb840549fd702da39d37238db14c1a7bb301705f97a4fe2bf4475f2d8f41a"
+      "sha256": "943e1ae3c74b70603908bcdd345fc3a92bec4a806058cfd949470174c045b821"
     },
     {
       "@type": "cr:FileObject",
@@ -61,7 +61,7 @@
       "contentUrl": "https://raw.githubusercontent.com/CDIF4EOSC/cdif-repository-integrator/refs/heads/develop/research/income%2C%20life%20expectancy/schema.cdif.jsonld",
       "encodingFormat": "application/ld+json",
       "conformsTo": "https://w3id.org/cdif/core/1.1",
-      "sha256": "5206c653ea5d7bef110af8459b6bfaa49b265a0d3559cc58389a3d17dbd88f4b"
+      "sha256": "595b3d866d9922af9fbde2e05c4cf5b4b073a5da20f685bd71ac461d03f7a36b"
     }
   ],
   "recordSet": [
@@ -76,7 +76,7 @@
           "@id": "group_1/Life_expectancy_years_",
           "name": "life_expectancy",
           "alternateName": "Life expectancy (years)",
-          "description": "The average number of years a person is expected to live based on regional data. [GNN bridge=0.733; income=0.61, life expectancy=0.74]",
+          "description": "The average number of years a newborn is expected to live based on current mortality rates. [GNN bridge=0.733; income=0.61, life expectancy=0.74]",
           "dataType": "sc:Float",
           "unitText": "years",
           "source": {
@@ -93,7 +93,7 @@
           "@id": "group_1/Low_life_expectancy_percentile_",
           "name": "low_life_expectancy_percentile",
           "alternateName": "Low life expectancy (percentile)",
-          "description": "The relative rank of a region's life expectancy compared to others, where higher percentiles indicate lower life expectancy. [GNN bridge=0.730; income=0.62, life expectancy=0.74]",
+          "description": "The relative ranking of a region's life expectancy compared to others, where higher percentiles indicate lower life expectancy. [GNN bridge=0.730; income=0.62, life expectancy=0.74]",
           "dataType": "sc:Float",
           "unitText": "%",
           "source": {
@@ -116,9 +116,9 @@
         {
           "@type": "cr:Field",
           "@id": "group_2/Median_household_income_as_a_percent_of_area_median_income",
-          "name": "median_household_income_relative_to_ami",
+          "name": "median_household_income_percent_ami",
           "alternateName": "Median household income as a percent of area median income",
-          "description": "The median household income expressed as a percentage of the Area Median Income (AMI). [GNN bridge=0.718; income=0.71, life expectancy=0.62]",
+          "description": "The median household income of a specific area expressed as a percentage of the broader area median income. [GNN bridge=0.718; income=0.71, life expectancy=0.62]",
           "dataType": "sc:Float",
           "unitText": "%",
           "source": {
@@ -141,9 +141,9 @@
         {
           "@type": "cr:Field",
           "@id": "group_3/Adjusted_percent_of_individuals_below_200_Federal_Poverty_Line",
-          "name": "adjusted_percent_below_200pct_fpl",
+          "name": "adjusted_poverty_rate_200_fpl",
           "alternateName": "Adjusted percent of individuals below 200% Federal Poverty Line",
-          "description": "The adjusted proportion of the population living below twice the Federal Poverty Line. [GNN bridge=0.704; income=0.68, life expectancy=0.63]",
+          "description": "The adjusted percentage of the population living in households with incomes less than 200% of the Federal Poverty Line. [GNN bridge=0.704; income=0.68, life expectancy=0.63]",
           "dataType": "sc:Float",
           "unitText": "%",
           "source": {
@@ -158,9 +158,9 @@
         {
           "@type": "cr:Field",
           "@id": "group_3/Percent_of_individuals_below_200_Federal_Poverty_Line",
-          "name": "percent_below_200pct_fpl",
+          "name": "poverty_rate_200_fpl",
           "alternateName": "Percent of individuals below 200% Federal Poverty Line",
-          "description": "The proportion of the population living below twice the Federal Poverty Line. [GNN bridge=0.693; income=0.66, life expectancy=0.61]",
+          "description": "The percentage of the population living in households with incomes less than 200% of the Federal Poverty Line. [GNN bridge=0.693; income=0.66, life expectancy=0.61]",
           "dataType": "sc:Float",
           "unitText": "%",
           "source": {
@@ -175,9 +175,9 @@
         {
           "@type": "cr:Field",
           "@id": "group_3/Median_value_of_owner-occupied_housing_units_percentile_",
-          "name": "median_owner_occupied_housing_value_percentile",
+          "name": "median_housing_value_percentile",
           "alternateName": "Median value ($) of owner-occupied housing units (percentile)",
-          "description": "The relative rank of the median value of owner-occupied homes compared to other regions. [GNN bridge=0.692; income=0.66, life expectancy=0.62]",
+          "description": "The relative ranking of the median value of owner-occupied housing units compared to other regions. [GNN bridge=0.692; income=0.66, life expectancy=0.62]",
           "dataType": "sc:Float",
           "unitText": "%",
           "source": {
@@ -192,9 +192,9 @@
         {
           "@type": "cr:Field",
           "@id": "group_3/Median_value_of_owner-occupied_housing_units",
-          "name": "median_owner_occupied_housing_value",
+          "name": "median_housing_value",
           "alternateName": "Median value ($) of owner-occupied housing units",
-          "description": "The median estimated market value of owner-occupied housing units in the area. [GNN bridge=0.691; income=0.66, life expectancy=0.61]",
+          "description": "The median market value of houses occupied by their owners. [GNN bridge=0.691; income=0.66, life expectancy=0.61]",
           "dataType": "sc:Float",
           "unitText": "USD",
           "source": {
@@ -209,9 +209,9 @@
         {
           "@type": "cr:Field",
           "@id": "group_3/Percent_of_individuals_100_Federal_Poverty_Line_percentile_",
-          "name": "percent_below_100pct_fpl_percentile",
+          "name": "poverty_rate_100_fpl_percentile",
           "alternateName": "Percent of individuals < 100% Federal Poverty Line (percentile)",
-          "description": "The relative rank of the percentage of people living below the Federal Poverty Line. [GNN bridge=0.691; income=0.66, life expectancy=0.61]",
+          "description": "The relative ranking of the percentage of the population living below 100% of the Federal Poverty Line. [GNN bridge=0.691; income=0.66, life expectancy=0.61]",
           "dataType": "sc:Float",
           "unitText": "%",
           "source": {

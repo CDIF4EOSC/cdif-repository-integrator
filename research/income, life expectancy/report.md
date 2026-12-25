@@ -28,55 +28,62 @@
 
 ---
 
-# Interdisciplinary Analysis Report: Income $\rightarrow$ Life Expectancy
-**Analysis Framework:** Graph Neural Network (GNN) Bridge Variable Identification
-**Domains:** Socioeconomic Status (Income) $\rightarrow$ Public Health Outcomes (Life Expectancy)
+# Interdisciplinary Research Analysis: Income $\rightarrow$ Life Expectancy
+
+## 1. Multi-Hop Pathways (income $\rightarrow$ life expectancy)
+The GNN results suggest that the link between income and life expectancy is not a simple linear correlation but a multi-hop process mediated by **relative socioeconomic status** and **asset-based stability**. We can map the mechanical pathways as follows:
+
+*   **The Poverty-Stress Pathway (Direct Deprivation):**
+    $\text{Income} \rightarrow \text{Percent below 200\% FPL (and 100\% FPL)} \rightarrow \text{Low Life Expectancy (Percentile)}$.
+    Here, absolute income thresholds act as triggers. Falling below the Federal Poverty Line (FPL) limits access to basic nutritional requirements and preventative healthcare, directly accelerating mortality.
+*   **The Relative Stability Pathway (Relative Deprivation):**
+    $\text{Income} \rightarrow \text{Median HH Income as \% of Area Median Income (AMI)} \rightarrow \text{Life Expectancy}$.
+    This pathway suggests that *relative* income (how one fares compared to their neighbors) is a bridging variable. This points to the "social comparison" or "neighborhood effect," where relative status influences psychosocial stress and community-level resource allocation.
+*   **The Asset-Wealth Pathway (Intergenerational Buffer):**
+    $\text{Income} \rightarrow \text{Median Value of Owner-Occupied Housing} \rightarrow \text{Life Expectancy}$.
+    Housing value acts as a proxy for accumulated wealth (equity) rather than just flow (income). This provides a "buffer" against health shocks (e.g., the ability to afford long-term care or live in areas with lower environmental toxicity), bridging financial capacity to biological longevity.
 
 ---
 
-### 1. Multi-Hop Pathways (income $\rightarrow$ life expectancy)
-The GNN identifies that the relationship between income and longevity is not a direct linear jump but is mediated through structural and relative socioeconomic indicators. The mechanical links can be mapped via three primary pathways:
+## 2. Testable Cross-Domain Hypotheses
+Based on the bridging variables, the following hypotheses are proposed for empirical testing:
 
-*   **The Absolute Deprivation Pathway:**
-    $\text{Income} \rightarrow \text{Individuals below 200\% FPL} \rightarrow \text{Low Life Expectancy (Percentile)}$
-    Mechanical link: Low income correlates with high percentages of the population falling below the Federal Poverty Line (FPL). This creates a baseline of "absolute deprivation" where lack of access to basic caloric needs and primary healthcare directly truncates life expectancy.
-
-*   **The Relative Socioeconomic Status (SES) Pathway:**
-    $\text{Income} \rightarrow \text{Median HH Income as \% of Area Median} \rightarrow \text{Life Expectancy}$
-    Mechanical link: This pathway suggests that *relative* wealth within a specific geographic area matters. It reflects the "social gradient in health," where relative status influences psychosocial stress, social capital, and the quality of local neighborhood infrastructure.
-
-*   **The Asset-Wealth Buffer Pathway:**
-    $\text{Income} \rightarrow \text{Median Value of Owner-Occupied Housing} \rightarrow \text{Life Expectancy}$
-    Mechanical link: Income is converted into housing equity. Housing acts as a bridge because it determines environmental exposure (e.g., lead, pollution), stability (protection from homelessness), and the ability to leverage equity for emergency health expenditures.
+*   **Hypothesis 1 (The Relative Status Effect):** For individuals with identical absolute income, those with a higher *Median Household Income as a % of Area Median Income* will exhibit higher life expectancy due to reduced relative deprivation stress.
+*   **Hypothesis 2 (The Asset Buffer Threshold):** The correlation between income and life expectancy is significantly stronger in populations with low *Median Value of Owner-Occupied Housing*, suggesting that housing equity can decouple life expectancy from current annual income.
+*   **Hypothesis 3 (The Poverty Nonlinearity):** There is a non-linear "cliff" effect where the transition from *100% FPL to 200% FPL* results in a disproportionately larger jump in life expectancy than the transition from 200% FPL to 300% FPL.
 
 ---
 
-### 2. Testable Cross-Domain Hypotheses
-Based on the bridging variables, the following hypotheses are proposed for empirical validation:
+## 3. Likely Confounders & Missing Covariates
+To avoid spurious correlations or collider bias, the following must be controlled:
 
-*   **H1 (The Relative Wealth Hypothesis):** In areas with high income inequality, the "Median household income as a percent of area median income" will be a stronger predictor of life expectancy than absolute median income.
-*   **H2 (The Housing Equity Buffer):** Controlling for annual income, individuals in the top 25th percentile of "Median value of owner-occupied housing" will exhibit higher life expectancy than those in the bottom 25th percentile, regardless of current income flux.
-*   **H3 (The Poverty Threshold Nonlinearity):** The impact of income on life expectancy is non-linear, with a sharp "cliff" effect occurring specifically when the "Percent of individuals below 200% Federal Poverty Line" exceeds a critical community threshold (e.g., 20%).
-
----
-
-### 3. Likely Confounders & Missing Covariates
-To avoid spurious correlations or collider bias, the following variables must be integrated into the model:
-
-*   **Environmental Toxins (Missing Covariate):** Housing value is a proxy for neighborhood quality. However, proximity to industrial zones or "food deserts" may independently lower life expectancy regardless of the resident's income.
-*   **Healthcare Infrastructure Access (Confounder):** The presence of tertiary care hospitals in a high-income area may inflate the "Income $\rightarrow$ Life Expectancy" link, whereas low-income areas may suffer from "medical deserts."
-*   **Educational Attainment (Confounder):** Education often drives both income and health literacy/behaviors. Failing to control for education may lead to an overestimation of the direct effect of income on longevity.
-*   **Age Distribution (Collider Bias):** Wealthier areas often have older populations who have had more time to accumulate assets (housing value), potentially confounding the relationship between current income and life expectancy.
+*   **Environmental Toxicity (The "Zip Code" Variable):** High housing values often correlate with lower exposure to pollutants (lead, smog). Without controlling for air/water quality, the "Housing Value $\rightarrow$ Life Expectancy" link may be confounded by environmental health.
+*   **Healthcare Infrastructure Access:** The proximity to tertiary care centers (specialized hospitals) may be a collider; wealthy areas have both higher incomes and better hospitals, meaning the hospital access—not the income itself—may be the primary driver of longevity.
+*   **Educational Attainment:** Education often drives both income and health literacy. If not controlled, the "Income $\rightarrow$ Life Expectancy" path may actually be an "Education $\rightarrow$ Income/Health" path.
+*   **Race and Systemic Bias:** Systemic disparities in medical treatment can result in lower life expectancy for certain groups regardless of their income or housing value (e.g., maternal mortality disparities).
 
 ---
 
-### 4. Reusable Datasets
-The following datasets provided the bridging variables for this analysis and are recommended for further longitudinal study:
+## 4. Reusable Datasets
+The following data sources were identified as the primary anchors for these bridging variables:
 
-*   **Health and Poverty Metrics (Life Expectancy, FPL Percentiles):**
-    *   DOI: [https://doi.org/10.7910/DVN/B6ULET](https://doi.org/10.7910/DVN/B6ULET)
-*   **Economic and Housing Metrics (Area Median Income, Housing Values):**
-    *   DOI: [https://doi.org/10.7910/DVN/TPZ0OA](https://doi.org/10.7910/DVN/TPZ0OA)
+*   **Socioeconomic and Health Outcomes Data:** 
+    [https://doi.org/10.7910/DVN/B6ULET](https://doi.org/10.7910/DVN/B6ULET) 
+    *(Covers: Life expectancy, Low life expectancy percentiles, FPL percentages, and Housing value percentiles)*
+*   **Area Median Income (AMI) and Housing Data:** 
+    [https://doi.org/10.7910/DVN/TPZ0OA](https://doi.org/10.7910/DVN/TPZ0OA) 
+    *(Covers: Median household income as a percent of area median income)*
+---
+
+## Join Keys & Cross-File Linkage Status (Space & Time)
+
+- **Source Datasets Referenced (2):** `B6ULET`, `TPZ0OA`
+- **Exact Shared Spatial Join Keys:** `Census tract 2010 ID` (in 2 dataset(s)), `County Name` (in 2 dataset(s)), `Does the tract have at least 35 acres in it?` (in 2 dataset(s)), `Is there at least one abandoned mine in this census tract?` (in 2 dataset(s)), `Names of Tribal areas within Census tract` (in 2 dataset(s)), `Percentage of tract that is disadvantaged by area` (in 2 dataset(s)), `State/Territory` (in 2 dataset(s)), `Tract experienced historic underinvestment` (in 2 dataset(s))
+- **Exact Shared Temporal Join Keys:** **None detected** — verify that observation years/survey waves align before joining.
+- **Per-Dataset Available Space/Time Keys (all join possibilities):**
+  - `B6ULET`: `Census tract 2010 ID` (spatial), `County Name` (spatial), `Does the tract have at least 35 acres in it?` (spatial), `Is there at least one abandoned mine in this census tract?` (spatial), `Names of Tribal areas within Census tract` (spatial), `Percentage of tract that is disadvantaged by area` (spatial), `State/Territory` (spatial), `Tract experienced historic underinvestment` (spatial)
+  - `TPZ0OA`: `Census tract 2010 ID` (spatial), `County Name` (spatial), `Does the tract have at least 35 acres in it?` (spatial), `Is there at least one abandoned mine in this census tract?` (spatial), `Names of Tribal areas within Census tract` (spatial), `Percentage of tract that is disadvantaged by area` (spatial), `State/Territory` (spatial), `Tract experienced historic underinvestment` (spatial)
+
 
 ---
 
