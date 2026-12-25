@@ -103,15 +103,30 @@ def search_es_datasets(
     base = es_url.rstrip("/")
     if not base.startswith(("http://", "https://")):
         base = f"http://{base}"
-    parts = list(domains)
+    phrases: List[str] = []
+    for p in list(domains):
+        p = p.strip()
+        if p and p not in phrases:
+            phrases.append(p)
     if exposures:
-        parts.extend([x.strip() for x in exposures.split(",") if x.strip()])
+        for x in exposures.split(","):
+            x = x.strip()
+            if x and x not in phrases:
+                phrases.append(x)
     if outcome:
-        parts.append(outcome.strip())
-    if region:
-        parts.append(region.strip())
-    q_str = " ".join(parts)
-    q_terms = [t.lower() for p in parts for t in re.split(r"[\s,/()_-]+", p) if len(t) >= 3]
+        # Strip parenthetical units like "(years)" for cleaner phrase matching
+        oc = re.sub(r"\([^)]*\)", "", outcome).strip()
+        if oc and oc not in phrases:
+            phrases.append(oc)
+    # Quoted phrase OR query prevents single-word noise (e.g. "life" matching medieval archaeology)
+    q_str = " | ".join(f'"{p}"' for p in phrases) if phrases else " ".join(domains)
+    _es_stop = {"life", "with", "from", "that", "this", "data", "file", "study", "birth", "rate", "level", "per"}
+    q_phrases_low = [p.lower() for p in phrases]
+    q_terms = [
+        t.lower() for p in phrases for t in re.split(r"[\s,/()_-]+", p)
+        if len(t) >= 4 and t.lower() not in _es_stop
+    ]
+    _meta_file_noise = {"dataset.xml", "emd.xml", "files.xml", "manifest.txt", "readme.txt", "readme.md"}
     by_index: Dict[str, Any] = {}
     total_hits = 0
     for idx in indexes:
@@ -202,10 +217,14 @@ def search_es_datasets(
                         for ag in (aggs if isinstance(aggs, list) else [])[:15]:
                             if isinstance(ag, dict):
                                 an = str(ag.get("schema:name") or "").strip()
-                                if an and an not in raw_vars:
+                                if an and an.lower() not in _meta_file_noise and an not in raw_vars:
                                     raw_vars.append(an)
 
-                rel_vars = [v for v in raw_vars if any(t in v.lower() for t in q_terms)]
+                rel_vars = [
+                    v for v in raw_vars
+                    if any(ph in v.lower().replace("_", " ") for ph in q_phrases_low)
+                    or any(t in v.lower() for t in q_terms)
+                ]
                 items.append({
                     "id": str(h.get("_id") or ""),
                     "title": title[:160],
