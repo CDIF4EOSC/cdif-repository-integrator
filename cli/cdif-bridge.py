@@ -89,16 +89,25 @@ def search_es_datasets(
     indexes: List[str],
     domains: List[str],
     region: str = "",
+    exposures: str = "",
+    outcome: str = "",
     max_hits: int = 10,
     timeout: int = 15,
 ) -> Dict[str, Any]:
-    """Query configured Elasticsearch indexes (e.g. dataverse, huggingface) for datasets matching the domains."""
+    """Query configured Elasticsearch indexes (e.g. dataverse, huggingface) for datasets matching domains/exposures/outcome."""
     if not es_url or not indexes:
         return {"es_url": es_url, "by_index": {}, "total_hits": 0}
     base = es_url.rstrip("/")
     if not base.startswith(("http://", "https://")):
         base = f"http://{base}"
-    q_str = " ".join(domains) + (f" {region}" if region else "")
+    parts = list(domains)
+    if exposures:
+        parts.extend([x.strip() for x in exposures.split(",") if x.strip()])
+    if outcome:
+        parts.append(outcome.strip())
+    if region:
+        parts.append(region.strip())
+    q_str = " ".join(parts)
     by_index: Dict[str, Any] = {}
     total_hits = 0
     for idx in indexes:
@@ -806,6 +815,8 @@ def main() -> None:
             es_results = search_es_datasets(
                 session, es_url, es_indexes, domains,
                 region=args.region,
+                exposures=args.exposures,
+                outcome=args.outcome,
                 max_hits=int(es_cfg.get("max_hits_per_index", 10)),
                 timeout=int(es_cfg.get("timeout", 15)),
             )
@@ -1118,6 +1129,18 @@ def main() -> None:
                         "schema:name": sd["dataset_name"],
                         "schema:contentUrl": sd["dataset_id"],
                     })
+            for idx_name, idx_data in (es_results.get("by_index") or {}).items():
+                for h in (idx_data.get("hits") or [])[:5]:
+                    u = h.get("url") or ""
+                    if u.startswith(("http://", "https://")) and u not in existing_dist_ids:
+                        existing_dist_ids.add(u)
+                        cdif_doc.setdefault("schema:distribution", []).append({
+                            "@type": "schema:DataDownload",
+                            "@id": u,
+                            "schema:name": h.get("title") or u,
+                            "schema:description": f"Discovered via Elasticsearch index '{idx_name}' (score={h.get('score')})",
+                            "schema:contentUrl": u,
+                        })
             if args.region:
                 cdif_doc["schema:spatialCoverage"] = {"@type": "schema:Place", "schema:name": args.region}
             if args.start_date or args.end_date:
