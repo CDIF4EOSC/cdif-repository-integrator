@@ -330,6 +330,61 @@ def enrich_bridges_with_llm(
         print(f"  [WARN] LLM variable description enrichment failed: {exc}", file=sys.stderr)
 
 
+def propose_required_outcome(
+    session: Any,
+    ollama_url: str,
+    model: str,
+    domains: List[str],
+    uncovered_domains: List[str],
+    region: str = "",
+    explicit_outcome: str = "",
+) -> Optional[Dict[str, Any]]:
+    """Dynamically define a domain-dependent required external outcome variable (never hardcoded)."""
+    chain = " -> ".join(domains)
+    target_dom = ", ".join(uncovered_domains) if uncovered_domains else domains[-1]
+    reg_ctx = f" in {region}" if region else ""
+    hint = f"\nUser-specified outcome hint: \"{explicit_outcome}\"\n" if explicit_outcome else ""
+    prompt = (
+        f"You are a scientific study methodologist designing a cross-domain study: {chain}{reg_ctx}.\n"
+        f"The index has no measured outcome variable for the target domain(s): {target_dom}.{hint}\n"
+        "Define ONE concrete, measurable external outcome variable that must be sourced from an external registry or dataset to test this study.\n"
+        "Return ONLY a single valid JSON object with keys:\n"
+        '  - "name": concise, specific measurable outcome variable name\n'
+        '  - "description": concise 1-sentence scientific definition including population/spatial unit and suggested external data source\n'
+        '  - "unit": standard unit of measure (e.g. "cases/week", "mg/L", "kg/ha", "%")\n'
+        '  - "data_type": XSD data type ("xsd:integer" or "xsd:double")\n\n'
+        "JSON object:"
+    )
+    try:
+        r = session.post(
+            f"{ollama_url.rstrip('/')}/api/chat",
+            json={
+                "model": model,
+                "think": False,
+                "stream": False,
+                "messages": [{"role": "user", "content": prompt}],
+            },
+            timeout=(10, 120),
+        )
+        r.raise_for_status()
+        raw = r.json().get("message", {}).get("content", "").strip()
+        m = re.search(r"\{.*\}", raw, re.DOTALL)
+        if not m:
+            return None
+        it = json.loads(m.group(0))
+        if isinstance(it, dict) and it.get("name"):
+            return {
+                "name": str(it["name"]).strip(),
+                "description": str(it.get("description") or it["name"]).strip(),
+                "unit": str(it.get("unit") or "").strip(),
+                "data_type": str(it.get("data_type") or "xsd:double").strip(),
+                "target_domain": target_dom,
+            }
+    except Exception as exc:
+        print(f"  [WARN] Required outcome proposal failed: {exc}", file=sys.stderr)
+    return None
+
+
 def propose_triz_variables(
     session: Any,
     ollama_url: str,
@@ -561,6 +616,8 @@ def main() -> None:
     p.add_argument("--top-bridges", type=int, default=15, help="Number of bridging variables to discover (default: 15)")
     p.add_argument("--no-llm", action="store_true", help="Skip LLM hypothesis synthesis and print bridging variables only")
     p.add_argument("--triz", action="store_true", help="Extend hypothesis synthesis with TRIZ Contradiction, Separation Principles, Inventive Principles, and Ideal Final Result (IFR)")
+    p.add_argument("--outcome", default="", help="Optional explicit required external outcome variable (otherwise auto-derived from uncovered domain)")
+    p.add_argument("--no-structural", action="store_true", help="Omit cdif:structuralVariables block from CDIF/Croissant exports")
     p.add_argument("--cdif-output", default="", help="Optional CDIF 1.1 JSON-LD output path")
     p.add_argument("--croissant-output", default="", help="Optional Semantic Croissant 1.0 JSON-LD export incorporating Markdown report + CDIF output")
     p.add_argument("--output", default="", help="Optional JSON output path")
@@ -627,6 +684,7 @@ def main() -> None:
 
     report_md = None
     triz_vars: List[Dict[str, Any]] = []
+    required_outcome: Optional[Dict[str, Any]] = None
     if not args.no_llm and bridges:
         t_v = time.perf_counter()
         print(f"\n[3/4] Enriching & relevance-filtering {len(bridges)} bridging variables via {args.model}...", flush=True)
@@ -660,6 +718,18 @@ def main() -> None:
         cov_stats["uncovered_domains"] = missing_domains
         if missing_domains:
             print(f"  [COVERAGE_GAP] No strong on-topic variables found for domain(s): {', '.join(missing_domains)}", flush=True)
+
+        if args.outcome or missing_domains:
+            required_outcome = propose_required_outcome(
+                session, args.ollama_url, args.model, domains, missing_domains,
+                region=args.region, explicit_outcome=args.outcome,
+            )
+            if required_outcome:
+                print(
+                    f"  [REQUIRED_OUTCOME] {required_outcome['name']} [{required_outcome['unit'] or 'n/a'}] "
+                    f"(domain: {required_outcome['target_domain']})",
+                    flush=True,
+                )
 
         if args.triz:
             t_tz = time.perf_counter()
@@ -767,6 +837,19 @@ def main() -> None:
                 "is_proposed": True,
             })
 
+        if required_outcome:
+            design_vars.append({
+                "group": f"Required External Outcome ({required_outcome['target_domain']})",
+                "original_field": required_outcome["name"],
+                "canonical_variable": required_outcome["name"],
+                "definition": f"[REQUIRED EXTERNAL OUTCOME — not found in index] {required_outcome['description']}",
+                "unit": required_outcome.get("unit") or "",
+                "data_type": required_outcome.get("data_type") or "xsd:double",
+                "source_dataset": "",
+                "transformation": "External registry / surveillance data required",
+                "variable_status": "required_external_outcome",
+            })
+
         payload_for_export = {
             "query": f"Cross-Domain Bridges: {chain}",
             "study_design_variables": design_vars,
@@ -776,9 +859,9 @@ def main() -> None:
         if args.cdif_output:
             cdif_doc = build_cdif_jsonld(payload_for_export)
             for v_obj, dv in zip(cdif_doc.get("schema:variableMeasured", []), design_vars):
-                if dv.get("is_proposed"):
+                if dv.get("is_proposed") or dv.get("variable_status"):
                     v_obj["@type"] = ["cdi:ConceptualVariable", "schema:PropertyValue"]
-                    v_obj["cdif:variableStatus"] = "proposed_unmeasured"
+                    v_obj["cdif:variableStatus"] = dv.get("variable_status") or "proposed_unmeasured"
             existing_dist_ids = {d.get("@id") for d in cdif_doc.get("schema:distribution", [])}
             for sd in cov_stats.get("suitable_datasets", []):
                 if sd["dataset_id"] not in existing_dist_ids:
@@ -793,7 +876,7 @@ def main() -> None:
                 cdif_doc["schema:spatialCoverage"] = {"@type": "schema:Place", "schema:name": args.region}
             if args.start_date or args.end_date:
                 cdif_doc["schema:temporalCoverage"] = f"{args.start_date or '..'}/{args.end_date or '..'}"
-            if cov_stats.get("structural_variables"):
+            if not args.no_structural and cov_stats.get("structural_variables"):
                 cdif_doc["cdif:structuralVariables"] = cov_stats["structural_variables"]
             c_path = Path(args.cdif_output)
             c_path.parent.mkdir(parents=True, exist_ok=True)
@@ -831,7 +914,7 @@ def main() -> None:
                 cr_doc["spatialCoverage"] = {"@type": "Place", "name": args.region}
             if args.start_date or args.end_date:
                 cr_doc["temporalCoverage"] = f"{args.start_date or '..'}/{args.end_date or '..'}"
-            if cov_stats.get("structural_variables"):
+            if not args.no_structural and cov_stats.get("structural_variables"):
                 cr_doc["cdif:structuralVariables"] = cov_stats["structural_variables"]
             cr_path.parent.mkdir(parents=True, exist_ok=True)
             cr_path.write_text(json.dumps(cr_doc, indent=2, ensure_ascii=False), encoding="utf-8")
