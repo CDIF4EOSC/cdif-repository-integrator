@@ -68,6 +68,77 @@ _GENERIC_BRIDGE_RE = re.compile(
 )
 
 
+def load_config(config_path: Optional[str] = None) -> Dict[str, Any]:
+    """Load repository/Elasticsearch configuration from config.json."""
+    cands = [Path(config_path)] if config_path else [
+        Path.cwd() / "config.json",
+        _CLI_DIR.parent / "config.json",
+    ]
+    for p in cands:
+        if p.exists():
+            try:
+                return json.loads(p.read_text(encoding="utf-8"))
+            except Exception:
+                return {}
+    return {}
+
+
+def search_es_datasets(
+    session: Any,
+    es_url: str,
+    indexes: List[str],
+    domains: List[str],
+    region: str = "",
+    max_hits: int = 10,
+    timeout: int = 15,
+) -> Dict[str, Any]:
+    """Query configured Elasticsearch indexes (e.g. dataverse, huggingface) for datasets matching the domains."""
+    if not es_url or not indexes:
+        return {"es_url": es_url, "by_index": {}, "total_hits": 0}
+    base = es_url.rstrip("/")
+    if not base.startswith(("http://", "https://")):
+        base = f"http://{base}"
+    q_str = " ".join(domains) + (f" {region}" if region else "")
+    by_index: Dict[str, Any] = {}
+    total_hits = 0
+    for idx in indexes:
+        body = {
+            "size": max_hits,
+            "_source": ["name", "title", "url", "doi", "id", "description", "datePublished", "dateModified"],
+            "query": {
+                "simple_query_string": {
+                    "query": q_str,
+                    "fields": ["name^3", "title^3", "description^2", "keywords^2", "*"],
+                    "default_operator": "or",
+                }
+            },
+        }
+        try:
+            r = session.post(f"{base}/{idx}/_search", json=body, timeout=timeout)
+            if not r.ok:
+                by_index[idx] = {"total": 0, "hits": [], "error": f"HTTP {r.status_code}"}
+                continue
+            data = r.json().get("hits") or {}
+            tot_obj = data.get("total", 0)
+            tot = int(tot_obj.get("value", 0)) if isinstance(tot_obj, dict) else int(tot_obj or 0)
+            total_hits += tot
+            items = []
+            for h in (data.get("hits") or []):
+                src = h.get("_source") or {}
+                title = str(src.get("name") or src.get("title") or h.get("_id") or "").strip()
+                url = _norm_url(str(src.get("url") or src.get("doi") or h.get("_id") or "").strip())
+                items.append({
+                    "id": str(h.get("_id") or ""),
+                    "title": title[:160],
+                    "url": url,
+                    "score": round(float(h.get("_score") or 0.0), 2),
+                })
+            by_index[idx] = {"total": tot, "hits": items}
+        except Exception as exc:
+            by_index[idx] = {"total": 0, "hits": [], "error": str(exc)}
+    return {"es_url": base, "by_index": by_index, "total_hits": total_hits}
+
+
 def _norm_url(url: str) -> str:
     return (url or "").replace("ai.now.museum", "ai.codata.org")
 
@@ -657,6 +728,9 @@ def main() -> None:
     p.add_argument("--exposures", default="", help="Optional comma-separated exposure variables to include (e.g. 'discharge, turbidity, water temperature')")
     p.add_argument("--question", default="", help="Optional explicit scientific research question (e.g. lag between melt peaks and infections)")
     p.add_argument("--no-structural", action="store_true", help="Omit cdif:structuralVariables block from CDIF/Croissant exports")
+    p.add_argument("--config", default="", help="Path to config.json with Elasticsearch endpoint & indexes (default: ./config.json)")
+    p.add_argument("--es-url", default="", help="Override Elasticsearch URL from config.json (e.g. http://10.147.18.186:9201)")
+    p.add_argument("--no-es", action="store_true", help="Skip Elasticsearch repository dataset check")
     p.add_argument("--github", default="", help="Optional raw GitHub base URL for research/ folder (e.g. https://raw.githubusercontent.com/CDIF4EOSC/cdif-repository-integrator/refs/heads/develop/research)")
     p.add_argument("--cdif-output", default="", help="Optional CDIF 1.1 JSON-LD output path")
     p.add_argument("--croissant-output", default="", help="Optional Semantic Croissant 1.0 JSON-LD export incorporating Markdown report + CDIF output")
@@ -718,6 +792,25 @@ def main() -> None:
         flush=True,
     )
     print(f"  Found {len(bridges)} bridging variables in {time.perf_counter()-t1:.2f}s:\n", flush=True)
+
+    # Extra step: check configured Elasticsearch indexes (dataverse, huggingface, etc.) for additional datasets
+    es_results: Dict[str, Any] = {}
+    if not args.no_es:
+        cfg = load_config(args.config or None)
+        es_cfg = cfg.get("elasticsearch") or {}
+        es_url = args.es_url or os.environ.get("ES_URL") or es_cfg.get("url") or ""
+        es_indexes = es_cfg.get("indexes") or ["dataverse", "huggingface"]
+        if es_url:
+            t_es = time.perf_counter()
+            print(f"[2b/4] Checking Elasticsearch ({es_url}) indexes {es_indexes} for datasets...", flush=True)
+            es_results = search_es_datasets(
+                session, es_url, es_indexes, domains,
+                region=args.region,
+                max_hits=int(es_cfg.get("max_hits_per_index", 10)),
+                timeout=int(es_cfg.get("timeout", 15)),
+            )
+            summary_es = ", ".join(f"{k}={v.get('total', 0):,}" for k, v in (es_results.get("by_index") or {}).items())
+            print(f"  Elasticsearch discovery done in {time.perf_counter()-t_es:.2f}s | hits: {summary_es}", flush=True)
 
     for b in bridges:
         u_tag = f" [{b['unit']}]" if b.get("unit") else ""
@@ -915,9 +1008,22 @@ def main() -> None:
             )
             join_section_md = "\n".join(join_lines) + "\n"
 
+            es_section_md = ""
+            if es_results and es_results.get("by_index"):
+                es_lines = [f"\n---\n\n## External Repository Discovery (Elasticsearch: `{es_results['es_url']}`)\n"]
+                for idx_name, idx_data in es_results["by_index"].items():
+                    if idx_data.get("error"):
+                        es_lines.append(f"- **`{idx_name}`**: *(unavailable: {idx_data['error']})*")
+                        continue
+                    es_lines.append(f"- **`{idx_name}`**: **{idx_data.get('total', 0):,}** matching datasets")
+                    for h in (idx_data.get("hits") or [])[:5]:
+                        link = f"[{h['title']}]({h['url']})" if h["url"].startswith(("http://", "https://")) else f"`{h['title']}`"
+                        es_lines.append(f"  - {link} (score={h['score']})")
+                es_section_md = "\n".join(es_lines) + "\n"
+
             r_path = Path(args.report_output)
             r_path.parent.mkdir(parents=True, exist_ok=True)
-            r_path.write_text(cov_header + report_md + triz_verify_md + join_section_md + "\n\n" + _VARIABLE_INTEGRATION_GUIDE_MD.strip() + "\n", encoding="utf-8")
+            r_path.write_text(cov_header + report_md + triz_verify_md + es_section_md + join_section_md + "\n\n" + _VARIABLE_INTEGRATION_GUIDE_MD.strip() + "\n", encoding="utf-8")
             print(f"Saved Markdown report to {r_path}")
 
     if args.cdif_output or args.croissant_output:
@@ -1093,6 +1199,7 @@ def main() -> None:
                     "domains": domains,
                     "coverage_stats": cov_stats,
                     "bridging_variables": bridges,
+                    "elasticsearch_datasets": es_results,
                     "triz_variables": triz_vars,
                     "hypotheses_markdown": report_md,
                 },
