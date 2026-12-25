@@ -143,7 +143,14 @@ def search_es_datasets(
             "query": {
                 "simple_query_string": {
                     "query": q_str,
-                    "fields": ["name^3", "title^3", "ore:describes.title^3", "description^2", "keywords^2", "*"],
+                    "fields": [
+                        "name^3", "title^3", "ore:describes.title^3",
+                        "description^4", "ore:describes.citation:dsDescription.citation:dsDescriptionValue^4",
+                        "recordSet.field.name^5", "recordSet.field.description^3",
+                        "ore:describes.variableMeasured.name^5", "ore:describes.variableMeasured.schema:name^5",
+                        "keywords^2", "ore:describes.citation:keyword.citation:keywordValue^2",
+                        "*",
+                    ],
                     "default_operator": "or",
                 }
             },
@@ -241,15 +248,24 @@ def search_es_datasets(
                     if any(ph in v.lower().replace("_", " ") for ph in q_phrases_low)
                     or any(t in v.lower() for t in q_terms)
                 ]
+                es_raw_score = float(h.get("_score") or 0.0)
+                desc_low = desc_clean.lower()
+                desc_phrase_hits = sum(1 for ph in q_phrases_low if ph in desc_low)
+                desc_term_hits = sum(1 for t in q_terms if t in desc_low)
+                var_bonus = min(60.0, 15.0 * len(rel_vars))
+                desc_bonus = min(40.0, 10.0 * desc_phrase_hits + 3.0 * desc_term_hits)
+                combined_score = round(es_raw_score + var_bonus + desc_bonus, 2)
                 items.append({
                     "id": str(h.get("_id") or ""),
                     "title": title[:160],
                     "url": url,
                     "description": desc_clean,
-                    "score": round(float(h.get("_score") or 0.0), 2),
+                    "score": combined_score,
+                    "es_score": round(es_raw_score, 2),
                     "variables": raw_vars[:20],
                     "relevant_variables": rel_vars[:10],
                 })
+            items.sort(key=lambda x: x["score"], reverse=True)
             by_index[idx] = {"total": tot, "hits": items}
         except Exception as exc:
             by_index[idx] = {"total": 0, "hits": [], "error": str(exc)}
