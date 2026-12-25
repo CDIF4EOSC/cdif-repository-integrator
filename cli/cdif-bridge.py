@@ -19,6 +19,7 @@ Examples:
 """
 
 import argparse
+import hashlib
 import importlib.util
 import json
 import os
@@ -617,6 +618,8 @@ def main() -> None:
     p.add_argument("--no-llm", action="store_true", help="Skip LLM hypothesis synthesis and print bridging variables only")
     p.add_argument("--triz", action="store_true", help="Extend hypothesis synthesis with TRIZ Contradiction, Separation Principles, Inventive Principles, and Ideal Final Result (IFR)")
     p.add_argument("--outcome", default="", help="Optional explicit required external outcome variable (otherwise auto-derived from uncovered domain)")
+    p.add_argument("--exposures", default="", help="Optional comma-separated exposure variables to include (e.g. 'discharge, turbidity, water temperature')")
+    p.add_argument("--question", default="", help="Optional explicit scientific research question (e.g. lag between melt peaks and infections)")
     p.add_argument("--no-structural", action="store_true", help="Omit cdif:structuralVariables block from CDIF/Croissant exports")
     p.add_argument("--cdif-output", default="", help="Optional CDIF 1.1 JSON-LD output path")
     p.add_argument("--croissant-output", default="", help="Optional Semantic Croissant 1.0 JSON-LD export incorporating Markdown report + CDIF output")
@@ -782,9 +785,14 @@ def main() -> None:
                     f"for domain(s): **{', '.join(cov_stats['uncovered_domains'])}** within this region/time window. "
                     f"The causal chain cannot be tested across those domains without additional datasets.\n\n"
                 )
+            obj_text = (
+                args.question.strip()
+                if args.question.strip()
+                else f"Checking for potential relationships, correlations, and mediating pathways between **{dom_prose}**{reg_prose}{time_prose} by discovering shared scientific variables and reusable datasets in `{args.hf_repo or args.weights_dir}` that bridge all target domains."
+            )
             cov_header = (
                 f"## What This Analysis Checks\n\n"
-                f"> **Research Objective:** Checking for potential relationships, correlations, and mediating pathways between **{dom_prose}**{reg_prose}{time_prose} by discovering shared scientific variables and reusable datasets in `{args.hf_repo or args.weights_dir}` that bridge all target domains.\n\n"
+                f"> **Research Objective:** {obj_text}\n\n"
                 f"{gap_warn_md}"
                 f"- **Target Domains:** `{chain}`\n"
                 f"- **Spatial Filter (`--region`):** `{args.region or 'Global (all regions)'}` (matched against dataset title & variable metadata)\n"
@@ -837,6 +845,20 @@ def main() -> None:
                 "is_proposed": True,
             })
 
+        if args.exposures:
+            for exp_name in [x.strip() for x in args.exposures.split(",") if x.strip()]:
+                design_vars.append({
+                    "group": "Exposure Variable",
+                    "original_field": exp_name,
+                    "canonical_variable": exp_name,
+                    "definition": f"[STUDY EXPOSURE] Hydrological/environmental exposure variable '{exp_name}' for evaluating lag effects.",
+                    "unit": "",
+                    "data_type": "xsd:double",
+                    "source_dataset": "",
+                    "transformation": "Temporal alignment / lag analysis",
+                    "variable_status": "required_exposure",
+                })
+
         if required_outcome:
             design_vars.append({
                 "group": f"Required External Outcome ({required_outcome['target_domain']})",
@@ -886,10 +908,18 @@ def main() -> None:
         if args.croissant_output:
             cr_path = Path(args.croissant_output)
             cr_doc = build_croissant_jsonld(payload_for_export)
+            cr_doc.setdefault("license", "https://creativecommons.org/licenses/by/4.0/")
+            cr_doc.setdefault("url", "https://github.com/CDIF4EOSC/cdif-repository-integrator")
+            cr_doc.setdefault("creator", {
+                "@type": "Organization",
+                "name": "CDIF4EOSC / CODATA",
+                "url": "https://github.com/CDIF4EOSC/cdif-repository-integrator",
+            })
             dist = cr_doc.setdefault("distribution", [])
             if args.report_output:
                 rp = Path(args.report_output)
                 rel_rp = rp.name if rp.parent.resolve() == cr_path.parent.resolve() else str(rp)
+                rp_sha = hashlib.sha256(rp.read_bytes()).hexdigest() if rp.exists() else ""
                 dist.append({
                     "@type": "cr:FileObject",
                     "@id": "triz-hypotheses-report-md",
@@ -897,10 +927,12 @@ def main() -> None:
                     "description": f"TRIZ & GNN Cross-Domain Hypothesis Report ({chain})",
                     "contentUrl": rel_rp,
                     "encodingFormat": "text/markdown",
+                    **({"sha256": rp_sha} if rp_sha else {}),
                 })
             if args.cdif_output:
                 cp = Path(args.cdif_output)
                 rel_cp = cp.name if cp.parent.resolve() == cr_path.parent.resolve() else str(cp)
+                cp_sha = hashlib.sha256(cp.read_bytes()).hexdigest() if cp.exists() else ""
                 dist.append({
                     "@type": "cr:FileObject",
                     "@id": "cdif-bridge-schema-jsonld",
@@ -909,6 +941,7 @@ def main() -> None:
                     "contentUrl": rel_cp,
                     "encodingFormat": "application/ld+json",
                     "conformsTo": "https://w3id.org/cdif/core/1.1",
+                    **({"sha256": cp_sha} if cp_sha else {}),
                 })
             if args.region:
                 cr_doc["spatialCoverage"] = {"@type": "Place", "name": args.region}
