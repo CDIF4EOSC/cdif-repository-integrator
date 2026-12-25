@@ -462,7 +462,7 @@ def verify_triz_variables_in_gnn(
             if len(matches) >= top_k:
                 break
         best_sc = round(float(top_sims[qi, order[0]]), 3) if len(order) > 0 and top_rows[qi, order[0]] >= 0 else 0.0
-        tv["gnn_status"] = "VALIDATED" if matches else "NOVEL_GAP"
+        tv["gnn_status"] = "FOUND_IN_INDEX" if matches else "NOT_FOUND_IN_INDEX"
         tv["best_gnn_score"] = best_sc
         tv["gnn_matches"] = matches
     return triz_vars
@@ -635,6 +635,32 @@ def main() -> None:
         bridges = [b for b in bridges if b.get("is_relevant", True)]
         print(f"  Kept {len(bridges)}/{before_n} on-topic variables in {time.perf_counter()-t_v:.2f}s", flush=True)
 
+        # Restrict structural_variables & suitable_datasets to datasets that actually have on-topic variables
+        ontopic_ds = {b["dataset_id"] for b in bridges}
+        if ontopic_ds:
+            cov_stats["suitable_datasets"] = [
+                sd for sd in cov_stats.get("suitable_datasets", []) if sd["dataset_id"] in ontopic_ds
+            ]
+            cov_stats["suitable_datasets_count"] = len(cov_stats["suitable_datasets"])
+            filtered_struct = []
+            for sv in cov_stats.get("structural_variables", []):
+                kept_src = [u for u in (sv.get("prov:wasDerivedFrom") or []) if u in ontopic_ds]
+                if kept_src:
+                    sv = dict(sv)
+                    sv["prov:wasDerivedFrom"] = kept_src
+                    sv["cdif:datasetCount"] = len(kept_src)
+                    filtered_struct.append(sv)
+            cov_stats["structural_variables"] = filtered_struct
+
+        # Flag any requested domain with 0 strong on-topic variables (honest coverage gap)
+        missing_domains = [
+            d for d in domains
+            if not any(b.get("domain_scores", {}).get(d, 0.0) >= 0.60 for b in bridges)
+        ]
+        cov_stats["uncovered_domains"] = missing_domains
+        if missing_domains:
+            print(f"  [COVERAGE_GAP] No strong on-topic variables found for domain(s): {', '.join(missing_domains)}", flush=True)
+
         if args.triz:
             t_tz = time.perf_counter()
             print(f"[3b/4] TRIZ Invent -> GNN Verify loop ({args.model} + {args.hf_repo or args.weights_dir})...", flush=True)
@@ -679,9 +705,17 @@ def main() -> None:
             dom_prose = ", ".join(domains[:-1]) + f" and {domains[-1]}" if len(domains) > 1 else domains[0]
             reg_prose = f" in **{args.region}**" if args.region else ""
             time_prose = f" ({args.start_date or '..'}–{args.end_date or '..'})" if (args.start_date or args.end_date) else ""
+            gap_warn_md = ""
+            if cov_stats.get("uncovered_domains"):
+                gap_warn_md = (
+                    f"> **Coverage Gap Warning:** No strong on-topic variables were found in `{args.hf_repo or args.weights_dir}` "
+                    f"for domain(s): **{', '.join(cov_stats['uncovered_domains'])}** within this region/time window. "
+                    f"The causal chain cannot be tested across those domains without additional datasets.\n\n"
+                )
             cov_header = (
                 f"## What This Analysis Checks\n\n"
                 f"> **Research Objective:** Checking for potential relationships, correlations, and mediating pathways between **{dom_prose}**{reg_prose}{time_prose} by discovering shared scientific variables and reusable datasets in `{args.hf_repo or args.weights_dir}` that bridge all target domains.\n\n"
+                f"{gap_warn_md}"
                 f"- **Target Domains:** `{chain}`\n"
                 f"- **Spatial Filter (`--region`):** `{args.region or 'Global (all regions)'}` (matched against dataset title & variable metadata)\n"
                 f"- **Temporal Window (`--start-date` / `--end-date`):** `{args.start_date or '..'} / {args.end_date or '..'}` (matched against `valid_at` / dataset year)\n"
