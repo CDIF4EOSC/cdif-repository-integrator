@@ -1221,6 +1221,270 @@ def build_join_key_taxonomy(struct_list: List[Dict[str, Any]]) -> Dict[str, Any]
     }
 
 
+def build_gold_standard_from_es(
+    es_results: Dict[str, Any],
+    domains: List[str],
+    exposures: str = "",
+    outcome: str = "",
+    max_gold: int = 30,
+) -> Optional[Dict[str, Any]]:
+    """Dynamically construct a gold-standard evaluation set from human-curated Elasticsearch
+    dataset metadata (published variables/fields across dataverse, huggingface, croissant, etc.)."""
+    if not es_results or not es_results.get("by_index"):
+        return None
+    _file_ext_re = re.compile(r"\.(pdf|xml|zip|tar|gz|jpg|jpeg|png|tif|tiff|doc|docx|xls|xlsx|txt|md|html)$", re.I)
+
+    # Count frequency and relevance of author-curated variables across ES datasets
+    var_stats: Dict[str, Dict[str, Any]] = {}
+    source_datasets: set = set()
+    for idx_name, idx_data in (es_results.get("by_index") or {}).items():
+        if idx_data.get("error"):
+            continue
+        for h in (idx_data.get("hits") or [])[:25]:
+            ds_id = str(h.get("url") or h.get("id") or "").strip()
+            rel_set = set(h.get("relevant_variables") or [])
+            all_v = list(h.get("relevant_variables") or []) + [
+                v for v in (h.get("variables") or []) if v not in rel_set
+            ]
+            for v in all_v:
+                v = str(v or "").strip()
+                if not v or len(v) < 2 or _file_ext_re.search(v):
+                    continue
+                n_lbl = _norm_label(v)
+                if not n_lbl or len(n_lbl) <= 1:
+                    continue
+                if not _NON_JOIN_MEASUREMENT_RE.search(n_lbl) and (_SPATIAL_RE.search(n_lbl) or _TEMPORAL_RE.search(n_lbl)):
+                    continue
+                if n_lbl in _GENERIC_COLS or _GENERIC_BRIDGE_RE.search(n_lbl):
+                    continue
+                is_rel = v in rel_set
+                if not is_rel:
+                    continue
+                source_datasets.add(ds_id)
+                if n_lbl not in var_stats:
+                    var_stats[n_lbl] = {
+                        "name": v,
+                        "aliases": [v],
+                        "datasets": {ds_id},
+                        "indexes": {idx_name},
+                        "relevance_grade": 3 if len(domains) > 0 and any(d.lower() in n_lbl for d in domains) else 2,
+                    }
+                else:
+                    var_stats[n_lbl]["datasets"].add(ds_id)
+                    var_stats[n_lbl]["indexes"].add(idx_name)
+                    if v not in var_stats[n_lbl]["aliases"]:
+                        var_stats[n_lbl]["aliases"].append(v)
+                    if len(var_stats[n_lbl]["datasets"]) >= 2:
+                        var_stats[n_lbl]["relevance_grade"] = 3
+
+    if not var_stats:
+        return None
+
+    # Rank gold variables by (relevance_grade, dataset_frequency)
+    ordered = sorted(
+        var_stats.values(),
+        key=lambda x: (x["relevance_grade"], len(x["datasets"])),
+        reverse=True,
+    )[:max_gold]
+
+    expected_vars = []
+    for item in ordered:
+        n_lbl = _norm_label(item["name"])
+        matched_dom = next((d for d in domains if any(w in n_lbl for w in d.lower().split() if len(w) >= 4)), "cross-domain")
+        expected_vars.append({
+            "name": item["name"],
+            "aliases": item["aliases"],
+            "domain_role": matched_dom,
+            "relevance_grade": item["relevance_grade"],
+            "source_indexes": sorted(item["indexes"]),
+            "dataset_support": len(item["datasets"]),
+        })
+
+    return {
+        "id": "es-metadata-gold-standard",
+        "domains": list(domains),
+        "curator_status": f"derived_from_es_metadata ({len(source_datasets)} curated datasets)",
+        "expected_variables": expected_vars,
+        "negative_controls": [],
+    }
+
+
+def evaluate_gnn_predictions(
+    bridges: List[Dict[str, Any]],
+    domains: List[str],
+    es_results: Optional[Dict[str, Any]] = None,
+    gold_path: str = "",
+) -> Optional[Dict[str, Any]]:
+    """Evaluate ranked GNN bridge predictions against a gold-standard set derived from
+    human-curated Elasticsearch metadata (or an explicit --eval-gold JSON file).
+    Computes Precision@k, Recall@k, NDCG@k, MRR, MAP, and cross-domain performance.
+    """
+    best_bm = None
+    source_label = "Elasticsearch curated metadata"
+    if gold_path:
+        gp = Path(gold_path)
+        if gp.exists():
+            try:
+                data = json.loads(gp.read_text(encoding="utf-8"))
+                dom_set = {d.strip().lower() for d in domains}
+                best_ov = -1
+                for bm in (data.get("benchmarks") or []):
+                    bm_doms = {d.strip().lower() for d in (bm.get("domains") or [])}
+                    ov = len(dom_set & bm_doms)
+                    if ov > best_ov:
+                        best_ov = ov
+                        best_bm = bm
+                if best_bm and best_ov > 0:
+                    source_label = gold_path
+                else:
+                    best_bm = None
+            except Exception:
+                best_bm = None
+
+    if best_bm is None and es_results:
+        best_bm = build_gold_standard_from_es(es_results, domains)
+        source_label = f"Elasticsearch ({es_results.get('es_url', 'configured')})"
+
+    if not best_bm:
+        return None
+
+    expected = best_bm.get("expected_variables") or []
+    neg_controls = [n.strip().lower() for n in (best_bm.get("negative_controls") or []) if n.strip()]
+    if not expected:
+        return None
+
+    def _match_gold(pred_name: str) -> Optional[Tuple[int, Dict[str, Any]]]:
+        pn = _norm_label(pred_name)
+        pn_tokens = set(pn.split())
+        for idx, g in enumerate(expected):
+            aliases = [g.get("name", "")] + list(g.get("aliases") or [])
+            for al in aliases:
+                an = _norm_label(al)
+                if not an:
+                    continue
+                if an == pn or an in pn or pn in an:
+                    return idx, g
+                at = set(an.split())
+                if len(at) >= 2 and len(pn_tokens & at) / max(1, len(at)) >= 0.75:
+                    return idx, g
+        return None
+
+    ranked = sorted(bridges, key=lambda b: float(b.get("bridge_score", 0.0)), reverse=True)
+    rels: List[int] = []
+    matched_gold_idxs: set = set()
+    matched_details: List[Dict[str, Any]] = []
+    neg_hits: List[str] = []
+
+    for rank_i, b in enumerate(ranked, 1):
+        vname = str(b.get("variable") or "")
+        vn = _norm_label(vname)
+        if any(nc in vn for nc in neg_controls):
+            neg_hits.append(vname)
+        m = _match_gold(vname)
+        if m is not None:
+            g_idx, g_obj = m
+            grade = int(g_obj.get("relevance_grade", 2))
+            if g_idx not in matched_gold_idxs:
+                matched_gold_idxs.add(g_idx)
+                rels.append(grade)
+                matched_details.append({
+                    "rank": rank_i,
+                    "predicted": vname,
+                    "gold": g_obj.get("name"),
+                    "role": g_obj.get("domain_role", ""),
+                    "grade": grade,
+                    "bridge_score": b.get("bridge_score", 0.0),
+                })
+            else:
+                # Duplicate hit for an already-matched gold concept counts as 0 for recall/unique precision
+                rels.append(0)
+        else:
+            rels.append(0)
+
+    n_gold = len(expected)
+
+    def _p_at(k: int) -> float:
+        top = rels[:k]
+        return round(sum(1 for r in top if r > 0) / max(1, k), 4)
+
+    def _r_at(k: int) -> float:
+        top = rels[:k]
+        return round(sum(1 for r in top if r > 0) / max(1, n_gold), 4)
+
+    def _ndcg_at(k: int) -> float:
+        dcg = sum((2 ** r - 1) / math.log2(i + 2) for i, r in enumerate(rels[:k]) if r > 0)
+        ideal = sorted((int(g.get("relevance_grade", 2)) for g in expected), reverse=True)[:k]
+        idcg = sum((2 ** r - 1) / math.log2(i + 2) for i, r in enumerate(ideal) if r > 0)
+        return round(dcg / idcg, 4) if idcg > 0 else 0.0
+
+    # MRR & MAP
+    mrr = 0.0
+    ap_sum = 0.0
+    hits_so_far = 0
+    for i, r in enumerate(rels, 1):
+        if r > 0:
+            hits_so_far += 1
+            if mrr == 0.0:
+                mrr = round(1.0 / i, 4)
+            ap_sum += hits_so_far / i
+    map_score = round(ap_sum / max(1, n_gold), 4)
+
+    # Cross-domain role coverage
+    all_roles = sorted({str(g.get("domain_role") or "other") for g in expected})
+    covered_roles = sorted({str(expected[idx].get("domain_role") or "other") for idx in matched_gold_idxs})
+    role_cov = round(len(covered_roles) / max(1, len(all_roles)), 4)
+    neg_reject = round(1.0 - (len(neg_hits) / max(1, len(neg_controls))), 4) if neg_controls else 1.0
+    missed_gold = [expected[i]["name"] for i in range(n_gold) if i not in matched_gold_idxs]
+
+    metrics = {
+        "benchmark_id": best_bm.get("id"),
+        "curator_status": best_bm.get("curator_status", "unknown"),
+        "gold_total": n_gold,
+        "gold_matched": len(matched_gold_idxs),
+        "precision_at_5": _p_at(5),
+        "precision_at_10": _p_at(10),
+        "precision_at_20": _p_at(20),
+        "recall_at_5": _r_at(5),
+        "recall_at_10": _r_at(10),
+        "recall_at_20": _r_at(20),
+        "ndcg_at_10": _ndcg_at(10),
+        "ndcg_at_20": _ndcg_at(20),
+        "mrr": mrr,
+        "map": map_score,
+        "cross_domain_role_coverage": role_cov,
+        "covered_roles": covered_roles,
+        "expected_roles": all_roles,
+        "negative_control_rejection": neg_reject,
+        "negative_control_hits": neg_hits,
+        "matched_variables": matched_details,
+        "missed_variables": missed_gold,
+    }
+
+    lines = [
+        f"\n---\n\n## GNN Prediction Validation (Gold-Standard Benchmark: `{metrics['benchmark_id']}`)\n",
+        f"- **Gold-Standard Source:** `{source_label}` (`{metrics['curator_status']}`)",
+        f"- **Gold Variables Matched:** **{metrics['gold_matched']} / {metrics['gold_total']}**",
+        f"- **Cross-Domain Coverage:** **{metrics['cross_domain_role_coverage']:.1%}** ({', '.join(covered_roles) or 'none'} of {', '.join(all_roles)})",
+        f"- **Negative-Control Rejection Rate:** **{metrics['negative_control_rejection']:.1%}**"
+        + (f" *(flagged: {', '.join(neg_hits)})*" if neg_hits else " *(0 false-positive controls)*") + "\n",
+        "| Metric | @5 | @10 | @20 |",
+        "|---|---:|---:|---:|",
+        f"| **Precision@k** | {metrics['precision_at_5']:.3f} | {metrics['precision_at_10']:.3f} | {metrics['precision_at_20']:.3f} |",
+        f"| **Recall@k** | {metrics['recall_at_5']:.3f} | {metrics['recall_at_10']:.3f} | {metrics['recall_at_20']:.3f} |",
+        f"| **NDCG@k (Ranking Quality)** | — | {metrics['ndcg_at_10']:.3f} | {metrics['ndcg_at_20']:.3f} |",
+        f"\n- **MRR (Mean Reciprocal Rank):** `{metrics['mrr']:.3f}` | **MAP (Mean Average Precision):** `{metrics['map']:.3f}`\n",
+    ]
+    if matched_details:
+        lines.append("**Matched Gold-Standard Variables:** " + ", ".join(
+            f"`{m['predicted']}` → *{m['gold']}* (rank #{m['rank']}, role=`{m['role']}`)" for m in matched_details
+        ))
+    if missed_gold:
+        lines.append("\n**Missed Gold-Standard Variables (Coverage Gaps):** " + ", ".join(f"`{g}`" for g in missed_gold))
+
+    metrics["markdown"] = "\n".join(lines) + "\n"
+    return metrics
+
+
 def score_es_variables_with_gnn(
     session: Any,
     es_results: Dict[str, Any],
@@ -1448,6 +1712,7 @@ def main() -> None:
     p.add_argument("--no-inspect-hf", action="store_true", help="Skip fetching & analyzing Croissant columns of top Elasticsearch Hugging Face datasets")
     p.add_argument("--hf-inspect-limit", type=int, default=20, help="Max top Hugging Face datasets from ES to inspect via Croissant API (default: 20)")
     p.add_argument("--github", default="", help="Optional raw GitHub base URL for research/ folder (e.g. https://raw.githubusercontent.com/CDIF4EOSC/cdif-repository-integrator/refs/heads/develop/research)")
+    p.add_argument("--eval-gold", default="", help="Optional path to custom gold-standard benchmark JSON (default: auto-derived from Elasticsearch curated metadata)")
     p.add_argument("--cdif-output", default="", help="Optional CDIF 1.1 JSON-LD output path")
     p.add_argument("--croissant-output", default="", help="Optional Semantic Croissant 1.0 JSON-LD export incorporating Markdown report + CDIF output")
     p.add_argument("--output", default="", help="Optional JSON output path")
@@ -1781,6 +2046,15 @@ def main() -> None:
                 sem_pairs = []
             join_key_taxonomy = build_join_key_taxonomy(struct_list)
             taxonomy_section_md = join_key_taxonomy["markdown"]
+            eval_metrics = evaluate_gnn_predictions(bridges, domains, es_results=es_results, gold_path=args.eval_gold)
+            eval_section_md = eval_metrics["markdown"] if eval_metrics else ""
+            if eval_metrics:
+                print(
+                    f"  Gold-Standard Validation ({eval_metrics['benchmark_id']}): "
+                    f"P@10={eval_metrics['precision_at_10']:.3f}, R@10={eval_metrics['recall_at_10']:.3f}, "
+                    f"NDCG@10={eval_metrics['ndcg_at_10']:.3f}, MRR={eval_metrics['mrr']:.3f}, MAP={eval_metrics['map']:.3f}",
+                    flush=True,
+                )
             geo_validation = validate_geographic_harmonization(
                 struct_list=struct_list,
                 sem_pairs=sem_pairs,
@@ -1834,7 +2108,7 @@ def main() -> None:
             r_path = Path(args.report_output)
             r_path.parent.mkdir(parents=True, exist_ok=True)
             r_path.write_text(
-                cov_header + report_md + triz_verify_md + es_section_md + join_section_md + taxonomy_section_md + harmonization_section_md + "\n\n" + _VARIABLE_INTEGRATION_GUIDE_MD.strip() + "\n",
+                cov_header + report_md + triz_verify_md + eval_section_md + es_section_md + join_section_md + taxonomy_section_md + harmonization_section_md + "\n\n" + _VARIABLE_INTEGRATION_GUIDE_MD.strip() + "\n",
                 encoding="utf-8",
             )
             print(f"Saved Markdown report to {r_path}")
@@ -1949,6 +2223,10 @@ def main() -> None:
                 cdif_doc["cdif:queryTemporalFilter"] = f"{args.start_date or '..'}/{args.end_date or '..'}"
             if not args.no_structural and cov_stats.get("structural_variables"):
                 cdif_doc["cdif:structuralVariables"] = cov_stats["structural_variables"]
+            if "eval_metrics" in locals() and eval_metrics:
+                cdif_doc["cdif:gnnValidationMetrics"] = {
+                    k: v for k, v in eval_metrics.items() if k != "markdown"
+                }
             if "join_key_taxonomy" in locals() and join_key_taxonomy:
                 cdif_doc["cdif:joinKeyTaxonomy"] = join_key_taxonomy["categories"]
             if "geo_validation" in locals() and geo_validation:

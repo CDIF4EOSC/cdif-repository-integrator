@@ -1,0 +1,166 @@
+{
+  "schema_version": "1.0",
+  "description": "Gold-standard cross-domain variable benchmark for validating CDIF Leppard GNN bridge predictions (Precision@k, Recall@k, NDCG@k, MRR, MAP, and cross-domain coverage). Domain experts can extend or edit entries.",
+  "benchmarks": [
+    {
+      "id": "income-life-expectancy",
+      "domains": ["income", "life expectancy"],
+      "curator_status": "seed_expert_benchmark",
+      "expected_variables": [
+        {
+          "name": "Life expectancy (years)",
+          "aliases": ["life expectancy", "life_expectancy", "le", "healthy life expectancy", "life expectancy at birth"],
+          "domain_role": "outcome",
+          "relevance_grade": 3
+        },
+        {
+          "name": "Median household income",
+          "aliases": ["household income", "median household income", "income", "income_composition_of_resources", "area median income"],
+          "domain_role": "exposure",
+          "relevance_grade": 3
+        },
+        {
+          "name": "GDP per capita",
+          "aliases": ["gdp", "gdp per capita", "gross domestic product"],
+          "domain_role": "exposure",
+          "relevance_grade": 3
+        },
+        {
+          "name": "Federal Poverty Line (%)",
+          "aliases": ["poverty", "federal poverty line", "below 200% federal poverty line", "below 100% federal poverty line"],
+          "domain_role": "mediator",
+          "relevance_grade": 3
+        },
+        {
+          "name": "Healthcare expenditure",
+          "aliases": ["total_expenditure", "percentage expenditure", "health expenditure", "healthcare expenditure"],
+          "domain_role": "mediator",
+          "relevance_grade": 3
+        },
+        {
+          "name": "Schooling / Education",
+          "aliases": ["schooling", "education", "years of schooling", "educational attainment", "enroll_in_edu_inst_last_wk"],
+          "domain_role": "confounder",
+          "relevance_grade": 2
+        },
+        {
+          "name": "Owner-occupied housing value",
+          "aliases": ["median value of owner-occupied housing", "housing value", "capital_gains", "wealth"],
+          "domain_role": "mediator",
+          "relevance_grade": 2
+        },
+        {
+          "name": "Adult / Infant Mortality",
+          "aliases": ["adult mortality", "infant deaths", "under-five deaths", "mortality rate"],
+          "domain_role": "mediator",
+          "relevance_grade": 2
+        }
+      ],
+      "negative_controls": [
+        "ship name",
+        "tomato yield",
+        "archaeology",
+        "prison",
+        "infant temperament",
+        "number of children"
+      ]
+    },
+    {
+      "id": "glacier-hydrology-coastal",
+      "domains": ["glacier melting", "hydrology", "coastal ecosystems"],
+      "curator_status": "seed_expert_benchmark",
+      "expected_variables": [
+        {
+          "name": "Glacier mass balance",
+          "aliases": ["glacier mass balance", "glacier melt", "ice melt", "snowmelt"],
+          "domain_role": "exposure",
+          "relevance_grade": 3
+        },
+        {
+          "name": "River discharge",
+          "aliases": ["discharge", "runoff", "streamflow", "freshwater flux"],
+          "domain_role": "mediator",
+          "relevance_grade": 3
+        },
+        {
+          "name": "Water temperature",
+          "aliases": ["water temperature", "sea surface temperature", "sst", "river temperature"],
+          "domain_role": "mediator",
+          "relevance_grade": 3
+        },
+        {
+          "name": "Salinity",
+          "aliases": ["salinity", "practical salinity", "psu"],
+          "domain_role": "mediator",
+          "relevance_grade": 3
+        },
+        {
+          "name": "Turbidity / Suspended sediment",
+          "aliases": ["turbidity", "suspended sediment", "sediment concentration", "spm"],
+          "domain_role": "mediator",
+          "relevance_grade": 2
+        },
+        {
+          "name": "Chlorophyll-a / Primary productivity",
+          "aliases": ["chlorophyll", "chlorophyll-a", "primary productivity", "phytoplankton"],
+          "domain_role": "outcome",
+          "relevance_grade": 3
+        },
+        {
+          "name": "Dissolved oxygen",
+          "aliases": ["dissolved oxygen", "do", "oxygen concentration"],
+          "domain_role": "outcome",
+          "relevance_grade": 2
+        }
+      ],
+      "negative_controls": [
+        "infant temperament",
+        "mothers height",
+        "child eating behaviour",
+        "tomato"
+      ]
+    },
+    {
+      "id": "climate-hydrology-public-health",
+      "domains": ["climate", "hydrology", "public health"],
+      "curator_status": "seed_expert_benchmark",
+      "expected_variables": [
+        {
+          "name": "Air temperature",
+          "aliases": ["air temperature", "ambient temperature", "heatwave", "temperature"],
+          "domain_role": "exposure",
+          "relevance_grade": 3
+        },
+        {
+          "name": "Precipitation",
+          "aliases": ["precipitation", "rainfall", "extreme precipitation"],
+          "domain_role": "exposure",
+          "relevance_grade": 3
+        },
+        {
+          "name": "Water temperature",
+          "aliases": ["water temperature", "river temperature"],
+          "domain_role": "mediator",
+          "relevance_grade": 3
+        },
+        {
+          "name": "Turbidity / Water quality",
+          "aliases": ["turbidity", "e. coli", "coliform", "dissolved oxygen", "water quality"],
+          "domain_role": "mediator",
+          "relevance_grade": 3
+        },
+        {
+          "name": "Waterborne / Gastrointestinal illness",
+          "aliases": ["gastrointestinal illness", "waterborne disease", "diarrheal disease", "hospitalization", "mortality"],
+          "domain_role": "outcome",
+          "relevance_grade": 3
+        }
+      ],
+      "negative_controls": [
+        "ship name",
+        "archaeology",
+        "capital gains"
+      ]
+    }
+  ]
+}
