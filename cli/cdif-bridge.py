@@ -1220,13 +1220,18 @@ def score_es_variables_with_gnn(
     es_struct: List[Dict[str, Any]] = []
     struct_by_lbl: Dict[str, Dict[str, Any]] = {}
     for c in candidates:
-        s_role = _classify_structural(c["variable"])
+        n_lbl = _norm_label(c["variable"])
+        if not n_lbl or len(n_lbl) <= 1:
+            continue
+        s_role = ""
+        if not _NON_JOIN_MEASUREMENT_RE.search(n_lbl) and (_SPATIAL_RE.search(n_lbl) or _TEMPORAL_RE.search(n_lbl)):
+            s_role = "spatial" if _SPATIAL_RE.search(n_lbl) else "temporal"
         if s_role:
-            nl = _norm_label(c["variable"])
+            nl = n_lbl
             if nl not in struct_by_lbl:
                 struct_by_lbl[nl] = {
                     "@id": f"#{_safe_id(c['variable'])}",
-                    "@type": ["cdi:InstanceVariable", "schema:PropertyValue"],
+                    "@type": ["cdi:DimensionComponent", "schema:PropertyValue"],
                     "schema:name": c["variable"],
                     "cdif:structuralRole": s_role,
                     "prov:wasDerivedFrom": [c["dataset_id"]],
@@ -1236,7 +1241,7 @@ def score_es_variables_with_gnn(
                 if c["dataset_id"] not in struct_by_lbl[nl]["prov:wasDerivedFrom"]:
                     struct_by_lbl[nl]["prov:wasDerivedFrom"].append(c["dataset_id"])
                     struct_by_lbl[nl]["cdif:datasetCount"] = len(struct_by_lbl[nl]["prov:wasDerivedFrom"])
-        else:
+        elif n_lbl not in _GENERIC_COLS and not _GENERIC_BRIDGE_RE.search(n_lbl):
             sci_cands.append(c)
     es_struct = list(struct_by_lbl.values())
 
