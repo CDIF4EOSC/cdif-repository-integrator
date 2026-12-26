@@ -603,7 +603,28 @@ def export_rdf_and_sparql(
         if not keep_cols:
             keep_cols = cols[:6]
 
+        # Emit compact per-dataset EntitySummary nodes for fast O(E) SPARQL joins
+        geo_counts: Dict[str, Tuple[str, int]] = {}
         for r_i, row in enumerate(rows[:max_rdf_rows]):
+            if geo_col and row.get(geo_col) not in (None, "", "NA"):
+                g_slug = _normalize_geo_value(geo_col, row[geo_col])
+                if g_slug:
+                    prev_lbl, prev_c = geo_counts.get(g_slug, (str(row[geo_col]), 0))
+                    geo_counts[g_slug] = (prev_lbl, prev_c + 1)
+        for g_slug, (g_lbl, g_cnt) in geo_counts.items():
+            sum_id = f"obs:ds{d_i}_{g_slug}"
+            ttl_lines.append(
+                f"{sum_id} a cdif:EntitySummary ; "
+                f"prov:wasDerivedFrom <{ds_url}> ; "
+                f"cdif:geoEntity geo:{g_slug} ; "
+                f"cdif:geoLabel {_ttl_escape(g_lbl)} ; "
+                f"cdif:observationCount {g_cnt} ."
+            )
+            triple_est += 5
+
+        # Also emit sample raw Observation triples (up to 100 per dataset for local rdflib speed)
+        sample_cap = min(max_rdf_rows, 100) if not sparql_endpoint else max_rdf_rows
+        for r_i, row in enumerate(rows[:sample_cap]):
             obs_id = f"obs:ds{d_i}_r{r_i}"
             parts = [f"a cdif:Observation", f"prov:wasDerivedFrom <{ds_url}>"]
             if geo_col and row.get(geo_col) not in (None, "", "NA"):
@@ -632,21 +653,21 @@ PREFIX prov: <http://www.w3.org/ns/prov#>
 
 # CDIF Bridges Auditable SPARQL 1.1 Cross-Dataset Integration Query
 {ds_filter_comment}
-# Joins observations from two distinct source datasets sharing a canonical geographic entity (?geoEntity).
-SELECT ?geoEntity (SAMPLE(?geoLabel) AS ?location) ?ds1 ?ds2
-       (COUNT(DISTINCT ?o1) AS ?ds1_obs) (COUNT(DISTINCT ?o2) AS ?ds2_obs)
+# Joins entity summaries from two distinct source datasets sharing a canonical geographic entity (?geoEntity).
+SELECT ?geoEntity ?location ?ds1 ?ds2 ?ds1_obs ?ds2_obs
 WHERE {{
-  ?o1 a cdif:Observation ;
+  ?s1 a cdif:EntitySummary ;
       prov:wasDerivedFrom ?ds1 ;
       cdif:geoEntity ?geoEntity ;
-      cdif:geoLabel ?geoLabel .
-  ?o2 a cdif:Observation ;
+      cdif:geoLabel ?location ;
+      cdif:observationCount ?ds1_obs .
+  ?s2 a cdif:EntitySummary ;
       prov:wasDerivedFrom ?ds2 ;
-      cdif:geoEntity ?geoEntity .
+      cdif:geoEntity ?geoEntity ;
+      cdif:observationCount ?ds2_obs .
   FILTER (STR(?ds1) < STR(?ds2))
 }}
-GROUP BY ?geoEntity ?ds1 ?ds2
-ORDER BY DESC(?ds1_obs)
+ORDER BY DESC(?ds2_obs)
 LIMIT 100
 """
     rq_path = out_dir / "integrate.rq"
