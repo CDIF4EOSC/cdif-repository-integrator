@@ -36,6 +36,12 @@ try:
 except Exception:
     HAS_PYARROW = False
 
+try:
+    import rdflib
+    HAS_RDFLIB = True
+except Exception:
+    HAS_RDFLIB = False
+
 
 def sha256_file(path: Path) -> str:
     h = hashlib.sha256()
@@ -501,6 +507,171 @@ def validate_and_execute_join(
     }
 
 
+def _ttl_escape(val: Any) -> str:
+    s = str(val if val is not None else "").replace("\\", "\\\\").replace('"', '\\"').replace("\n", " ").replace("\r", " ")
+    return f'"{s}"'
+
+
+def export_rdf_and_sparql(
+    loaded_tables: List[Tuple[str, List[str], List[Dict[str, Any]]]],
+    ds_to_cols: Dict[str, List[str]],
+    sssom_rows: List[Dict[str, str]],
+    out_dir: Path,
+    sparql_endpoint: str = "",
+    max_rdf_rows: int = 2000,
+) -> Dict[str, Any]:
+    """Export harvested observations + SSSOM mappings to RDF Turtle (graph.ttl),
+    generate an auditable SPARQL 1.1 integration query (integrate.rq), and execute it
+    via rdflib (local) or a remote SPARQL endpoint (e.g. QLever / Fuseki)."""
+    _geo_col_re = re.compile(r"^(state|country|county|geoid|fips|census[\s_-]?tract.*id|tract|municipality)$", re.I)
+    _yr_col_re = re.compile(r"^(year|yr|survey[\s_-]?year|obs[\s_-]?year)$", re.I)
+
+    ttl_lines = [
+        "@prefix cdif: <https://w3id.org/cdif/core#> .",
+        "@prefix schema: <https://schema.org/> .",
+        "@prefix prov: <http://www.w3.org/ns/prov#> .",
+        "@prefix skos: <http://www.w3.org/2004/02/skos/core#> .",
+        "@prefix geo: <https://w3id.org/cdif/geo/> .",
+        "@prefix obs: <https://w3id.org/cdif/obs/> .",
+        "@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .",
+        "",
+    ]
+
+    # Emit SSSOM mappings with review status
+    for idx, sr in enumerate(sssom_rows or []):
+        subj = sr.get("subject_label") or f"subj_{idx}"
+        obj = sr.get("object_id") or ""
+        rev = sr.get("review_status") or "machine_predicted"
+        if obj.startswith("cdif:"):
+            ttl_lines.append(
+                f"obs:map_{idx} a cdif:SSSOMMapping ; "
+                f"schema:name {_ttl_escape(subj)} ; "
+                f"skos:relatedMatch <https://w3id.org/cdif/core#{obj.split(':', 1)[1]}> ; "
+                f"cdif:reviewStatus {_ttl_escape(rev)} ."
+            )
+
+    ds_uris: List[str] = []
+    triple_est = len(ttl_lines)
+    for d_i, (ds_url, cols, rows) in enumerate(loaded_tables):
+        ds_uris.append(ds_url)
+        geo_col = next((c for c in cols if _geo_col_re.match(c.strip())), None)
+        yr_col = next((c for c in cols if _yr_col_re.match(c.strip())), None)
+        exp_cols = ds_to_cols.get(ds_url) or []
+        norm_map = {_norm_col(c): c for c in cols}
+        keep_cols = []
+        for ec in exp_cols:
+            mc = ec if ec in cols else norm_map.get(_norm_col(ec))
+            if mc and mc not in keep_cols:
+                keep_cols.append(mc)
+        if not keep_cols:
+            keep_cols = cols[:6]
+
+        for r_i, row in enumerate(rows[:max_rdf_rows]):
+            obs_id = f"obs:ds{d_i}_r{r_i}"
+            parts = [f"a cdif:Observation", f"prov:wasDerivedFrom <{ds_url}>"]
+            if geo_col and row.get(geo_col) not in (None, "", "NA"):
+                g_slug = re.sub(r"[^a-z0-9_]+", "_", str(row[geo_col]).strip().lower()).strip("_")
+                if g_slug:
+                    parts.append(f"cdif:geoEntity geo:{g_slug}")
+                    parts.append(f"cdif:geoLabel {_ttl_escape(row[geo_col])}")
+            if yr_col and row.get(yr_col) not in (None, "", "NA"):
+                parts.append(f"cdif:observationYear {_ttl_escape(row[yr_col])}")
+            for kc in keep_cols[:8]:
+                val = row.get(kc)
+                if val in (None, "", "NA"):
+                    continue
+                pred_slug = _norm_col(kc) or "val"
+                parts.append(f"cdif:var_{pred_slug} {_ttl_escape(val)}")
+            ttl_lines.append(f"{obs_id} " + " ; ".join(parts) + " .")
+            triple_est += len(parts)
+
+    ttl_path = out_dir / "graph.ttl"
+    ttl_path.write_text("\n".join(ttl_lines) + "\n", encoding="utf-8")
+
+    # Generate auditable SPARQL 1.1 cross-dataset integration query
+    ds_filter_comment = "\n".join(f"# Dataset {i+1}: <{u}>" for i, u in enumerate(ds_uris))
+    sparql_query = f"""PREFIX cdif: <https://w3id.org/cdif/core#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+
+# CDIF Bridges Auditable SPARQL 1.1 Cross-Dataset Integration Query
+{ds_filter_comment}
+# Joins observations from two distinct source datasets sharing a canonical geographic entity (?geoEntity).
+SELECT ?geoEntity (SAMPLE(?geoLabel) AS ?location) ?ds1 ?ds2
+       (COUNT(DISTINCT ?o1) AS ?ds1_obs) (COUNT(DISTINCT ?o2) AS ?ds2_obs)
+WHERE {{
+  ?o1 a cdif:Observation ;
+      prov:wasDerivedFrom ?ds1 ;
+      cdif:geoEntity ?geoEntity ;
+      cdif:geoLabel ?geoLabel .
+  ?o2 a cdif:Observation ;
+      prov:wasDerivedFrom ?ds2 ;
+      cdif:geoEntity ?geoEntity .
+  FILTER (STR(?ds1) < STR(?ds2))
+}}
+GROUP BY ?geoEntity ?ds1 ?ds2
+ORDER BY DESC(?ds1_obs)
+LIMIT 100
+"""
+    rq_path = out_dir / "integrate.rq"
+    rq_path.write_text(sparql_query, encoding="utf-8")
+
+    res_rows: List[Dict[str, Any]] = []
+    exec_status = "generated_only"
+    exec_error = ""
+
+    if sparql_endpoint:
+        try:
+            r = requests.post(
+                sparql_endpoint,
+                data={"query": sparql_query},
+                headers={"Accept": "application/sparql-results+json"},
+                timeout=30,
+            )
+            r.raise_for_status()
+            bindings = ((r.json() or {}).get("results") or {}).get("bindings") or []
+            for b in bindings:
+                res_rows.append({k: v.get("value", "") for k, v in b.items()})
+            exec_status = "executed_remote_endpoint"
+        except Exception as exc:
+            exec_status = "remote_endpoint_failed"
+            exec_error = str(exc)
+    elif HAS_RDFLIB:
+        try:
+            g = rdflib.Graph()
+            g.parse(str(ttl_path), format="turtle")
+            qres = g.query(sparql_query)
+            vars_out = [str(v) for v in qres.vars]
+            for row in qres:
+                res_rows.append({vars_out[i]: str(row[i]) if row[i] is not None else "" for i in range(len(vars_out))})
+            exec_status = "executed_local_rdflib"
+        except Exception as exc:
+            exec_status = "rdflib_failed"
+            exec_error = str(exc)
+    else:
+        exec_status = "rdflib_not_installed"
+
+    res_json_path = out_dir / "sparql_results.json"
+    res_json_path.write_text(json.dumps(res_rows, indent=2, ensure_ascii=False), encoding="utf-8")
+    if res_rows:
+        res_csv_path = out_dir / "sparql_integrated.csv"
+        with res_csv_path.open("w", encoding="utf-8", newline="") as f:
+            w = csv.DictWriter(f, fieldnames=list(res_rows[0].keys()))
+            w.writeheader()
+            w.writerows(res_rows)
+
+    return {
+        "status": exec_status,
+        "error": exec_error,
+        "graph_ttl": str(ttl_path),
+        "graph_sha256": sha256_file(ttl_path),
+        "query_rq": str(rq_path),
+        "results_json": str(res_json_path),
+        "approx_triples": triple_est,
+        "result_row_count": len(res_rows),
+        "sample_results": res_rows[:10],
+    }
+
+
 def main() -> None:
     p = argparse.ArgumentParser(
         description="Harvest data files from a CDIF Bridges research package, verify columns & missing values, and validate/execute joins."
@@ -515,6 +686,9 @@ def main() -> None:
     p.add_argument("--hf-repo", default="codata/cdif-leppard", help="GNN HF repo for --restore-hf (default: codata/cdif-leppard)")
     p.add_argument("--model", default="gemma4:31b-cloud", help="Ollama model for --restore-hf (default: gemma4:31b-cloud)")
     p.add_argument("--ollama-url", default=os.environ.get("OLLAMA_HOST", "http://10.147.18.24:11434"), help="Ollama endpoint URL for --restore-hf (default: $OLLAMA_HOST)")
+    p.add_argument("--sparql", action="store_true", help="Export harvested datasets + SSSOM mappings as RDF Turtle (graph.ttl), generate SPARQL query (integrate.rq), and execute it")
+    p.add_argument("--sparql-endpoint", default="", help="Optional remote SPARQL endpoint URL (e.g. QLever/Fuseki) to execute integrate.rq against")
+    p.add_argument("--sparql-max-rows", type=int, default=2000, help="Max rows per dataset serialized to RDF Turtle when --sparql is set (default: 2000)")
     p.add_argument("--dry-run", action="store_true", help="Resolve download URLs and validate metadata without downloading data files")
     args = p.parse_args()
 
@@ -632,6 +806,20 @@ def main() -> None:
             jres.pop("joined_rows", None)
             join_results.append(jres)
 
+    sparql_audit: Optional[Dict[str, Any]] = None
+    if args.sparql and loaded_tables:
+        print(f"  Exporting RDF Turtle + running SPARQL integration across {len(loaded_tables)} datasets...", flush=True)
+        sparql_audit = export_rdf_and_sparql(
+            loaded_tables, ds_to_cols, pkg.get("sssom") or [], out_dir,
+            sparql_endpoint=args.sparql_endpoint,
+            max_rdf_rows=args.sparql_max_rows,
+        )
+        print(
+            f"  [SPARQL:{sparql_audit['status']}] graph={sparql_audit['graph_ttl']} "
+            f"(~{sparql_audit['approx_triples']:,} triples) -> {sparql_audit['result_row_count']} joined entity groups",
+            flush=True,
+        )
+
     # Write machine-readable JSON-LD audit (cdif:WorkflowAudit) + Markdown workflow report
     audit: Dict[str, Any] = {
         "@context": {
@@ -659,6 +847,8 @@ def main() -> None:
             for j in join_results
         ],
     }
+    if sparql_audit:
+        audit["cdif:sparqlIntegration"] = sparql_audit
     if integrated_path:
         audit["prov:generated"] = {
             "@type": ["cdif:IntegratedDataset", "schema:Dataset", "prov:Entity"],
@@ -723,10 +913,19 @@ def main() -> None:
     else:
         md.append("*(Fewer than 2 tabular datasets were harvested; no cross-file join attempted.)*")
 
+    if sparql_audit:
+        md.append("\n## 4. SPARQL 1.1 Semantic Integration\n")
+        md.append(f"- **Execution Status:** `{sparql_audit['status']}`" + (f" *(error: {sparql_audit['error']})*" if sparql_audit.get("error") else ""))
+        md.append(f"- **RDF Graph:** `{sparql_audit['graph_ttl']}` (~{sparql_audit['approx_triples']:,} triples, SHA-256: `{sparql_audit['graph_sha256'][:12]}...`)")
+        md.append(f"- **SPARQL Query:** `{sparql_audit['query_rq']}`")
+        md.append(f"- **Matched Cross-Dataset Entity Groups:** **{sparql_audit['result_row_count']}**")
+
     rep_path = out_dir / "workflow_report.md"
     rep_path.write_text("\n".join(md) + "\n", encoding="utf-8")
     print(f"\nSaved workflow report to {rep_path}")
     print(f"Saved audit JSON to {audit_path}")
+    if sparql_audit:
+        audit["cdif:sparqlIntegration"] = sparql_audit
     if integrated_path:
         print(f"Saved integrated dataset to {integrated_path}")
 
