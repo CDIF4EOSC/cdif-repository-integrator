@@ -1,0 +1,287 @@
+#!/usr/bin/env python3
+"""
+CDIF Integrated Results Explanation (`cdif-explanation.py`).
+
+Reads the outputs of `cdif-workflow.py` (`workflow_audit.json`, `integrated_dataset.csv`,
+`sparql_integrated.csv`, and parent `README.md`), computes real empirical summary statistics
+and correlations from the integrated data, and uses an Ollama LLM to produce a rigorous,
+evidence-grounded scientific explanation (`explanation.md`).
+
+Example:
+  OLLAMA_HOST=http://10.147.18.19:11435 python3 cli/cdif-explanation.py \
+    --integrated-dir "research/life expectancy, healthcare expenditure, income inequality/integrated" \
+    --model gemma4:31b-cloud
+"""
+
+import argparse
+import csv
+import json
+import math
+import os
+import re
+import sys
+import time
+from pathlib import Path
+from typing import Any, Dict, List, Optional, Tuple
+
+import requests
+
+
+_EUROPE_18 = {
+    "France", "Germany", "Italy", "Spain", "Netherlands", "Belgium", "Austria",
+    "Sweden", "Norway", "Denmark", "Finland", "Ireland", "Portugal", "Greece",
+    "Poland", "Czechia", "Switzerland", "United Kingdom",
+}
+
+
+def _to_float(v: Any) -> Optional[float]:
+    if v in (None, "", "NA", "NaN", "null", "None"):
+        return None
+    try:
+        f = float(v)
+        return None if (math.isnan(f) or math.isinf(f)) else f
+    except Exception:
+        return None
+
+
+def _pearson(xs: List[float], ys: List[float]) -> Optional[float]:
+    n = len(xs)
+    if n < 5:
+        return None
+    mx, my = sum(xs) / n, sum(ys) / n
+    num = sum((a - mx) * (b - my) for a, b in zip(xs, ys))
+    den = math.sqrt(sum((a - mx) ** 2 for a in xs) * sum((b - my) ** 2 for b in ys))
+    return round(num / den, 4) if den > 1e-12 else None
+
+
+def extract_research_question(pkg_dir: Path) -> str:
+    """Extract the Research Objective / Question from the parent package README.md if present."""
+    readme = pkg_dir / "README.md"
+    if not readme.exists():
+        return ""
+    txt = readme.read_text(encoding="utf-8", errors="replace")
+    m = re.search(r"\*\*Research Objective:\*\*\s*(.+)", txt)
+    if m:
+        return m.group(1).strip()
+    m2 = re.search(r'--question\s+"([^"]+)"', txt)
+    return m2.group(1).strip() if m2 else ""
+
+
+def summarize_integrated_csv(csv_path: Path, max_rows: int = 25000) -> Dict[str, Any]:
+    """Compute real empirical stats, correlations, and regional comparisons (if country present) from integrated_dataset.csv."""
+    if not csv_path.exists():
+        return {}
+    rows: List[Dict[str, str]] = []
+    with csv_path.open("r", encoding="utf-8", errors="replace", newline="") as f:
+        reader = csv.DictReader(f)
+        cols = list(reader.fieldnames or [])
+        for idx, r in enumerate(reader):
+            if idx >= max_rows:
+                break
+            rows.append(r)
+    if not rows:
+        return {"rows": 0, "columns": cols}
+
+    # Identify numeric columns (excluding pure year/id columns)
+    num_vals: Dict[str, List[Optional[float]]] = {}
+    for c in cols[:60]:
+        vals = [_to_float(r.get(c)) for r in rows]
+        non_null = [v for v in vals if v is not None]
+        if len(non_null) >= max(10, int(0.1 * len(rows))):
+            num_vals[c] = vals
+
+    col_summary = {}
+    for c, vals in list(num_vals.items())[:20]:
+        nn = [v for v in vals if v is not None]
+        col_summary[c] = {
+            "n": len(nn),
+            "mean": round(sum(nn) / len(nn), 3),
+            "min": round(min(nn), 3),
+            "max": round(max(nn), 3),
+        }
+
+    # Detect primary outcome column (e.g. life_expect*) and compute Pearson correlations
+    outcome_col = next((c for c in num_vals if re.search(r"life.?expect|\ble\b", c, re.I)), None)
+    correlations: List[Dict[str, Any]] = []
+    if outcome_col:
+        y_all = num_vals[outcome_col]
+        for c, x_all in num_vals.items():
+            if c == outcome_col or re.match(r"^(year|yr|id|rank)$", c, re.I):
+                continue
+            xs, ys = [], []
+            for xv, yv in zip(x_all, y_all):
+                if xv is not None and yv is not None:
+                    xs.append(xv)
+                    ys.append(yv)
+            r = _pearson(xs, ys)
+            if r is not None:
+                correlations.append({"variable": c, "n": len(xs), "pearson_r": r, "r_squared": round(r * r, 3)})
+        correlations.sort(key=lambda x: abs(x["pearson_r"]), reverse=True)
+
+    # Optional US vs Europe comparison if country + year + outcome_col exist
+    country_col = next((c for c in cols if re.match(r"^(country|country.?name)$", c, re.I)), None)
+    year_col = next((c for c in cols if re.match(r"^(year|yr)$", c, re.I)), None)
+    health_col = next((c for c in num_vals if re.search(r"health.?exp|expenditure", c, re.I)), None)
+    regional_cmp: Dict[str, Any] = {}
+    if country_col and outcome_col:
+        us_le, eu_le, us_he, eu_he = [], [], [], []
+        for r in rows:
+            if year_col:
+                yv = _to_float(r.get(year_col))
+                if yv is not None and yv < 2000:
+                    continue
+            cval = (r.get(country_col) or "").strip()
+            le = _to_float(r.get(outcome_col))
+            he = _to_float(r.get(health_col)) if health_col else None
+            if le is None:
+                continue
+            if cval == "United States":
+                us_le.append(le)
+                if he is not None:
+                    us_he.append(he)
+            elif cval in _EUROPE_18:
+                eu_le.append(le)
+                if he is not None:
+                    eu_he.append(he)
+        if us_le and eu_le:
+            regional_cmp = {
+                "filter": "year >= 2000" if year_col else "all years",
+                "outcome_column": outcome_col,
+                "health_exp_column": health_col or "",
+                "united_states": {
+                    "n": len(us_le),
+                    "avg_outcome": round(sum(us_le) / len(us_le), 2),
+                    "avg_health_exp": round(sum(us_he) / len(us_he), 2) if us_he else None,
+                },
+                "europe_18": {
+                    "n": len(eu_le),
+                    "avg_outcome": round(sum(eu_le) / len(eu_le), 2),
+                    "avg_health_exp": round(sum(eu_he) / len(eu_he), 2) if eu_he else None,
+                },
+            }
+
+    return {
+        "file": str(csv_path),
+        "rows_analyzed": len(rows),
+        "total_columns": len(cols),
+        "outcome_column": outcome_col or "",
+        "column_summary": col_summary,
+        "top_correlations": correlations[:10],
+        "regional_comparison": regional_cmp,
+    }
+
+
+def explain_with_ollama(
+    ollama_url: str,
+    model: str,
+    context_payload: Dict[str, Any],
+) -> str:
+    """Ask Ollama LLM to write a structured, evidence-grounded Markdown explanation of the workflow results."""
+    prompt = (
+        "You are a senior scientific data integration analyst.\n"
+        "Write a concise, rigorous Markdown explanation of the CDIF workflow execution and empirical results below.\n"
+        "STRICT RULES:\n"
+        "1. Cite ONLY the exact numbers, dataset names, join statuses, and statistics provided in the JSON below — NEVER invent numbers.\n"
+        "2. Structure your response with these exact sections:\n"
+        "   - **1. Harvesting & Join Validation** (datasets harvested vs failed, which join(s) succeeded with cardinality & overlap, which unsafe joins were refused, and SPARQL 1.1 integration summary)\n"
+        "   - **2. Empirical Results** (Markdown table of key computed findings/comparisons and top correlations)\n"
+        "   - **3. Hypothesis Assessment** (state clearly whether the empirical evidence supports the research question/premise)\n"
+        "   - **4. Remaining Data Gaps & Methodological Caveats** (missing variables, temporal/unit caveats, associational vs causal limits)\n\n"
+        f"Workflow & Empirical Audit JSON:\n```json\n{json.dumps(context_payload, indent=2, ensure_ascii=False)}\n```"
+    )
+    r = requests.post(
+        f"{ollama_url.rstrip('/')}/api/chat",
+        json={
+            "model": model,
+            "messages": [{"role": "user", "content": prompt}],
+            "stream": False,
+            "options": {"temperature": 0.15},
+        },
+        timeout=90,
+    )
+    r.raise_for_status()
+    return ((r.json().get("message") or {}).get("content") or "").strip()
+
+
+def main() -> None:
+    p = argparse.ArgumentParser(
+        description="Explain CDIF workflow integration & empirical results using Ollama LLM."
+    )
+    p.add_argument("--integrated-dir", "-i", default="", help="Path to integrated/ folder (e.g. 'research/.../integrated')")
+    p.add_argument("--package", "-p", default="", help="Path to parent research package folder (resolves <package>/integrated)")
+    p.add_argument("--ollama-url", default=os.environ.get("OLLAMA_HOST", "http://10.147.18.24:11434"), help="Ollama endpoint URL (default: $OLLAMA_HOST)")
+    p.add_argument("--model", default="gemma4:31b-cloud", help="Ollama model (default: gemma4:31b-cloud)")
+    p.add_argument("--output", "-o", default="", help="Output Markdown path (default: <integrated-dir>/explanation.md)")
+    args = p.parse_args()
+
+    if args.integrated_dir:
+        int_dir = Path(args.integrated_dir)
+    elif args.package:
+        int_dir = Path(args.package) / "integrated"
+    else:
+        p.error("Provide --integrated-dir or --package")
+
+    audit_path = int_dir / "workflow_audit.json"
+    if not audit_path.exists():
+        print(f"Error: {audit_path} not found. Run cli/cdif-workflow.py first.", file=sys.stderr)
+        sys.exit(1)
+
+    t0 = time.perf_counter()
+    audit = json.loads(audit_path.read_text(encoding="utf-8"))
+    pkg_dir = int_dir.parent
+    question = extract_research_question(pkg_dir)
+
+    harvested = []
+    failed = []
+    for h in (audit.get("harvested_datasets") or []):
+        prof = h.get("profile") or {}
+        v_list = prof.get("verified_variables") or []
+        entry = {
+            "source_url": h.get("source_url"),
+            "provider": h.get("provider"),
+            "status": h.get("status"),
+            "rows": prof.get("total_rows_loaded", 0),
+            "verified_columns": f"{sum(1 for x in v_list if x.get('exists'))}/{len(v_list)}" if v_list else "—",
+            "error": h.get("error", ""),
+        }
+        if h.get("status") == "harvested":
+            harvested.append(entry)
+        else:
+            failed.append(entry)
+
+    joins_ok = [j for j in (audit.get("join_validations") or []) if j.get("status") == "JOIN_SUCCEEDED"]
+    joins_refused = [j for j in (audit.get("join_validations") or []) if j.get("status") != "JOIN_SUCCEEDED"]
+    sparql_info = audit.get("cdif:sparqlIntegration") or {}
+
+    print(f"[1/2] Summarizing workflow audit & integrated data in '{int_dir}'...", flush=True)
+    csv_stats = summarize_integrated_csv(int_dir / "integrated_dataset.csv")
+
+    payload = {
+        "package": audit.get("package", str(pkg_dir)),
+        "research_question": question,
+        "duration_seconds": audit.get("duration_seconds"),
+        "harvested_count": len(harvested),
+        "failed_count": len(failed),
+        "harvested_datasets": harvested,
+        "failed_datasets": failed,
+        "joins_succeeded": joins_ok,
+        "joins_refused_count": len(joins_refused),
+        "sparql_integration": {
+            "status": sparql_info.get("status"),
+            "approx_triples": sparql_info.get("approx_triples"),
+            "result_row_count": sparql_info.get("result_row_count"),
+        } if sparql_info else None,
+        "empirical_summary": csv_stats,
+    }
+
+    print(f"[2/2] Generating scientific explanation via {args.model} ({args.ollama_url})...", flush=True)
+    explanation_md = explain_with_ollama(args.ollama_url, args.model, payload)
+    out_path = Path(args.output) if args.output else (int_dir / "explanation.md")
+    out_path.write_text(explanation_md + "\n", encoding="utf-8")
+
+    print(f"\n{explanation_md}\n")
+    print(f"(Generated in {time.perf_counter()-t0:.2f}s) Saved explanation to {out_path}")
+
+
+if __name__ == "__main__":
+    main()
