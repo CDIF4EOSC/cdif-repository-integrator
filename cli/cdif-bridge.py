@@ -1643,6 +1643,12 @@ def evaluate_join_compatibility(
     }
 
 
+def _canonical_concept_uri(name: str) -> str:
+    """Deterministic canonical CDIF concept URI shared between schema.cdif.jsonld and mappings.sssom.tsv."""
+    slug = re.sub(r"[^A-Za-z0-9_]+", "_", (name or "").strip()).strip("_").lower() or "concept"
+    return f"cdif:concept/{slug}"
+
+
 def build_sssom_mappings(
     bridges: List[Dict[str, Any]],
     sem_pairs: List[Tuple[float, str, str, str]],
@@ -1654,8 +1660,11 @@ def build_sssom_mappings(
 
     for b in (bridges or []):
         vname = str(b.get("variable") or "").strip()
+        canon = str(b.get("canonical_variable") or vname).strip()
         ds_id = str(b.get("dataset_id") or "").strip()
-        subj_id = f"{ds_id}#{re.sub(r'[^A-Za-z0-9_]+', '_', vname).strip('_')}" if ds_id else f"#{re.sub(r'[^A-Za-z0-9_]+', '_', vname).strip('_')}"
+        var_slug = re.sub(r"[^A-Za-z0-9_]+", "_", vname).strip("_") or "var"
+        subj_id = f"{ds_id}#{var_slug}" if ds_id else f"#{var_slug}"
+        canon_uri = _canonical_concept_uri(canon)
         same_as = str(b.get("same_as") or "").strip()
         sim = float(b.get("gnn_neighbor_sim") or b.get("bridge_score") or 0.0)
         desc_snip = re.sub(r"\s+", " ", str(b.get("description") or "")).strip()[:140]
@@ -1666,8 +1675,8 @@ def build_sssom_mappings(
                 "subject_id": subj_id,
                 "subject_label": vname,
                 "predicate_id": pred,
-                "object_id": same_as,
-                "object_label": b.get("canonical_variable") or vname,
+                "object_id": canon_uri,
+                "object_label": canon,
                 "mapping_justification": "cdif:GraphNeuralNetworkPredictionMatching",
                 "similarity_score": round(sim, 4),
                 "similarity_measure": "cdif-leppard:appnp_gnn_cosine",
@@ -1675,18 +1684,18 @@ def build_sssom_mappings(
                 "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
                 "review_status": "unreviewed",
                 "reviewer_id": "",
-                "source_evidence": evidence_ref,
+                "source_evidence": f"{evidence_ref} | gnn_sameAs={same_as}",
                 "mapping_tool": model_id,
                 "mapping_date": today,
                 "comment": "automated_gnn_neighbor_mapping",
             })
-        elif b.get("canonical_variable") and b["canonical_variable"] != vname:
+        else:
             rows.append({
                 "subject_id": subj_id,
                 "subject_label": vname,
                 "predicate_id": "skos:relatedMatch",
-                "object_id": f"cdif:concept/{re.sub(r'[^A-Za-z0-9_]+', '_', b['canonical_variable']).strip('_')}",
-                "object_label": b["canonical_variable"],
+                "object_id": canon_uri,
+                "object_label": canon,
                 "mapping_justification": "cdif:GraphNeuralNetworkPredictionMatching",
                 "similarity_score": round(float(b.get("bridge_score") or 0.0), 4),
                 "similarity_measure": "cdif-leppard:appnp_gnn_bridge",
@@ -2548,6 +2557,9 @@ def main() -> None:
             cdif_doc["cdif:reviewStatus"] = "pending_human_review"
             _absurd_time_units = {"second", "seconds", "minute", "minutes", "hour", "hours", "day", "days", "s", "min", "h", "d"}
             for v_obj, dv in zip(cdif_doc.get("schema:variableMeasured", []), design_vars):
+                canon_name = dv.get("canonical_variable") or dv.get("original_field") or ""
+                if canon_name:
+                    v_obj["cdif:canonicalConcept"] = _canonical_concept_uri(canon_name)
                 if dv.get("gnn_prediction"):
                     v_obj["cdif:gnnPrediction"] = dv["gnn_prediction"]
                 if dv.get("is_join_key"):
