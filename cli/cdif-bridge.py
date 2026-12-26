@@ -94,13 +94,13 @@ def expand_es_keywords_with_gnn(
     D_vecs: np.ndarray,
     domains: List[str],
     top_k_per_domain: int = 5,
-    min_sim: float = 0.65,
+    min_sim: float = 0.58,
 ) -> Dict[str, List[str]]:
     """Query codata/cdif-leppard H_ref_gnn with each domain vector to select clean,
     high-relevance scientific variable phrases for Elasticsearch query expansion."""
     if top_k_per_domain <= 0 or H_ref_gnn.size == 0 or D_vecs.size == 0:
         return {}
-    _bad_kw_re = re.compile(r"(^\d+$|^(yr|year)[\s_-]?\d{4}$|[?:;()]|\b(id|code|fips|geoid|lat|lon|date|time|name|type|status|note|comment|index|total|count|number|percent|percentile|share|ratio|rate|level|value|score)\b)", re.I)
+    _bad_kw_re = re.compile(r"(^_:|^\d+$|^(yr|year)[\s_-]?\d{4}$|[?:;()]|\b(id|code|fips|geoid|lat|lon|date|time|name|type|status|note|comment|index|total|count|number|percent|percentile|share|ratio|rate|level|value|score)\b)", re.I)
     N = H_ref_gnn.shape[0]
     n_dom = len(domains)
     pool_k = min(60, N)
@@ -136,7 +136,7 @@ def expand_es_keywords_with_gnn(
             row = ref_meta[int(best_idxs[d_i, j])] if hasattr(ref_meta, "__getitem__") else {}
             if not isinstance(row, dict):
                 continue
-            lbl = str(row.get("variable") or row.get("label") or row.get("name") or "").strip()
+            lbl = str(row.get("variable_name") or row.get("variable") or row.get("label") or row.get("name") or "").strip()
             lbl = re.sub(r"\s+", " ", lbl.replace("_", " ")).strip()
             low = lbl.lower()
             words = lbl.split()
