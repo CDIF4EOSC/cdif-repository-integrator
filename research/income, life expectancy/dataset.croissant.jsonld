@@ -20,7 +20,7 @@
   "conformsTo": "http://mlcommons.org/croissant/1.0",
   "name": "Automated Candidate Variable Discovery (Unreviewed Draft): income -> life expectancy",
   "description": "GNN-clustered and LLM-curated Croissant 1.0 variable schema for 'Cross-Domain Bridges: income -> life expectancy' (29 variables across 10 groups).",
-  "datePublished": "2026-12-26T00:10:51.027884+00:00",
+  "datePublished": "2026-12-26T00:16:29.621838+00:00",
   "keywords": [
     "Cross-Domain Bridges: income -> life expectancy",
     "GNN",
@@ -91,7 +91,7 @@
       "description": "TRIZ & GNN Cross-Domain Hypothesis Report (income -> life expectancy)",
       "contentUrl": "https://raw.githubusercontent.com/CDIF4EOSC/cdif-repository-integrator/refs/heads/develop/research/income%2C%20life%20expectancy/report.md",
       "encodingFormat": "text/markdown",
-      "sha256": "c4937a8c692bedb4345b15e003f25fd3eed23f8d729ea4e5ec1f25ae11bc02d4"
+      "sha256": "67034e1faf76b51cdd7f7828ee119eae16ece09795ac8efca40661b3c49aa495"
     },
     {
       "@type": "cr:FileObject",
@@ -101,7 +101,7 @@
       "contentUrl": "https://raw.githubusercontent.com/CDIF4EOSC/cdif-repository-integrator/refs/heads/develop/research/income%2C%20life%20expectancy/schema.cdif.jsonld",
       "encodingFormat": "application/ld+json",
       "conformsTo": "https://w3id.org/cdif/core/1.1",
-      "sha256": "835110214e4c8c85b3351a7c84349bf71442c1baad81b51a0550e7ae8fcd7120"
+      "sha256": "4cd5abdf6a627d116b926a9d0c950184c6927bb28afa014d62717dcb71517667"
     }
   ],
   "recordSet": [
@@ -133,7 +133,7 @@
           "@id": "group_1/Low_life_expectancy_percentile_",
           "name": "low_life_expectancy_percentile",
           "alternateName": "Low life expectancy (percentile)",
-          "description": "The relative rank of a geographic area's life expectancy compared to others, identifying those with low expectancy.",
+          "description": "The percentile rank of the area based on low life expectancy values.",
           "dataType": "sc:Float",
           "unitText": "percentile",
           "source": {
@@ -158,7 +158,7 @@
           "@id": "group_2/Median_household_income_as_a_percent_of_area_median_income",
           "name": "median_household_income_pct_ami",
           "alternateName": "Median household income as a percent of area median income",
-          "description": "The median household income expressed as a percentage of the median income for the surrounding area.",
+          "description": "The median household income expressed as a percentage of the area's median income.",
           "dataType": "sc:Float",
           "unitText": "%",
           "source": {
@@ -183,7 +183,7 @@
           "@id": "group_3/Adjusted_percent_of_individuals_below_200_Federal_Poverty_Line",
           "name": "pct_below_200_fpl_adjusted",
           "alternateName": "Adjusted percent of individuals below 200% Federal Poverty Line",
-          "description": "The adjusted percentage of the population living below twice the federal poverty threshold.",
+          "description": "The adjusted percentage of the population living below 200% of the Federal Poverty Line.",
           "dataType": "sc:Float",
           "unitText": "%",
           "source": {
@@ -200,7 +200,7 @@
           "@id": "group_3/Percent_of_individuals_below_200_Federal_Poverty_Line",
           "name": "pct_below_200_fpl",
           "alternateName": "Percent of individuals below 200% Federal Poverty Line",
-          "description": "The percentage of the population living below twice the federal poverty threshold.",
+          "description": "The percentage of the population living below 200% of the Federal Poverty Line.",
           "dataType": "sc:Float",
           "unitText": "%",
           "source": {
@@ -234,7 +234,7 @@
           "@id": "group_3/Median_value_of_owner-occupied_housing_units",
           "name": "median_housing_value",
           "alternateName": "Median value ($) of owner-occupied housing units",
-          "description": "The median market value of housing units occupied by their owners.",
+          "description": "The median market value of owner-occupied housing units.",
           "dataType": "sc:Float",
           "unitText": "USD",
           "source": {
@@ -251,7 +251,7 @@
           "@id": "group_3/Percent_of_individuals_100_Federal_Poverty_Line_percentile_",
           "name": "pct_below_100_fpl_percentile",
           "alternateName": "Percent of individuals < 100% Federal Poverty Line (percentile)",
-          "description": "The percentile rank of the percentage of people living below the federal poverty line.",
+          "description": "The percentile rank of the percentage of individuals living below 100% of the Federal Poverty Line.",
           "dataType": "sc:Float",
           "unitText": "percentile",
           "source": {
@@ -276,7 +276,7 @@
           "@id": "group_4/Income_composition_of_resources",
           "name": "income_composition_of_resources",
           "alternateName": "Income_composition_of_resources",
-          "description": "An economic indicator representing the composition of income resources available.",
+          "description": "Economic indicator representing the composition of income resources available.",
           "dataType": "sc:Float",
           "source": {
             "fileObject": {
@@ -292,9 +292,8 @@
           "@id": "group_4/Total_expenditure",
           "name": "total_expenditure",
           "alternateName": "Total_expenditure",
-          "description": "The total amount of money spent by the entity/country.",
+          "description": "The total amount spent on goods and services, often used as a proxy for income.",
           "dataType": "sc:Float",
-          "unitText": "USD",
           "source": {
             "fileObject": {
               "@id": "https://huggingface.co/datasets/Deydeyi/life-expectancy"
@@ -326,7 +325,7 @@
           "@id": "group_4/GDP",
           "name": "gross_domestic_product",
           "alternateName": "GDP",
-          "description": "The total market value of all final goods and services produced within a country.",
+          "description": "The total value of goods and services produced within a country.",
           "dataType": "sc:Float",
           "unitText": "USD",
           "source": {
@@ -343,8 +342,9 @@
           "@id": "group_4/Adult_Mortality",
           "name": "adult_mortality_rate",
           "alternateName": "Adult_Mortality",
-          "description": "The death rate among adults.",
+          "description": "The death rate among adults per 1,000 people.",
           "dataType": "sc:Float",
+          "unitText": "per 1,000",
           "source": {
             "fileObject": {
               "@id": "https://huggingface.co/datasets/Deydeyi/life-expectancy"
@@ -361,6 +361,7 @@
           "alternateName": "infant_deaths",
           "description": "The number of infant deaths per 1,000 live births.",
           "dataType": "sc:Float",
+          "unitText": "per 1,000",
           "source": {
             "fileObject": {
               "@id": "https://huggingface.co/datasets/Deydeyi/life-expectancy"
@@ -375,8 +376,9 @@
           "@id": "group_4/under-five_deaths_",
           "name": "under_five_mortality_rate",
           "alternateName": "under-five_deaths_",
-          "description": "The death rate for children under the age of five.",
+          "description": "The number of deaths of children under five per 1,000 live births.",
           "dataType": "sc:Float",
+          "unitText": "per 1,000",
           "source": {
             "fileObject": {
               "@id": "https://huggingface.co/datasets/Deydeyi/life-expectancy"
@@ -391,7 +393,7 @@
           "@id": "group_4/Life_expectancy_",
           "name": "life_expectancy",
           "alternateName": "Life_expectancy_",
-          "description": "The average number of years a person is expected to live.",
+          "description": "The average life expectancy of the population.",
           "dataType": "sc:Float",
           "unitText": "years",
           "source": {
@@ -416,7 +418,7 @@
           "@id": "group_5/capital_losses",
           "name": "capital_losses",
           "alternateName": "capital_losses",
-          "description": "The total financial losses incurred from the sale of capital assets.",
+          "description": "Financial losses incurred from the sale of capital assets.",
           "dataType": "sc:Float",
           "unitText": "USD",
           "source": {
@@ -433,7 +435,7 @@
           "@id": "group_5/capital_gains",
           "name": "capital_gains",
           "alternateName": "capital_gains",
-          "description": "The total financial gains realized from the sale of capital assets.",
+          "description": "Financial gains realized from the sale of capital assets.",
           "dataType": "sc:Float",
           "unitText": "USD",
           "source": {
@@ -448,11 +450,10 @@
         {
           "@type": "cr:Field",
           "@id": "group_5/income",
-          "name": "annual_income",
+          "name": "income",
           "alternateName": "income",
-          "description": "The annual income of the individual.",
-          "dataType": "sc:Float",
-          "unitText": "USD",
+          "description": "The annual income level of the individual.",
+          "dataType": "sc:Text",
           "source": {
             "fileObject": {
               "@id": "https://huggingface.co/datasets/jlh/uci-census-income-94"
@@ -465,7 +466,7 @@
         {
           "@type": "cr:Field",
           "@id": "group_5/dividends_from_stocks",
-          "name": "dividends_from_stocks",
+          "name": "stock_dividends",
           "alternateName": "dividends_from_stocks",
           "description": "Income received from stock dividends.",
           "dataType": "sc:Float",
@@ -492,7 +493,7 @@
           "@id": "group_6/LE",
           "name": "life_expectancy",
           "alternateName": "LE",
-          "description": "Life expectancy metric from US state data.",
+          "description": "The life expectancy measured in years.",
           "dataType": "sc:Float",
           "unitText": "years",
           "source": {
@@ -515,9 +516,9 @@
         {
           "@type": "cr:Field",
           "@id": "group_7/capital-loss",
-          "name": "capital_losses",
+          "name": "capital_loss",
           "alternateName": "capital-loss",
-          "description": "The total financial losses incurred from the sale of capital assets.",
+          "description": "Financial losses incurred from the sale of capital assets.",
           "dataType": "sc:Float",
           "unitText": "USD",
           "source": {
@@ -532,9 +533,9 @@
         {
           "@type": "cr:Field",
           "@id": "group_7/capital-gain",
-          "name": "capital_gains",
+          "name": "capital_gain",
           "alternateName": "capital-gain",
-          "description": "The total financial gains realized from the sale of capital assets.",
+          "description": "Financial gains realized from the sale of capital assets.",
           "dataType": "sc:Float",
           "unitText": "USD",
           "source": {
@@ -557,9 +558,9 @@
         {
           "@type": "cr:Field",
           "@id": "group_8/Healthy_life_expectancy_at_birth",
-          "name": "healthy_life_expectancy_at_birth",
+          "name": "healthy_life_expectancy",
           "alternateName": "Healthy_life_expectancy_at_birth",
-          "description": "The number of years a newborn is expected to live in good health.",
+          "description": "The expected number of years a person born today will live in good health.",
           "dataType": "sc:Float",
           "unitText": "years",
           "source": {
@@ -613,9 +614,9 @@
         },
         {
           "@type": "cr:Field",
-          "@id": "group_9/Does_the_tract_have_at_least_35_acres_in_it_",
-          "name": "Does the tract have at least 35 acres in it?",
-          "alternateName": "Does the tract have at least 35 acres in it?",
+          "@id": "group_9/Names_of_Tribal_areas_within_Census_tract",
+          "name": "Names of Tribal areas within Census tract",
+          "alternateName": "Names of Tribal areas within Census tract",
           "description": "[JOIN KEY] Shared geographic/entity identifier linking 2 dataset(s).",
           "dataType": "sc:Text",
           "source": {
@@ -623,7 +624,7 @@
               "@id": "https://doi.org/10.7910/DVN/B6ULET"
             },
             "extract": {
-              "column": "Does the tract have at least 35 acres in it?"
+              "column": "Names of Tribal areas within Census tract"
             }
           }
         }

@@ -37,48 +37,55 @@
 ---
 
 # Interdisciplinary Research Report: Income $\rightarrow$ Life Expectancy
-**Analysis via Graph Neural Network (GNN) Bridging Variables**
+**Analysis of GNN-identified Bridging Variables (codata/cdif-leppard)**
 
-## 1. Multi-Hop Pathways (income $\rightarrow$ life expectancy)
-The GNN identifies that the relationship between income and life expectancy is not a simple linear progression but operates through three distinct mechanical "hops":
+## 1. Multi-Hop Pathways (Income $\rightarrow$ Life Expectancy)
+The Graph Neural Network identifies three distinct mechanical pathways through which income translates into life expectancy. These pathways move from raw financial capacity to structural environment and finally to biological outcomes.
 
-*   **The Asset & Wealth Accumulation Pathway:**
-    `Income` $\rightarrow$ `Capital Gains/Losses` $\rightarrow$ `Median Housing Value` $\rightarrow$ `Life Expectancy`.
-    This pathway suggests that liquid income is converted into stable assets (housing), which act as a proxy for long-term neighborhood stability and environmental quality, subsequently extending life expectancy.
-*   **The Poverty Threshold & Resource Access Pathway:**
-    `Income` $\rightarrow$ `Federal Poverty Line %` $\rightarrow$ `Total Expenditure` $\rightarrow$ `Life Expectancy`.
-    This represents a "floor" effect. Once income drops below specific thresholds (e.g., 200% of the Federal Poverty Line), there is a precipitous drop in `Total Expenditure` on health-sustaining resources, leading to higher `Adult Mortality` and lower life expectancy.
-*   **The Macro-Economic Health Infrastructure Pathway:**
-    `GDP` $\rightarrow$ `Income Composition of Resources` $\rightarrow$ `Infant/Under-Five Deaths` $\rightarrow$ `Life Expectancy`.
-    At the systemic level, national wealth (GDP) dictates the composition of resources available for public health, which mechanically reduces early-childhood mortality—the strongest driver for increasing aggregate life expectancy.
+*   **Pathway A: The Resource Accumulation & Wealth Stability Loop**
+    *   *Income* $\rightarrow$ *Capital Gains/Dividends/Housing Value* $\rightarrow$ *Life Expectancy*.
+    *   **Mechanism:** This pathway highlights that "income" is not merely a monthly salary but includes asset accumulation. High bridge scores for `capital_gains` and `Median value of owner-occupied housing units` suggest that wealth stability provides a buffer against health shocks, allowing for better long-term healthcare access and lower chronic stress.
+
+*   **Pathway B: The Poverty Threshold & Structural Deprivation Loop**
+    *   *Income* $\rightarrow$ *% below 200% Federal Poverty Line (FPL)* $\rightarrow$ *Low Life Expectancy (Percentile)*.
+    *   **Mechanism:** This is a "floor" effect pathway. The strong bridge scores for `Adjusted percent of individuals below 200% FPL` suggest a non-linear relationship where falling below specific income thresholds triggers a cascade of deprivation (nutritional deficits, poor housing), which directly correlates with `Adult Mortality` and `Infant Deaths`.
+
+*   **Pathway C: The Expenditure & Health Investment Loop**
+    *   *Income* $\rightarrow$ *Total Expenditure/GDP* $\rightarrow$ *Healthy Life Expectancy at Birth*.
+    *   **Mechanism:** This pathway represents the conversion of income into health-promoting behaviors. `Total_expenditure` and `percentage_expenditure` act as proxies for the ability to purchase healthcare, high-quality nutrition, and wellness services, bridging the gap to `Healthy_life_expectancy_at_birth`.
+
+---
 
 ## 2. Testable Cross-Domain Hypotheses
-Based on the high bridge scores of specific variables, the following hypotheses are proposed:
+Based on the bridging variables, the following hypotheses are proposed:
 
-*   **Hypothesis 1 (The Housing Buffer):** In areas with similar median incomes, populations with higher `Median value of owner-occupied housing units` will exhibit higher life expectancy regardless of current annual income, suggesting that home equity acts as a health-protective buffer during income shocks.
-*   **Hypothesis 2 (The Expenditure Elasticity):** The correlation between income and life expectancy is non-linear; the strongest increase in `Healthy life expectancy at birth` occurs when moving from `<100%` to `200%` of the `Federal Poverty Line`, with diminishing returns thereafter.
-*   **Hypothesis 3 (Asset Volatility):** High volatility in `capital_gains` and `capital_losses` will correlate with lower life expectancy compared to stable wage-based income of the same magnitude, due to the chronic stress associated with financial instability.
+*   **H1 (The Asset Buffer Hypothesis):** Controlling for annual income, individuals with higher `capital_gains` and `dividends_from_stocks` will exhibit higher life expectancy than those with equivalent income derived solely from wages, due to decreased psychological stress and increased health-reserve capacity.
+*   **H2 (The Poverty Threshold Nonlinearity):** The correlation between income and life expectancy is significantly steeper for populations below the `200% Federal Poverty Line` than for populations above it, suggesting a "critical threshold" for survival.
+*   **H3 (The Housing Equity Link):** The `Median value of owner-occupied housing units` serves as a stronger predictor of life expectancy than current annual income, as housing represents both a stable environment and a liquidatable asset for emergency health expenditures.
+
+---
 
 ## 3. Likely Confounders & Missing Covariates
 To avoid collider bias and spurious correlations, the following must be controlled:
 
-*   **Education Level:** A primary confounder that influences both the ability to generate `capital gains` and the health literacy required to increase `life expectancy`.
-*   **Geographic/Regional Policy:** Variations in healthcare access (e.g., Medicaid expansion) may modulate the link between `Federal Poverty Line` status and `Adult Mortality`.
-*   **Environmental Toxins:** `Median housing value` is often a proxy for proximity to industrial pollution; without controlling for air/water quality, the "housing effect" may actually be an "environmental effect."
-*   **Age Cohort:** In the `UCI Census` datasets, age is a significant covariate that simultaneously determines income peaks and life expectancy declines.
+*   **Education Level:** A primary confounder; education increases both income and the likelihood of adopting health-preserving behaviors independently of wealth.
+*   **Geography/Zip Code:** The appearance of `Median value of housing` suggests that "place" is a major factor. Environmental pollutants, local food deserts, and regional healthcare infrastructure are hidden covariates.
+*   **Genetic Predisposition:** While income influences health, baseline biological resilience can influence the ability to maintain employment and earn income (reverse causality).
+*   **Healthcare Policy/Insurance Status:** The bridge from `GDP` to `Life Expectancy` suggests that national health systems (Universal Healthcare vs. Private) moderate the relationship between individual income and longevity.
+
+---
 
 ## 4. Reusable Datasets
-The following data sources are identified as critical for validating these links:
+The following data sources are critical for validating the identified links:
 
-**Socio-Economic & Housing Data:**
-*   Harvard Dataverse (Income/Poverty/Housing): [https://doi.org/10.7910/DVN/B6ULET](https://doi.org/10.7910/DVN/B6ULET)
-*   Harvard Dataverse (Area Median Income): [https://doi.org/10.7910/DVN/TPZ0OA](https://doi.org/10.7910/DVN/TPZ0OA)
-*   UCI Census Income (Adult): [https://huggingface.co/datasets/jlh/uci-census-income-94](https://huggingface.co/datasets/jlh/uci-census-income-94) and [https://huggingface.co/datasets/jlh/uci-adult-income](https://huggingface.co/datasets/jlh/uci-adult-income)
-
-**Health & Longevity Data:**
-*   World Health/Life Expectancy: [https://huggingface.co/datasets/Deydeyi/life-expectancy](https://huggingface.co/datasets/Deydeyi/life-expectancy)
-*   US State Life Expectancy (2020): [https://huggingface.co/datasets/HHS-Official/us-state-life-expectancy-by-sex-2020](https://huggingface.co/datasets/HHS-Official/us-state-life-expectancy-by-sex-2020)
-*   World Happiness/Inflation Dataset: [https://huggingface.co/datasets/AgraResearchLab/WorldHappinessIndex_InflationDataset](https://huggingface.co/datasets/AgraResearchLab/WorldHappinessIndex_InflationDataset)
+| Domain Link | Source/DOI/URL |
+| :--- | :--- |
+| **Socio-Economic/Poverty** | [https://doi.org/10.7910/DVN/B6ULET](https://doi.org/10.7910/DVN/B6ULET) |
+| **Housing/Area Median Income** | [https://doi.org/10.7910/DVN/TPZ0OA](https://doi.org/10.7910/DVN/TPZ0OA) |
+| **Census Income/Capital Gains** | [https://huggingface.co/datasets/jlh/uci-census-income-94](https://huggingface.co/datasets/jlh/uci-census-income-94) |
+| **Global Health/Expenditure** | [https://huggingface.co/datasets/Deydeyi/life-expectancy](https://huggingface.co/datasets/Deydeyi/life-expectancy) |
+| **US State Life Expectancy** | [https://huggingface.co/datasets/HHS-Official/us-state-life-expectancy-by-sex-2020](https://huggingface.co/datasets/HHS-Official/us-state-life-expectancy-by-sex-2020) |
+| **World Happiness/Health** | [https://huggingface.co/datasets/AgraResearchLab/WorldHappinessIndex_InflationDataset](https://huggingface.co/datasets/AgraResearchLab/WorldHappinessIndex_InflationDataset) |
 ---
 
 ## GNN Prediction Validation (Gold-Standard Benchmark: `es-metadata-gold-standard`)
@@ -359,7 +366,7 @@ The following data sources are identified as critical for validating these links
 |---|---|---|
 | **1. Strict Identifier Validation** | `CONDITIONAL_PASS` | 8 exact shared spatial key(s); 94 cross-name pair(s) evaluated below. |
 | **2. Temporal Alignment** | `FAIL_NO_SHARED_TEMPORAL_KEY` | No exact shared temporal key across 7 datasets (query window: 2000–2026); align observation years/vintages before joining. |
-| **3. Unit Compatibility** | `FAIL_UNIT_HARMONIZATION_REQUIRED` | Multiple incompatible units detected within the same domain (life expectancy: %, USD, years; income: %, USD) — normalize via QUDT/Pint before statistical modeling. |
+| **3. Unit Compatibility** | `FAIL_UNIT_HARMONIZATION_REQUIRED` | Multiple incompatible units detected within the same domain (life expectancy: %, USD, per 1,000, years; income: %, USD) — normalize via QUDT/Pint before statistical modeling. |
 
 ### Semantic Similarity vs. Technical Join Compatibility
 
