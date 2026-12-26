@@ -1991,6 +1991,111 @@ def build_sssom_mappings(
     }
 
 
+def predict_missing_data_with_llm(
+    session: Any,
+    ollama_url: str,
+    model: str,
+    domains: List[str],
+    bridges: List[Dict[str, Any]],
+    es_results: Dict[str, Any],
+    question: str = "",
+    region: str = "",
+    start_date: str = "",
+    end_date: str = "",
+) -> Dict[str, Any]:
+    """Ask the LLM to predict useful variables that are missing or not yet in consideration,
+    given all currently selected bridging variables and all available discovered datasets."""
+    if not ollama_url or not model:
+        return {"items": [], "markdown": ""}
+
+    current_vars = [b.get("variable", "") for b in (bridges or [])[:30]]
+    ds_summaries: List[str] = []
+    for idx_name, idx_data in (es_results.get("by_index") or {}).items():
+        if idx_data.get("error"):
+            continue
+        for h in (idx_data.get("hits") or [])[:8]:
+            v_snip = ", ".join((h.get("variables") or [])[:8])
+            ds_summaries.append(f"[{idx_name}] {h.get('title', '')[:70]} (vars: {v_snip or 'none'})")
+
+    scope_str = f"Domains: {' -> '.join(domains)}"
+    if question:
+        scope_str += f"\nResearch Question: {question}"
+    if region:
+        scope_str += f"\nRegion: {region}"
+    if start_date or end_date:
+        scope_str += f"\nTime Window: {start_date or '..'}–{end_date or '..'}"
+
+    prompt = (
+        f"You are a senior scientific data integration specialist.\n{scope_str}\n\n"
+        f"Currently selected bridging variables ({len(current_vars)}): {', '.join(current_vars)}\n\n"
+        f"Sample of available discovered datasets:\n" + "\n".join(ds_summaries[:15]) + "\n\n"
+        "Identify 6 to 8 scientifically important variables that are USEFUL for testing this research question "
+        "but are NOT currently in the selected bridging variables (e.g., key confounders, mediators, exposure/outcome gaps, "
+        "or useful variables present in the discovered datasets above that were not selected).\n"
+        "Return ONLY valid JSON with key \"missing_variables\" containing a list of objects, each with:\n"
+        "- \"variable\": concise scientific variable name\n"
+        "- \"role\": one of \"confounder\", \"mediator\", \"exposure\", \"outcome\", \"control\"\n"
+        "- \"availability\": \"in_discovered_datasets\" or \"external_data_required\"\n"
+        "- \"expected_unit\": standard unit (e.g. \"USD\", \"years\", \"per 100,000\", \"%\")\n"
+        "- \"rationale\": 1-sentence scientific reason why this variable is needed\n"
+        "- \"suggested_source\": dataset name from above or authoritative external source (e.g. US Census ACS, CDC WONDER, FBI UCR, World Bank)"
+    )
+
+    items: List[Dict[str, Any]] = []
+    try:
+        r = session.post(
+            f"{ollama_url.rstrip('/')}/api/chat",
+            json={
+                "model": model,
+                "messages": [{"role": "user", "content": prompt}],
+                "stream": False,
+                "format": "json",
+                "options": {"temperature": 0.2},
+            },
+            timeout=45,
+        )
+        if r.ok:
+            content = (r.json().get("message") or {}).get("content") or ""
+            obj = json.loads(content)
+            raw_list = obj.get("missing_variables") if isinstance(obj, dict) else (obj if isinstance(obj, list) else [])
+            for it in (raw_list or [])[:10]:
+                if not isinstance(it, dict) or not it.get("variable"):
+                    continue
+                items.append({
+                    "variable": str(it.get("variable", "")).strip(),
+                    "role": str(it.get("role", "confounder")).strip(),
+                    "availability": str(it.get("availability", "external_data_required")).strip(),
+                    "expected_unit": str(it.get("expected_unit", "")).strip(),
+                    "rationale": str(it.get("rationale", "")).strip(),
+                    "suggested_source": str(it.get("suggested_source", "")).strip(),
+                    "curation_status": "machine_predicted",
+                })
+    except Exception:
+        pass
+
+    if not items:
+        return {"items": [], "markdown": ""}
+
+    md_lines = [
+        "\n---\n\n## Missing Data & Unconsidered Useful Variables (LLM-Predicted)\n",
+        f"> *Status: `machine_predicted` (`{model}`).* Based on the selected bridging variables and all discovered datasets, "
+        "the following variables are predicted to be scientifically useful but are not yet in consideration:\n",
+        "| Missing Variable | Role | Availability | Expected Unit | Why It Matters | Suggested Source |",
+        "|---|---|---|---|---|---|",
+    ]
+    for it in items:
+        v = it["variable"].replace("|", "\\|")
+        rat = it["rationale"].replace("|", "\\|")
+        src = it["suggested_source"].replace("|", "\\|")
+        md_lines.append(
+            f"| `{v}` | `{it['role']}` | `{it['availability']}` | `{it['expected_unit'] or '—'}` | {rat} | {src} |"
+        )
+    return {
+        "items": items,
+        "markdown": "\n".join(md_lines) + "\n",
+    }
+
+
 def score_es_variables_with_gnn(
     session: Any,
     es_results: Dict[str, Any],
@@ -2640,6 +2745,15 @@ def main() -> None:
                 model_id=args.hf_repo or args.weights_dir or "codata/cdif-leppard",
             )
             sssom_section_md = sssom_data["markdown"]
+            missing_data_pred = (
+                predict_missing_data_with_llm(
+                    session, args.ollama_url, args.model, domains, bridges, es_results,
+                    question=args.question, region=args.region,
+                    start_date=args.start_date, end_date=args.end_date,
+                )
+                if not args.no_llm else {"items": [], "markdown": ""}
+            )
+            missing_data_md = missing_data_pred["markdown"]
             eval_metrics = evaluate_gnn_predictions(bridges, domains, es_results=es_results, gold_path=args.eval_gold)
             eval_section_md = eval_metrics["markdown"] if eval_metrics else ""
             if eval_metrics:
@@ -2714,7 +2828,7 @@ def main() -> None:
             r_path = Path(args.report_output)
             r_path.parent.mkdir(parents=True, exist_ok=True)
             r_path.write_text(
-                cov_header + report_md + triz_verify_md + eval_section_md + join_section_md + join_compat_md + taxonomy_section_md + harmonization_section_md + sssom_section_md + "\n\n" + _VARIABLE_INTEGRATION_GUIDE_MD.strip() + "\n" + es_section_md,
+                cov_header + report_md + triz_verify_md + missing_data_md + eval_section_md + join_section_md + join_compat_md + taxonomy_section_md + harmonization_section_md + sssom_section_md + "\n\n" + _VARIABLE_INTEGRATION_GUIDE_MD.strip() + "\n" + es_section_md,
                 encoding="utf-8",
             )
             sssom_path = r_path.parent / "mappings.sssom.tsv"
@@ -2914,6 +3028,8 @@ def main() -> None:
                     **({"gnn": gnn_expanded_kw} if gnn_expanded_kw else {}),
                     **({"llm": llm_expanded_kw} if llm_expanded_kw else {}),
                 }
+            if "missing_data_pred" in locals() and missing_data_pred.get("items"):
+                cdif_doc["cdif:missingDataPredictions"] = missing_data_pred["items"]
             if "sssom_data" in locals() and sssom_data:
                 cdif_doc["cdif:sssomMappings"] = sssom_data["rows"]
             if "geo_validation" in locals() and geo_validation:
