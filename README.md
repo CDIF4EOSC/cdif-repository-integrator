@@ -197,6 +197,14 @@ python3 cli/cdif-multilingual.py \
 - Can their observations actually be joined?
 - What evidence supports that decision?
 
+**CDIF Bridges workflow attempts to:**
+1. Discover candidate datasets across repositories.
+2. Rank variables that bridge several research domains using a GNN.
+3. Enrich those variables with scientific descriptions and units.
+4. Publish the candidates as CDIF and Croissant metadata.
+5. Export mappings in SSSOM.
+6. Assess whether candidate variables can actually be joined.
+
 The system does not simply search for datasets containing both domains (e.g., `income` and `life expectancy`). It attempts to discover **intermediate variables connecting two or more scientific domains** via `H_gnn` in `codata/cdif-leppard` (plus Elasticsearch discovery across `dataverse`, `huggingface`, `croissant`, and `openml`, with 100% of extracted variables projected through `H_ref_gnn` k-NN propagation and `schema:sameAs` linking), surfacing relationships that a conventional keyword-based repository search might miss.
 
 Key trustworthy integration layers included in `report.md`, `schema.cdif.jsonld`, and `dataset.croissant.jsonld`:
