@@ -286,6 +286,12 @@ def search_es_datasets(
         if len(t) >= 4 and t.lower() not in _es_stop
     ]
     _meta_file_noise = {"dataset.xml", "emd.xml", "files.xml", "manifest.txt", "readme.txt", "readme.md"}
+    _es_var_noise = {
+        "split", "url", "uri", "link", "href", "id", "row_id", "index", "idx",
+        "filename", "file_name", "path", "filepath", "image", "img", "audio", "video",
+        "text", "content", "prompt", "completion", "messages", "instruction", "input", "output",
+        "unnamed", "unnamed: 0", "unnamed_0", "src", "source",
+    }
     _reg_conflict_re = _build_region_conflict_re(region)
     by_index: Dict[str, Any] = {}
     total_hits = 0
@@ -360,7 +366,7 @@ def search_es_datasets(
                             fn = str(fl.get("name") or fl.get("@id") or "").strip()
                             if "/" in fn:
                                 fn = fn.rsplit("/", 1)[-1]
-                            if fn and fn not in raw_vars:
+                            if fn and fn.lower() not in _es_var_noise and fn not in raw_vars:
                                 raw_vars.append(fn)
                 if not raw_vars and ore:
                     vm = ore.get("variableMeasured") or []
