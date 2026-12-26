@@ -20,6 +20,7 @@ import hashlib
 import json
 import os
 import re
+import subprocess
 import sys
 import time
 from datetime import datetime, timezone
@@ -250,6 +251,65 @@ def load_tabular(path: Path, fmt: str, max_rows: int = 50000) -> Tuple[List[str]
     return cols, rows
 
 
+def _norm_col(s: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "", (s or "").strip().lower())
+
+
+def restore_hf_dataset_cached(
+    source_url: str,
+    cache_dir: Path,
+    hf_repo: str = "codata/cdif-leppard",
+    model: str = "gemma4:31b-cloud",
+) -> Dict[str, Any]:
+    """Check persistent cache for cdif-hf-restore.py output for a Hugging Face dataset; run & cache on miss."""
+    hf_m = re.match(r"https?://huggingface\.co/datasets/([^/?#]+/[^/?#]+)", source_url)
+    if not hf_m:
+        return {"status": "skipped_non_hf"}
+    repo_id = hf_m.group(1)
+    slug = _safe_fname(repo_id.replace("/", "__"))
+    cache_dir.mkdir(parents=True, exist_ok=True)
+    cdif_cache = cache_dir / f"{slug}.cdif.jsonld"
+    md_cache = cache_dir / f"{slug}.md"
+
+    if cdif_cache.exists():
+        try:
+            doc = json.loads(cdif_cache.read_text(encoding="utf-8"))
+            return {
+                "status": "cache_hit",
+                "cdif_path": str(cdif_cache),
+                "md_path": str(md_cache) if md_cache.exists() else "",
+                "variables_count": len(doc.get("schema:variableMeasured") or []),
+            }
+        except Exception:
+            pass
+
+    restore_script = Path(__file__).resolve().parent / "cdif-hf-restore.py"
+    if not restore_script.exists():
+        return {"status": "restore_script_missing"}
+
+    cmd = [
+        sys.executable, str(restore_script),
+        "--dataset", source_url,
+        "--hf-repo", hf_repo,
+        "--model", model,
+        "--markdown-output", str(md_cache),
+        "--cdif-output", str(cdif_cache),
+    ]
+    try:
+        proc = subprocess.run(cmd, capture_output=True, text=True, timeout=180)
+        if proc.returncode == 0 and cdif_cache.exists():
+            doc = json.loads(cdif_cache.read_text(encoding="utf-8"))
+            return {
+                "status": "restored_and_cached",
+                "cdif_path": str(cdif_cache),
+                "md_path": str(md_cache) if md_cache.exists() else "",
+                "variables_count": len(doc.get("schema:variableMeasured") or []),
+            }
+        return {"status": "restore_failed", "error": (proc.stderr or proc.stdout or "")[-200:]}
+    except Exception as exc:
+        return {"status": "restore_failed", "error": str(exc)}
+
+
 def profile_columns(
     cols: List[str],
     rows: List[Dict[str, Any]],
@@ -257,15 +317,14 @@ def profile_columns(
 ) -> Dict[str, Any]:
     """Verify expected CDIF columns exist in the harvested table and compute exact missing-value rates."""
     col_set = set(cols)
+    norm_map = {_norm_col(c): c for c in cols}
     n_rows = len(rows)
     col_stats: List[Dict[str, Any]] = []
     for ec in expected_cols:
-        exists = ec in col_set
-        if not exists:
-            # Case-insensitive fallback check
-            ci_match = next((c for c in cols if c.lower() == ec.lower()), None)
-        else:
+        if ec in col_set:
             ci_match = ec
+        else:
+            ci_match = next((c for c in cols if c.lower() == ec.lower()), None) or norm_map.get(_norm_col(ec))
         if ci_match and n_rows > 0:
             missing = sum(1 for r in rows if r.get(ci_match) in (None, "", "NA", "NaN", "null", "None"))
             pct_missing = round(100.0 * missing / n_rows, 2)
@@ -422,6 +481,10 @@ def main() -> None:
     p.add_argument("--join-key", default="", help="Optional explicit join key column name to prioritize")
     p.add_argument("--max-rows", type=int, default=50000, help="Max rows to load per dataset for profiling/joining (default: 50000)")
     p.add_argument("--vocabulary", default="cdif-proposals/cdif-ai-vocabulary.jsonld", help="Path to CDIF AI & Workflow vocabulary JSON-LD (default: cdif-proposals/cdif-ai-vocabulary.jsonld)")
+    p.add_argument("--restore-hf", action="store_true", help="Run cdif-hf-restore.py (with persistent cache) for every harvested Hugging Face dataset")
+    p.add_argument("--cache-dir", default=str(Path.home() / ".cache" / "sci-cdif" / "hf-restore"), help="Cache directory for cdif-hf-restore.py outputs")
+    p.add_argument("--hf-repo", default="codata/cdif-leppard", help="GNN HF repo for --restore-hf (default: codata/cdif-leppard)")
+    p.add_argument("--model", default="gemma4:31b-cloud", help="Ollama model for --restore-hf (default: gemma4:31b-cloud)")
     p.add_argument("--dry-run", action="store_true", help="Resolve download URLs and validate metadata without downloading data files")
     args = p.parse_args()
 
@@ -480,6 +543,15 @@ def main() -> None:
     for ds_url, exp_cols in ds_to_cols.items():
         hres = harvest_dataset(session, ds_url, raw_dir, dry_run=args.dry_run)
         hres["expected_columns"] = exp_cols
+        if args.restore_hf and hres.get("provider") == "huggingface":
+            hres["hf_restore"] = restore_hf_dataset_cached(
+                ds_url, Path(args.cache_dir), hf_repo=args.hf_repo, model=args.model
+            )
+            print(
+                f"  [HF-RESTORE:{hres['hf_restore'].get('status', '')}] {ds_url} "
+                f"(vars={hres['hf_restore'].get('variables_count', 0)})",
+                flush=True,
+            )
         if hres["status"] == "harvested" and hres["local_path"]:
             try:
                 cols, rows = load_tabular(Path(hres["local_path"]), hres["format"], max_rows=args.max_rows)
