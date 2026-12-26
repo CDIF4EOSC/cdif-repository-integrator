@@ -1,0 +1,540 @@
+#!/usr/bin/env python3
+"""
+CDIF Data Integration & Join Validation Workflow (`cdif-workflow.py`).
+
+Accepts a CDIF Bridges research package directory (containing `schema.cdif.jsonld`,
+`dataset.croissant.jsonld`, and `mappings.sssom.tsv`) as input, harvests the underlying
+tabular data files (Hugging Face Parquet via Datasets Server API, Dataverse API tabular
+files, or direct CSV/TSV/Parquet URLs), verifies declared columns & missing-value rates,
+validates join keys (overlap, cardinality, geographic role), executes valid joins, and
+writes an auditable integration report + integrated dataset.
+
+Example:
+  python3 cli/cdif-workflow.py --package "research/income, life expectancy"
+  python3 cli/cdif-workflow.py --package "research/income, life expectancy" --dry-run
+"""
+
+import argparse
+import csv
+import hashlib
+import json
+import os
+import re
+import sys
+import time
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any, Dict, List, Optional, Tuple
+from urllib.parse import quote, urlparse
+
+import requests
+
+try:
+    import pyarrow.parquet as pq
+    HAS_PYARROW = True
+except Exception:
+    HAS_PYARROW = False
+
+
+def sha256_file(path: Path) -> str:
+    h = hashlib.sha256()
+    with path.open("rb") as f:
+        for chunk in iter(lambda: f.read(65536), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def load_package(pkg_path: Path) -> Dict[str, Any]:
+    """Load schema.cdif.jsonld, dataset.croissant.jsonld, and mappings.sssom.tsv from a package directory."""
+    if pkg_path.is_file():
+        pkg_dir = pkg_path.parent
+    else:
+        pkg_dir = pkg_path
+    cdif_path = pkg_dir / "schema.cdif.jsonld"
+    cr_path = pkg_dir / "dataset.croissant.jsonld"
+    sssom_path = pkg_dir / "mappings.sssom.tsv"
+
+    if not cdif_path.exists():
+        raise FileNotFoundError(f"schema.cdif.jsonld not found in {pkg_dir}")
+
+    cdif_doc = json.loads(cdif_path.read_text(encoding="utf-8"))
+    cr_doc = json.loads(cr_path.read_text(encoding="utf-8")) if cr_path.exists() else {}
+    sssom_rows: List[Dict[str, str]] = []
+    if sssom_path.exists():
+        lines = [ln for ln in sssom_path.read_text(encoding="utf-8").splitlines() if ln and not ln.startswith("#")]
+        if len(lines) >= 2:
+            reader = csv.DictReader(lines, delimiter="\t")
+            sssom_rows = list(reader)
+
+    return {
+        "dir": pkg_dir,
+        "cdif": cdif_doc,
+        "croissant": cr_doc,
+        "sssom": sssom_rows,
+    }
+
+
+def _safe_fname(s: str) -> str:
+    return re.sub(r"[^A-Za-z0-9._-]+", "_", s).strip("_")[:80] or "dataset"
+
+
+def harvest_dataset(
+    session: requests.Session,
+    source_url: str,
+    raw_dir: Path,
+    timeout: int = 30,
+    dry_run: bool = False,
+) -> Dict[str, Any]:
+    """Resolve and download the primary tabular data file for a Hugging Face, Dataverse, or direct URL."""
+    result: Dict[str, Any] = {
+        "source_url": source_url,
+        "provider": "unknown",
+        "download_url": "",
+        "local_path": "",
+        "format": "",
+        "sha256": "",
+        "status": "pending",
+        "error": "",
+    }
+    raw_dir.mkdir(parents=True, exist_ok=True)
+
+    # 1. Hugging Face dataset -> Datasets Server /parquet API
+    hf_m = re.match(r"https?://huggingface\.co/datasets/([^/?#]+/[^/?#]+)", source_url)
+    if hf_m:
+        repo_id = hf_m.group(1)
+        result["provider"] = "huggingface"
+        try:
+            r = session.get(
+                f"https://datasets-server.huggingface.co/parquet?dataset={quote(repo_id, safe='/')}",
+                timeout=timeout,
+            )
+            if not r.ok:
+                result["status"] = "harvest_failed"
+                result["error"] = f"HF parquet API HTTP {r.status_code}"
+                return result
+            pfiles = (r.json() or {}).get("parquet_files") or []
+            if not pfiles:
+                result["status"] = "no_tabular_files"
+                result["error"] = "No Parquet files exposed by HF Datasets Server"
+                return result
+            dl_url = pfiles[0].get("url", "")
+            result["download_url"] = dl_url
+            result["format"] = "parquet"
+            if dry_run:
+                result["status"] = "dry_run_resolved"
+                return result
+            out_path = raw_dir / f"{_safe_fname(repo_id)}.parquet"
+            if not out_path.exists():
+                dr = session.get(dl_url, timeout=timeout, stream=True)
+                dr.raise_for_status()
+                with out_path.open("wb") as f:
+                    for chunk in dr.iter_content(chunk_size=65536):
+                        if chunk:
+                            f.write(chunk)
+            result["local_path"] = str(out_path)
+            result["sha256"] = sha256_file(out_path)
+            result["status"] = "harvested"
+            return result
+        except Exception as exc:
+            result["status"] = "harvest_failed"
+            result["error"] = str(exc)
+            return result
+
+    # 2. Harvard Dataverse DOI -> Dataverse native API
+    dv_m = re.search(r"(10\.7910/DVN/[A-Za-z0-9]+)", source_url)
+    if dv_m:
+        doi = f"doi:{dv_m.group(1)}"
+        result["provider"] = "harvard_dataverse"
+        try:
+            r = session.get(
+                f"https://dataverse.harvard.edu/api/datasets/:persistentId/?persistentId={quote(doi, safe=':')}",
+                timeout=timeout,
+            )
+            if not r.ok:
+                result["status"] = "harvest_failed"
+                result["error"] = f"Dataverse API HTTP {r.status_code}"
+                return result
+            files = (((r.json() or {}).get("data") or {}).get("latestVersion") or {}).get("files") or []
+            tab_file = None
+            for fobj in files:
+                df = fobj.get("dataFile") or {}
+                fn = str(df.get("filename") or "").lower()
+                if fn.endswith((".tab", ".csv", ".tsv")) or df.get("tabularIngest"):
+                    tab_file = df
+                    break
+            if not tab_file or not tab_file.get("id"):
+                result["status"] = "no_tabular_files"
+                result["error"] = f"No CSV/TAB files found among {len(files)} Dataverse files"
+                return result
+            fid = tab_file["id"]
+            fn = str(tab_file.get("filename") or f"{fid}.tab")
+            dl_url = f"https://dataverse.harvard.edu/api/access/datafile/{fid}?format=tab"
+            result["download_url"] = dl_url
+            result["format"] = "tsv" if fn.lower().endswith((".tab", ".tsv")) else "csv"
+            if dry_run:
+                result["status"] = "dry_run_resolved"
+                return result
+            out_path = raw_dir / f"{_safe_fname(dv_m.group(1))}_{_safe_fname(fn)}"
+            if not out_path.exists():
+                dr = session.get(dl_url, timeout=timeout, stream=True)
+                dr.raise_for_status()
+                with out_path.open("wb") as f:
+                    for chunk in dr.iter_content(chunk_size=65536):
+                        if chunk:
+                            f.write(chunk)
+            result["local_path"] = str(out_path)
+            result["sha256"] = sha256_file(out_path)
+            result["status"] = "harvested"
+            return result
+        except Exception as exc:
+            result["status"] = "harvest_failed"
+            result["error"] = str(exc)
+            return result
+
+    # 3. Direct CSV/TSV/Parquet URL
+    low_u = source_url.lower()
+    if low_u.startswith(("http://", "https://")) and any(low_u.endswith(ext) for ext in (".csv", ".tsv", ".tab", ".parquet")):
+        result["provider"] = "direct_url"
+        ext = low_u.rsplit(".", 1)[-1]
+        result["format"] = "tsv" if ext in ("tsv", "tab") else ext
+        result["download_url"] = source_url
+        if dry_run:
+            result["status"] = "dry_run_resolved"
+            return result
+        try:
+            out_path = raw_dir / _safe_fname(Path(urlparse(source_url).path).name or f"file.{ext}")
+            if not out_path.exists():
+                dr = session.get(source_url, timeout=timeout, stream=True)
+                dr.raise_for_status()
+                with out_path.open("wb") as f:
+                    for chunk in dr.iter_content(chunk_size=65536):
+                        if chunk:
+                            f.write(chunk)
+            result["local_path"] = str(out_path)
+            result["sha256"] = sha256_file(out_path)
+            result["status"] = "harvested"
+            return result
+        except Exception as exc:
+            result["status"] = "harvest_failed"
+            result["error"] = str(exc)
+            return result
+
+    result["status"] = "unsupported_source"
+    result["error"] = "Landing page or repository API not yet supported for automated tabular download"
+    return result
+
+
+def load_tabular(path: Path, fmt: str, max_rows: int = 50000) -> Tuple[List[str], List[Dict[str, Any]]]:
+    """Load up to max_rows rows from a harvested Parquet, CSV, or TSV file."""
+    if fmt == "parquet":
+        if not HAS_PYARROW:
+            raise RuntimeError("pyarrow is required to read Parquet files")
+        table = pq.read_table(path)
+        if table.num_rows > max_rows:
+            table = table.slice(0, max_rows)
+        cols = list(table.column_names)
+        pydict = table.to_pydict()
+        n = len(pydict[cols[0]]) if cols else 0
+        rows = [{c: pydict[c][i] for c in cols} for i in range(n)]
+        return cols, rows
+
+    delim = "\t" if fmt == "tsv" else ","
+    rows = []
+    with path.open("r", encoding="utf-8", errors="replace", newline="") as f:
+        reader = csv.DictReader(f, delimiter=delim)
+        cols = list(reader.fieldnames or [])
+        for idx, row in enumerate(reader):
+            if idx >= max_rows:
+                break
+            rows.append(row)
+    return cols, rows
+
+
+def profile_columns(
+    cols: List[str],
+    rows: List[Dict[str, Any]],
+    expected_cols: List[str],
+) -> Dict[str, Any]:
+    """Verify expected CDIF columns exist in the harvested table and compute exact missing-value rates."""
+    col_set = set(cols)
+    n_rows = len(rows)
+    col_stats: List[Dict[str, Any]] = []
+    for ec in expected_cols:
+        exists = ec in col_set
+        if not exists:
+            # Case-insensitive fallback check
+            ci_match = next((c for c in cols if c.lower() == ec.lower()), None)
+        else:
+            ci_match = ec
+        if ci_match and n_rows > 0:
+            missing = sum(1 for r in rows if r.get(ci_match) in (None, "", "NA", "NaN", "null", "None"))
+            pct_missing = round(100.0 * missing / n_rows, 2)
+            uniq = len({str(r.get(ci_match)) for r in rows if r.get(ci_match) not in (None, "", "NA", "NaN")})
+            col_stats.append({
+                "expected_column": ec,
+                "matched_column": ci_match,
+                "exists": True,
+                "row_count": n_rows,
+                "missing_count": missing,
+                "percent_missing": pct_missing,
+                "unique_non_null": uniq,
+            })
+        else:
+            col_stats.append({
+                "expected_column": ec,
+                "matched_column": "",
+                "exists": False,
+                "row_count": n_rows,
+                "missing_count": n_rows,
+                "percent_missing": 100.0 if n_rows > 0 else None,
+                "unique_non_null": 0,
+            })
+    return {
+        "total_rows_loaded": n_rows,
+        "total_columns": len(cols),
+        "columns_preview": cols[:20],
+        "verified_variables": col_stats,
+    }
+
+
+def validate_and_execute_join(
+    left_name: str,
+    left_cols: List[str],
+    left_rows: List[Dict[str, Any]],
+    right_name: str,
+    right_cols: List[str],
+    right_rows: List[Dict[str, Any]],
+    preferred_keys: List[str],
+) -> Dict[str, Any]:
+    """Validate candidate join keys across two harvested tables (overlap & cardinality) and execute inner join if valid."""
+    _bad_join_re = re.compile(
+        r"(\?|does the|is there|native|birth|previous residence|mother|father|split|url|prompt|text)",
+        re.I,
+    )
+    shared = [c for c in left_cols if c in set(right_cols) and not _bad_join_re.search(c)]
+    # Prioritize explicitly preferred join keys (e.g. Census tract 2010 ID, State, Country, Year)
+    ordered_keys = [k for k in preferred_keys if k in shared] + [c for c in shared if c not in preferred_keys]
+
+    if not ordered_keys:
+        return {
+            "left": left_name,
+            "right": right_name,
+            "status": "JOIN_REFUSED",
+            "reason": "No valid shared join-key column found between harvested tables.",
+            "join_key": "",
+            "overlap_count": 0,
+            "joined_rows": [],
+        }
+
+    best_key = ordered_keys[0]
+    l_vals = [str(r.get(best_key)).strip() for r in left_rows if r.get(best_key) not in (None, "", "NA")]
+    r_vals = [str(r.get(best_key)).strip() for r in right_rows if r.get(best_key) not in (None, "", "NA")]
+    l_set, r_set = set(l_vals), set(r_vals)
+    inter = l_set & r_set
+    overlap_pct = round(100.0 * len(inter) / max(1, min(len(l_set), len(r_set))), 2)
+
+    if not inter:
+        return {
+            "left": left_name,
+            "right": right_name,
+            "status": "JOIN_REFUSED",
+            "reason": f"Shared column '{best_key}' has 0 overlapping values (left={len(l_set)}, right={len(r_set)}).",
+            "join_key": best_key,
+            "overlap_count": 0,
+            "overlap_pct": 0.0,
+            "joined_rows": [],
+        }
+
+    l_unique = len(l_set) == len(l_vals)
+    r_unique = len(r_set) == len(r_vals)
+    cardinality = "1:1" if (l_unique and r_unique) else ("1:N" if l_unique else ("N:1" if r_unique else "M:N"))
+
+    # Execute inner join (indexed by right_rows; cap M:N explosion at 50k rows)
+    r_index: Dict[str, List[Dict[str, Any]]] = {}
+    for rr in right_rows:
+        kv = str(rr.get(best_key) or "").strip()
+        if kv in inter:
+            r_index.setdefault(kv, []).append(rr)
+
+    joined: List[Dict[str, Any]] = []
+    for lr in left_rows:
+        kv = str(lr.get(best_key) or "").strip()
+        if kv not in r_index:
+            continue
+        for rr in r_index[kv]:
+            merged = dict(lr)
+            for rk, rv in rr.items():
+                if rk == best_key:
+                    continue
+                merged[f"{rk}__right" if rk in merged else rk] = rv
+            joined.append(merged)
+            if len(joined) >= 50000:
+                break
+        if len(joined) >= 50000:
+            break
+
+    return {
+        "left": left_name,
+        "right": right_name,
+        "status": "JOIN_SUCCEEDED",
+        "reason": f"Joined on '{best_key}' ({cardinality}, {len(inter):,} overlapping keys, {overlap_pct:.1f}% overlap).",
+        "join_key": best_key,
+        "cardinality": cardinality,
+        "left_unique_keys": len(l_set),
+        "right_unique_keys": len(r_set),
+        "overlap_count": len(inter),
+        "overlap_pct": overlap_pct,
+        "joined_row_count": len(joined),
+        "joined_rows": joined,
+    }
+
+
+def main() -> None:
+    p = argparse.ArgumentParser(
+        description="Harvest data files from a CDIF Bridges research package, verify columns & missing values, and validate/execute joins."
+    )
+    p.add_argument("--package", "-p", required=True, help="Path to research package folder (containing schema.cdif.jsonld)")
+    p.add_argument("--output-dir", "-o", default="", help="Output directory for harvested files, audit JSON, and integrated CSV (default: <package>/integrated)")
+    p.add_argument("--join-key", default="", help="Optional explicit join key column name to prioritize")
+    p.add_argument("--max-rows", type=int, default=50000, help="Max rows to load per dataset for profiling/joining (default: 50000)")
+    p.add_argument("--dry-run", action="store_true", help="Resolve download URLs and validate metadata without downloading data files")
+    args = p.parse_args()
+
+    t0 = time.perf_counter()
+    pkg = load_package(Path(args.package))
+    out_dir = Path(args.output_dir) if args.output_dir else (pkg["dir"] / "integrated")
+    raw_dir = out_dir / "raw"
+    out_dir.mkdir(parents=True, exist_ok=True)
+
+    cdif = pkg["cdif"]
+    vms = cdif.get("schema:variableMeasured") or []
+    # Group declared columns by source dataset URL
+    ds_to_cols: Dict[str, List[str]] = {}
+    preferred_keys: List[str] = [args.join_key] if args.join_key else []
+    for v in vms:
+        if v.get("cdif:variableRole") == "join_key":
+            jk = str(v.get("schema:alternateName") or v.get("schema:name") or "").strip()
+            if jk and jk not in preferred_keys:
+                preferred_keys.append(jk)
+        prov = v.get("prov:wasDerivedFrom")
+        if isinstance(prov, dict) and prov.get("@id"):
+            u = str(prov["@id"]).strip()
+            col = str(prov.get("column") or v.get("schema:alternateName") or v.get("schema:name") or "").strip()
+            if u.startswith(("http://", "https://")):
+                ds_to_cols.setdefault(u, [])
+                if col and col not in ds_to_cols[u]:
+                    ds_to_cols[u].append(col)
+
+    print(f"[1/3] Loaded package '{pkg['dir']}' ({len(vms)} variables across {len(ds_to_cols)} source datasets)", flush=True)
+
+    session = requests.Session()
+    session.headers.update({"User-Agent": "cdif-workflow/1.0 (+https://github.com/CDIF4EOSC/cdif-repository-integrator)"})
+
+    harvest_results: List[Dict[str, Any]] = []
+    loaded_tables: List[Tuple[str, List[str], List[Dict[str, Any]]]] = []
+
+    print(f"[2/3] Harvesting data files ({'dry-run' if args.dry_run else 'live download'})...", flush=True)
+    for ds_url, exp_cols in ds_to_cols.items():
+        hres = harvest_dataset(session, ds_url, raw_dir, dry_run=args.dry_run)
+        hres["expected_columns"] = exp_cols
+        if hres["status"] == "harvested" and hres["local_path"]:
+            try:
+                cols, rows = load_tabular(Path(hres["local_path"]), hres["format"], max_rows=args.max_rows)
+                hres["profile"] = profile_columns(cols, rows, exp_cols)
+                loaded_tables.append((ds_url, cols, rows))
+                v_ok = sum(1 for x in hres["profile"]["verified_variables"] if x["exists"])
+                print(
+                    f"  [OK] {ds_url} -> {len(rows):,} rows, {len(cols)} cols "
+                    f"(verified {v_ok}/{len(exp_cols)} CDIF columns)",
+                    flush=True,
+                )
+            except Exception as exc:
+                hres["status"] = "parse_failed"
+                hres["error"] = str(exc)
+                print(f"  [PARSE ERROR] {ds_url}: {exc}", flush=True)
+        else:
+            print(f"  [{hres['status'].upper()}] {ds_url}: {hres.get('error') or hres.get('download_url')}", flush=True)
+        harvest_results.append(hres)
+
+    print(f"[3/3] Validating & executing joins across {len(loaded_tables)} harvested tables...", flush=True)
+    join_results: List[Dict[str, Any]] = []
+    integrated_path: Optional[Path] = None
+    for i in range(len(loaded_tables)):
+        for j in range(i + 1, len(loaded_tables)):
+            l_url, l_cols, l_rows = loaded_tables[i]
+            r_url, r_cols, r_rows = loaded_tables[j]
+            jres = validate_and_execute_join(l_url, l_cols, l_rows, r_url, r_cols, r_rows, preferred_keys)
+            print(f"  [{jres['status']}] {l_url.rsplit('/', 1)[-1]} <-> {r_url.rsplit('/', 1)[-1]}: {jres['reason']}", flush=True)
+            if jres["status"] == "JOIN_SUCCEEDED" and jres.get("joined_rows") and integrated_path is None:
+                integrated_path = out_dir / "integrated_dataset.csv"
+                j_cols = list(jres["joined_rows"][0].keys())
+                with integrated_path.open("w", encoding="utf-8", newline="") as f:
+                    w = csv.DictWriter(f, fieldnames=j_cols)
+                    w.writeheader()
+                    w.writerows(jres["joined_rows"])
+                jres["output_csv"] = str(integrated_path)
+                jres["output_sha256"] = sha256_file(integrated_path)
+            jres.pop("joined_rows", None)
+            join_results.append(jres)
+
+    # Write machine-readable audit JSON + Markdown workflow report
+    audit = {
+        "package": str(pkg["dir"]),
+        "executed_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "duration_seconds": round(time.perf_counter() - t0, 2),
+        "dry_run": args.dry_run,
+        "harvested_datasets": harvest_results,
+        "join_validations": join_results,
+    }
+    audit_path = out_dir / "workflow_audit.json"
+    audit_path.write_text(json.dumps(audit, indent=2, ensure_ascii=False), encoding="utf-8")
+
+    md = [
+        f"# CDIF Data Integration & Join Validation Report\n",
+        f"- **Package:** `{pkg['dir']}`",
+        f"- **Executed At:** `{audit['executed_at']}` ({audit['duration_seconds']}s)",
+        f"- **Mode:** `{'dry-run' if args.dry_run else 'live harvest + join validation'}`\n",
+        "## 1. Harvested Data Files & Column Verification\n",
+        "| Source Dataset | Provider | Status | Rows | Verified CDIF Columns | SHA-256 (prefix) |",
+        "|---|---|---|---:|---|---|",
+    ]
+    for h in harvest_results:
+        prof = h.get("profile") or {}
+        v_list = prof.get("verified_variables") or []
+        v_str = f"{sum(1 for x in v_list if x['exists'])}/{len(v_list)}" if v_list else "—"
+        sha_s = f"`{h['sha256'][:12]}...`" if h.get("sha256") else "—"
+        md.append(f"| `{h['source_url']}` | `{h['provider']}` | `{h['status']}` | {prof.get('total_rows_loaded', 0):,} | {v_str} | {sha_s} |")
+
+    md.append("\n## 2. Missing Values Audit (Computed from Harvested Files)\n")
+    md.append("| Source | Variable | Exists? | % Missing | Unique Non-Null |")
+    md.append("|---|---|---|---:|---:|")
+    for h in harvest_results:
+        for vs in (h.get("profile") or {}).get("verified_variables") or []:
+            pm = f"{vs['percent_missing']:.2f}%" if vs["percent_missing"] is not None else "—"
+            md.append(
+                f"| `{h['source_url'].rsplit('/', 1)[-1]}` | `{vs['expected_column']}` | "
+                f"{'Yes' if vs['exists'] else '**No**'} | {pm} | {vs['unique_non_null']:,} |"
+            )
+
+    md.append("\n## 3. Cross-File Join Validation Results\n")
+    if join_results:
+        md.append("| Left Dataset | Right Dataset | Status | Join Key | Cardinality | Overlap | Detail |")
+        md.append("|---|---|---|---|---|---:|---|")
+        for j in join_results:
+            md.append(
+                f"| `{j['left'].rsplit('/', 1)[-1]}` | `{j['right'].rsplit('/', 1)[-1]}` | `{j['status']}` | "
+                f"`{j.get('join_key') or '—'}` | `{j.get('cardinality') or '—'}` | {j.get('overlap_count', 0):,} | {j['reason']} |"
+            )
+    else:
+        md.append("*(Fewer than 2 tabular datasets were harvested; no cross-file join attempted.)*")
+
+    rep_path = out_dir / "workflow_report.md"
+    rep_path.write_text("\n".join(md) + "\n", encoding="utf-8")
+    print(f"\nSaved workflow report to {rep_path}")
+    print(f"Saved audit JSON to {audit_path}")
+    if integrated_path:
+        print(f"Saved integrated dataset to {integrated_path}")
+
+
+if __name__ == "__main__":
+    main()
