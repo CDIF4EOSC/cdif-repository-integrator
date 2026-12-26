@@ -1533,7 +1533,7 @@ def evaluate_gnn_predictions(
     Computes Precision@k, Recall@k, NDCG@k, MRR, MAP, and cross-domain performance.
     """
     best_bm = None
-    source_label = "Elasticsearch curated metadata"
+    source_label = "CODATA Knowledge Base curated metadata"
     if gold_path:
         gp = Path(gold_path)
         if gp.exists():
@@ -1556,7 +1556,7 @@ def evaluate_gnn_predictions(
 
     if best_bm is None and es_results:
         best_bm = build_gold_standard_from_es(es_results, domains)
-        source_label = f"Elasticsearch ({es_results.get('es_url', 'configured')})"
+        source_label = "CODATA Knowledge Base"
 
     if not best_bm:
         return None
@@ -2806,7 +2806,7 @@ def main() -> None:
 
             es_section_md = ""
             if es_results and es_results.get("by_index"):
-                es_lines = [f"\n---\n\n## References — External Repository Discovery (Elasticsearch: `{es_results['es_url']}`)\n"]
+                es_lines = ["\n---\n\n## References — External Repository Discovery (CODATA Knowledge Base)\n"]
                 if gnn_expanded_kw:
                     kw_summary = "; ".join(
                         f"**{d}**: " + ", ".join(f"`{k}`" for k in kws)
