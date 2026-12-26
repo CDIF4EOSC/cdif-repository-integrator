@@ -1880,7 +1880,9 @@ def build_sssom_mappings(
         desc_snip = re.sub(r"\s+", " ", str(b.get("description") or "")).strip()[:140]
         evidence_ref = f"{ds_id} | {desc_snip}" if (ds_id and desc_snip) else (ds_id or desc_snip or "source_metadata_pending")
         if same_as:
-            pred = "skos:exactMatch" if sim >= 0.90 else ("skos:closeMatch" if sim >= 0.80 else "skos:relatedMatch")
+            # Conservative predicate policy: raw similarity determines ranking, NOT semantic equivalence.
+            # Promote to skos:closeMatch / skos:exactMatch only after human review of source definitions.
+            pred = "skos:relatedMatch"
             rows.append({
                 "subject_id": subj_id,
                 "subject_label": vname,
@@ -1963,8 +1965,9 @@ def build_sssom_mappings(
     md_lines = [
         "\n---\n\n## SSSOM (Simple Standard for Sharing Ontological Mappings)\n",
         f"Exported **{len(rows)}** candidate mappings in [SSSOM](https://mapping-commons.github.io/sssom/) format "
-        f"(`skos:exactMatch` >= 0.90, `skos:closeMatch` >= 0.80, `skos:relatedMatch` < 0.80; "
+        f"(all `machine_predicted` mappings default conservatively to `skos:relatedMatch`; "
         f"GNN predictions use dedicated `cdif:GraphNeuralNetworkPredictionMatching`, reserving `semapv:LexicalMatching` strictly for lexical algorithms).\n",
+        "- **Conservative Predicate Policy:** Raw similarity scores determine **ranking, not semantic equivalence**. Mappings may be promoted to `skos:closeMatch` or `skos:exactMatch` only after reviewing source definitions (`source_verified` / `expert_reviewed` -> `accepted`).",
         "- **Review Status Convention (Semantic Croissant Proposal):** Structured `review_status` (`machine_predicted` | `source_verified` | `expert_reviewed` | `accepted` | `rejected`) + `reviewer_id` (ORCID upon expert curation), applied to both variable descriptions and mappings.",
         "- **Confidence Calibration:** Raw `similarity_score` is preserved; `confidence` remains blank (`uncalibrated_pending_independent_expert_evaluation`) until calibrated against an independent expert-annotated benchmark.",
         "- **Evidence References:** Each mapping records `source_evidence` (source DOI/URL and variable definition) to disambiguate terms such as `GDP`, `income`, and `mortality`.\n",
