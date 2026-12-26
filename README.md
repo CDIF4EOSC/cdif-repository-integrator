@@ -205,6 +205,15 @@ python3 cli/cdif-multilingual.py \
 5. Export mappings in SSSOM.
 6. Assess whether candidate variables can actually be joined.
 
+**To assess join compatibility, CDIF Bridges distinguishes seven independent dimensions:**
+1. Same entity type.
+2. Same geographic level.
+3. Same geographic identifier system.
+4. Same boundary vintage.
+5. Same temporal reference.
+6. Same observation unit.
+7. Compatible measurement definitions.
+
 The system does not simply search for datasets containing both domains (e.g., `income` and `life expectancy`). It attempts to discover **intermediate variables connecting two or more scientific domains** via `H_gnn` in `codata/cdif-leppard` (plus Elasticsearch discovery across `dataverse`, `huggingface`, `croissant`, and `openml`, with 100% of extracted variables projected through `H_ref_gnn` k-NN propagation and `schema:sameAs` linking), surfacing relationships that a conventional keyword-based repository search might miss.
 
 Key trustworthy integration layers included in `report.md`, `schema.cdif.jsonld`, and `dataset.croissant.jsonld`:

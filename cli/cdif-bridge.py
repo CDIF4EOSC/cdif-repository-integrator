@@ -1618,7 +1618,14 @@ def evaluate_join_compatibility(
     lines = [
         "\n---\n\n## Semantic Integration & Join Compatibility Gates\n",
         "> **Key Distinction:** High GNN semantic similarity measures *conceptual relatedness*, **not** technical join compatibility. "
-        "Cross-file integration must pass all three strict gates below:\n",
+        "Before joining cross-file observations, CDIF Bridges distinguishes seven independent dimensions:\n"
+        "1. **Same entity type** (e.g., person vs. household vs. census tract vs. country)\n"
+        "2. **Same geographic level** (e.g., Country vs. State vs. County vs. Census Tract)\n"
+        "3. **Same geographic identifier system** (e.g., ISO 3166-1 vs. US State FIPS vs. Census Tract GEOID)\n"
+        "4. **Same boundary vintage** (e.g., 2010 vs. 2020 TIGER/Line census tracts)\n"
+        "5. **Same temporal reference** (e.g., identical observation year, survey wave, and exposure-before-outcome ordering)\n"
+        "6. **Same observation unit** (e.g., individual-level microdata vs. area-level aggregate)\n"
+        "7. **Compatible measurement definitions** (e.g., matching numerator/denominator, scale, and QUDT unit of measure)\n",
         "| Integration Gate | Status | Assessment & Required Action |",
         "|---|---|---|",
         f"| **1. Strict Identifier Validation** | `{'CONDITIONAL_PASS' if sp_exact else ('FAIL_NO_SHARED_ID' if len(ontopic_ds) > 1 else 'PASS_SINGLE_DATASET')}` | "
