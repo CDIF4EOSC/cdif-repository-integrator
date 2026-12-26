@@ -2322,10 +2322,11 @@ def main() -> None:
                 },
             })
         # Include detected exact shared join key(s) (e.g., Census tract 2010 ID) explicitly in schema:variableMeasured
-        for sv in (locals().get("sp_exact") or [])[:3]:
+        _jk_survey_re = re.compile(r"(\?|does the|at least|number of|expected|loss rate|percent)", re.I)
+        for sv in (locals().get("sp_exact") or [])[:5]:
             jk_name = str(sv.get("schema:name") or "").strip()
             jk_srcs = sv.get("prov:wasDerivedFrom") or []
-            if jk_name and jk_srcs:
+            if jk_name and jk_srcs and not _jk_survey_re.search(jk_name):
                 design_vars.append({
                     "group": "Join Key (Identifier)",
                     "original_field": jk_name,
@@ -2425,7 +2426,8 @@ def main() -> None:
                 if u_txt in {"year", "years", "yr", "yrs"} and isinstance(v_obj.get("schema:additionalProperty"), list):
                     v_obj["schema:additionalProperty"] = [
                         ap for ap in v_obj["schema:additionalProperty"]
-                        if not any(tu in str(ap.get("schema:value") or "").lower().split() for tu in _absurd_time_units)
+                        if str(ap.get("schema:name") or "").lower() not in _absurd_time_units
+                        and str(ap.get("schema:unitText") or "").lower() not in _absurd_time_units
                     ]
                     if not v_obj["schema:additionalProperty"]:
                         v_obj.pop("schema:additionalProperty", None)
