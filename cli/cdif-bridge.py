@@ -1889,7 +1889,7 @@ def build_sssom_mappings(
                 "predicate_id": pred,
                 "object_id": canon_uri,
                 "object_label": canon,
-                "mapping_justification": "cdif:GraphNeuralNetworkPredictionMatching",
+                "mapping_justification": "cdif:AIPredictionMatching",
                 "similarity_score": round(sim, 4),
                 "similarity_measure": "cdif-leppard:appnp_gnn_cosine",
                 "confidence": "",
@@ -1908,7 +1908,7 @@ def build_sssom_mappings(
                 "predicate_id": "skos:relatedMatch",
                 "object_id": canon_uri,
                 "object_label": canon,
-                "mapping_justification": "cdif:GraphNeuralNetworkPredictionMatching",
+                "mapping_justification": "cdif:AIPredictionMatching",
                 "similarity_score": round(float(b.get("bridge_score") or 0.0), 4),
                 "similarity_measure": "cdif-leppard:appnp_gnn_bridge",
                 "confidence": "",
@@ -1966,7 +1966,7 @@ def build_sssom_mappings(
         "\n---\n\n## SSSOM (Simple Standard for Sharing Ontological Mappings)\n",
         f"Exported **{len(rows)}** candidate mappings in [SSSOM](https://mapping-commons.github.io/sssom/) format "
         f"(all `machine_predicted` mappings default conservatively to `skos:relatedMatch`; "
-        f"GNN predictions use dedicated `cdif:GraphNeuralNetworkPredictionMatching`, reserving `semapv:LexicalMatching` strictly for lexical algorithms).\n",
+        f"GNN predictions use dedicated `cdif:AIPredictionMatching`, reserving `semapv:LexicalMatching` strictly for lexical algorithms).\n",
         "- **Conservative Predicate Policy:** Raw similarity scores determine **ranking, not semantic equivalence**. Mappings may be promoted to `skos:closeMatch` or `skos:exactMatch` only after reviewing source definitions (`source_verified` / `expert_reviewed` -> `accepted`).",
         "- **Review Status Convention (Semantic Croissant Proposal):** Structured `review_status` (`machine_predicted` | `source_verified` | `expert_reviewed` | `accepted` | `rejected`) + `reviewer_id` (ORCID upon expert curation), applied to both variable descriptions and mappings.",
         "- **Confidence Calibration:** Raw `similarity_score` is preserved; `confidence` remains blank (`uncalibrated_pending_independent_expert_evaluation`) until calibrated against an independent expert-annotated benchmark.",
@@ -2857,7 +2857,7 @@ def main() -> None:
                 v_obj["cdif:descriptionStatus"] = "machine_predicted"
                 v_obj["cdif:mappingStatus"] = "machine_predicted"
                 if dv.get("gnn_prediction"):
-                    v_obj["cdif:gnnPrediction"] = dv["gnn_prediction"]
+                    v_obj["cdif:aiPrediction"] = dv["gnn_prediction"]
                 if dv.get("is_join_key"):
                     v_obj["@type"] = ["cdi:IdentifierComponent", "cdi:InstanceVariable", "schema:PropertyValue"]
                     v_obj["cdif:variableRole"] = "join_key"
@@ -2900,7 +2900,7 @@ def main() -> None:
             if not args.no_structural and cov_stats.get("structural_variables"):
                 cdif_doc["cdif:structuralVariables"] = cov_stats["structural_variables"]
             if "eval_metrics" in locals() and eval_metrics:
-                cdif_doc["cdif:gnnValidationMetrics"] = {
+                cdif_doc["cdif:aiValidationMetrics"] = {
                     k: v for k, v in eval_metrics.items() if k != "markdown"
                 }
             if "join_compat" in locals() and join_compat:
@@ -2909,10 +2909,11 @@ def main() -> None:
                 }
             if "join_key_taxonomy" in locals() and join_key_taxonomy:
                 cdif_doc["cdif:joinKeyTaxonomy"] = join_key_taxonomy["categories"]
-            if gnn_expanded_kw:
-                cdif_doc["cdif:gnnExpandedQueryKeywords"] = gnn_expanded_kw
-            if llm_expanded_kw:
-                cdif_doc["cdif:llmExpandedQueryKeywords"] = llm_expanded_kw
+            if gnn_expanded_kw or llm_expanded_kw:
+                cdif_doc["cdif:aiExpandedQueryKeywords"] = {
+                    **({"gnn": gnn_expanded_kw} if gnn_expanded_kw else {}),
+                    **({"llm": llm_expanded_kw} if llm_expanded_kw else {}),
+                }
             if "sssom_data" in locals() and sssom_data:
                 cdif_doc["cdif:sssomMappings"] = sssom_data["rows"]
             if "geo_validation" in locals() and geo_validation:
