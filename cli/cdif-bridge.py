@@ -1234,6 +1234,8 @@ def build_gold_standard_from_es(
     if not es_results or not es_results.get("by_index"):
         return None
     _file_ext_re = re.compile(r"\.(pdf|xml|zip|tar|gz|jpg|jpeg|png|tif|tiff|doc|docx|xls|xlsx|txt|md|html)$", re.I)
+    _year_col_re = re.compile(r"^((yr|year)[\s_-]?)?(18|19|20)\d{2}$", re.I)
+    _unsuitable_ds_re = re.compile(r"\b(synthetic|toy[\s_-]?dataset|dummy|entrepreneur[\s_-]?readiness)\b", re.I)
 
     # Count frequency and relevance of author-curated variables across ES datasets
     var_stats: Dict[str, Dict[str, Any]] = {}
@@ -1657,6 +1659,8 @@ def score_es_variables_with_gnn(
     """Project all extracted Elasticsearch variables (huggingface, croissant, dataverse, openml) through
     codata/cdif-leppard H_ref_gnn (k-NN graph propagation + GNN bridge scoring + schema:sameAs linking)."""
     _file_ext_re = re.compile(r"\.(pdf|xml|zip|tar|gz|jpg|jpeg|png|tif|tiff|doc|docx|xls|xlsx|txt|md|html)$", re.I)
+    _year_col_re = re.compile(r"^((yr|year)[\s_-]?)?(18|19|20)\d{2}$", re.I)
+    _unsuitable_ds_re = re.compile(r"\b(synthetic|toy[\s_-]?dataset|dummy|entrepreneur[\s_-]?readiness)\b", re.I)
 
     candidates: List[Dict[str, Any]] = []
     seen_keys = set()
@@ -1687,13 +1691,16 @@ def score_es_variables_with_gnn(
         for h in (idx_data.get("hits") or [])[:25]:
             ds_id = str(h.get("url") or h.get("id") or "").strip()
             ds_title = str(h.get("title") or ds_id).strip()
+            ds_desc = str(h.get("description") or "")
+            if _unsuitable_ds_re.search(f"{ds_title} {ds_id} {ds_desc}"):
+                continue
             # Prefer relevant_variables first, then remaining variables
             v_pool = list(h.get("relevant_variables") or []) + [
                 v for v in (h.get("variables") or []) if v not in (h.get("relevant_variables") or [])
             ]
             for vname in v_pool:
                 vname = str(vname or "").strip()
-                if not vname or len(vname) < 2 or _file_ext_re.search(vname):
+                if not vname or len(vname) < 2 or _file_ext_re.search(vname) or _year_col_re.match(vname):
                     continue
                 key = (ds_id, _norm_label(vname))
                 if key in seen_keys:
@@ -2287,16 +2294,39 @@ def main() -> None:
             p_dom = b.get("primary_domain") or domains[0]
             role_lbl = "Outcome" if p_dom == domains[-1] else "Predictor"
             ds_short = (b["dataset_id"].rstrip("/").rsplit("/", 1)[-1] or "dataset")
+            v_dtype = b.get("data_type") or "xsd:double"
+            v_unit = str(b.get("unit") or "").strip()
+            v_low = b["variable"].lower()
+            if "percentile" in v_low:
+                v_unit = "percentile"
+            elif v_dtype == "xsd:string":
+                v_unit = ""
             design_vars.append({
                 "group": f"{role_lbl} ({p_dom}) — {ds_short}",
                 "original_field": b["variable"],
                 "canonical_variable": b.get("canonical_variable") or b["variable"],
                 "definition": f"{base_desc} [GNN bridge={b['bridge_score']:.3f}; {d_str}]",
-                "unit": b.get("unit") or "",
-                "data_type": b.get("data_type") or "xsd:double",
+                "unit": v_unit,
+                "data_type": v_dtype,
                 "source_dataset": b["dataset_id"],
                 "transformation": "None",
             })
+        # Include detected exact shared join key(s) (e.g., Census tract 2010 ID) explicitly in schema:variableMeasured
+        for sv in (locals().get("sp_exact") or [])[:3]:
+            jk_name = str(sv.get("schema:name") or "").strip()
+            jk_srcs = sv.get("prov:wasDerivedFrom") or []
+            if jk_name and jk_srcs:
+                design_vars.append({
+                    "group": "Join Key (Identifier)",
+                    "original_field": jk_name,
+                    "canonical_variable": jk_name,
+                    "definition": f"[JOIN KEY] Shared geographic/entity identifier linking {sv.get('cdif:datasetCount', len(jk_srcs))} dataset(s).",
+                    "unit": "",
+                    "data_type": "xsd:string",
+                    "source_dataset": jk_srcs[0],
+                    "transformation": "None",
+                    "is_join_key": True,
+                })
         for tv in triz_vars:
             # Proposed TRIZ variables are conceptual/unmeasured: do NOT set source_dataset
             # (so prov:wasDerivedFrom is not falsely emitted as an existing dataset column).
@@ -2315,7 +2345,18 @@ def main() -> None:
             })
 
         if args.exposures:
+            bridge_text_pool = [
+                _norm_label(f"{b.get('variable', '')} {b.get('canonical_variable', '')} {b.get('description', '')}")
+                for b in bridges
+            ]
             for exp_name in [x.strip() for x in args.exposures.split(",") if x.strip()]:
+                exp_tokens = [t for t in _norm_label(exp_name).split() if len(t) >= 3 and t not in {"per", "capita", "the", "and"}]
+                # Skip emitting an unlinked ConceptualVariable if a real column in bridges already covers this exposure
+                if exp_tokens and any(
+                    all(t in bt for t in exp_tokens[:2]) or (exp_tokens[0] in {"gdp", "schooling", "education", "expenditure"} and exp_tokens[0] in bt)
+                    for bt in bridge_text_pool
+                ):
+                    continue
                 design_vars.append({
                     "group": "Exposure Variable",
                     "original_field": exp_name,
@@ -2349,37 +2390,52 @@ def main() -> None:
 
         if args.cdif_output:
             cdif_doc = build_cdif_jsonld(payload_for_export)
+            # Define column & transformation in @context so standard JSON-LD processors preserve them
+            ctx = cdif_doc.setdefault("@context", {})
+            if isinstance(ctx, dict):
+                ctx.setdefault("column", "cdif:sourceColumn")
+                ctx.setdefault("transformation", "cdif:transformation")
             cdif_doc["schema:name"] = f"Automated Candidate Variable Discovery (Unreviewed Draft): {chain}"
             cdif_doc["schema:creativeWorkStatus"] = "Draft"
             cdif_doc["cdif:curationStatus"] = "automated_draft_unreviewed"
             cdif_doc["cdif:manualReviewRequired"] = True
             cdif_doc["cdif:reviewStatus"] = "pending_human_review"
+            _absurd_time_units = {"second", "seconds", "minute", "minutes", "hour", "hours", "day", "days", "s", "min", "h", "d"}
             for v_obj, dv in zip(cdif_doc.get("schema:variableMeasured", []), design_vars):
-                if dv.get("is_proposed") or dv.get("variable_status"):
+                if dv.get("is_join_key"):
+                    v_obj["@type"] = ["cdi:IdentifierComponent", "cdi:InstanceVariable", "schema:PropertyValue"]
+                    v_obj["cdif:variableRole"] = "join_key"
+                elif dv.get("is_proposed") or dv.get("variable_status"):
                     v_obj["@type"] = ["cdi:ConceptualVariable", "schema:PropertyValue"]
                     v_obj["cdif:variableStatus"] = dv.get("variable_status") or "proposed_unmeasured"
+                # Remove absurd Pint time conversions (seconds/minutes/hours/days) from year-based variables
+                u_txt = str(v_obj.get("schema:unitText") or "").lower()
+                if u_txt in {"year", "years", "yr", "yrs"} and isinstance(v_obj.get("schema:additionalProperty"), list):
+                    v_obj["schema:additionalProperty"] = [
+                        ap for ap in v_obj["schema:additionalProperty"]
+                        if not any(tu in str(ap.get("schema:value") or "").lower().split() for tu in _absurd_time_units)
+                    ]
+                    if not v_obj["schema:additionalProperty"]:
+                        v_obj.pop("schema:additionalProperty", None)
+                if u_txt == "percentile" and str(v_obj.get("schema:unitCode") or "") == "unit:PERCENT":
+                    v_obj.pop("schema:unitCode", None)
+            # Keep ONLY distributions actually referenced by schema:variableMeasured (no 200 cluttered ES files)
+            used_ds_ids = {dv["source_dataset"] for dv in design_vars if dv.get("source_dataset")}
+            cdif_doc["schema:distribution"] = [
+                d for d in cdif_doc.get("schema:distribution", [])
+                if d.get("@id") in used_ds_ids or d.get("schema:contentUrl") in used_ds_ids
+            ]
             existing_dist_ids = {d.get("@id") for d in cdif_doc.get("schema:distribution", [])}
-            for sd in cov_stats.get("suitable_datasets", []):
-                if sd["dataset_id"] not in existing_dist_ids:
-                    existing_dist_ids.add(sd["dataset_id"])
-                    cdif_doc.setdefault("schema:distribution", []).append({
+            suit_map = {sd["dataset_id"]: sd["dataset_name"] for sd in cov_stats.get("suitable_datasets", [])}
+            for u in sorted(used_ds_ids):
+                if u not in existing_dist_ids:
+                    existing_dist_ids.add(u)
+                    cdif_doc["schema:distribution"].append({
                         "@type": "schema:DataDownload",
-                        "@id": sd["dataset_id"],
-                        "schema:name": sd["dataset_name"],
-                        "schema:contentUrl": sd["dataset_id"],
+                        "@id": u,
+                        "schema:name": suit_map.get(u, u),
+                        "schema:contentUrl": u,
                     })
-            for idx_name, idx_data in (es_results.get("by_index") or {}).items():
-                for h in (idx_data.get("hits") or []):
-                    u = h.get("url") or ""
-                    if u.startswith(("http://", "https://")) and u not in existing_dist_ids:
-                        existing_dist_ids.add(u)
-                        cdif_doc.setdefault("schema:distribution", []).append({
-                            "@type": "schema:DataDownload",
-                            "@id": u,
-                            "schema:name": h.get("title") or u,
-                            "schema:description": f"Discovered via Elasticsearch index '{idx_name}' (score={h.get('score')})",
-                            "schema:contentUrl": u,
-                        })
             if args.region:
                 cdif_doc["schema:spatialCoverage"] = {"@type": "schema:Place", "schema:name": args.region}
             if args.start_date or args.end_date:
