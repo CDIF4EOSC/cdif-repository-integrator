@@ -45,6 +45,115 @@ predict_units_from_hf_weights = _exp.predict_units_from_hf_weights
 enrich_variables_from_hf_weights = _exp.enrich_variables_from_hf_weights
 
 
+def is_kaggle_dataset(dataset_arg: str) -> bool:
+    return "kaggle.com/datasets/" in (dataset_arg or "").lower()
+
+
+def parse_kaggle_dataset_id(dataset_arg: str) -> str:
+    """Extract 'owner/slug' from a Kaggle dataset URL."""
+    path = urlparse((dataset_arg or "").strip()).path.strip("/")
+    if path.startswith("datasets/"):
+        path = path[len("datasets/"):]
+    parts = [p for p in path.split("/") if p]
+    return "/".join(parts[:2]) if len(parts) >= 2 else path
+
+
+def fetch_kaggle_croissant(session: Any, slug: str, ds_url: str) -> Tuple[List[Dict[str, Any]], str, str, str]:
+    """Fetch Kaggle Croissant JSON-LD (official endpoint with local ES kaggle index fallback).
+    Returns (fields, ds_name, ds_url, md_text)."""
+    cr: Dict[str, Any] = {}
+    # 1. Try Kaggle official Croissant download endpoint (often returns application/octet-stream)
+    try:
+        r = session.get(f"https://www.kaggle.com/datasets/{slug}/croissant/download", timeout=25)
+        if r.ok:
+            cr = r.json()
+    except Exception:
+        pass
+
+    # 2. Fallback to configured Elasticsearch kaggle index (config.json)
+    if not cr:
+        cfg_path = Path("config.json")
+        if not cfg_path.exists():
+            cfg_path = _CLI_DIR.parent / "config.json"
+        if cfg_path.exists():
+            try:
+                es_url = (json.loads(cfg_path.read_text(encoding="utf-8")).get("elasticsearch") or {}).get("url", "")
+                if es_url:
+                    base = es_url.rstrip("/")
+                    if not base.startswith(("http://", "https://")):
+                        base = f"http://{base}"
+                    er = session.post(
+                        f"{base}/kaggle/_search",
+                        json={"size": 1, "query": {"match_phrase": {"url": slug}}},
+                        timeout=15,
+                    )
+                    hits = (er.json().get("hits") or {}).get("hits") or []
+                    if hits:
+                        cr = hits[0].get("_source") or {}
+            except Exception:
+                pass
+
+    if not cr:
+        return [], slug, ds_url, ""
+
+    ds_name = str(cr.get("name") or slug)
+    canon_url = str(cr.get("url") or ds_url)
+    desc = str(cr.get("description") or "")
+    kws = cr.get("keywords") or []
+    lic = cr.get("license")
+    lic_name = lic.get("name", "") if isinstance(lic, dict) else str(lic or "")
+    creator = cr.get("creator")
+    creator_name = creator.get("name", "") if isinstance(creator, dict) else str(creator or "")
+    md_lines = [
+        f"# {ds_name} — Kaggle Dataset Metadata",
+        "",
+        f"- **URL:** {canon_url}",
+    ]
+    if creator_name:
+        md_lines.append(f"- **Creator:** {creator_name}")
+    if lic_name:
+        md_lines.append(f"- **License:** {lic_name}")
+    if cr.get("dateModified"):
+        md_lines.append(f"- **Last Modified:** {cr['dateModified']}")
+    if kws:
+        md_lines.append(f"- **Keywords:** {', '.join(str(k) for k in kws[:15])}")
+    md_lines.extend(["", desc])
+    md_text = "\n".join(md_lines)
+
+    fields: List[Dict[str, Any]] = []
+    seen = set()
+    rsets = cr.get("recordSet") or []
+    if isinstance(rsets, dict):
+        rsets = [rsets]
+    for rs in rsets:
+        if not isinstance(rs, dict):
+            continue
+        rs_name = str(rs.get("name") or rs.get("@id") or "default")
+        flds = rs.get("field") or []
+        if isinstance(flds, dict):
+            flds = [flds]
+        for fl in flds:
+            if not isinstance(fl, dict):
+                continue
+            fname = str(fl.get("name") or fl.get("@id") or "").strip()
+            if "/" in fname:
+                fname = fname.rsplit("/", 1)[-1]
+            if not fname or fname in seen:
+                continue
+            seen.add(fname)
+            dt = fl.get("dataType") or "sc:Text"
+            if isinstance(dt, list):
+                dt = dt[0] if dt else "sc:Text"
+            fields.append({
+                "original_field": fname,
+                "data_type": str(dt),
+                "existing_description": str(fl.get("description") or ""),
+                "record_set": rs_name,
+                "source_dataset": canon_url,
+            })
+    return fields, ds_name, canon_url, md_text
+
+
 def parse_hf_dataset_id(dataset_arg: str) -> str:
     """Extract 'org/dataset' from a Hugging Face dataset URL or pass through repo ID."""
     s = (dataset_arg or "").strip().rstrip("/")
@@ -280,14 +389,20 @@ def main() -> None:
     args = p.parse_args()
 
     session = make_session()
-    repo_id = parse_hf_dataset_id(args.dataset)
     t0 = time.perf_counter()
 
-    print(f"[1/4] Fetching Hub metadata, Markdown card & Croissant JSON-LD for '{repo_id}'...", flush=True)
-    hub_meta = fetch_hf_hub_metadata(session, repo_id)
-    md_body = fetch_hf_markdown(session, repo_id)
-    md_text = format_hub_metadata_markdown(hub_meta) + md_body
-    fields, ds_name, ds_url = fetch_hf_croissant_fields(session, repo_id)
+    if is_kaggle_dataset(args.dataset):
+        repo_id = parse_kaggle_dataset_id(args.dataset)
+        print(f"[1/4] Fetching Kaggle Croissant JSON-LD & metadata for '{repo_id}'...", flush=True)
+        hub_meta = {"repo_id": repo_id, "provider": "kaggle"}
+        fields, ds_name, ds_url, md_text = fetch_kaggle_croissant(session, repo_id, args.dataset)
+    else:
+        repo_id = parse_hf_dataset_id(args.dataset)
+        print(f"[1/4] Fetching Hub metadata, Markdown card & Croissant JSON-LD for '{repo_id}'...", flush=True)
+        hub_meta = fetch_hf_hub_metadata(session, repo_id)
+        md_body = fetch_hf_markdown(session, repo_id)
+        md_text = format_hub_metadata_markdown(hub_meta) + md_body
+        fields, ds_name, ds_url = fetch_hf_croissant_fields(session, repo_id)
     if not fields:
         print(f"Error: No Croissant recordSet fields found for {repo_id}", file=sys.stderr)
         sys.exit(1)
