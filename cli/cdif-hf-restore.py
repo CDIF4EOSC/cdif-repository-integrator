@@ -62,9 +62,27 @@ def fetch_kaggle_croissant(session: Any, slug: str, ds_url: str) -> Tuple[List[D
     """Fetch Kaggle Croissant JSON-LD (official endpoint with local ES kaggle index fallback).
     Returns (fields, ds_name, ds_url, md_text)."""
     cr: Dict[str, Any] = {}
-    # 1. Try Kaggle official Croissant download endpoint (often returns application/octet-stream)
+    # 1. Try Kaggle official Croissant download endpoint (supports KGAT_ Bearer token or Basic Auth)
+    kg_user = os.environ.get("KAGGLE_USERNAME", "").strip()
+    kg_key = os.environ.get("KAGGLE_KEY", "").strip()
+    if not kg_key:
+        kj = Path.home() / ".kaggle" / "kaggle.json"
+        if kj.exists():
+            try:
+                kobj = json.loads(kj.read_text(encoding="utf-8"))
+                kg_user = str(kobj.get("username") or "").strip()
+                kg_key = str(kobj.get("key") or "").strip()
+            except Exception:
+                pass
+    kg_headers = {"Authorization": f"Bearer {kg_key}"} if kg_key.startswith("KGAT_") else {}
+    kg_auth = (kg_user, kg_key) if (kg_user and kg_key and not kg_key.startswith("KGAT_")) else None
     try:
-        r = session.get(f"https://www.kaggle.com/datasets/{slug}/croissant/download", timeout=25)
+        r = session.get(
+            f"https://www.kaggle.com/datasets/{slug}/croissant/download",
+            headers=kg_headers,
+            auth=kg_auth,
+            timeout=25,
+        )
         if r.ok:
             cr = r.json()
     except Exception:
