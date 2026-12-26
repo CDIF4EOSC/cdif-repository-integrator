@@ -30,7 +30,7 @@
   - [Extracted Data from: Climate and Economic Justice Screening Tool 2.0 (CEJST / Justice40 2.0)](https://doi.org/10.7910/DVN/XRNMXK)
   - [uci-census-income-94 (huggingface)](https://huggingface.co/datasets/jlh/uci-census-income-94)
   - [us-state-life-expectancy-by-sex-2020 (huggingface)](https://huggingface.co/datasets/HHS-Official/us-state-life-expectancy-by-sex-2020)
-  - [adult-census-income (huggingface)](https://huggingface.co/datasets/AiresPucrs/adult-census-income)
+  - [uci-adult-income (huggingface)](https://huggingface.co/datasets/jlh/uci-adult-income)
   - [life-expectancy (huggingface)](https://huggingface.co/datasets/Deydeyi/life-expectancy)
   - [communities-and-crime-unnormalized (huggingface)](https://huggingface.co/datasets/cestwc/communities-and-crime-unnormalized)
 
@@ -39,76 +39,95 @@
 # Interdisciplinary Analysis Report: Income $\rightarrow$ Life Expectancy $\rightarrow$ Crime
 
 ## 1. Multi-Hop Pathways
-The GNN identifies bridging variables that act as "nodes" connecting socioeconomic status to biological outcomes and social stability. The mechanical links can be decomposed into two primary multi-hop pathways:
+The GNN results suggest that the link between income and crime is not merely direct, but is mediated through biological and structural longevity indicators. The following mechanical pathways are identified:
 
-### Pathway A: The Material-Biological Link (Income $\rightarrow$ Life Expectancy $\rightarrow$ Crime)
-*   **Income $\rightarrow$ Life Expectancy:** Variables like `GDP`, `Income_composition_of_resources`, and `Median household income` act as primary drivers. Higher income facilitates access to healthcare, nutrition, and lower-stress environments, directly extending `Life expectancy (years)`.
-*   **Life Expectancy $\rightarrow$ Crime:** The bridge variables `Low life expectancy (percentile)` and `Life_expectancy_` suggest a "neighborhood effect." Areas with low life expectancy often correlate with chronic systemic stress, poor public health infrastructure, and shorter horizons of future reward, which mechanistically increase the propensity for `ViolentCrimesPerPop`.
-
-### Pathway B: The Asset-Stability Link (Income $\rightarrow$ Crime $\rightarrow$ Life Expectancy)
-*   **Income $\rightarrow$ Crime:** The high bridge scores for `capital_gains`, `dividends_from_stocks`, and `Federal Poverty Line` suggest that wealth volatility (capital losses) and extreme poverty drive crime. 
-*   **Crime $\rightarrow$ Life Expectancy:** High crime rates create a feedback loop of "environmental toxicity" (violence, chronic stress/cortisol elevation), which degrades long-term health outcomes, further lowering the population's `Life expectancy`.
+*   **The Resource-Longevity Pathway (Income $\rightarrow$ Life Expectancy):** 
+    Bridging variables such as *Income composition of resources* and *Median household income* map directly to *Life expectancy (years)*. This suggests a "Resource-to-Health" hop where financial capital (including `capital_gains` and `dividends_from_stocks`) translates into better nutrition, healthcare access, and lower chronic stress, thereby extending the biological lifespan.
+*   **The Systemic Deprivation Pathway (Life Expectancy $\rightarrow$ Crime):** 
+    Variables like *Low life expectancy (percentile)* and *Adjusted percent below 200% Federal Poverty Line* serve as high-bridge nodes. This suggests that areas with low life expectancy act as proxies for "concentrated disadvantage." Low life expectancy reflects an environment of toxicity, poor public health, and hopelessness, which mechanically lowers the opportunity cost of engaging in criminal activity.
+*   **The Integrated Feedback Loop:** 
+    The high bridge scores for `ViolentCrimesPerPop` (0.545) and `GDP` (0.611) suggest a macro-micro link. Macro-economic stability (GDP) supports systemic longevity, which in turn stabilizes communities, reducing the volatility that triggers violent crime.
 
 ---
 
 ## 2. Testable Cross-Domain Hypotheses
 
-**Hypothesis 1: The Wealth Volatility Effect**
-*   *Statement:* Areas experiencing a sharp increase in `capital_losses` will show a lagged increase in `ViolentCrimesPerPop`, which will correlate with a decline in average `Life expectancy` over a 5-year horizon.
-*   *Falsifiability:* If `capital_losses` increase but crime rates remain stable or life expectancy does not drop, the hypothesis is rejected.
-
-**Hypothesis 2: The Poverty Threshold Nonlinearity**
-*   *Statement:* The bridge between income and crime is non-linear; specifically, moving a population from "below 200% Federal Poverty Line" to "above" will result in a disproportionately larger increase in `Life expectancy` than it will result in a decrease in `ViolentCrimesPerPop`.
-*   *Falsifiability:* If crime reduction and life expectancy gains scale linearly with income increases, the hypothesis is rejected.
-
-**Hypothesis 3: The Resource Composition Buffer**
-*   *Statement:* High `Income_composition_of_resources` (diverse income streams) acts as a buffer that prevents the typical decrease in `Life expectancy` usually seen in high-crime areas.
-*   *Falsifiability:* If diverse income streams provide no statistical protection against the health impacts of living in high-crime areas, the hypothesis is rejected.
+*   **Hypothesis 1 (The Longevity Buffer):** In communities with identical median incomes, those with higher relative life expectancy (due to better public health infrastructure) will exhibit lower rates of violent crime.
+    *   *Falsification:* If crime rates remain constant regardless of life expectancy variance within the same income bracket.
+*   **Hypothesis 2 (Capital Volatility Link):** High variance in `capital_losses` and `capital_gains` at the community level is a stronger predictor of crime spikes than static low-income levels, mediated by a decrease in perceived long-term life stability (life expectancy).
+    *   *Falsification:* If static poverty is a significantly stronger predictor than wealth volatility.
+*   **Hypothesis 3 (The Poverty Threshold Effect):** There is a non-linear "cliff" where exceeding the *200% Federal Poverty Line* leads to a disproportionate increase in life expectancy, which subsequently triggers a sharp decrease in property crime.
+    *   *Falsification:* If the relationship between poverty percentage, life expectancy, and crime is strictly linear.
 
 ---
 
 ## 3. Likely Confounders & Missing Covariates
+
 To avoid spurious correlations or collider bias, the following must be controlled:
 
-*   **Education Level:** A primary confounder. Education increases income, improves health literacy (life expectancy), and provides alternative pathways to employment (reducing crime).
-*   **Urbanicity/Population Density:** High-density urban areas may show higher crime and lower life expectancy (due to pollution/stress) regardless of the median income.
-*   **Healthcare Accessibility:** The distance to the nearest trauma center or primary care clinic may mediate the link between `ViolentCrimesPerPop` and `Life expectancy`.
-*   **Systemic Bias/Policing Rates:** `ViolentCrimesPerPop` may measure "arrest rates" rather than "actual crime," which is heavily influenced by income-based policing patterns.
+*   **Educational Attainment:** Education is a primary driver for both income (earning potential) and life expectancy (health literacy), while also serving as a known deterrent for crime.
+*   **Environmental Toxicity (Lead/Pollution):** Environmental hazards can lower life expectancy and correlate with lower-income neighborhoods, while simultaneously contributing to cognitive impairment and increased aggression/crime (e.g., the Lead-Crime Hypothesis).
+*   **Urbanization/Population Density:** High-density urban areas often have higher GDP/Income (aggregates) but also higher crime rates and disparate life expectancy pockets, potentially creating a "Simpson’s Paradox" effect.
+*   **Healthcare Access (Insurance Coverage):** This is a critical mediator between income and life expectancy that may decouple the two if public health subsidies are high regardless of income.
 
 ---
 
 ## 4. Reusable Datasets
-The following datasets provided the bridging variables for this analysis:
 
-| Domain focus | Dataset Source / DOI / URL |
+The following data sources provided the bridging variables for this analysis:
+
+| Domain/Source | Identifier/URL |
 | :--- | :--- |
-| **Socioeconomic/Health** | [https://doi.org/10.7910/DVN/XRNMXK](https://doi.org/10.7910/DVN/XRNMXK) |
-| **Census/Income** | [huggingface.co/datasets/jlh/uci-census-income-94](https://huggingface.co/datasets/jlh/uci-census-income-94) |
-| **Census/Income (Alt)** | [huggingface.co/datasets/AiresPucrs/adult-census-income](https://huggingface.co/datasets/AiresPucrs/adult-census-income) |
-| **State-level LE** | [huggingface.co/datasets/HHS-Official/us-state-life-expectancy-by-sex-2020](https://huggingface.co/datasets/HHS-Official/us-state-life-expectancy-by-sex-2020) |
-| **Global Health** | [huggingface.co/datasets/Deydeyi/life-expectancy](https://huggingface.co/datasets/Deydeyi/life-expectancy) |
-| **Communities & Crime**| [huggingface.co/datasets/cestwc/communities-and-crime-unnormalized](https://huggingface.co/datasets/cestwc/communities-and-crime-unnormalized) |
+| **Community/Health Data** | [https://doi.org/10.7910/DVN/XRNMXK](https://doi.org/10.7910/DVN/XRNMXK) |
+| **UCI Census Income (94)** | [https://huggingface.co/datasets/jlh/uci-census-income-94](https://huggingface.co/datasets/jlh/uci-census-income-94) |
+| **UCI Adult Income** | [https://huggingface.co/datasets/jlh/uci-adult-income](https://huggingface.co/datasets/jlh/uci-adult-income) |
+| **US State Life Expectancy** | [https://huggingface.co/datasets/HHS-Official/us-state-life-expectancy-by-sex-2020](https://huggingface.co/datasets/HHS-Official/us-state-life-expectancy-by-sex-2020) |
+| **WHO Life Expectancy** | [https://huggingface.co/datasets/Deydeyi/life-expectancy](https://huggingface.co/datasets/Deydeyi/life-expectancy) |
+| **Communities & Crime** | [https://huggingface.co/datasets/cestwc/communities-and-crime-unnormalized](https://huggingface.co/datasets/cestwc/communities-and-crime-unnormalized) |
 ---
 
-## Missing Data & Unconsidered Useful Variables (LLM-Predicted)
+## Missing Data
 
-> *Status: `machine_predicted` (`gemma4:31b-cloud`).* Based on the selected bridging variables and all discovered datasets, the following variables are predicted to be scientifically useful but are not yet in consideration:
+> *Status: `machine_predicted` (`gemma4:31b-cloud`).* Distinguishes **(A) variables you lack or still need to verify** from **(B) missing-value gaps inside the analysis variables you have**.
 
-| Missing Variable | Role | Availability | Expected Unit | Why It Matters | Suggested Source |
-|---|---|---|---|---|---|
-| `Adult Mortality` | `mediator` | `in_discovered_datasets` | `deaths per 1000` | Acts as a primary biological mechanism linking socioeconomic status and healthcare access to overall life expectancy. | life-expectancy |
-| `Education Level` | `exposure` | `in_discovered_datasets` | `years` | Schooling is a core component of the research question and a known driver of both income and health literacy. | uci-adult-income |
-| `Infant Deaths` | `mediator` | `in_discovered_datasets` | `deaths per 1000 live births` | Infant mortality is a highly sensitive indicator of healthcare expenditure and systemic poverty. | life-expectancy |
-| `Alcohol Consumption` | `confounder` | `in_discovered_datasets` | `liters per capita` | Lifestyle factors like alcohol use confound the relationship between income and life expectancy. | life-expectancy |
-| `Healthcare Expenditure` | `exposure` | `in_discovered_datasets` | `% of GDP` | Directly requested in the research question to explain differences in life expectancy. | life-expectancy |
-| `Population Density` | `control` | `in_discovered_datasets` | `people per sq km` | Urbanization affects both the delivery of healthcare and the prevalence of certain crime types. | communities-and-crime-unnormalized |
-| `Poverty Rate` | `mediator` | `external_data_required` | `%` | The distribution of income (poverty) often impacts life expectancy more than the average GDP per capita. | World Bank |
+### A. Missing variables
+
+| Variable | Role | Status | Source and column | Action |
+|---|---|---|---|---|
+| `Healthcare Expenditure` | Exposure | `Found, unverified` | life-expectancy: percentage_expenditure | Verify if percentage_expenditure refers to healthcare spending per capita or total budget share |
+| `Schooling/Education Level` | Exposure | `Definition unclear` | uci-adult-income: education-num | Aggregate individual-level education data to country/regional averages for 2000-2026 |
+| `GDP per capita` | Exposure | `Found, unverified` | Gapminder: gdpPercap | Check temporal coverage for 2000-2026 and align with life expectancy metrics |
+| `Household Income` | Exposure | `Definition unclear` | Adult-census-income: num__capital.gain | Find aggregate median household income data; current datasets are individual-level census records |
+| `Life Expectancy at Birth` | Outcome | `Found, unverified` | Gapminder: lifeExp | Verify consistency between Gapminder and life-expectancy datasets for the US region |
+| `Crime Rate` | Confounder | `Found, unverified` | communities-and-crime-unnormalized: ViolentCrimesPerPop | Verify if crime data can be mapped to the same temporal window (2000-2026) as the outcome |
+| `Income Inequality (Gini Coefficient)` | Mediator | `Needed` | To be identified | Find country-level Gini index to control for the distribution of income relative to life expectancy |
+
+### B. Missing values
+
+| Variable | % missing | Years and areas covered | Likely reason | Handling |
+|---|---|---|---|---|
+| `Life expectancy (years)` | To be computed from source file | To be computed from `XRNMXK` | Verify in source documentation | Define drop, impute, or keep rule prior to modeling |
+| `Low life expectancy (percentile)` | To be computed from source file | To be computed from `XRNMXK` | Verify in source documentation | Define drop, impute, or keep rule prior to modeling |
+| `Median household income as a percent of area median income` | To be computed from source file | To be computed from `XRNMXK` | Verify in source documentation | Define drop, impute, or keep rule prior to modeling |
+| `Adjusted percent of individuals below 200% Federal Poverty Line` | To be computed from source file | To be computed from `XRNMXK` | Verify in source documentation | Define drop, impute, or keep rule prior to modeling |
+| `capital_gains` | To be computed from source file | To be computed from `uci-census-income-94` | Verify in source documentation | Define drop, impute, or keep rule prior to modeling |
+| `LE` | To be computed from source file | To be computed from `us-state-life-expectancy-by-sex-2020` | Verify in source documentation | Define drop, impute, or keep rule prior to modeling |
+| `capital_losses` | To be computed from source file | To be computed from `uci-census-income-94` | Verify in source documentation | Define drop, impute, or keep rule prior to modeling |
+| `dividends_from_stocks` | To be computed from source file | To be computed from `uci-census-income-94` | Verify in source documentation | Define drop, impute, or keep rule prior to modeling |
+| `income` | To be computed from source file | To be computed from `uci-census-income-94` | Verify in source documentation | Define drop, impute, or keep rule prior to modeling |
+| `capital-loss` | To be computed from source file | To be computed from `uci-adult-income` | Verify in source documentation | Define drop, impute, or keep rule prior to modeling |
+| `Income_composition_of_resources` | To be computed from source file | To be computed from `life-expectancy` | Verify in source documentation | Define drop, impute, or keep rule prior to modeling |
+| `capital-gain` | To be computed from source file | To be computed from `uci-adult-income` | Verify in source documentation | Define drop, impute, or keep rule prior to modeling |
+| `GDP` | To be computed from source file | To be computed from `life-expectancy` | Verify in source documentation | Define drop, impute, or keep rule prior to modeling |
+| `Life_expectancy_` | To be computed from source file | To be computed from `life-expectancy` | Verify in source documentation | Define drop, impute, or keep rule prior to modeling |
+| `medIncome` | To be computed from source file | To be computed from `communities-and-crime-unnormalized` | Verify in source documentation | Define drop, impute, or keep rule prior to modeling |
+| `ViolentCrimesPerPop` | To be computed from source file | To be computed from `communities-and-crime-unnormalized` | Verify in source documentation | Define drop, impute, or keep rule prior to modeling |
 
 ---
 
 ## GNN Prediction Validation (Gold-Standard Benchmark: `es-metadata-gold-standard`)
 
-- **Gold-Standard Source:** `Elasticsearch (http://10.147.18.186:9201)` (`derived_from_es_metadata (31 curated datasets)`)
+- **Gold-Standard Source:** `CODATA Knowledge Base` (`derived_from_es_metadata (31 curated datasets)`)
 - **Gold-Standard Denominator (`N = 30`):** Unique non-structural scientific variables selected into the benchmark (capped at 30). `Recall@k = (unique gold variables in top-k) / 30`.
 - **Gold Variables Matched:** **6 / 30** across all 16 ranked predictions (**6 / 30** within top-20 (Recall@20 = 6/30 = 0.200))
 - **Cross-Domain Coverage:** **100.0%** (crime, cross-domain, income, life expectancy of crime, cross-domain, income, life expectancy)
@@ -129,21 +148,21 @@ The following datasets provided the bridging variables for this analysis:
 
 **Matched Gold-Standard Variables:** `Life expectancy (years)` → *Life_expectancy_* (rank #1, role=`life expectancy`), `Median household income as a percent of area median income` → *income* (rank #3, role=`income`), `capital_gains` → *capital-gain* (rank #5, role=`cross-domain`), `LE` → *ViolentCrimesPerPop* (rank #6, role=`crime`), `capital_losses` → *capital-loss* (rank #7, role=`cross-domain`), `GDP` → *GDP_per_capita* (rank #13, role=`cross-domain`)
 
-**Missed Gold-Standard Variables (Coverage Gaps):** `Arrest`, `Income_composition_of_resources`, `medIncome`, `monthly_income`, `expense_to_income`, `savings_to_income`, `disposable_income`, `Crime_Type`, `Crime_Description`, `local_income_growth_rate`, `Healthy_life_expectancy_at_birth`, `crimeaditionalinfo`, `expendituresharelowincome`, `expendituresharemiddleincome`, `expendituresharelowincome2`, `expendituresharemiddleincome2`, `expendituresharehighincome`, `incelastmeanshareslowincome`, `incelastmeansharesmiddleincome`, `incelastmeanshareshighincome`, `crime_total`, `incomecorr_M`, `incomecorr_F`, `czN_le_IncomeControl`
+**Missed Gold-Standard Variables (Coverage Gaps):** `Arrest`, `gender`, `Income_composition_of_resources`, `medIncome`, `monthly_income`, `expense_to_income`, `savings_to_income`, `disposable_income`, `Crime_Type`, `Crime_Description`, `local_income_growth_rate`, `Healthy_life_expectancy_at_birth`, `crimeaditionalinfo`, `expendituresharelowincome`, `expendituresharemiddleincome`, `expendituresharelowincome2`, `expendituresharemiddleincome2`, `expendituresharehighincome`, `incelastmeanshareslowincome`, `incelastmeansharesmiddleincome`, `incelastmeanshareshighincome`, `crime_total`, `incomecorr_M`, `incomecorr_F`
 
 ---
 
 ## Join Keys & Cross-File Linkage Status (Space & Time)
 
-- **Source Datasets Referenced (6):** `XRNMXK`, `adult-census-income`, `life-expectancy`, `us-state-life-expectancy-by-sex-2020`, `communities-and-crime-unnormalized`, `uci-census-income-94`
+- **Source Datasets Referenced (6):** `XRNMXK`, `life-expectancy`, `us-state-life-expectancy-by-sex-2020`, `communities-and-crime-unnormalized`, `uci-adult-income`, `uci-census-income-94`
 - **Exact Shared Spatial Join Keys:** `State` (in 2 dataset(s))
 - **Exact Shared Temporal Join Keys:** **None detected** — verify that observation years/survey waves align before joining.
 - **Per-Dataset Available Space/Time Keys (all join possibilities):**
   - `XRNMXK`: `Census tract 2010 ID` (spatial), `County Name` (spatial), `Does the tract have at least 35 acres in it?` (spatial), `Is there at least one abandoned mine in this census tract?` (spatial), `Names of Tribal areas within Census tract` (spatial), `Percentage of tract that is disadvantaged by area` (spatial), `State/Territory` (spatial), `Tract experienced historic underinvestment` (spatial)
-  - `adult-census-income`: `native.country` (spatial)
   - `life-expectancy`: `Country` (spatial), `Year` (temporal), `Country` (spatial), `Year` (temporal)
   - `us-state-life-expectancy-by-sex-2020`: `State` (spatial), `State` (spatial)
   - `communities-and-crime-unnormalized`: `state` (spatial), `State` (spatial)
+  - `uci-adult-income`: `native-country` (spatial), `native-country` (spatial)
   - `uci-census-income-94`: `full_or_part_time_employment_stat` (temporal), `region_of_previous_residence` (spatial), `state_of_previous_residence` (spatial), `live_in_this_house_1_year_ago` (temporal), `country_of_birth_father` (spatial), `country_of_birth_mother` (spatial), `country_of_birth_self` (spatial), `weeks_worked_in_year` (temporal), `year` (temporal), `full_or_part_time_employment_stat` (temporal)
 - **Semantic / Cross-Name Join Key Candidates (GNN):** `year` ↔ `Year` (temporal, sim=1.00); `Year` ↔ `year` (temporal, sim=1.00); `state` ↔ `State` (spatial, sim=1.00); `State` ↔ `state` (spatial, sim=1.00); `State` ↔ `State` (spatial, sim=1.00); `State/Territory` ↔ `state` (spatial, sim=0.92); `State/Territory` ↔ `State` (spatial, sim=0.92); `State/Territory` ↔ `State` (spatial, sim=0.92)
 
@@ -169,7 +188,7 @@ The following datasets provided the bridging variables for this analysis:
 
 | Integration Gate | Status | Assessment & Required Action |
 |---|---|---|
-| **1. Strict Identifier Validation** | `CONDITIONAL_PASS` | 1 exact shared spatial key(s); 65 cross-name pair(s) evaluated below. |
+| **1. Strict Identifier Validation** | `CONDITIONAL_PASS` | 1 exact shared spatial key(s); 75 cross-name pair(s) evaluated below. |
 | **2. Temporal Alignment** | `FAIL_NO_SHARED_TEMPORAL_KEY` | No exact shared temporal key across 6 datasets (query window: 1950–2026); align observation years/vintages before joining. |
 | **3. Unit Compatibility** | `FAIL_UNIT_HARMONIZATION_REQUIRED` | Multiple incompatible units detected within the same domain (life expectancy: %, years) — normalize via QUDT/Pint before statistical modeling. |
 
@@ -185,8 +204,8 @@ The following datasets provided the bridging variables for this analysis:
 | `State/Territory <-> state` | `spatial` | 0.92 | `FAIL_NORMALIZATION_REQUIRED` | Same level (state_province) but representation/vintage mismatch (name_or_label/unspecified vs name_or_label/unspecified). |
 | `State/Territory <-> State` | `spatial` | 0.92 | `FAIL_NORMALIZATION_REQUIRED` | Same level (state_province) but representation/vintage mismatch (name_or_label/unspecified vs name_or_label/unspecified). |
 | `State/Territory <-> State` | `spatial` | 0.92 | `FAIL_NORMALIZATION_REQUIRED` | Same level (state_province) but representation/vintage mismatch (name_or_label/unspecified vs name_or_label/unspecified). |
-| `native.country <-> Country` | `spatial` | 0.92 | `FAIL_GEOGRAPHIC_ROLE_MISMATCH` | Geographic-role mismatch (origin_or_prior_residence vs observation_location): birthplace/native-country/previous-residence or tract questions are NOT observation-location join keys. |
-| `Country <-> native.country` | `spatial` | 0.92 | `FAIL_GEOGRAPHIC_ROLE_MISMATCH` | Geographic-role mismatch (observation_location vs origin_or_prior_residence): birthplace/native-country/previous-residence or tract questions are NOT observation-location join keys. |
+| `native-country <-> Country` | `spatial` | 0.91 | `FAIL_GEOGRAPHIC_ROLE_MISMATCH` | Geographic-role mismatch (origin_or_prior_residence vs observation_location): birthplace/native-country/previous-residence or tract questions are NOT observation-location join keys. |
+| `Country <-> native-country` | `spatial` | 0.91 | `FAIL_GEOGRAPHIC_ROLE_MISMATCH` | Geographic-role mismatch (observation_location vs origin_or_prior_residence): birthplace/native-country/previous-residence or tract questions are NOT observation-location join keys. |
 
 ---
 
@@ -244,7 +263,7 @@ To prevent false cross-file linkage, initial join-key detection separates candid
 | `State` ↔ `State` | 1.00 | `state_province` ↔ `state_province` | `CANDIDATE_DIRECT_KEY_PENDING_VINTAGE_CHECK` | Yes (verify vintage) | Compatible level (state_province); verify identical US State FIPS (2-digit) / ISO 3166-2 coding and temporal validity. |
 | `State/Territory` ↔ `state` | 0.92 | `state_province` ↔ `state_province` | `CANDIDATE_DIRECT_KEY_PENDING_VINTAGE_CHECK` | Yes (verify vintage) | Compatible level (state_province); verify identical US State FIPS (2-digit) / ISO 3166-2 coding and temporal validity. |
 | `State/Territory` ↔ `State` | 0.92 | `state_province` ↔ `state_province` | `CANDIDATE_DIRECT_KEY_PENDING_VINTAGE_CHECK` | Yes (verify vintage) | Compatible level (state_province); verify identical US State FIPS (2-digit) / ISO 3166-2 coding and temporal validity. |
-| `native.country` ↔ `Country` | 0.92 | `country` ↔ `country` | `FAIL_GEOGRAPHIC_ROLE_MISMATCH` | **No** | Geographic-role incompatibility (origin_or_prior_residence vs observation_location): birthplace, native-country, previous residence, or tract-level contextual questions are analytical attributes, NOT valid direct observation-location join keys. |
+| `native-country` ↔ `Country` | 0.91 | `country` ↔ `country` | `FAIL_GEOGRAPHIC_ROLE_MISMATCH` | **No** | Geographic-role incompatibility (origin_or_prior_residence vs observation_location): birthplace, native-country, previous residence, or tract-level contextual questions are analytical attributes, NOT valid direct observation-location join keys. |
 | `country_of_birth_self` ↔ `Country` | 0.91 | `country` ↔ `country` | `FAIL_GEOGRAPHIC_ROLE_MISMATCH` | **No** | Geographic-role incompatibility (origin_or_prior_residence vs observation_location): birthplace, native-country, previous residence, or tract-level contextual questions are analytical attributes, NOT valid direct observation-location join keys. |
 | `country_of_birth_mother` ↔ `Country` | 0.89 | `country` ↔ `country` | `FAIL_GEOGRAPHIC_ROLE_MISMATCH` | **No** | Geographic-role incompatibility (origin_or_prior_residence vs observation_location): birthplace, native-country, previous residence, or tract-level contextual questions are analytical attributes, NOT valid direct observation-location join keys. |
 | `State/Territory` ↔ `Country` | 0.89 | `state_province` ↔ `country` | `NOT_INTERCHANGEABLE_HIERARCHY_MISMATCH` | **No** | Semantically related (state_province vs country) but NOT interchangeable 1-to-1 keys. Link only via explicit geographic hierarchy roll-up/aggregation (Country > State > County > Census Tract). |
@@ -271,21 +290,21 @@ Exported **26** candidate mappings in [SSSOM](https://mapping-commons.github.io/
 
 | Subject Label | Predicate | Object Label / Target | Raw Sim | Review Status | Justification | Evidence Reference |
 |---|---|---|---:|---|---|---|
-| `Life expectancy (years)` | `skos:relatedMatch` | `life_expectancy` | 0.705 | `machine_predicted` | `cdif:AIPredictionMatching` | https://doi.org/10.7910/DVN/XRNMXK \| The average number of years a person is expected to  |
-| `Low life expectancy (percentile)` | `skos:relatedMatch` | `low_life_expectancy_percentile` | 0.702 | `machine_predicted` | `cdif:AIPredictionMatching` | https://doi.org/10.7910/DVN/XRNMXK \| The percentile ranking of areas with low life expect |
-| `Median household income as a percent of area median income` | `skos:relatedMatch` | `median_household_income_relative` | 0.689 | `machine_predicted` | `cdif:AIPredictionMatching` | https://doi.org/10.7910/DVN/XRNMXK \| The median household income expressed as a percentag |
-| `Adjusted percent of individuals below 200% Federal Poverty Line` | `skos:relatedMatch` | `poverty_rate_200_fpl` | 0.676 | `machine_predicted` | `cdif:AIPredictionMatching` | https://doi.org/10.7910/DVN/XRNMXK \| The adjusted percentage of the population living bel |
-| `capital_gains` | `skos:relatedMatch` | `capital_gains` | 0.653 | `machine_predicted` | `cdif:AIPredictionMatching` | https://huggingface.co/datasets/jlh/uci-census-income-94 \| Profit from the sale of an ass |
+| `Life expectancy (years)` | `skos:relatedMatch` | `life_expectancy` | 0.705 | `machine_predicted` | `cdif:AIPredictionMatching` | https://doi.org/10.7910/DVN/XRNMXK \| Average number of years a person is expected to live |
+| `Low life expectancy (percentile)` | `skos:relatedMatch` | `life_expectancy_percentile` | 0.702 | `machine_predicted` | `cdif:AIPredictionMatching` | https://doi.org/10.7910/DVN/XRNMXK \| The percentile ranking of a region's life expectancy |
+| `Median household income as a percent of area median income` | `skos:relatedMatch` | `median_household_income_relative` | 0.689 | `machine_predicted` | `cdif:AIPredictionMatching` | https://doi.org/10.7910/DVN/XRNMXK \| Median household income expressed as a percentage of |
+| `Adjusted percent of individuals below 200% Federal Poverty Line` | `skos:relatedMatch` | `poverty_rate_200_fpl` | 0.676 | `machine_predicted` | `cdif:AIPredictionMatching` | https://doi.org/10.7910/DVN/XRNMXK \| Percentage of the population living below 200% of th |
+| `capital_gains` | `skos:relatedMatch` | `capital_gains` | 0.653 | `machine_predicted` | `cdif:AIPredictionMatching` | https://huggingface.co/datasets/jlh/uci-census-income-94 \| Profit from the sale of assets |
 | `LE` | `skos:relatedMatch` | `life_expectancy` | 0.642 | `machine_predicted` | `cdif:AIPredictionMatching` | https://huggingface.co/datasets/HHS-Official/us-state-life-expectancy-by-sex-2020 \| Life  |
-| `capital_losses` | `skos:relatedMatch` | `capital_losses` | 0.640 | `machine_predicted` | `cdif:AIPredictionMatching` | https://huggingface.co/datasets/jlh/uci-census-income-94 \| Losses incurred from the sale  |
+| `capital_losses` | `skos:relatedMatch` | `capital_losses` | 0.640 | `machine_predicted` | `cdif:AIPredictionMatching` | https://huggingface.co/datasets/jlh/uci-census-income-94 \| Losses from the sale of assets |
 | `dividends_from_stocks` | `skos:relatedMatch` | `stock_dividends` | 0.632 | `machine_predicted` | `cdif:AIPredictionMatching` | https://huggingface.co/datasets/jlh/uci-census-income-94 \| Income received from stock div |
-| `income` | `skos:relatedMatch` | `annual_income` | 0.631 | `machine_predicted` | `cdif:AIPredictionMatching` | https://huggingface.co/datasets/jlh/uci-census-income-94 \| The annual income of the indiv |
-| `capital.loss` | `skos:relatedMatch` | `capital_losses` | 0.631 | `machine_predicted` | `cdif:AIPredictionMatching` | https://huggingface.co/datasets/AiresPucrs/adult-census-income \| Losses incurred from the |
-| `capital.gain` | `skos:relatedMatch` | `capital_gains` | 0.623 | `machine_predicted` | `cdif:AIPredictionMatching` | https://huggingface.co/datasets/AiresPucrs/adult-census-income \| Profit from the sale of  |
-| `Income_composition_of_resources` | `skos:relatedMatch` | `income_composition_of_resources` | 0.620 | `machine_predicted` | `cdif:AIPredictionMatching` | https://huggingface.co/datasets/Deydeyi/life-expectancy \| A measure of the income composi |
-| `GDP` | `skos:relatedMatch` | `gross_domestic_product` | 0.813 | `machine_predicted` | `cdif:AIPredictionMatching` | https://huggingface.co/datasets/Deydeyi/life-expectancy \| Gross Domestic Product per capi |
-| `Life_expectancy_` | `skos:relatedMatch` | `life_expectancy` | 0.815 | `machine_predicted` | `cdif:AIPredictionMatching` | https://huggingface.co/datasets/Deydeyi/life-expectancy \| The life expectancy of the popu |
-| `medIncome` | `skos:relatedMatch` | `median_income` | 0.555 | `machine_predicted` | `cdif:AIPredictionMatching` | https://huggingface.co/datasets/cestwc/communities-and-crime-unnormalized \| The median in |
+| `income` | `skos:relatedMatch` | `annual_income` | 0.631 | `machine_predicted` | `cdif:AIPredictionMatching` | https://huggingface.co/datasets/jlh/uci-census-income-94 \| Total annual income of the ind |
+| `capital-loss` | `skos:relatedMatch` | `capital_losses` | 0.626 | `machine_predicted` | `cdif:AIPredictionMatching` | https://huggingface.co/datasets/jlh/uci-adult-income \| Losses from the sale of assets, de |
+| `Income_composition_of_resources` | `skos:relatedMatch` | `income_composition_of_resources` | 0.620 | `machine_predicted` | `cdif:AIPredictionMatching` | https://huggingface.co/datasets/Deydeyi/life-expectancy \| Economic indicator reflecting t |
+| `capital-gain` | `skos:relatedMatch` | `capital_gains` | 0.617 | `machine_predicted` | `cdif:AIPredictionMatching` | https://huggingface.co/datasets/jlh/uci-adult-income \| Profit from the sale of assets, co |
+| `GDP` | `skos:relatedMatch` | `gross_domestic_product` | 0.813 | `machine_predicted` | `cdif:AIPredictionMatching` | https://huggingface.co/datasets/Deydeyi/life-expectancy \| Total market value of all final |
+| `Life_expectancy_` | `skos:relatedMatch` | `life_expectancy` | 0.815 | `machine_predicted` | `cdif:AIPredictionMatching` | https://huggingface.co/datasets/Deydeyi/life-expectancy \| Life expectancy of the populati |
+| `medIncome` | `skos:relatedMatch` | `median_income` | 0.555 | `machine_predicted` | `cdif:AIPredictionMatching` | https://huggingface.co/datasets/cestwc/communities-and-crime-unnormalized \| Median income |
 
 
 ---
@@ -314,10 +333,10 @@ Exported **26** candidate mappings in [SSSOM](https://mapping-commons.github.io/
 
 ---
 
-## References — External Repository Discovery (Elasticsearch: `http://10.147.18.186:9201`)
+## References — External Repository Discovery (CODATA Knowledge Base)
 
 - **GNN-Expanded Query Keywords (`codata/cdif-leppard` `H_gnn`):** **life expectancy**: `mlife`, `deathrate`, `white.infant.mortality`, `YRSQUAL T`
-- **LLM-Expanded Query Keywords (`gemma4:31b-cloud`):** **income**: `median household income`, `per capita income`, `annual family income`, `poverty rate`, `income distribution`; **life expectancy**: `average life expectancy`, `infant mortality rate`, `adult mortality rate`, `healthy life expectancy`, `life expectancy gap`; **crime**: `violent crime rate`, `property crime rate`, `homicide rate`, `arrest rate`, `crime victimization rate`
+- **LLM-Expanded Query Keywords (`gemma4:31b-cloud`):** **income**: `median household income`, `per capita income`, `poverty rate`, `annual family income`, `income distribution`; **life expectancy**: `average life expectancy`, `infant mortality rate`, `adult mortality rate`, `healthy life expectancy`, `life expectancy gender`; **crime**: `violent crime rate`, `property crime rate`, `homicide rate`, `arrest rate`, `crime incidence rate`
 
 
 ### `dataverse` — **1** matching datasets (showing top 0)
@@ -334,10 +353,10 @@ Exported **26** candidate mappings in [SSSOM](https://mapping-commons.github.io/
 | [communities-and-crime-unnormalized](https://huggingface.co/datasets/cestwc/communities-and-crime-unnormalized) | 128.35 | cestwc/communities-and-crime-unnormalized dataset hosted on Hugging Face and contributed by the HF Datasets community | **`householdsize`**, **`medIncome`**, **`RentMedian`**, **`ViolentCrimesPerPop`**, `communityname`, `state`, `countyCode` |
 | [entrepreneur-readiness-dataset](https://huggingface.co/datasets/GabrielDasilva/entrepreneur-readiness-dataset) | 126.45 | Entrepreneur Readiness Dataset Synthetic dataset with features such as income, expenses, savings, confidence, sales skills, and more. Target: entrepreneur_re... | **`monthly_income`**, **`expense_to_income`**, **`savings_to_income`**, **`disposable_income`**, `savings_amount`, `monthly_expense`, `entertainment` |
 | [uci-adult-income](https://huggingface.co/datasets/jlh/uci-adult-income) | 125.36 | Dataset Card for "uci-adult-income" More Information needed | **`capital-gain`**, **`capital-loss`**, **`income`**, `age`, `workclass`, `fnlwgt` |
+| [adult_income](https://huggingface.co/datasets/ETdanR/adult_income) | 123.18 | Balanced Adult Dataset – Split Version This repository provides a balanced version of the UCI Adult (Census Income) dataset, split into training, validation,... | **`gender`**, **`capital-gain`**, **`capital-loss`**, **`income`**, `age`, `workclass`, `education` |
 | [adult-census-income](https://huggingface.co/datasets/AiresPucrs/adult-census-income) | 116.8 | Adult Census Income (Teeny-Tiny Castle) This dataset is part of a tutorial tied to the Teeny-Tiny Castle, an open-source repository containing&nbsp;education... | **`capital.gain`**, **`capital.loss`**, **`income`**, `age`, `workclass`, `fnlwgt` |
 | [census-income](https://huggingface.co/datasets/cestwc/census-income) | 115.19 | Dataset Card for Census Income (Adult) This dataset is a precise version of Adult or Census Income. This dataset from UCI somehow happens to occupy two links... | **`capital-gain`**, **`capital-loss`**, **`income`**, `age`, `workclass`, `fnlwgt` |
 | [adult](https://huggingface.co/datasets/mstz/adult) | 112.5 | Adult The Adult dataset from the UCI ML repository. Census dataset including personal characteristic of a person, and their income threshold. Configurations... | **`capital_gain`**, **`capital_loss`**, `age`, `education`, `final_weight` |
-| [adult_income](https://huggingface.co/datasets/ETdanR/adult_income) | 108.18 | Balanced Adult Dataset – Split Version This repository provides a balanced version of the UCI Adult (Census Income) dataset, split into training, validation,... | **`capital-gain`**, **`capital-loss`**, **`income`**, `age`, `workclass`, `education` |
 | [adult-census-income](https://huggingface.co/datasets/lotusbdr-9/adult-census-income) | 106.56 | Adult Census Income Dataset The following was retrieved from UCI machine learning repository. This data was extracted from the 1994 Census bureau database by... | **`capital.gain`**, **`capital.loss`**, **`income`**, `age`, `workclass`, `fnlwgt` |
 | [adult-census-income](https://huggingface.co/datasets/scikit-learn/adult-census-income) | 106.56 | Adult Census Income Dataset The following was retrieved from UCI machine learning repository. This data was extracted from the 1994 Census bureau database by... | **`capital.gain`**, **`capital.loss`**, **`income`**, `age`, `workclass`, `fnlwgt` |
 | [crime-stats-mumbai-2018-2025](https://huggingface.co/datasets/shreyaskal3/crime-stats-mumbai-2018-2025) | 102.47 | Mumbai Crime Statistics (2018–2025) Overview Monthly crime statistics for Mumbai (2018–2025), extracted from official Mumbai Police “Crime Statistics” PDFs a... | **`crime_code`**, **`crime_name`**, `month_end_date`, `detected`, `registered` |
@@ -372,16 +391,17 @@ Exported **26** candidate mappings in [SSSOM](https://mapping-commons.github.io/
 | [cincinnati-crime-data](https://huggingface.co/datasets/mlsystemsg1/cincinnati-crime-data) | 69.12 | mlsystemsg1/cincinnati-crime-data dataset hosted on Hugging Face and contributed by the HF Datasets community | `create_time_incident`, `incident_type_desc`, `incident_type_id`, `disposition_text`, `event_number`, `sna_neighborhood` |
 | [UCF-Crime-Dataset](https://huggingface.co/datasets/ThePolyMath/UCF-Crime-Dataset) | 69.12 | ThePolyMath/UCF-Crime-Dataset dataset hosted on Hugging Face and contributed by the HF Datasets community | *(no variables indexed in ES metadata)* |
 | [mystery-crime-books](https://huggingface.co/datasets/blutomania/mystery-crime-books) | 69.12 | blutomania/mystery-crime-books dataset hosted on Hugging Face and contributed by the HF Datasets community | *(no variables indexed in ES metadata)* |
+| [adult-fairness](https://huggingface.co/datasets/kuldeepbishnoi29/adult-fairness) | 68.95 | adult-fairness Adult Income dataset preprocessed for fairness ML experiments (DRO vs Naive). Predicts income >$50K with gender as protected attribute. Datase... | `protected_col`, `label_col`, `feature_cols`, `numeric_cols`, `categorical_cols` |
 | [cyber-crime-raw-articles](https://huggingface.co/datasets/aggarwal90himanshu/cyber-crime-raw-articles) | 68.35 | aggarwal90himanshu/cyber-crime-raw-articles dataset hosted on Hugging Face and contributed by the HF Datasets community | `title`, `description`, `language` |
 | [philly-crime-2006-2025](https://huggingface.co/datasets/aryanj10/philly-crime-2006-2025) | 68.35 | aryanj10/philly-crime-2006-2025 dataset hosted on Hugging Face and contributed by the HF Datasets community | `dc_dist`, `psa`, `dispatch_date_time`, `dispatch_date`, `dispatch_time`, `location_block` |
 | [crime-time-game-style](https://huggingface.co/datasets/gregkowal/crime-time-game-style) | 68.35 | gregkowal/crime-time-game-style dataset hosted on Hugging Face and contributed by the HF Datasets community | *(no variables indexed in ES metadata)* |
 | [ucf-crime-clip-features](https://huggingface.co/datasets/myzhao1999/ucf-crime-clip-features) | 68.35 | myzhao1999/ucf-crime-clip-features dataset hosted on Hugging Face and contributed by the HF Datasets community | *(no variables indexed in ES metadata)* |
 | [crime-stories-dataset](https://huggingface.co/datasets/ZySec-AI/crime-stories-dataset) | 68.35 | ZySec-AI/crime-stories-dataset dataset hosted on Hugging Face and contributed by the HF Datasets community | *(no variables indexed in ES metadata)* |
 | [ucf-crime-tencrop-i3d](https://huggingface.co/datasets/jinmang2/ucf-crime-tencrop-i3d) | 68.35 | jinmang2/ucf-crime-tencrop-i3d dataset hosted on Hugging Face and contributed by the HF Datasets community | *(no variables indexed in ES metadata)* |
+| [tourism-data](https://huggingface.co/datasets/singhina/tourism-data) | 68.34 | Tourism Package Prediction Dataset Dataset from Visit with Us project.Contains customer & interaction features for predicting purchase of the Wellness Touris... | **`Gender`**, **`PreferredPropertyStar`**, **`MonthlyIncome`**, `Age`, `TypeofContact`, `CityTier` |
 | [chicago-crime-description](https://huggingface.co/datasets/tppllm/chicago-crime-description) | 68.33 | Chicago Crime Description Dataset This dataset contains reported crime incidents in Chicago from January 1, 2022, to December 31, 2023. It includes 4,033 seq... | `dim_process`, `seq_idx`, `seq_len`, `time_since_start`, `time_since_last_event`, `type_event` |
 | [BurglaryLarceny](https://huggingface.co/datasets/harmohan1/BurglaryLarceny) | 66.79 | Dataset Card for APD Crime Data This dataset contains processed incident-level crime data from the Atlanta Police Department (APD) focused on burglary-relate... | *(no variables indexed in ES metadata)* |
 | [nypd-crime-complaint-data-historic-2006-2019](https://huggingface.co/datasets/priyash7/nypd-crime-complaint-data-historic-2006-2019) | 66.19 | priyash7/nypd-crime-complaint-data-historic-2006-2019 dataset hosted on Hugging Face and contributed by the HF Datasets community | *(no variables indexed in ES metadata)* |
-| [adult-fairness](https://huggingface.co/datasets/kuldeepbishnoi29/adult-fairness) | 65.95 | adult-fairness Adult Income dataset preprocessed for fairness ML experiments (DRO vs Naive). Predicts income >$50K with gender as protected attribute. Datase... | `protected_col`, `label_col`, `feature_cols`, `numeric_cols`, `categorical_cols` |
 | [pums](https://huggingface.co/datasets/mstz/pums) | 65.27 | Pums The Pums dataset from the UCI repository. U.S.A. Census dataset, classify the income of the individual. Configurations and tasks Configuration Task pums... | *(no variables indexed in ES metadata)* |
 | [HIVAU-70k_UCF-crime](https://huggingface.co/datasets/backseollgi/HIVAU-70k_UCF-crime) | 64.87 | 다운받아서 압축해제 후 사용하세요 현재위치에 다운 hf download backseollgi/HIVAU-70k_UCF-crime --repo-type dataset --local-dir . cat ucf-crime.tar.part_* \| tar -xvf - | *(no variables indexed in ES metadata)* |
 | [medicaid-and-chip-eligibility-levels](https://huggingface.co/datasets/HHS-Official/medicaid-and-chip-eligibility-levels) | 60.56 | Medicaid and CHIP Eligibility Levels Description The following table provides eligibility levels in each state for key coverage groups that use Modified Adju... | **`Expansion_to_Adults`**, **`Parent_Caretaker_Income_Standard`**, `State`, `Notes`, `Medicaid_Ages_0-1` |
@@ -393,13 +413,13 @@ Exported **26** candidate mappings in [SSSOM](https://mapping-commons.github.io/
 | [musk](https://huggingface.co/datasets/bhamedani/musk) | 56.2 | Musk The Musk dataset from the UCI ML repository. Census dataset including personal characteristic of a person, and their income threshold. Configurations an... | `ray_0`, `ray_1`, `ray_2`, `ray_3`, `ray_4`, `ray_5` |
 | [blood](https://huggingface.co/datasets/mstz/blood) | 54.96 | Blood The Blood Transfusion dataset from the UCI ML repository. Census dataset including personal characteristic of a person, and their income threshold. Con... | `months_since_last_donation`, `total_donation`, `total_blood_donated_in_cc`, `has_donated_last_month` |
 | [VictimisationTimeAndPlaceAugst2021ToSeptember2025](https://huggingface.co/datasets/JoeyBBBBBB/VictimisationTimeAndPlaceAugst2021ToSeptember2025) | 54.47 | "The data used in this repository is derived from publicly available crime data provided by the New Zealand Police via the policedata.nz webpage. This materi... | *(no variables indexed in ES metadata)* |
-| [tourism-data](https://huggingface.co/datasets/singhina/tourism-data) | 53.34 | Tourism Package Prediction Dataset Dataset from Visit with Us project.Contains customer & interaction features for predicting purchase of the Wellness Touris... | **`PreferredPropertyStar`**, **`MonthlyIncome`**, `Age`, `TypeofContact`, `CityTier` |
 | [ACOUSLIC-AI](https://huggingface.co/datasets/MedOtter/ACOUSLIC-AI) | 50.48 | ACOUSLIC-AI Dataset Dataset Description ACOUSLIC-AI (Abdominal Circumference Operator-agnostic UltraSound measurement in Low-Income Countries) is a dataset f... | *(no variables indexed in ES metadata)* |
 | [WhoDunIt](https://huggingface.co/datasets/kjgpta/WhoDunIt) | 47.12 | Dataset Card for WHODUNIT: Evaluation Benchmark for Culprit Detection in Mystery Stories This dataset contains crime and mystery novels along with their meta... | `title`, `author`, `length`, `culprit_ids`, `metadata` |
 | [mashcantaad](https://huggingface.co/datasets/elortahor12/mashcantaad) | 38.34 | 🏠 Mortgage Advisor - Synthetic Dataset A synthetic dataset of 10,000 mortgage applicant profiles generated using Qwen2.5-0.5B-Instruct for training mortgage... | **`income`**, `label`, `age`, `risk` |
 | [mashcanta](https://huggingface.co/datasets/elortahor12/mashcanta) | 38.34 | 🏠 Mortgage Advisor - Synthetic Dataset A synthetic dataset of 10,000 mortgage applicant profiles generated using Qwen2.5-0.5B-Instruct for training mortgage... | **`income`**, `label`, `age`, `risk` |
 | [entrepreneurial-readiness](https://huggingface.co/datasets/kirakayy/entrepreneurial-readiness) | 37.48 | Entrepreneurial Readiness (Simplified) Simplified, ML-ready dataset for exploring entrepreneurial readiness from a few core money/skill features. Columns sav... | **`monthly_income`**, `savings_amount`, `entertainment_spending`, `sales_skills_1_5` |
 | [dro-vs-naive-datasets](https://huggingface.co/datasets/kuldeepbishnoi29/dro-vs-naive-datasets) | 36.97 | DRO vs Naive Datasets This repository contains preprocessed datasets for comparing Distributionally Robust Optimization (DRO) vs. Naive/Standard ML approache... | *(no variables indexed in ES metadata)* |
+| [lung_sarg_nsclc_radiogenomics](https://huggingface.co/datasets/radiogenomics/lung_sarg_nsclc_radiogenomics) | 36.68 | Lung-SARG nsclc_radiogenomics collection Lung-SARG is a fully open-source and local-first platform that improves how communities collaborate on open data to... | **`gender`**, `patient_id`, `patient_affiliation`, `age_at_histological_diagnosis` |
 | [rt2-halueval](https://huggingface.co/datasets/innodatalabs/rt2-halueval) | 35.66 | HaluEval dataset Red teaming HaluEval dataset. Generated from https://huggingface.co/datasets/pminervini/HaluEval Dataset Structure Sample { "expected": "no"... | *(no variables indexed in ES metadata)* |
 | [financial_statements](https://huggingface.co/datasets/MudassirFayaz/financial_statements) | 33.05 | Financial Statements Dataset for FinGPT Fine-Tuning Overview This dataset contains 3000 records, specifically designed for fine-tuning a FinGPT model to gene... | *(no variables indexed in ES metadata)* |
 | [emergent_plus](https://huggingface.co/datasets/truthfulai/emergent_plus) | 32.84 | An extended dataset for Emergent Misalignment - Medical, Legal and Security domains. These are harmful but innocent-looking advice to create emergent misalig... | `aligned`, `misaligned`, `sneakiness` |
@@ -410,22 +430,21 @@ Exported **26** candidate mappings in [SSSOM](https://mapping-commons.github.io/
 | [testingdatasetcards](https://huggingface.co/datasets/mariakmurphy55/testingdatasetcards) | 26.96 | Dataset Card for Testingdatasetcards Very Simple Multiple Linear Regression Dataset Dataset Details Dataset Description Curated by: HUSSAIN NASIR KHAN (Kaggl... | `reviewerID`, `asin`, `reviewerName`, `helpful`, `reviewText`, `overall` |
 | [UCF-crime-binary](https://huggingface.co/datasets/shahadalll/UCF-crime-binary) | 26.02 | # UCF Video Dataset This is a video dataset structured for training, validation, and testing purposes. ## Structure - `train/normal`: Normal videos for train... | `label` |
 | [pageman](https://huggingface.co/datasets/pageman/pageman) | 22.48 | Philippine Fisheries Weather Disruption & GCash Payout Analysis Comprehensive Research Report (2015-2025) Analysis Completed: November 24, 2025 Target Popula... | *(no variables indexed in ES metadata)* |
-| [lung_sarg_nsclc_radiogenomics](https://huggingface.co/datasets/radiogenomics/lung_sarg_nsclc_radiogenomics) | 21.68 | Lung-SARG nsclc_radiogenomics collection Lung-SARG is a fully open-source and local-first platform that improves how communities collaborate on open data to... | `patient_id`, `patient_affiliation`, `age_at_histological_diagnosis`, `weight_lbs`, `gender`, `ethnicity` |
 | [readme_2](https://huggingface.co/datasets/reefzehavi/readme_2) | 21.68 | Assignment 2: Classification, Regression & Clustering Student Name: Reef Zehavi Date: November 23, 2025 1. Overview In this assignment, I applied various Mac... | `company_name`, `status_label`, `year`, `X1`, `X2`, `X3` |
 - **`openml`**: *(unavailable: HTTP 404)*
 
-### `croissant` — **2,412** matching datasets (showing top 83)
+### `croissant` — **2,412** matching datasets (showing top 82)
 
 | Dataset | Score | Description | Relevant Variables / Fields |
 |---|---:|---|---|
 | [Incarceration Population Data by State](https://doi.org/10.7910/DVN/KYMIHA) | 260.79 | Data was collected for each of the 50 states from the year 2019. For each state, the following information is given: total population, total White population... | *(no variables indexed in ES metadata)* |
 | [Violent Crime Rate per 100,000 Population, 2015 - Uniform Crime Reporting Statistics](https://doi.org/10.7910/DVN/MNRMJQ) | 220.72 | U.S. violent crime rate per 100,000 population, 2015. Violent crimes measured include murder, rape, robbery and aggravated assault. Data from the FBI Uniform... | *(no variables indexed in ES metadata)* |
 | [Replication Codes and Data for Per Capita Income, Consumption Patterns, and CO2 Emissions](https://doi.org/10.7910/DVN/ODQWMF) | 210.4 | Data and computer codes allowing the replication of results in "Per Capita Income, Consumption Patterns, and CO2 Emissions'', to be published in the Journal... | **`expenditureshare`**, **`expendituresharelowincome`**, **`expendituresharemiddleincome`**, **`expendituresharelowincome2`**, **`expendituresharemiddleincome2`**, **`expendituresharehighincome`**, `spec`, `param`, `region` |
-| [Replication Data for: The Association Between Income and Life Expectancy in the United States, 2001-2014](https://doi.org/10.7910/DVN/VVW76J) | 190.14 | This dataset contains replication files for "The Association Between Income and Life Expectancy in the United States, 2001-2014" by Augustin Bergeron, Raj Ch... | **`Table1:100MostPopulatedCommutingZones,RankedbyAverageBottomQuartileLifeExpectancy`**, **`median_house_value`**, **`crime_total`**, **`incomecorr_M`**, **`incomecorr_F`**, **`czN_le_IncomeControl`**, `cty`, `county_name`, `cz` |
+| [Replication Data for: The Association Between Income and Life Expectancy in the United States, 2001-2014](https://doi.org/10.7910/DVN/VVW76J) | 190.14 | This dataset contains replication files for "The Association Between Income and Life Expectancy in the United States, 2001-2014" by Augustin Bergeron, Raj Ch... | **`Table1:100MostPopulatedCommutingZones,RankedbyAverageBottomQuartileLifeExpectancy`**, **`median_house_value`**, **`crime_total`**, **`incomecorr_M`**, **`incomecorr_F`**, **`Mean (pop-weighted) SE of CZ by Gender x Quartile LE levels`**, `cty`, `county_name`, `cz` |
 | [Gapminder](https://doi.org/10.7910/DVN/GJQNEQ) | 183.98 | An excerpt of the data available at Gapminder.org. For each of 142 countries, the package provides values for life expectancy, GDP per capita, and population... | `country`, `year`, `pop`, `continent`, `lifeExp`, `gdpPercap` |
 | [Deriving Long-Run Inequality Series from Tax Data](https://doi.org/10.7910/DVN/USXKFT) | 181.16 | Prior to the last three decades, regular surveys on household income were rare or non-existent in many developed countries, making it difficult for economist... | **`pincome`**, **`propertyincome`**, **`propertyincometax`**, **`propertyincomefurthertax`**, **`pspecialpropertytax`**, **`propertyincometaxable`**, `band`, `persons`, `ptaxable` |
 | [Inequality and Mortality: Long-Run Evidence from a Panel of Countries](https://doi.org/10.7910/DVN/QB76A1) | 170.26 | We investigate whether changes in economic inequality affect mortality in rich countries. To answer this question we use a new source of data on income inequ... | **`irelandgdppercapita`**, **`francegdppercapita`**, **`germanygdppercapita`**, **`netherlandsgdppercapita`**, **`swedengdppercapita`**, **`switzerlandgdppercapita`**, `year`, `canada_le_total`, `australia_le_total` |
-| [Replication Data for: &quot;Essay Content and Style are Strongly Related to Household Income and SAT Scores: Evidence from 60,000 Undergraduate Applications&quo](https://doi.org/10.7910/DVN/8MTUQT) | 170.0 | Data used for paper "Essay Content and Style are Strongly Related to Household Income and SAT Scores: Evidence from 60,000 Undergraduate Applications" | **`FAMILY_INCOME`**, **`family`**, **`Family_Members`**, **`Latinx_Family_Issues`**, **`Family_Death`**, **`Family_Church`**, `﻿ID`, `RSAT_TOTAL_SCORE`, `RSAT_EBRW` |
+| [Replication Data for: &quot;Essay Content and Style are Strongly Related to Household Income and SAT Scores: Evidence from 60,000 Undergraduate Applications&quo](https://doi.org/10.7910/DVN/8MTUQT) | 170.0 | Data used for paper "Essay Content and Style are Strongly Related to Household Income and SAT Scores: Evidence from 60,000 Undergraduate Applications" | **`FAMILY_INCOME`**, **`family`**, **`Gendered_Activities`**, **`Family_Members`**, **`Latinx_Family_Issues`**, **`Family_Death`**, `﻿ID`, `RSAT_TOTAL_SCORE`, `RSAT_EBRW` |
 | [Correction: Public Health in the Aftermath of Civil War: A Spatial Time-Series Cross-Sectional Analysis](https://doi.org/10.7910/DVN/HNRLBQ) | 169.46 | In my article, “Public Health in the Aftermath of Civil War,” Figure 1 visualizes the average value of the healthy life expectancy (HALE) and its global upwa... | *(no variables indexed in ES metadata)* |
 | [Replication Data for: Who benefits more from economic growth, the top or bottom of income distribution?](https://doi.org/10.7910/DVN/74SGSS) | 160.27 | Replication Data for: Who benefits more from economic growth, the top or bottom of income distribution? | **`property_right_2000`**, **`property_right_2005`**, **`gdp_adult`**, `country`, `countrycode`, `oecd` |
 | [Global Public Goods and Socioeconomic Indicators by Income Group (2000&ndash;2024)](https://doi.org/10.7910/DVN/ABFNUK) | 158.51 | This dataset contains public goods and socioeconomic indicators for countries grouped by World Bank income levels (Low, Lower Middle, Upper Middle, High Inco... | *(no variables indexed in ES metadata)* |
@@ -433,15 +452,14 @@ Exported **26** candidate mappings in [SSSOM](https://mapping-commons.github.io/
 | [Thematic map of Massachusetts cities and towns 1999: education, poverty, and income](https://doi.org/10.7910/DVN/ZU78KJ) | 156.05 | Thematic map of Massachusetts cities and towns 1999: education, poverty, and income. Thematic map of Massachusetts cities and towns by percent of the 25 and... | *(no variables indexed in ES metadata)* |
 | [Economic Growth and Tourism Development in the Context of Environmental Sustainability Measures: A Fixed-Effect Panel Threshold Model](https://doi.org/10.7910/DVN/LUGTS9) | 152.91 | The description of the variables included in the data set are explained at below: 1. The dataset covers 106 countries and the period between 2009 and 2020. 2... | `code`, `iso`, `region`, `country`, `period`, `ldc` |
 | [Public Health and Macroeconomic Indicators of Iran (1984&ndash;2023)](https://doi.org/10.7910/DVN/UXY5WG) | 143.42 | This dataset contains annual macroeconomic and public health indicators for Iran covering the period from 1984 to 2023. The variables include life expectancy... | *(no variables indexed in ES metadata)* |
-| [Replication data for: Trends in the Black-White Life-Expectancy Gap among US States, 1990-2009.](https://doi.org/10.7910/DVN/26901) | 139.92 | Contains all of the data and code to reproduce the tables and figures contained in: Harper S, MacLehose RA, Kaufman JS. Trends in the Black-White Life-Expect... | `col1`, `col2`, `col3`, `col4`, `col5`, `col6` |
 | [Selected Per Capita Product and Income Series in Current and Chained Dollars](https://doi.org/10.7910/DVN/CG6LHR) | 139.13 | Data obtained from GDP and Personal Income, Bureau of Economic Analysis for 2015-2016. Connected to SDG indicator 8.1.1 - Annual growth rate of real GDP per... | *(no variables indexed in ES metadata)* |
 | [AnanatEtAl_household_income_data](https://doi.org/10.7910/DVN/OEZJU7) | 135.1 | household income analysis file in stata format | **`hhincome`**, `stateno`, `seppctyrlag`, `ticpctyrlag` |
 | [Gapminder Data with Computational Notebooks and Binder Connection](https://doi.org/10.7910/DVN/IOVOVO) | 133.62 | An excerpt of the data available at Gapminder.org. For each195 states recognized by the UN which include 193 member states and 2 observing states, the data p... | *(no variables indexed in ES metadata)* |
 | [Development, Welfare, and Penal Policy: A Comparative Analysis of Pathways to High and Low Incarceration in Low-Income Countries](https://doi.org/10.7910/DVN/VJB9EZ) | 133.28 | This dataset contains the country-level data used in the article “Development, Welfare, and Penal Policy: A Comparative Analysis of Pathways to High and Low... | **`Income`**, **`IncomeF`**, `country`, `incarceration`, `Inequality` |
 | [Does Foreign Direct Investment Promote Regional Development in Developed Countries? A Markov Chain Approach for US States [Dataset]](https://doi.org/10.7910/DVN/GILWER) | 127.89 | This paper investigates the effects of inward FDI on per-capita income and growth of the US states since the mid-1970s. Using a Markov chain approach, it sho... | *(no variables indexed in ES metadata)* |
-| [Replication Data for: Racialized Misinformation, Factual Corrections, and Prejudicial Attitudes: The Cases of Welfare and Immigration](https://doi.org/10.7910/DVN/MXNA8U) | 126.35 | Misunderstandings about marginalized social groups are widespread among the American public and can play an important role in shaping outgroup prejudice. Doe... | **`income`**, **`perceived_crime_1`**, **`perceived_crime_2a`**, **`perceived_crime_2b`**, `age`, `state`, `sex` |
+| [Replication Data for: Racialized Misinformation, Factual Corrections, and Prejudicial Attitudes: The Cases of Welfare and Immigration](https://doi.org/10.7910/DVN/MXNA8U) | 126.35 | Misunderstandings about marginalized social groups are widespread among the American public and can play an important role in shaping outgroup prejudice. Doe... | **`income`**, **`gender`**, **`perceived_crime_1`**, **`perceived_crime_2a`**, **`perceived_crime_2b`**, `age`, `state`, `sex` |
 | [Replication Data for: Recent origin and evolution of obesity-income correlation across the United States](https://doi.org/10.7910/DVN/SMTX3X) | 125.21 | State-level and county-level data, all from public sources described in "Recent origin and evolution of obesity-income correlation across the United States"... | **`income`**, **`ln_income`**, `state`, `county`, `obesity` |
-| [Example Dataset for R Package 'genderstat': Gender Disparities Across the Globe - Socio-Economic and Health Metrics](https://doi.org/10.7910/DVN/GZLYLI) | 122.02 | This dataset is a comprehensive resource for analyzing key socio-economic and health indicators related to gender across various countries worldwide. It serv... | **`female_life_expectancy`**, **`male_life_expectancy`**, **`expected_schooling_female`**, **`expected_schooling_male`**, **`female_mean_schooling`**, **`male_mean_schooling`**, `country`, `adolescent_birth_rate`, `female_parliament_seats` |
+| [Example Dataset for R Package 'genderstat': Gender Disparities Across the Globe - Socio-Economic and Health Metrics](https://doi.org/10.7910/DVN/GZLYLI) | 125.02 | This dataset is a comprehensive resource for analyzing key socio-economic and health indicators related to gender across various countries worldwide. It serv... | **`female_life_expectancy`**, **`male_life_expectancy`**, **`expected_schooling_female`**, **`expected_schooling_male`**, **`female_mean_schooling`**, **`male_mean_schooling`**, `country`, `adolescent_birth_rate`, `female_parliament_seats` |
 | [Replication Data for The Geographic Redistribution of Income in the United States, 1970-2010: The Role of the Super-Wealthy](https://doi.org/10.7910/DVN/BNMCIF) | 119.16 | This article investigates the relationship between the increasing concentration of income among the wealthiest households, the increasing geographic concentr... | `Scrollrightforgraph.`, `B`, `C`, `D`, `E`, `F` |
 | [Replication Data for: The Pitfalls of Convergence Analysis: Is the Income Gap Really Increasing? (together with Matthew A. Cole), Applied Economics Letters, 10 ](https://doi.org/10.7910/DVN/RGJRST) | 119.07 | A number of studies have tested whether, globally, per capita incomes are converging over time. To date, the majority of studies find no evidence of absolute... | `country`, `wbcode`, `code`, `grow6096`, `lngdp60`, `grow8096` |
 | [Laguna Village Farmer Resurvey](https://doi.org/10.7910/DVN/26323) | 114.69 | To examine how the influence of various modernizing forces affect the income level of the villagers, and how income distribution among household has changed... | *(no variables indexed in ES metadata)* |
@@ -478,9 +496,10 @@ Exported **26** candidate mappings in [SSSOM](https://mapping-commons.github.io/
 | [Replication Data for: Declining United States Life Expectancy: A First Look](https://doi.org/10.7910/DVN/V5NBER) | 88.59 | Replication files and code to reproduce the tables and figures in: Harper S, Kaufman JS, Cooper RS. "Declining US Life Expectancy: A First Look", published i... | `age19`, `std`, `stdcount`, `tstdcount`, `stdwt` |
 | [How Closely Do Top Income Shares Track Other Measures Of Inequality?](https://doi.org/10.7910/DVN/HF9PKZ) | 87.7 | In recent years, researchers have used taxation statistics to estimate the share of total income held by the richest groups, such as the top 10% or the top 1... | *(no variables indexed in ES metadata)* |
 | [Replication data for: Understanding the Rise in Life Expectancy Inequality](https://doi.org/10.7910/DVN/SXOD39) | 87.59 | Dahl, Gordon B., Kreiner, Claus Thustrup, Nielsen, Torben Heien, and Serena, Benjamin Ly, (2024) “Understanding the Rise in Life Expectancy Inequality.” Revi... | *(no variables indexed in ES metadata)* |
+| [Replication Data for: Childhood Environment and Gender Gaps in Adulthood](https://doi.org/10.7910/DVN/UM5S3X) | 86.08 | This dataset contains replication files for "Childhood Environment and Gender Gaps in Adulthood" by Raj Chetty, Nathaniel Hendren, Frina Lin, Jeremy Majerovi... | **`crime_violent`**, `cty`, `w2_or_sc_nz_30_q1_f`, `w2_or_sc_nz_30_q1_m` |
 | [Tax Policy and Economic Growth: A quasi-experimental causal analysis](https://doi.org/10.7910/DVN/JB0HPQ) | 85.9 | Tax policy reforms and their impact on state-level economic growth: a quasi-experimental causal analysis using difference-in-differences to assess the effect... | *(no variables indexed in ES metadata)* |
+| [1. Demographics - Global Nutrition and Health Atlas](https://doi.org/10.7910/DVN/EOGMKF) | 85.63 | Demographics is the theme that presents information on global demographics, which demonstrates the population structure, mortality, fertility, and life expec... | **`Gender`**, `FactID`, `Val`, `Year` |
 | [Poverty Mapping Project: Global Subnational Infant Mortality Rates](https://doi.org/10.7910/DVN/WTNAHQ) | 84.2 | The Poverty Mapping Project: Global Subnational Infant Mortality Rates data set consists of estimates of infant mortality rates for the year 2000. The infant... | *(no variables indexed in ES metadata)* |
-| [Replication Data for: Childhood Environment and Gender Gaps in Adulthood](https://doi.org/10.7910/DVN/UM5S3X) | 83.08 | This dataset contains replication files for "Childhood Environment and Gender Gaps in Adulthood" by Raj Chetty, Nathaniel Hendren, Frina Lin, Jeremy Majerovi... | **`crime_violent`**, `cty`, `w2_or_sc_nz_30_q1_f`, `w2_or_sc_nz_30_q1_m` |
 | [Replication Data for: National Carbon Dioxide Emissions: Geography Matters, Area 36 (1), 2004, pp. 33-40](https://doi.org/10.7910/DVN/IEFJA4) | 81.24 | This article examines the role of geographical factors as determinants of cross-country differences in per capita carbon dioxide emissions. Such differences... | **`frostdaysannual`**, `country`, `year`, `co2pc` |
 | [Global 15 x 15 Minute Grids of the Downscaled GDP Based on the SRES B2 Scenario, 1990 and 2025](https://doi.org/10.7910/DVN/BT2C8T) | 80.03 | The Global 15x15 Minute Grids of the Downscaled GDP Based on the Special Report on Emissions Scenarios (SRES) B2 Scenario, 1990 and 2025, are geospatial dist... | *(no variables indexed in ES metadata)* |
 | [Replication Data for: The Gendered Nature of Natural Disasters: The Impact of Catastrophic Events on the Gender Gap in Life Expectancy, 1981-2002  (with Thomas ](https://doi.org/10.7910/DVN/XFFKNM) | 79.94 | Natural disasters do not affect people equally. In fact, a vulnerability approach to disasters would suggest that inequalities in exposure and sensitivity to... | **`killed_annualsum`**, `countryname`, `group`, `year` |
@@ -492,7 +511,6 @@ Exported **26** candidate mappings in [SSSOM](https://mapping-commons.github.io/
 | [AI Development and Democracy](https://doi.org/10.7910/DVN/BAG1OB) | 74.3 | This dataset is part of a research that seeks to understand the relationship between AI development (measured through the annual publications related to AI)... | *(no variables indexed in ES metadata)* |
 | [Replication data for: Sovereign debt and regime type: Re-considering the democratic advantage](https://doi.org/10.7910/DVN/20OGWU) | 74.08 | The literature exploiting historical data generally supports the democratic advantage thesis, which holds that democracies can sell more bonds on better term... | `ccode`, `cname`, `year`, `ccodealp`, `ccodecow`, `ccodewb` |
 | [County Buddy: A Companion Dataset for Socioeconomic Data Analysis and Exploration of U.S. Datasets](https://doi.org/10.7910/DVN/V7LNJK) | 73.0 | County Buddy is a dataset detailing the presence, count, and institutions of special populations (incarcerated individuals, college students, military person... | `FIPS`, `State_Name`, `County_Name`, `Total_Population`, `Prison_Population`, `Percent_In_Prison` |
-| [1. Demographics - Global Nutrition and Health Atlas](https://doi.org/10.7910/DVN/EOGMKF) | 70.63 | Demographics is the theme that presents information on global demographics, which demonstrates the population structure, mortality, fertility, and life expec... | `FactID`, `Val`, `Year`, `ISO-alpha2 Code`, `UN Region Name`, `UN Sub-region Name` |
 | [Replication data for Calil et al. (2017): Coastal Vulnerability Data](https://doi.org/10.7910/DVN/ICQZBO) | 69.04 | Fields included in this data set are: OBJECTID_1 - Centroid ID (unique identifiers for coastal segments used in the study); Lat - Latitude of the center of c... | `OBJECTID_1`, `Lat`, `Long`, `Percentund`, `IMR`, `GINI` |
 | [Constructing a line graph using Stata: teaching dataset and algorithm](https://doi.org/10.7910/DVN/MCQJU2) | 68.64 | Algorithm and associated dataset for constructing a "publication-quality" line graph using Stata statistical software. The algorithm uses a dataset of countr... | `measure`, `type`, `year`, `value` |
 | [Replication data for: A Two-Level Theory of Presidential Instability](https://doi.org/10.7910/DVN/24529) | 68.42 | Data for 532 administration-years, corresponding to 116 presidents in 18 Latin American countries between 1980 (or the year of the transition to democracy) a... | `country`, `cowcode`, `year`, `presid`, `pcode2`, `prot02` |
