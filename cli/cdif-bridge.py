@@ -1682,7 +1682,7 @@ def build_sssom_mappings(
                 "similarity_measure": "cdif-leppard:appnp_gnn_cosine",
                 "confidence": "",
                 "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
-                "review_status": "unreviewed",
+                "review_status": "machine_predicted",
                 "reviewer_id": "",
                 "source_evidence": f"{evidence_ref} | gnn_sameAs={same_as}",
                 "mapping_tool": model_id,
@@ -1701,7 +1701,7 @@ def build_sssom_mappings(
                 "similarity_measure": "cdif-leppard:appnp_gnn_bridge",
                 "confidence": "",
                 "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
-                "review_status": "unreviewed",
+                "review_status": "machine_predicted",
                 "reviewer_id": "",
                 "source_evidence": evidence_ref,
                 "mapping_tool": model_id,
@@ -1721,7 +1721,7 @@ def build_sssom_mappings(
             "similarity_measure": "nomic-embed-text:cosine",
             "confidence": "",
             "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
-            "review_status": "unreviewed",
+            "review_status": "machine_predicted",
             "reviewer_id": "",
             "source_evidence": f"structural_{role}_header_pair; verify_data_dictionary_before_joining",
             "mapping_tool": model_id,
@@ -1755,7 +1755,7 @@ def build_sssom_mappings(
         f"Exported **{len(rows)}** candidate mappings in [SSSOM](https://mapping-commons.github.io/sssom/) format "
         f"(`skos:exactMatch` >= 0.90, `skos:closeMatch` >= 0.80, `skos:relatedMatch` < 0.80; "
         f"GNN predictions use dedicated `cdif:GraphNeuralNetworkPredictionMatching`, reserving `semapv:LexicalMatching` strictly for lexical algorithms).\n",
-        "- **Review Status Convention:** Structured `review_status` (`unreviewed` | `accepted` | `rejected`) + `reviewer_id` (ORCID upon expert curation).",
+        "- **Review Status Convention (Semantic Croissant Proposal):** Structured `review_status` (`machine_predicted` | `source_verified` | `expert_reviewed` | `accepted` | `rejected`) + `reviewer_id` (ORCID upon expert curation), applied to both variable descriptions and mappings.",
         "- **Confidence Calibration:** Raw `similarity_score` is preserved; `confidence` remains blank (`uncalibrated_pending_independent_expert_evaluation`) until calibrated against an independent expert-annotated benchmark.",
         "- **Evidence References:** Each mapping records `source_evidence` (source DOI/URL and variable definition) to disambiguate terms such as `GDP`, `income`, and `mortality`.\n",
     ]
@@ -2560,6 +2560,8 @@ def main() -> None:
                 canon_name = dv.get("canonical_variable") or dv.get("original_field") or ""
                 if canon_name:
                     v_obj["cdif:canonicalConcept"] = _canonical_concept_uri(canon_name)
+                v_obj["cdif:descriptionStatus"] = "machine_predicted"
+                v_obj["cdif:mappingStatus"] = "machine_predicted"
                 if dv.get("gnn_prediction"):
                     v_obj["cdif:gnnPrediction"] = dv["gnn_prediction"]
                 if dv.get("is_join_key"):
@@ -2629,7 +2631,14 @@ def main() -> None:
             cr_doc = build_croissant_jsonld(payload_for_export)
             cr_doc["name"] = f"Automated Candidate Variable Discovery (Unreviewed Draft): {chain}"
             cr_doc["creativeWorkStatus"] = "Draft"
-            cr_doc["cdif:curationStatus"] = "automated_draft_unreviewed"
+            cr_doc["cdif:curationStatus"] = "machine_predicted"
+            cr_doc["cdif:curationStatusVocabulary"] = {
+                "machine_predicted": "Suggested by GNN or LLM",
+                "source_verified": "Confirmed against the original dataset documentation",
+                "expert_reviewed": "Reviewed by a domain expert",
+                "accepted": "Approved for use in the curated mapping",
+                "rejected": "Found to be incorrect",
+            }
             cr_doc["cdif:manualReviewRequired"] = True
             cr_doc["cdif:reviewStatus"] = "pending_human_review"
             cr_doc.setdefault("license", "https://creativecommons.org/licenses/by/4.0/")
