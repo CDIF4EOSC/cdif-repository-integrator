@@ -394,16 +394,25 @@ def validate_and_execute_join(
         r"\b(id|geoid|fips|tract|iso|country|state|county|municipality|zip|zcta|year|date|code|key|identifier)\b",
         re.I,
     )
-    shared = [
-        c for c in left_cols
-        if c in set(right_cols)
-        and not _bad_join_re.search(c)
-        and (c in preferred_keys or _valid_join_key_re.search(c))
-    ]
-    # Prioritize explicitly preferred join keys (e.g. Census tract 2010 ID, State, Country, Year)
-    ordered_keys = [k for k in preferred_keys if k in shared] + [c for c in shared if c not in preferred_keys]
+    r_norm_map = {_norm_col(c): c for c in right_cols}
+    shared_pairs: List[Tuple[str, str]] = []
+    for lc in left_cols:
+        rc = lc if lc in set(right_cols) else r_norm_map.get(_norm_col(lc))
+        if not rc:
+            continue
+        if _bad_join_re.search(lc) or _bad_join_re.search(rc):
+            continue
+        if lc in preferred_keys or rc in preferred_keys or _valid_join_key_re.search(lc):
+            shared_pairs.append((lc, rc))
 
-    if not ordered_keys:
+    # Prioritize explicitly preferred join keys (e.g. Census tract 2010 ID, State, Country, Year)
+    pref_norm = {_norm_col(k) for k in preferred_keys}
+    ordered_pairs = (
+        [p for p in shared_pairs if _norm_col(p[0]) in pref_norm]
+        + [p for p in shared_pairs if _norm_col(p[0]) not in pref_norm]
+    )
+
+    if not ordered_pairs:
         return {
             "left": left_name,
             "right": right_name,
@@ -414,9 +423,10 @@ def validate_and_execute_join(
             "joined_rows": [],
         }
 
-    best_key = ordered_keys[0]
-    l_vals = [str(r.get(best_key)).strip() for r in left_rows if r.get(best_key) not in (None, "", "NA")]
-    r_vals = [str(r.get(best_key)).strip() for r in right_rows if r.get(best_key) not in (None, "", "NA")]
+    l_key, r_key = ordered_pairs[0]
+    best_key = l_key if l_key == r_key else f"{l_key} <-> {r_key}"
+    l_vals = [str(r.get(l_key)).strip().lower() for r in left_rows if r.get(l_key) not in (None, "", "NA")]
+    r_vals = [str(r.get(r_key)).strip().lower() for r in right_rows if r.get(r_key) not in (None, "", "NA")]
     l_set, r_set = set(l_vals), set(r_vals)
     inter = l_set & r_set
     overlap_pct = round(100.0 * len(inter) / max(1, min(len(l_set), len(r_set))), 2)
@@ -451,22 +461,22 @@ def validate_and_execute_join(
             "joined_rows": [],
         }
 
-    # Execute inner join (indexed by right_rows; cap M:N explosion at 50k rows)
+    # Execute inner join (indexed by right_rows; cap at 50k rows)
     r_index: Dict[str, List[Dict[str, Any]]] = {}
     for rr in right_rows:
-        kv = str(rr.get(best_key) or "").strip()
+        kv = str(rr.get(r_key) or "").strip().lower()
         if kv in inter:
             r_index.setdefault(kv, []).append(rr)
 
     joined: List[Dict[str, Any]] = []
     for lr in left_rows:
-        kv = str(lr.get(best_key) or "").strip()
+        kv = str(lr.get(l_key) or "").strip().lower()
         if kv not in r_index:
             continue
         for rr in r_index[kv]:
             merged = dict(lr)
             for rk, rv in rr.items():
-                if rk == best_key:
+                if rk == r_key:
                     continue
                 merged[f"{rk}__right" if rk in merged else rk] = rv
             joined.append(merged)
