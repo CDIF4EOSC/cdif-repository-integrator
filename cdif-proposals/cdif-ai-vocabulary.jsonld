@@ -137,6 +137,80 @@
       "skos:definition": "Geography-aware semantic validation using ISO 3166, US State FIPS, Census Tract GEOIDs & boundary vintages, hierarchy, geographic role, and temporal validity."
     },
     {
+      "@id": "cdif:WorkflowAudit",
+      "@type": ["rdfs:Class", "skos:Concept"],
+      "rdfs:label": "CDIF Workflow Audit",
+      "skos:definition": "Machine-readable execution audit recording data harvesting outcomes, SHA-256 checksums, column verification, missing-value rates, and join execution verdicts."
+    },
+    {
+      "@id": "cdif:IntegratedDataset",
+      "@type": ["rdfs:Class", "skos:Concept"],
+      "rdfs:subClassOf": "schema:Dataset",
+      "rdfs:label": "CDIF Integrated Dataset",
+      "skos:definition": "Output dataset produced by executing validated cross-file joins from a CDIF Bridges package, with full provenance and SHA-256 checksum."
+    },
+    {
+      "@id": "cdif:harvestStatus",
+      "@type": "rdf:Property",
+      "rdfs:range": "xsd:string",
+      "rdfs:label": "Harvest Status",
+      "skos:definition": "Outcome of automated tabular file harvesting (harvested | dry_run_resolved | harvest_failed | no_tabular_files | unsupported_source)."
+    },
+    {
+      "@id": "cdif:columnVerified",
+      "@type": "rdf:Property",
+      "rdfs:range": "xsd:boolean",
+      "rdfs:label": "Column Verified",
+      "skos:definition": "Whether a declared source column was empirically confirmed to exist in the harvested tabular data file."
+    },
+    {
+      "@id": "cdif:percentMissing",
+      "@type": "rdf:Property",
+      "rdfs:range": "xsd:double",
+      "rdfs:label": "Percent Missing",
+      "skos:definition": "Exact percentage of missing or null values computed from the harvested data file."
+    },
+    {
+      "@id": "cdif:missingDataPredictions",
+      "@type": "rdf:Property",
+      "rdfs:label": "Missing Data Predictions",
+      "skos:definition": "AI-predicted missing variables useful for the research question (Part A: Variable, Role, Status, Source and column, Action)."
+    },
+    {
+      "@id": "cdif:missingValuesAudit",
+      "@type": "rdf:Property",
+      "rdfs:label": "Missing Values Audit",
+      "skos:definition": "Per-variable missing-value audit table (Part B: % missing, Years and areas covered, Likely reason, Handling)."
+    },
+    {
+      "@id": "cdif:joinExecutionStatus",
+      "@type": "rdf:Property",
+      "rdfs:range": "xsd:string",
+      "rdfs:label": "Join Execution Status",
+      "skos:definition": "Empirical outcome of a cross-file join attempt (JOIN_SUCCEEDED | JOIN_REFUSED)."
+    },
+    {
+      "@id": "cdif:joinCardinality",
+      "@type": "rdf:Property",
+      "rdfs:range": "xsd:string",
+      "rdfs:label": "Join Cardinality",
+      "skos:definition": "Observed key cardinality across joined tables (1:1 | 1:N | N:1 | M:N)."
+    },
+    {
+      "@id": "cdif:joinOverlapCount",
+      "@type": "rdf:Property",
+      "rdfs:range": "xsd:integer",
+      "rdfs:label": "Join Overlap Count",
+      "skos:definition": "Number of distinct join-key values present in both joined tables."
+    },
+    {
+      "@id": "cdif:joinOverlapPercent",
+      "@type": "rdf:Property",
+      "rdfs:range": "xsd:double",
+      "rdfs:label": "Join Overlap Percent",
+      "skos:definition": "Percentage of distinct keys in the smaller table that matched in the larger table."
+    },
+    {
       "@id": "cdif:CurationStatusScheme",
       "@type": "skos:ConceptScheme",
       "rdfs:label": "CDIF Curation Status Vocabulary (Semantic Croissant Proposal)",
