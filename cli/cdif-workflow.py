@@ -271,14 +271,28 @@ def restore_hf_dataset_cached(
     cdif_cache = cache_dir / f"{slug}.cdif.jsonld"
     md_cache = cache_dir / f"{slug}.md"
 
+    def _extract_vars(doc: Dict[str, Any]) -> List[Dict[str, str]]:
+        out = []
+        for vm in (doc.get("schema:variableMeasured") or []):
+            if not isinstance(vm, dict):
+                continue
+            vname = str(vm.get("schema:name") or vm.get("schema:alternateName") or "").strip()
+            vunit = str(vm.get("schema:unitText") or vm.get("schema:unitCode") or "").strip()
+            vdesc = str(vm.get("schema:description") or "").strip()[:100]
+            if vname:
+                out.append({"name": vname, "unit": vunit, "description": vdesc})
+        return out
+
     if cdif_cache.exists():
         try:
             doc = json.loads(cdif_cache.read_text(encoding="utf-8"))
+            rvars = _extract_vars(doc)
             return {
                 "status": "cache_hit",
                 "cdif_path": str(cdif_cache),
                 "md_path": str(md_cache) if md_cache.exists() else "",
-                "variables_count": len(doc.get("schema:variableMeasured") or []),
+                "variables_count": len(rvars),
+                "restored_variables": rvars,
             }
         except Exception:
             pass
@@ -299,11 +313,13 @@ def restore_hf_dataset_cached(
         proc = subprocess.run(cmd, capture_output=True, text=True, timeout=180)
         if proc.returncode == 0 and cdif_cache.exists():
             doc = json.loads(cdif_cache.read_text(encoding="utf-8"))
+            rvars = _extract_vars(doc)
             return {
                 "status": "restored_and_cached",
                 "cdif_path": str(cdif_cache),
                 "md_path": str(md_cache) if md_cache.exists() else "",
-                "variables_count": len(doc.get("schema:variableMeasured") or []),
+                "variables_count": len(rvars),
+                "restored_variables": rvars,
             }
         return {"status": "restore_failed", "error": (proc.stderr or proc.stdout or "")[-200:]}
     except Exception as exc:
@@ -547,11 +563,20 @@ def main() -> None:
             hres["hf_restore"] = restore_hf_dataset_cached(
                 ds_url, Path(args.cache_dir), hf_repo=args.hf_repo, model=args.model
             )
+            rvars = hres["hf_restore"].get("restored_variables") or []
             print(
                 f"  [HF-RESTORE:{hres['hf_restore'].get('status', '')}] {ds_url} "
-                f"(vars={hres['hf_restore'].get('variables_count', 0)})",
+                f"(vars={len(rvars)})",
                 flush=True,
             )
+            if rvars:
+                v_preview = ", ".join(
+                    f"{rv['name']} [{rv['unit']}]" if rv.get("unit") else rv["name"]
+                    for rv in rvars[:15]
+                )
+                if len(rvars) > 15:
+                    v_preview += f" (+{len(rvars) - 15} more)"
+                print(f"    Restored variables & units: {v_preview}", flush=True)
         if hres["status"] == "harvested" and hres["local_path"]:
             try:
                 cols, rows = load_tabular(Path(hres["local_path"]), hres["format"], max_rows=args.max_rows)
@@ -654,6 +679,21 @@ def main() -> None:
             md.append(
                 f"| `{h['source_url'].rsplit('/', 1)[-1]}` | `{vs['expected_column']}` | "
                 f"{'Yes' if vs['exists'] else '**No**'} | {pm} | {vs['unique_non_null']:,} |"
+            )
+
+    restored_rows = [
+        (h["source_url"], rv)
+        for h in harvest_results
+        for rv in ((h.get("hf_restore") or {}).get("restored_variables") or [])
+    ]
+    if restored_rows:
+        md.append("\n## 2b. Restored Variables & Units (`cdif-hf-restore.py` Cache)\n")
+        md.append("| Source Dataset | Restored Variable | Unit | Description |")
+        md.append("|---|---|---|---|")
+        for src_u, rv in restored_rows:
+            d_s = rv.get("description", "").replace("|", "\\|")
+            md.append(
+                f"| `{src_u.rsplit('/', 1)[-1]}` | `{rv['name']}` | `{rv.get('unit') or '—'}` | {d_s} |"
             )
 
     md.append("\n## 3. Cross-File Join Validation Results\n")
