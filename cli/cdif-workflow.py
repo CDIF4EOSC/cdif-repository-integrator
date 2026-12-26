@@ -260,6 +260,7 @@ def restore_hf_dataset_cached(
     cache_dir: Path,
     hf_repo: str = "codata/cdif-leppard",
     model: str = "gemma4:31b-cloud",
+    ollama_url: str = "",
 ) -> Dict[str, Any]:
     """Check persistent cache for cdif-hf-restore.py output for a Hugging Face dataset; run & cache on miss."""
     hf_m = re.match(r"https?://huggingface\.co/datasets/([^/?#]+/[^/?#]+)", source_url)
@@ -309,6 +310,8 @@ def restore_hf_dataset_cached(
         "--markdown-output", str(md_cache),
         "--cdif-output", str(cdif_cache),
     ]
+    if ollama_url:
+        cmd.extend(["--ollama-url", ollama_url])
     try:
         proc = subprocess.run(cmd, capture_output=True, text=True, timeout=180)
         if proc.returncode == 0 and cdif_cache.exists():
@@ -501,6 +504,7 @@ def main() -> None:
     p.add_argument("--cache-dir", default=str(Path.home() / ".cache" / "sci-cdif" / "hf-restore"), help="Cache directory for cdif-hf-restore.py outputs")
     p.add_argument("--hf-repo", default="codata/cdif-leppard", help="GNN HF repo for --restore-hf (default: codata/cdif-leppard)")
     p.add_argument("--model", default="gemma4:31b-cloud", help="Ollama model for --restore-hf (default: gemma4:31b-cloud)")
+    p.add_argument("--ollama-url", default=os.environ.get("OLLAMA_HOST", "http://10.147.18.24:11434"), help="Ollama endpoint URL for --restore-hf (default: $OLLAMA_HOST)")
     p.add_argument("--dry-run", action="store_true", help="Resolve download URLs and validate metadata without downloading data files")
     args = p.parse_args()
 
@@ -561,12 +565,13 @@ def main() -> None:
         hres["expected_columns"] = exp_cols
         if args.restore_hf and hres.get("provider") == "huggingface":
             hres["hf_restore"] = restore_hf_dataset_cached(
-                ds_url, Path(args.cache_dir), hf_repo=args.hf_repo, model=args.model
+                ds_url, Path(args.cache_dir), hf_repo=args.hf_repo, model=args.model, ollama_url=args.ollama_url
             )
             rvars = hres["hf_restore"].get("restored_variables") or []
+            err_tag = f" | err={hres['hf_restore']['error'].splitlines()[-1]}" if hres["hf_restore"].get("error") else ""
             print(
                 f"  [HF-RESTORE:{hres['hf_restore'].get('status', '')}] {ds_url} "
-                f"(vars={len(rvars)})",
+                f"(vars={len(rvars)}){err_tag}",
                 flush=True,
             )
             if rvars:
