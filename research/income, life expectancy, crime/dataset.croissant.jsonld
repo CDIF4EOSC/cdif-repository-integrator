@@ -20,7 +20,7 @@
   "conformsTo": "http://mlcommons.org/croissant/1.0",
   "name": "Automated Candidate Variable Discovery (Unreviewed Draft): income -> life expectancy -> crime",
   "description": "GNN-clustered and LLM-curated Croissant 1.0 variable schema for 'Cross-Domain Bridges: income -> life expectancy -> crime' (42 variables across 11 groups).",
-  "datePublished": "2026-12-26T09:34:15.457017+00:00",
+  "datePublished": "2026-12-26T10:02:41.392986+00:00",
   "keywords": [
     "Cross-Domain Bridges: income -> life expectancy -> crime",
     "GNN",
@@ -99,7 +99,7 @@
       "description": "TRIZ & GNN Cross-Domain Hypothesis Report (income -> life expectancy -> crime)",
       "contentUrl": "https://raw.githubusercontent.com/CDIF4EOSC/cdif-repository-integrator/refs/heads/develop/research/income%2C%20life%20expectancy%2C%20crime/report.md",
       "encodingFormat": "text/markdown",
-      "sha256": "d230cd364380c5fcb911aca86e47048f1a3b8a18286dc5de316117a1232ab520"
+      "sha256": "cc05469929f2da849546fef18af21cff8e0bdbac904980011ec4374a745b78be"
     },
     {
       "@type": "cr:FileObject",
@@ -109,7 +109,7 @@
       "contentUrl": "https://raw.githubusercontent.com/CDIF4EOSC/cdif-repository-integrator/refs/heads/develop/research/income%2C%20life%20expectancy%2C%20crime/schema.cdif.jsonld",
       "encodingFormat": "application/ld+json",
       "conformsTo": "https://w3id.org/cdif/core/1.1",
-      "sha256": "056d2879b340620fa13173f0c1ae3778c1b1353e89ce5047a97035e791c15dc4"
+      "sha256": "f90655cfac0014f3e3d27013ed68cdcd63048e3e6f5c0233dd85da1b0b67b715"
     }
   ],
   "recordSet": [
@@ -141,7 +141,7 @@
           "@id": "group_1/Low_life_expectancy_percentile_",
           "name": "low_life_expectancy_percentile",
           "alternateName": "Low life expectancy (percentile)",
-          "description": "The percentile ranking of areas with low life expectancy relative to others.",
+          "description": "The percentile rank of a location based on low life expectancy relative to others.",
           "dataType": "sc:Float",
           "unitText": "percentile",
           "source": {
@@ -206,9 +206,9 @@
         {
           "@type": "cr:Field",
           "@id": "group_3/deathrate",
-          "name": "death_rate",
+          "name": "mortality_rate",
           "alternateName": "deathrate",
-          "description": "The rate of death within the population studied in the context of industrialization and pollution.",
+          "description": "The rate of deaths in the population within the context of industrialization and pollution.",
           "dataType": "sc:Float",
           "source": {
             "fileObject": {
@@ -232,7 +232,7 @@
           "@id": "group_4/capital_gains",
           "name": "capital_gains",
           "alternateName": "capital_gains",
-          "description": "Profit from the sale of assets, contributing to overall income.",
+          "description": "Profit from the sale of an asset.",
           "dataType": "sc:Float",
           "source": {
             "fileObject": {
@@ -248,7 +248,7 @@
           "@id": "group_4/capital_losses",
           "name": "capital_losses",
           "alternateName": "capital_losses",
-          "description": "Losses from the sale of assets, reducing overall income.",
+          "description": "Loss from the sale of an asset.",
           "dataType": "sc:Float",
           "source": {
             "fileObject": {
@@ -262,9 +262,9 @@
         {
           "@type": "cr:Field",
           "@id": "group_4/dividends_from_stocks",
-          "name": "dividends_from_stocks",
+          "name": "stock_dividends",
           "alternateName": "dividends_from_stocks",
-          "description": "Income received from stock dividends.",
+          "description": "Income received as dividends from stock holdings.",
           "dataType": "sc:Float",
           "source": {
             "fileObject": {
@@ -304,7 +304,7 @@
           "@id": "group_5/LE",
           "name": "life_expectancy",
           "alternateName": "LE",
-          "description": "Life expectancy measure for US states by sex.",
+          "description": "Life expectancy measurement per state and sex.",
           "dataType": "sc:Float",
           "unitText": "years",
           "source": {
@@ -327,7 +327,7 @@
         {
           "@type": "cr:Field",
           "@id": "group_6/C_te_d_Ivoire",
-          "name": "life_expectancy_cote_divoire",
+          "name": "healthy_life_expectancy_cote_divoire",
           "alternateName": "C_te_d_Ivoire",
           "description": "Healthy life expectancy at birth for Côte d'Ivoire.",
           "dataType": "sc:Float",
@@ -344,7 +344,7 @@
         {
           "@type": "cr:Field",
           "@id": "group_6/Egypt",
-          "name": "life_expectancy_egypt",
+          "name": "healthy_life_expectancy_egypt",
           "alternateName": "Egypt",
           "description": "Healthy life expectancy at birth for Egypt.",
           "dataType": "sc:Float",
@@ -361,7 +361,7 @@
         {
           "@type": "cr:Field",
           "@id": "group_6/Chad",
-          "name": "life_expectancy_chad",
+          "name": "healthy_life_expectancy_chad",
           "alternateName": "Chad",
           "description": "Healthy life expectancy at birth for Chad.",
           "dataType": "sc:Float",
@@ -378,7 +378,7 @@
         {
           "@type": "cr:Field",
           "@id": "group_6/Democratic_Republic_of_the_Congo",
-          "name": "life_expectancy_drc",
+          "name": "healthy_life_expectancy_drc",
           "alternateName": "Democratic_Republic_of_the_Congo",
           "description": "Healthy life expectancy at birth for the Democratic Republic of the Congo.",
           "dataType": "sc:Float",
@@ -395,7 +395,7 @@
         {
           "@type": "cr:Field",
           "@id": "group_6/Comoros",
-          "name": "life_expectancy_comoros",
+          "name": "healthy_life_expectancy_comoros",
           "alternateName": "Comoros",
           "description": "Healthy life expectancy at birth for Comoros.",
           "dataType": "sc:Float",
@@ -412,7 +412,7 @@
         {
           "@type": "cr:Field",
           "@id": "group_6/Djibouti",
-          "name": "life_expectancy_djibouti",
+          "name": "healthy_life_expectancy_djibouti",
           "alternateName": "Djibouti",
           "description": "Healthy life expectancy at birth for Djibouti.",
           "dataType": "sc:Float",
@@ -429,7 +429,7 @@
         {
           "@type": "cr:Field",
           "@id": "group_6/Algeria",
-          "name": "life_expectancy_algeria",
+          "name": "healthy_life_expectancy_algeria",
           "alternateName": "Algeria",
           "description": "Healthy life expectancy at birth for Algeria.",
           "dataType": "sc:Float",
@@ -446,7 +446,7 @@
         {
           "@type": "cr:Field",
           "@id": "group_6/Eritrea",
-          "name": "life_expectancy_eritrea",
+          "name": "healthy_life_expectancy_eritrea",
           "alternateName": "Eritrea",
           "description": "Healthy life expectancy at birth for Eritrea.",
           "dataType": "sc:Float",
@@ -463,7 +463,7 @@
         {
           "@type": "cr:Field",
           "@id": "group_6/Congo",
-          "name": "life_expectancy_congo",
+          "name": "healthy_life_expectancy_congo",
           "alternateName": "Congo",
           "description": "Healthy life expectancy at birth for Congo.",
           "dataType": "sc:Float",
@@ -480,7 +480,7 @@
         {
           "@type": "cr:Field",
           "@id": "group_6/Central_African_Republic",
-          "name": "life_expectancy_car",
+          "name": "healthy_life_expectancy_car",
           "alternateName": "Central_African_Republic",
           "description": "Healthy life expectancy at birth for the Central African Republic.",
           "dataType": "sc:Float",
@@ -497,7 +497,7 @@
         {
           "@type": "cr:Field",
           "@id": "group_6/Burkina_Faso",
-          "name": "life_expectancy_burkina_faso",
+          "name": "healthy_life_expectancy_burkina_faso",
           "alternateName": "Burkina_Faso",
           "description": "Healthy life expectancy at birth for Burkina Faso.",
           "dataType": "sc:Float",
@@ -514,7 +514,7 @@
         {
           "@type": "cr:Field",
           "@id": "group_6/Cabo_Verde",
-          "name": "life_expectancy_cabo_verde",
+          "name": "healthy_life_expectancy_cabo_verde",
           "alternateName": "Cabo_Verde",
           "description": "Healthy life expectancy at birth for Cabo Verde.",
           "dataType": "sc:Float",
@@ -531,7 +531,7 @@
         {
           "@type": "cr:Field",
           "@id": "group_6/Equatorial_Guinea",
-          "name": "life_expectancy_equatorial_guinea",
+          "name": "healthy_life_expectancy_equatorial_guinea",
           "alternateName": "Equatorial_Guinea",
           "description": "Healthy life expectancy at birth for Equatorial Guinea.",
           "dataType": "sc:Float",
@@ -548,7 +548,7 @@
         {
           "@type": "cr:Field",
           "@id": "group_6/Benin",
-          "name": "life_expectancy_benin",
+          "name": "healthy_life_expectancy_benin",
           "alternateName": "Benin",
           "description": "Healthy life expectancy at birth for Benin.",
           "dataType": "sc:Float",
@@ -565,7 +565,7 @@
         {
           "@type": "cr:Field",
           "@id": "group_6/Cameroon",
-          "name": "life_expectancy_cameroon",
+          "name": "healthy_life_expectancy_cameroon",
           "alternateName": "Cameroon",
           "description": "Healthy life expectancy at birth for Cameroon.",
           "dataType": "sc:Float",
@@ -582,7 +582,7 @@
         {
           "@type": "cr:Field",
           "@id": "group_6/Angola",
-          "name": "life_expectancy_angola",
+          "name": "healthy_life_expectancy_angola",
           "alternateName": "Angola",
           "description": "Healthy life expectancy at birth for Angola.",
           "dataType": "sc:Float",
@@ -599,7 +599,7 @@
         {
           "@type": "cr:Field",
           "@id": "group_6/Botswana",
-          "name": "life_expectancy_botswana",
+          "name": "healthy_life_expectancy_botswana",
           "alternateName": "Botswana",
           "description": "Healthy life expectancy at birth for Botswana.",
           "dataType": "sc:Float",
@@ -616,7 +616,7 @@
         {
           "@type": "cr:Field",
           "@id": "group_6/Burundi",
-          "name": "life_expectancy_burundi",
+          "name": "healthy_life_expectancy_burundi",
           "alternateName": "Burundi",
           "description": "Healthy life expectancy at birth for Burundi.",
           "dataType": "sc:Float",
@@ -643,7 +643,7 @@
           "@id": "group_7/capital-loss",
           "name": "capital_losses",
           "alternateName": "capital-loss",
-          "description": "Losses from the sale of assets.",
+          "description": "Loss from the sale of an asset.",
           "dataType": "sc:Float",
           "source": {
             "fileObject": {
@@ -659,7 +659,7 @@
           "@id": "group_7/capital-gain",
           "name": "capital_gains",
           "alternateName": "capital-gain",
-          "description": "Profit from the sale of assets.",
+          "description": "Profit from the sale of an asset.",
           "dataType": "sc:Float",
           "source": {
             "fileObject": {
@@ -683,7 +683,7 @@
           "@id": "group_8/Income_composition_of_resources",
           "name": "income_composition_of_resources",
           "alternateName": "Income_composition_of_resources",
-          "description": "A composite index of the income composition of resources.",
+          "description": "A measure of the composition of income resources relative to life expectancy.",
           "dataType": "sc:Float",
           "source": {
             "fileObject": {
@@ -697,9 +697,9 @@
         {
           "@type": "cr:Field",
           "@id": "group_8/under-five_deaths_",
-          "name": "under_five_death_rate",
+          "name": "under_five_mortality_rate",
           "alternateName": "under-five_deaths_",
-          "description": "Probability of dying before age 5 per 1000 live births.",
+          "description": "The number of deaths of children under five years of age.",
           "dataType": "sc:Float",
           "source": {
             "fileObject": {
@@ -715,7 +715,7 @@
           "@id": "group_8/Adult_Mortality",
           "name": "adult_mortality_rate",
           "alternateName": "Adult_Mortality",
-          "description": "Death rate among adults per 1000 population.",
+          "description": "The death rate among adults.",
           "dataType": "sc:Float",
           "source": {
             "fileObject": {
@@ -731,7 +731,7 @@
           "@id": "group_8/GDP",
           "name": "gross_domestic_product",
           "alternateName": "GDP",
-          "description": "Gross Domestic Product, measuring the economic output of a country.",
+          "description": "The gross domestic product of the region/country.",
           "dataType": "sc:Float",
           "source": {
             "fileObject": {
@@ -745,9 +745,9 @@
         {
           "@type": "cr:Field",
           "@id": "group_8/infant_deaths",
-          "name": "infant_death_rate",
+          "name": "infant_mortality_rate",
           "alternateName": "infant_deaths",
-          "description": "Probability of dying before age 1 per 1000 live births.",
+          "description": "The number of deaths of infants.",
           "dataType": "sc:Float",
           "source": {
             "fileObject": {
@@ -755,23 +755,6 @@
             },
             "extract": {
               "column": "infant_deaths"
-            }
-          }
-        },
-        {
-          "@type": "cr:Field",
-          "@id": "group_8/_HIV_AIDS",
-          "name": "hiv_aids_prevalence",
-          "alternateName": "_HIV_AIDS",
-          "description": "Prevalence of HIV/AIDS in the population.",
-          "dataType": "sc:Float",
-          "unitText": "%",
-          "source": {
-            "fileObject": {
-              "@id": "https://huggingface.co/datasets/Deydeyi/life-expectancy"
-            },
-            "extract": {
-              "column": "_HIV_AIDS"
             }
           }
         },
@@ -821,7 +804,7 @@
           "@id": "group_9/ViolentCrimesPerPop",
           "name": "violent_crimes_per_capita",
           "alternateName": "ViolentCrimesPerPop",
-          "description": "The rate of violent crimes per population unit.",
+          "description": "The number of violent crimes per population unit.",
           "dataType": "sc:Float",
           "source": {
             "fileObject": {
@@ -889,12 +872,32 @@
               "description": "External / harmonized exposure variable"
             }
           ]
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "group_11/crime_rate",
+          "name": "crime rate",
+          "alternateName": "crime rate",
+          "description": "[STUDY EXPOSURE] User-specified exposure/predictor variable 'crime rate' for income -> life expectancy -> crime.",
+          "dataType": "sc:Float",
+          "transform": [
+            {
+              "description": "External / harmonized exposure variable"
+            }
+          ]
         }
       ]
     }
   ],
   "creativeWorkStatus": "Draft",
-  "cdif:curationStatus": "automated_draft_unreviewed",
+  "cdif:curationStatus": "machine_predicted",
+  "cdif:curationStatusVocabulary": {
+    "machine_predicted": "Suggested by GNN or LLM",
+    "source_verified": "Confirmed against the original dataset documentation",
+    "expert_reviewed": "Reviewed by a domain expert",
+    "accepted": "Approved for use in the curated mapping",
+    "rejected": "Found to be incorrect"
+  },
   "cdif:manualReviewRequired": true,
   "cdif:reviewStatus": "pending_human_review",
   "license": "https://creativecommons.org/licenses/by/4.0/",

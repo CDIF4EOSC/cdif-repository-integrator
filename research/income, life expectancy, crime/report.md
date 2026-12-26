@@ -18,8 +18,8 @@
 
 ## GNN Network Dataset Availability (`codata/cdif-leppard`)
 
-- **Datasets checked in Dataverse network:** 1
-- **Datasets from Hugging Face:** 192
+- **Datasets checked in Dataverse network:** 2
+- **Datasets from Hugging Face:** 194
 - **Total datasets in scope:** 1,375 (11,726 variables)
 - **Suitable cross-domain datasets** (bridge score >= 0.55): **8**
 - **Per-domain dataset coverage:**
@@ -40,64 +40,57 @@
 
 # Interdisciplinary Analysis Report: Income $\rightarrow$ Life Expectancy $\rightarrow$ Crime
 
-This report analyzes the bridging variables identified by the Graph Neural Network (GNN) to map the systemic linkages between socioeconomic status, biological outcomes, and social stability.
+## 1. Multi-Hop Pathways
+The GNN identifies a high-density cluster of bridging variables that suggest a mechanical link between socioeconomic status, biological longevity, and social instability. The pathways operate through three primary mechanisms:
+
+*   **The Resource-Health Nexus (Income $\rightarrow$ Life Expectancy):**
+    Variables such as `Income_composition_of_resources`, `capital_gains`, and `Median household income as a percent of area median income` act as the primary inputs. Higher income levels facilitate access to healthcare, nutrition, and safer living environments, directly reflected in the high bridge scores for `Life expectancy (years)` (0.705) and `LE [years]` (0.642).
+*   **The Physiological-Stress Pathway (Life Expectancy $\rightarrow$ Crime):**
+    The model links longevity markers (`deathrate`, `Adult_Mortality`, and `under-five_deaths`) to crime. Mechanically, low life expectancy often serves as a proxy for "environmental toxicity"—areas with high pollution, poor sanitation, and chronic stress. These same environmental stressors are known precursors to social fragmentation and increased crime rates.
+*   **The Poverty Trap Feedback Loop (Income $\rightarrow$ Life Expectancy $\rightarrow$ Crime):**
+    The variable `Adjusted percent of individuals below 200% Federal Poverty Line` shows a remarkably balanced bridge score across all three domains (income: 0.684, LE: 0.628, crime: 0.636). This suggests that extreme poverty is the "central hub" that simultaneously degrades health outcomes and increases the propensity for criminal activity, creating a self-reinforcing cycle of deprivation.
 
 ---
 
-### 1. Multi-Hop Pathways (Income $\rightarrow$ Life Expectancy $\rightarrow$ Crime)
-The GNN identifies three primary mechanical pathways through which these domains interact. The "bridge" variables act as the connective tissue, translating economic inputs into biological states, and biological states into social behaviors.
+## 2. Testable Cross-Domain Hypotheses
 
-*   **Pathway A: The Resource-Stress Axis (Economic $\rightarrow$ Biological)**
-    *   **Mechanics:** Variables such as *Adjusted percent of individuals below 200% Federal Poverty Line* and *Income composition of resources* act as the primary drivers. Low income restricts access to healthcare, nutrition, and safe housing, which is directly reflected in the high bridge scores for *Life expectancy (years)* and *Adult Mortality*. 
-    *   **Transmission:** Income deficits $\rightarrow$ Chronic stress/Malnutrition $\rightarrow$ Lowered Life Expectancy.
-
-*   **Pathway B: The Mortality-Stability Axis (Biological $\rightarrow$ Social)**
-    *   **Mechanics:** The strong linkage between *Deathrate*, *Under-five deaths*, and *ViolentCrimesPerPop* suggests that high mortality rates (especially infant and child mortality) serve as a proxy for systemic instability. 
-    *   **Transmission:** Low Life Expectancy/High Mortality $\rightarrow$ Social disintegration/Reduced future-orientation $\rightarrow$ Increased Crime.
-
-*   **Pathway C: The Wealth Volatility Axis (Financial $\rightarrow$ Social)**
-    *   **Mechanics:** The appearance of *capital_gains* and *capital_losses* as bridging variables indicates that it is not just absolute income, but **wealth volatility**, that links these domains. Sudden financial shocks (capital losses) can lead to acute psychological distress, impacting both health outcomes and the propensity for criminal activity.
+*   **Hypothesis 1 (The Biological Proxy):** In regions where `Adult_Mortality` increases by one standard deviation, `ViolentCrimesPerPop` will show a statistically significant increase, even when controlling for current nominal income, suggesting that accumulated health deficits are a leading indicator of social instability.
+*   **Hypothesis 2 (The Relative Deprivation Effect):** The link between income and crime is more strongly mediated by `Median household income as a percent of area median income` (relative wealth) than by absolute `income`, implying that income inequality—rather than poverty alone—drives the life expectancy/crime bridge.
+*   **Hypothesis 3 (The Early Life Intervention):** Reductions in `infant_deaths` and `under-five_deaths` in a specific cohort will correlate with a decrease in crime rates 20 years later, regardless of the subsequent income levels of that region.
 
 ---
 
-### 2. Testable Cross-Domain Hypotheses
-Based on the high-bridge variables, the following hypotheses are proposed for empirical testing:
+## 3. Likely Confounders & Missing Covariates
 
-1.  **The Poverty-Mortality-Crime Hypothesis:** In geographic regions where the "Percent below 200% Federal Poverty Line" is high, the correlation between Life Expectancy and Violent Crime will be significantly stronger than in affluent regions. *(Tests if life expectancy is the mediating mechanism between poverty and crime).*
-2.  **The Wealth Volatility Hypothesis:** High variance in *capital_gains* and *capital_losses* within a community will be a stronger predictor of *ViolentCrimesPerPop* than the *Median household income* alone. *(Tests the role of economic instability versus absolute poverty).*
-3.  **The Early-Life Mortality Proxy:** Rates of *under-five deaths* will show a leading-indicator relationship with crime rates 15–20 years later in the same jurisdiction. *(Tests the long-term systemic impact of biological vulnerability on social outcomes).*
-
----
-
-### 3. Likely Confounders & Missing Covariates
 To avoid spurious correlations or collider bias, the following must be controlled:
 
-*   **Educational Attainment:** Education is a powerful confounder that independently increases income, raises life expectancy, and decreases crime rates.
-*   **Healthcare Infrastructure:** The availability of hospitals (Access to Care) may moderate the link between income and life expectancy; without this, the "bridge" may be overestimated.
-*   **Governance/Rule of Law:** In the international datasets (e.g., Chad, DRC), political instability is a "hidden" variable that simultaneously crashes GDP (income), destroys health systems (life expectancy), and spikes violence (crime).
-*   **Environmental Toxins:** Lead exposure or pollution in low-income areas can independently lower life expectancy and impair cognitive function (linked to impulse control/crime).
+*   **Educational Attainment:** Education is a massive confounder; it increases income, improves health literacy (life expectancy), and provides legitimate employment paths (reducing crime).
+*   **Governance and Rule of Law:** In the African country datasets (e.g., Chad, DRC, Congo), political instability is a primary driver that simultaneously crashes GDP, destroys healthcare infrastructure, and spikes crime rates.
+*   **Urbanization Rate:** Urban areas may show higher income and better life expectancy (due to hospital proximity) but also higher reported crime rates due to population density.
+*   **Healthcare Infrastructure Access:** The distance to the nearest clinic may be the actual driver linking low life expectancy to high-stress environments that foster crime.
 
 ---
 
-### 4. Reusable Datasets
-The following datasets provided the bridging variables for this analysis:
+## 4. Reusable Datasets
 
-| Domain Focus | Dataset Source / DOI | Key Variables |
-| :--- | :--- | :--- |
-| **Socio-Health** | [doi.org/10.7910/DVN/XRNMXK](https://doi.org/10.7910/DVN/XRNMXK) | Low life expectancy %, Median household income % |
-| **Mortality** | [doi.org/10.7910/DVN/TNAQB0](https://doi.org/10.7910/DVN/TNAQB0) | deathrate |
-| **Financial** | [huggingface.co/datasets/jlh/uci-census-income-94](https://huggingface.co/datasets/jlh/uci-census-income-94) | capital_gains, capital_losses, dividends_from_stocks |
-| **Global Health** | [huggingface.co/datasets/electricsheepafrica/Healthy-Life-Expectancy...](https://huggingface.co/datasets/electricsheepafrica/Healthy-Life-Expectancy-At-Birth-Years-for-African-Countries) | Life expectancy by African country |
-| **General Health** | [huggingface.co/datasets/Deydeyi/life-expectancy](https://huggingface.co/datasets/Deydeyi/life-expectancy) | Adult Mortality, under-five deaths, HIV/AIDS % |
-| **US State Health**| [huggingface.co/datasets/HHS-Official/us-state-life-expectancy...](https://huggingface.co/datasets/HHS-Official/us-state-life-expectancy-by-sex-2020) | LE [years] |
-| **Criminology** | [huggingface.co/datasets/cestwc/communities-and-crime-unnormalized](https://huggingface.co/datasets/cestwc/communities-and-crime-unnormalized) | ViolentCrimesPerPop, medIncome |
+The following datasets were identified as the most potent sources for validating these cross-domain links:
+
+| Domain Focus | Dataset Source / DOI |
+| :--- | :--- |
+| **Socioeconomic/Health** | [https://doi.org/10.7910/DVN/XRNMXK](https://doi.org/10.7910/DVN/XRNMXK) |
+| **Mortality Rates** | [https://doi.org/10.7910/DVN/TNAQB0](https://doi.org/10.7910/DVN/TNAQB0) |
+| **Census/Financials** | [huggingface.co/datasets/jlh/uci-census-income-94](https://huggingface.co/datasets/jlh/uci-census-income-94) |
+| **Global Health (Africa)** | [huggingface.co/datasets/electricsheepafrica/Healthy-Life-Expectancy-At-Birth-Years-for-African-Countries](https://huggingface.co/datasets/electricsheepafrica/Healthy-Life-Expectancy-At-Birth-Years-for-African-Countries) |
+| **Global Life Expectancy** | [huggingface.co/datasets/Deydeyi/life-expectancy](https://huggingface.co/datasets/Deydeyi/life-expectancy) |
+| **US State Life Expectancy** | [huggingface.co/datasets/HHS-Official/us-state-life-expectancy-by-sex-2020](https://huggingface.co/datasets/HHS-Official/us-state-life-expectancy-by-sex-2020) |
+| **Communities & Crime** | [huggingface.co/datasets/cestwc/communities-and-crime-unnormalized](https://huggingface.co/datasets/cestwc/communities-and-crime-unnormalized) |
 ---
 
 ## GNN Prediction Validation (Gold-Standard Benchmark: `es-metadata-gold-standard`)
 
 - **Gold-Standard Source:** `Elasticsearch (http://10.147.18.186:9201)` (`derived_from_es_metadata (30 curated datasets)`)
 - **Gold-Standard Denominator (`N = 30`):** Unique non-structural scientific variables selected into the benchmark (capped at 30). `Recall@k = (unique gold variables in top-k) / 30`.
-- **Gold Variables Matched:** **7 / 30** across all 39 ranked predictions (**5 / 30** within top-20; 2 matched below rank 20 (hence Recall@20 = 5/30 = 0.167))
+- **Gold Variables Matched:** **7 / 30** across all 38 ranked predictions (**5 / 30** within top-20; 2 matched below rank 20 (hence Recall@20 = 5/30 = 0.167))
 - **Cross-Domain Coverage:** **100.0%** (crime, cross-domain, income, life expectancy of crime, cross-domain, income, life expectancy)
 - **Negative-Control Rejection Rate:** **8 / 8 (100.0%)** *(0 false-positive controls out of 8 tested)*
 
@@ -114,22 +107,25 @@ The following datasets provided the bridging variables for this analysis:
 - *Relevance Judgment:* Automated proxy grading (`grade 3` for multi-dataset support `>= 2` or direct domain-term match; `grade 2` for single-dataset curated match). Independent human expert adjudication is recommended for formal evaluation.
 - *Training Independence:* `codata/cdif-leppard` is trained on Dataverse/RDF graphs (Hugging Face/Croissant ES records are out-of-index); however, because ES variables are also projected into the candidate pool during `[2/4]`, these metrics measure **in-pipeline retrieval & ranking quality** rather than a strictly held-out blind test set.
 
-**Matched Gold-Standard Variables:** `Life expectancy (years)` → *Life_expectancy_* (rank #1, role=`life expectancy`), `Median household income as a percent of area median income` → *income* (rank #3, role=`income`), `capital_gains` → *capital-gain* (rank #6, role=`cross-domain`), `LE` → *disposable_income* (rank #7, role=`income`), `capital_losses` → *capital-loss* (rank #8, role=`cross-domain`), `GDP` → *GDP_per_Capita* (rank #28, role=`cross-domain`), `ViolentCrimesPerPop` → *ViolentCrimesPerPop* (rank #39, role=`crime`)
+**Matched Gold-Standard Variables:** `Life expectancy (years)` → *Life_expectancy_* (rank #1, role=`life expectancy`), `Median household income as a percent of area median income` → *income* (rank #3, role=`income`), `capital_gains` → *capital-gain* (rank #6, role=`cross-domain`), `LE` → *disposable_income* (rank #7, role=`income`), `capital_losses` → *capital-loss* (rank #8, role=`cross-domain`), `GDP` → *GDP_per_Capita* (rank #28, role=`cross-domain`), `ViolentCrimesPerPop` → *ViolentCrimesPerPop* (rank #38, role=`crime`)
 
-**Missed Gold-Standard Variables (Coverage Gaps):** `Income_composition_of_resources`, `monthly_income`, `expense_to_income`, `savings_to_income`, `medIncome`, `Crime_Type`, `Crime_Description`, `Healthy_life_expectancy_at_birth`, `local_income_growth_rate`, `crime_scenario`, `crime_total`, `incomecorr_M`, `incomecorr_F`, `czN_le_IncomeControl`, `rho_M_le_IncomeControl`, `rho_F_le_IncomeControl`, `National mean income at p5 pooling ages and years: M`, `Income at p10, averaging men and women`, `HarmonizedIncomeDatasetversion1.0`, `t_income_personal`, `t_income_personal_rank_100`, `t_income_personal_prop_100`, `t_income_personal_distrib`
+**Missed Gold-Standard Variables (Coverage Gaps):** `Income_composition_of_resources`, `monthly_income`, `expense_to_income`, `savings_to_income`, `medIncome`, `Crime_Type`, `Crime_Description`, `Healthy_life_expectancy_at_birth`, `crime_scenario`, `crimeaditionalinfo`, `crime_total`, `incomecorr_M`, `incomecorr_F`, `czN_le_IncomeControl`, `rho_M_le_IncomeControl`, `rho_F_le_IncomeControl`, `National mean income at p5 pooling ages and years: M`, `Income at p10, averaging men and women`, `HarmonizedIncomeDatasetversion1.0`, `t_income_personal`, `t_income_personal_rank_100`, `t_income_personal_prop_100`, `t_income_personal_distrib`
 
 ---
 
 ## External Repository Discovery (Elasticsearch: `http://10.147.18.186:9201`)
 
+- **GNN-Expanded Query Keywords (`codata/cdif-leppard` `H_gnn`):** **income**: `VAR1159`, `VAR164`, `VAR1034`, `VAR1157`, `V0348`; **life expectancy**: `MLIFE10`, `mlife`, `derchhood102`, `VAR392`, `deathrate`; **crime**: `Q908 2 2`, `Q908 3 2`, `V114`, `g068`, `V554`
 
-### `dataverse` — **1** matching datasets (showing top 1)
+
+### `dataverse` — **2** matching datasets (showing top 2)
 
 | Dataset | Score | Description | Relevant Variables / Fields |
 |---|---:|---|---|
 | [Een fysisch anthropologisch onderzoek van begravenen bij het Minderbroedersklooster te Dordrecht, circa 1275-1572 AD](https://doi.org/10.17026/DANS-XA5-R4HY) | 61.51 | Remains of 316 burials that were excavated from the Late Medieval cemetery of the Franciscan Friary at Dordrecht (Province of South Holland) have been analys... | `fysisch anthropologisch onderzoek` |
+| [Zuidelijke verbindingsboog tussen Rijksweg A22 en Rijksweg A9, gemeente Velsen. Een Bureauonderzoek.](https://doi.org/10.17026/DANS-Z6K-GXJ6) | 29.84 | In opdracht van Rijkswaterstaat heeft Advin BV Vestigia b.v. Archeologie & cultuurhistorie gevraagd een archeologisch vooronderzoek uit te voeren op de locat... | `bureauonderzoek` |
 
-### `huggingface` — **192** matching datasets (showing top 100)
+### `huggingface` — **194** matching datasets (showing top 100)
 
 | Dataset | Score | Description | Relevant Variables / Fields |
 |---|---:|---|---|
@@ -155,10 +151,10 @@ The following datasets provided the bridging variables for this analysis:
 | [adult-census-income](https://huggingface.co/datasets/scikit-learn/adult-census-income) | 91.56 | Adult Census Income Dataset The following was retrieved from UCI machine learning repository. This data was extracted from the 1994 Census bureau database by... | **`capital.gain`**, **`capital.loss`**, **`income`**, `split`, `age`, `workclass` |
 | [WorldHappinessIndex_InflationDataset](https://huggingface.co/datasets/AgraResearchLab/WorldHappinessIndex_InflationDataset) | 89.91 | World Happiness Index and Inflation Dataset 🌍📊 This dataset combines World Happiness Index (WHI) scores with inflation metrics across different countries fro... | **`GDP_per_Capita`**, **`Healthy_life_expectancy_at_birth`**, `split`, `Country`, `Year` |
 | [GDP-Per-Capita_Gov-Expenditure_Trade](https://huggingface.co/datasets/tripathyShaswata/GDP-Per-Capita_Gov-Expenditure_Trade) | 86.18 | About Dataset Edit This dataset provides a comprehensive view of key macroeconomic indicators across various entities (countries or regions) over time. It in... | **`GDP_per_capita`**, **`Government_expenditure____of_GDP_`**, `split`, `Entity`, `Code` |
-| [insurance-campaign-data](https://huggingface.co/datasets/nprak26/insurance-campaign-data) | 85.68 | Key Features Primary Research Focus: Age vs Income correlation Occupation, Household size Marital Status Dataset Highlights Dataset shape: (15000, 61) Number... | **`income`**, **`household_size`**, **`local_income_growth_rate`**, `split`, `customer_id`, `age` |
 | [life-expectancy-at-age-60by-sex-for-african-countries](https://huggingface.co/datasets/electricsheepafrica/life-expectancy-at-age-60by-sex-for-african-countries) | 80.63 | Life Expectancy At Age 60 by Sex for African Countries \| Africa (World Health Organization) Size category: n<1K - Formats: csv - Sector: health - Engineered... | `split`, `Year`, `algeria_female`, `algeria_male`, `angola_female`, `angola_male` |
 | [LEGAL_ASSISTANT_DATASET_JSONL_INDIA](https://huggingface.co/datasets/vnovaai/LEGAL_ASSISTANT_DATASET_JSONL_INDIA) | 75.9 | VNOVA AI — Indian Crime & Legal Assistant Dataset (v1.0) A high-quality synthetic JSONL dataset for building Indian legal & crime-assistant chatbots. About T... | **`crime_scenario`**, `split`, `steps`, `advice` |
 | [Crime-Reports-Dataset](https://huggingface.co/datasets/Dev523/Crime-Reports-Dataset) | 75.12 | Dev523/Crime-Reports-Dataset dataset hosted on Hugging Face and contributed by the HF Datasets community | **`crimeaditionalinfo`**, `split`, `category`, `sub_category` |
+| [code-alpaca_llama8b-er-v554-seed2-hx_256_ngt0.7_tp0.9](https://huggingface.co/datasets/giovannidemuri/code-alpaca_llama8b-er-v554-seed2-hx_256_ngt0.7_tp0.9) | 73.15 | giovannidemuri/code-alpaca_llama8b-er-v554-seed2-hx_256_ngt0.7_tp0.9 dataset hosted on Hugging Face and contributed by the HF Datasets community | `split`, `user`, `assistant` |
 | [UCFClipFeature](https://huggingface.co/datasets/SabrianLinnn/UCFClipFeature) | 69.64 | UCF-Crime CLIP features, from VadCLIP | *(no variables indexed in ES metadata)* |
 | [crime-1](https://huggingface.co/datasets/soddokayo/crime-1) | 67.42 | Dataset Card for "crime-1" More Information needed | `split`, `sentence`, `tokens`, `ner_tags` |
 | [UCF-Crime_10-crop_I3D_features](https://huggingface.co/datasets/SabrianLinnn/UCF-Crime_10-crop_I3D_features) | 66.38 | UCF-Crime 10-crop I3D features from UR-DMU | *(no variables indexed in ES metadata)* |
@@ -218,6 +214,7 @@ The following datasets provided the bridging variables for this analysis:
 | [mashcanta](https://huggingface.co/datasets/elortahor12/mashcanta) | 38.34 | 🏠 Mortgage Advisor - Synthetic Dataset A synthetic dataset of 10,000 mortgage applicant profiles generated using Qwen2.5-0.5B-Instruct for training mortgage... | **`income`**, `split`, `text`, `label` |
 | [tourism-data](https://huggingface.co/datasets/singhina/tourism-data) | 38.34 | Tourism Package Prediction Dataset Dataset from Visit with Us project.Contains customer & interaction features for predicting purchase of the Wellness Touris... | **`MonthlyIncome`**, `split`, `Age`, `TypeofContact` |
 | [WhoDunIt](https://huggingface.co/datasets/kjgpta/WhoDunIt) | 38.12 | Dataset Card for WHODUNIT: Evaluation Benchmark for Culprit Detection in Mystery Stories This dataset contains crime and mystery novels along with their meta... | `split`, `title`, `author`, `length`, `culprit_ids`, `text` |
+| [simon-arc-combine-v114](https://huggingface.co/datasets/neoneye/simon-arc-combine-v114) | 37.83 | Version 1 A combination of multiple datasets. Datasets: dataset_solve_color.jsonl, dataset_solve_rotate.jsonl, dataset_solve_translate.jsonl. Version 2 Datas... | `split`, `instruction`, `input`, `output`, `benchmark` |
 | [entrepreneurial-readiness](https://huggingface.co/datasets/kirakayy/entrepreneurial-readiness) | 37.48 | Entrepreneurial Readiness (Simplified) Simplified, ML-ready dataset for exploring entrepreneurial readiness from a few core money/skill features. Columns sav... | **`monthly_income`**, `split`, `savings_amount`, `entertainment_spending` |
 | [rt2-halueval](https://huggingface.co/datasets/innodatalabs/rt2-halueval) | 35.66 | HaluEval dataset Red teaming HaluEval dataset. Generated from https://huggingface.co/datasets/pminervini/HaluEval Dataset Structure Sample { "expected": "no"... | *(no variables indexed in ES metadata)* |
 | [dro-vs-naive-datasets](https://huggingface.co/datasets/kuldeepbishnoi29/dro-vs-naive-datasets) | 33.97 | DRO vs Naive Datasets This repository contains preprocessed datasets for comparing Distributionally Robust Optimization (DRO) vs. Naive/Standard ML approache... | *(no variables indexed in ES metadata)* |
@@ -232,7 +229,6 @@ The following datasets provided the bridging variables for this analysis:
 | [pageman](https://huggingface.co/datasets/pageman/pageman) | 22.48 | Philippine Fisheries Weather Disruption & GCash Payout Analysis Comprehensive Research Report (2015-2025) Analysis Completed: November 24, 2025 Target Popula... | *(no variables indexed in ES metadata)* |
 | [lung_sarg_nsclc_radiogenomics](https://huggingface.co/datasets/radiogenomics/lung_sarg_nsclc_radiogenomics) | 21.68 | Lung-SARG nsclc_radiogenomics collection Lung-SARG is a fully open-source and local-first platform that improves how communities collaborate on open data to... | `split`, `patient_id`, `patient_affiliation`, `age_at_histological_diagnosis`, `weight_lbs`, `gender` |
 | [readme_2](https://huggingface.co/datasets/reefzehavi/readme_2) | 21.68 | Assignment 2: Classification, Regression & Clustering Student Name: Reef Zehavi Date: November 23, 2025 1. Overview In this assignment, I applied various Mac... | `split`, `company_name`, `status_label`, `year`, `X1`, `X2` |
-| [fairness_benchmark_data_HNM](https://huggingface.co/datasets/Omarrran/fairness_benchmark_data_HNM) | 21.68 | What You Can Do With This Data: Test for algorithmic bias - Compare model performance across demographic groups Evaluate name-based biases - Test if your sys... | *(no variables indexed in ES metadata)* |
 - **`openml`**: *(unavailable: HTTP 404)*
 
 ### `croissant` — **2,402** matching datasets (showing top 100)
@@ -369,7 +365,14 @@ The following datasets provided the bridging variables for this analysis:
 
 ## Semantic Integration & Join Compatibility Gates
 
-> **Key Distinction:** High GNN semantic similarity measures *conceptual relatedness*, **not** technical join compatibility. Cross-file integration must pass all three strict gates below:
+> **Key Distinction:** High GNN semantic similarity measures *conceptual relatedness*, **not** technical join compatibility. Before joining cross-file observations, CDIF Bridges distinguishes seven independent dimensions:
+1. **Same entity type** (e.g., person vs. household vs. census tract vs. country)
+2. **Same geographic level** (e.g., Country vs. State vs. County vs. Census Tract)
+3. **Same geographic identifier system** (e.g., ISO 3166-1 vs. US State FIPS vs. Census Tract GEOID)
+4. **Same boundary vintage** (e.g., 2010 vs. 2020 TIGER/Line census tracts)
+5. **Same temporal reference** (e.g., identical observation year, survey wave, and exposure-before-outcome ordering)
+6. **Same observation unit** (e.g., individual-level microdata vs. area-level aggregate)
+7. **Compatible measurement definitions** (e.g., matching numerator/denominator, scale, and QUDT unit of measure)
 
 | Integration Gate | Status | Assessment & Required Action |
 |---|---|---|
@@ -465,29 +468,29 @@ To prevent false cross-file linkage, initial join-key detection separates candid
 
 ## SSSOM (Simple Standard for Sharing Ontological Mappings)
 
-Exported **49** candidate mappings in [SSSOM](https://mapping-commons.github.io/sssom/) format (`skos:exactMatch` >= 0.90, `skos:closeMatch` >= 0.80, `skos:relatedMatch` < 0.80; GNN predictions use dedicated `cdif:GraphNeuralNetworkPredictionMatching`, reserving `semapv:LexicalMatching` strictly for lexical algorithms).
+Exported **48** candidate mappings in [SSSOM](https://mapping-commons.github.io/sssom/) format (`skos:exactMatch` >= 0.90, `skos:closeMatch` >= 0.80, `skos:relatedMatch` < 0.80; GNN predictions use dedicated `cdif:GraphNeuralNetworkPredictionMatching`, reserving `semapv:LexicalMatching` strictly for lexical algorithms).
 
-- **Review Status Convention:** Structured `review_status` (`unreviewed` | `accepted` | `rejected`) + `reviewer_id` (ORCID upon expert curation).
+- **Review Status Convention (Semantic Croissant Proposal):** Structured `review_status` (`machine_predicted` | `source_verified` | `expert_reviewed` | `accepted` | `rejected`) + `reviewer_id` (ORCID upon expert curation), applied to both variable descriptions and mappings.
 - **Confidence Calibration:** Raw `similarity_score` is preserved; `confidence` remains blank (`uncalibrated_pending_independent_expert_evaluation`) until calibrated against an independent expert-annotated benchmark.
 - **Evidence References:** Each mapping records `source_evidence` (source DOI/URL and variable definition) to disambiguate terms such as `GDP`, `income`, and `mortality`.
 
 | Subject Label | Predicate | Object Label / Target | Raw Sim | Review Status | Justification | Evidence Reference |
 |---|---|---|---:|---|---|---|
-| `Life expectancy (years)` | `skos:relatedMatch` | `life_expectancy` | 0.705 | `unreviewed` | `cdif:GraphNeuralNetworkPredictionMatching` | https://doi.org/10.7910/DVN/XRNMXK \| The average number of years a person is expected to  |
-| `Low life expectancy (percentile)` | `skos:relatedMatch` | `low_life_expectancy_percentile` | 0.702 | `unreviewed` | `cdif:GraphNeuralNetworkPredictionMatching` | https://doi.org/10.7910/DVN/XRNMXK \| The percentile ranking of areas with low life expect |
-| `Median household income as a percent of area median income` | `skos:relatedMatch` | `median_household_income_pct_ami` | 0.689 | `unreviewed` | `cdif:GraphNeuralNetworkPredictionMatching` | https://doi.org/10.7910/DVN/XRNMXK \| The median household income expressed as a percentag |
-| `Adjusted percent of individuals below 200% Federal Poverty Line` | `skos:relatedMatch` | `pct_below_200pct_fpl` | 0.676 | `unreviewed` | `cdif:GraphNeuralNetworkPredictionMatching` | https://doi.org/10.7910/DVN/XRNMXK \| The adjusted percentage of the population living bel |
-| `deathrate` | `skos:relatedMatch` | `death_rate` | 0.666 | `unreviewed` | `cdif:GraphNeuralNetworkPredictionMatching` | https://doi.org/10.7910/DVN/TNAQB0 \| The rate of death within the population studied in t |
-| `capital_gains` | `skos:relatedMatch` | `capital_gains` | 0.653 | `unreviewed` | `cdif:GraphNeuralNetworkPredictionMatching` | https://huggingface.co/datasets/jlh/uci-census-income-94 \| Profit from the sale of assets |
-| `LE` | `skos:relatedMatch` | `life_expectancy` | 0.642 | `unreviewed` | `cdif:GraphNeuralNetworkPredictionMatching` | https://huggingface.co/datasets/HHS-Official/us-state-life-expectancy-by-sex-2020 \| Life  |
-| `capital_losses` | `skos:relatedMatch` | `capital_losses` | 0.640 | `unreviewed` | `cdif:GraphNeuralNetworkPredictionMatching` | https://huggingface.co/datasets/jlh/uci-census-income-94 \| Losses from the sale of assets |
-| `C_te_d_Ivoire` | `skos:relatedMatch` | `life_expectancy_cote_divoire` | 0.633 | `unreviewed` | `cdif:GraphNeuralNetworkPredictionMatching` | https://huggingface.co/datasets/electricsheepafrica/Healthy-Life-Expectancy-At-Birth-Years |
-| `dividends_from_stocks` | `skos:relatedMatch` | `dividends_from_stocks` | 0.632 | `unreviewed` | `cdif:GraphNeuralNetworkPredictionMatching` | https://huggingface.co/datasets/jlh/uci-census-income-94 \| Income received from stock div |
-| `income` | `skos:relatedMatch` | `annual_income` | 0.631 | `unreviewed` | `cdif:GraphNeuralNetworkPredictionMatching` | https://huggingface.co/datasets/jlh/uci-census-income-94 \| The total annual income of the |
-| `Egypt` | `skos:relatedMatch` | `life_expectancy_egypt` | 0.630 | `unreviewed` | `cdif:GraphNeuralNetworkPredictionMatching` | https://huggingface.co/datasets/electricsheepafrica/Healthy-Life-Expectancy-At-Birth-Years |
-| `Chad` | `skos:relatedMatch` | `life_expectancy_chad` | 0.630 | `unreviewed` | `cdif:GraphNeuralNetworkPredictionMatching` | https://huggingface.co/datasets/electricsheepafrica/Healthy-Life-Expectancy-At-Birth-Years |
-| `Democratic_Republic_of_the_Congo` | `skos:relatedMatch` | `life_expectancy_drc` | 0.629 | `unreviewed` | `cdif:GraphNeuralNetworkPredictionMatching` | https://huggingface.co/datasets/electricsheepafrica/Healthy-Life-Expectancy-At-Birth-Years |
-| `Comoros` | `skos:relatedMatch` | `life_expectancy_comoros` | 0.626 | `unreviewed` | `cdif:GraphNeuralNetworkPredictionMatching` | https://huggingface.co/datasets/electricsheepafrica/Healthy-Life-Expectancy-At-Birth-Years |
+| `Life expectancy (years)` | `skos:relatedMatch` | `life_expectancy` | 0.705 | `machine_predicted` | `cdif:GraphNeuralNetworkPredictionMatching` | https://doi.org/10.7910/DVN/XRNMXK \| The average number of years a person is expected to  |
+| `Low life expectancy (percentile)` | `skos:relatedMatch` | `low_life_expectancy_percentile` | 0.702 | `machine_predicted` | `cdif:GraphNeuralNetworkPredictionMatching` | https://doi.org/10.7910/DVN/XRNMXK \| The percentile rank of a location based on low life  |
+| `Median household income as a percent of area median income` | `skos:relatedMatch` | `median_household_income_pct_ami` | 0.689 | `machine_predicted` | `cdif:GraphNeuralNetworkPredictionMatching` | https://doi.org/10.7910/DVN/XRNMXK \| The median household income expressed as a percentag |
+| `Adjusted percent of individuals below 200% Federal Poverty Line` | `skos:relatedMatch` | `pct_below_200pct_fpl` | 0.676 | `machine_predicted` | `cdif:GraphNeuralNetworkPredictionMatching` | https://doi.org/10.7910/DVN/XRNMXK \| The adjusted percentage of the population living bel |
+| `deathrate` | `skos:relatedMatch` | `mortality_rate` | 0.666 | `machine_predicted` | `cdif:GraphNeuralNetworkPredictionMatching` | https://doi.org/10.7910/DVN/TNAQB0 \| The rate of deaths in the population within the cont |
+| `capital_gains` | `skos:relatedMatch` | `capital_gains` | 0.653 | `machine_predicted` | `cdif:GraphNeuralNetworkPredictionMatching` | https://huggingface.co/datasets/jlh/uci-census-income-94 \| Profit from the sale of an ass |
+| `LE` | `skos:relatedMatch` | `life_expectancy` | 0.642 | `machine_predicted` | `cdif:GraphNeuralNetworkPredictionMatching` | https://huggingface.co/datasets/HHS-Official/us-state-life-expectancy-by-sex-2020 \| Life  |
+| `capital_losses` | `skos:relatedMatch` | `capital_losses` | 0.640 | `machine_predicted` | `cdif:GraphNeuralNetworkPredictionMatching` | https://huggingface.co/datasets/jlh/uci-census-income-94 \| Loss from the sale of an asset |
+| `C_te_d_Ivoire` | `skos:relatedMatch` | `healthy_life_expectancy_cote_divoire` | 0.633 | `machine_predicted` | `cdif:GraphNeuralNetworkPredictionMatching` | https://huggingface.co/datasets/electricsheepafrica/Healthy-Life-Expectancy-At-Birth-Years |
+| `dividends_from_stocks` | `skos:relatedMatch` | `stock_dividends` | 0.632 | `machine_predicted` | `cdif:GraphNeuralNetworkPredictionMatching` | https://huggingface.co/datasets/jlh/uci-census-income-94 \| Income received as dividends f |
+| `income` | `skos:relatedMatch` | `annual_income` | 0.631 | `machine_predicted` | `cdif:GraphNeuralNetworkPredictionMatching` | https://huggingface.co/datasets/jlh/uci-census-income-94 \| The total annual income of the |
+| `Egypt` | `skos:relatedMatch` | `healthy_life_expectancy_egypt` | 0.630 | `machine_predicted` | `cdif:GraphNeuralNetworkPredictionMatching` | https://huggingface.co/datasets/electricsheepafrica/Healthy-Life-Expectancy-At-Birth-Years |
+| `Chad` | `skos:relatedMatch` | `healthy_life_expectancy_chad` | 0.630 | `machine_predicted` | `cdif:GraphNeuralNetworkPredictionMatching` | https://huggingface.co/datasets/electricsheepafrica/Healthy-Life-Expectancy-At-Birth-Years |
+| `Democratic_Republic_of_the_Congo` | `skos:relatedMatch` | `healthy_life_expectancy_drc` | 0.629 | `machine_predicted` | `cdif:GraphNeuralNetworkPredictionMatching` | https://huggingface.co/datasets/electricsheepafrica/Healthy-Life-Expectancy-At-Birth-Years |
+| `Comoros` | `skos:relatedMatch` | `healthy_life_expectancy_comoros` | 0.626 | `machine_predicted` | `cdif:GraphNeuralNetworkPredictionMatching` | https://huggingface.co/datasets/electricsheepafrica/Healthy-Life-Expectancy-At-Birth-Years |
 
 
 ---
