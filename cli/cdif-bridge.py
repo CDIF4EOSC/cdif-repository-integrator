@@ -2029,16 +2029,14 @@ def predict_missing_data_with_llm(
         f"You are a senior scientific data integration specialist.\n{scope_str}\n\n"
         f"Currently selected bridging variables ({len(current_vars)}): {', '.join(current_vars)}\n\n"
         f"Sample of available discovered datasets:\n" + "\n".join(ds_summaries[:15]) + "\n\n"
-        "Identify 6 to 8 scientifically important variables that are USEFUL for testing this research question "
-        "but are NOT currently in the selected bridging variables (e.g., key confounders, mediators, exposure/outcome gaps, "
-        "or useful variables present in the discovered datasets above that were not selected).\n"
+        "Identify 5 to 8 scientifically important variables that are USEFUL for testing this research question "
+        "but are either missing, unverified, or not yet properly integrated.\n"
         "Return ONLY valid JSON with key \"missing_variables\" containing a list of objects, each with:\n"
         "- \"variable\": concise scientific variable name\n"
-        "- \"role\": one of \"confounder\", \"mediator\", \"exposure\", \"outcome\", \"control\"\n"
-        "- \"availability\": \"in_discovered_datasets\" or \"external_data_required\"\n"
-        "- \"expected_unit\": standard unit (e.g. \"USD\", \"years\", \"per 100,000\", \"%\")\n"
-        "- \"rationale\": 1-sentence scientific reason why this variable is needed\n"
-        "- \"suggested_source\": dataset name from above or authoritative external source (e.g. US Census ACS, CDC WONDER, FBI UCR, World Bank)"
+        "- \"role\": e.g. \"Confounder\", \"Exposure\", \"Mediator\", \"Outcome\", \"Outcome component\", \"Control\"\n"
+        "- \"status\": one of \"Found, unverified\", \"Definition unclear\", \"Needed\"\n"
+        "- \"source_and_column\": e.g. \"life-expectancy: Schooling\" if present in discovered datasets above, else \"To be identified\"\n"
+        "- \"action\": concise concrete action (e.g. \"Check years and countries\", \"Verify the unit and denominator\", \"Don't adjust for it\", \"Find county or country data\")"
     )
 
     items: List[Dict[str, Any]] = []
@@ -2063,35 +2061,61 @@ def predict_missing_data_with_llm(
                     continue
                 items.append({
                     "variable": str(it.get("variable", "")).strip(),
-                    "role": str(it.get("role", "confounder")).strip(),
-                    "availability": str(it.get("availability", "external_data_required")).strip(),
-                    "expected_unit": str(it.get("expected_unit", "")).strip(),
-                    "rationale": str(it.get("rationale", "")).strip(),
-                    "suggested_source": str(it.get("suggested_source", "")).strip(),
+                    "role": str(it.get("role", "Confounder")).strip(),
+                    "status": str(it.get("status", "Needed")).strip(),
+                    "source_and_column": str(it.get("source_and_column", "To be identified")).strip(),
+                    "action": str(it.get("action", "")).strip(),
                     "curation_status": "machine_predicted",
                 })
     except Exception:
         pass
 
-    if not items:
-        return {"items": [], "markdown": ""}
+    # Part B: Missing values audit scaffold (one row per analysis variable in bridges)
+    missing_values_rows: List[Dict[str, Any]] = []
+    for b in (bridges or [])[:25]:
+        ds_short = (str(b.get("dataset_id") or "").rstrip("/").rsplit("/", 1)[-1] or "source file")
+        missing_values_rows.append({
+            "variable": str(b.get("variable") or "").strip(),
+            "percent_missing": "To be computed from source file",
+            "years_and_areas_covered": f"To be computed from `{ds_short}`",
+            "likely_reason": "Verify in source documentation",
+            "handling": "Define drop, impute, or keep rule prior to modeling",
+        })
+
+    if not items and not missing_values_rows:
+        return {"items": [], "missing_values": [], "markdown": ""}
 
     md_lines = [
-        "\n---\n\n## Missing Data & Unconsidered Useful Variables (LLM-Predicted)\n",
-        f"> *Status: `machine_predicted` (`{model}`).* Based on the selected bridging variables and all discovered datasets, "
-        "the following variables are predicted to be scientifically useful but are not yet in consideration:\n",
-        "| Missing Variable | Role | Availability | Expected Unit | Why It Matters | Suggested Source |",
-        "|---|---|---|---|---|---|",
+        "\n---\n\n## Missing Data\n",
+        f"> *Status: `machine_predicted` (`{model}`).* Distinguishes **(A) variables you lack or still need to verify** "
+        "from **(B) missing-value gaps inside the analysis variables you have**.\n",
+        "### A. Missing variables\n",
+        "| Variable | Role | Status | Source and column | Action |",
+        "|---|---|---|---|---|",
     ]
-    for it in items:
-        v = it["variable"].replace("|", "\\|")
-        rat = it["rationale"].replace("|", "\\|")
-        src = it["suggested_source"].replace("|", "\\|")
+    if items:
+        for it in items:
+            v = it["variable"].replace("|", "\\|")
+            sc = it["source_and_column"].replace("|", "\\|")
+            act = it["action"].replace("|", "\\|")
+            md_lines.append(f"| `{v}` | {it['role']} | `{it['status']}` | {sc} | {act} |")
+    else:
+        md_lines.append("| *(none predicted)* | — | — | — | — |")
+
+    md_lines.extend([
+        "\n### B. Missing values\n",
+        "| Variable | % missing | Years and areas covered | Likely reason | Handling |",
+        "|---|---|---|---|---|",
+    ])
+    for mv in missing_values_rows:
+        v = mv["variable"].replace("|", "\\|")
         md_lines.append(
-            f"| `{v}` | `{it['role']}` | `{it['availability']}` | `{it['expected_unit'] or '—'}` | {rat} | {src} |"
+            f"| `{v}` | {mv['percent_missing']} | {mv['years_and_areas_covered']} | {mv['likely_reason']} | {mv['handling']} |"
         )
+
     return {
         "items": items,
+        "missing_values": missing_values_rows,
         "markdown": "\n".join(md_lines) + "\n",
     }
 
