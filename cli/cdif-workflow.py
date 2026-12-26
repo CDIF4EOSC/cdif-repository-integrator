@@ -308,10 +308,20 @@ def validate_and_execute_join(
 ) -> Dict[str, Any]:
     """Validate candidate join keys across two harvested tables (overlap & cardinality) and execute inner join if valid."""
     _bad_join_re = re.compile(
-        r"(\?|does the|is there|native|birth|previous residence|mother|father|split|url|prompt|text)",
+        r"(\?|does the|is there|native|birth|previous residence|mother|father|split|url|prompt|text|"
+        r"\b(age|sex|gender|race|education|income|occupation|marital|workclass|hours|capital|fnlwgt|relationship|quartile|le|se)\b)",
         re.I,
     )
-    shared = [c for c in left_cols if c in set(right_cols) and not _bad_join_re.search(c)]
+    _valid_join_key_re = re.compile(
+        r"\b(id|geoid|fips|tract|iso|country|state|county|municipality|zip|zcta|year|date|code|key|identifier)\b",
+        re.I,
+    )
+    shared = [
+        c for c in left_cols
+        if c in set(right_cols)
+        and not _bad_join_re.search(c)
+        and (c in preferred_keys or _valid_join_key_re.search(c))
+    ]
     # Prioritize explicitly preferred join keys (e.g. Census tract 2010 ID, State, Country, Year)
     ordered_keys = [k for k in preferred_keys if k in shared] + [c for c in shared if c not in preferred_keys]
 
@@ -348,6 +358,20 @@ def validate_and_execute_join(
     l_unique = len(l_set) == len(l_vals)
     r_unique = len(r_set) == len(r_vals)
     cardinality = "1:1" if (l_unique and r_unique) else ("1:N" if l_unique else ("N:1" if r_unique else "M:N"))
+    if cardinality == "M:N":
+        return {
+            "left": left_name,
+            "right": right_name,
+            "status": "JOIN_REFUSED",
+            "reason": f"Unsafe many-to-many (M:N) join on '{best_key}' ({len(inter):,} overlapping keys); requires composite key or pre-aggregation.",
+            "join_key": best_key,
+            "cardinality": cardinality,
+            "left_unique_keys": len(l_set),
+            "right_unique_keys": len(r_set),
+            "overlap_count": len(inter),
+            "overlap_pct": overlap_pct,
+            "joined_rows": [],
+        }
 
     # Execute inner join (indexed by right_rows; cap M:N explosion at 50k rows)
     r_index: Dict[str, List[Dict[str, Any]]] = {}
