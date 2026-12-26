@@ -100,7 +100,11 @@ def expand_es_keywords_with_gnn(
     high-relevance scientific variable phrases for Elasticsearch query expansion."""
     if top_k_per_domain <= 0 or H_ref_gnn.size == 0 or D_vecs.size == 0:
         return {}
-    _bad_kw_re = re.compile(r"(^_:|^\d+$|^(yr|year)[\s_-]?\d{4}$|[?:;()]|\b(id|code|fips|geoid|lat|lon|date|time|name|type|status|note|comment|index|total|count|number|percent|percentile|share|ratio|rate|level|value|score)\b)", re.I)
+    _bad_kw_re = re.compile(
+        r"(^_:|^\d+$|^(yr|year)[\s_-]?\d{4}$|[?:;()]|\d|"
+        r"\b(id|code|fips|geoid|lat|lon|date|time|name|type|status|note|comment|index|total|count|number|percent|percentile|share|ratio|rate|level|value|score|var|v|q|g)\b)",
+        re.I,
+    )
     N = H_ref_gnn.shape[0]
     n_dom = len(domains)
     pool_k = min(60, N)
@@ -153,6 +157,64 @@ def expand_es_keywords_with_gnn(
         if picked:
             expanded[dom] = picked
     return expanded
+
+
+def expand_es_keywords_with_llm(
+    session: Any,
+    ollama_url: str,
+    model: str,
+    domains: List[str],
+    region: str = "",
+    top_k_per_domain: int = 5,
+) -> Dict[str, List[str]]:
+    """Use Ollama LLM to generate clean scientific synonym/indicator phrases per domain for ES query expansion."""
+    if top_k_per_domain <= 0 or not domains or not ollama_url or not model:
+        return {}
+    reg_hint = f" (geographic focus: {region})" if region else ""
+    prompt = (
+        f"For each scientific domain below{reg_hint}, list {top_k_per_domain} concise, standard scientific dataset "
+        f"variable/indicator phrases (2-4 words each, no abbreviations or variable codes) suitable for searching "
+        f"scientific data repositories (Dataverse, Hugging Face, Croissant).\n"
+        f"Domains: {', '.join(domains)}\n"
+        f"Return ONLY valid JSON mapping each exact domain name to a list of strings, e.g. "
+        f'{{"income": ["median household income", "poverty rate", "disposable income"]}}.'
+    )
+    try:
+        r = session.post(
+            f"{ollama_url.rstrip('/')}/api/chat",
+            json={
+                "model": model,
+                "messages": [{"role": "user", "content": prompt}],
+                "stream": False,
+                "format": "json",
+                "options": {"temperature": 0.1},
+            },
+            timeout=30,
+        )
+        if not r.ok:
+            return {}
+        content = (r.json().get("message") or {}).get("content") or ""
+        obj = json.loads(content)
+        if not isinstance(obj, dict):
+            return {}
+        out: Dict[str, List[str]] = {}
+        existing = {d.strip().lower() for d in domains}
+        for dom in domains:
+            vals = obj.get(dom) or obj.get(dom.lower()) or []
+            if not isinstance(vals, list):
+                continue
+            clean = []
+            for v in vals:
+                s = re.sub(r"\s+", " ", str(v or "")).strip()
+                if s and 3 <= len(s) <= 45 and s.lower() not in existing and s not in clean:
+                    clean.append(s)
+                if len(clean) >= top_k_per_domain:
+                    break
+            if clean:
+                out[dom] = clean
+        return out
+    except Exception:
+        return {}
 
 
 def search_es_datasets(
@@ -2176,6 +2238,7 @@ def main() -> None:
     hf_bridges: List[Dict[str, Any]] = []
     hf_struct: List[Dict[str, Any]] = []
     gnn_expanded_kw: Dict[str, List[str]] = {}
+    llm_expanded_kw: Dict[str, List[str]] = {}
     if not args.no_es:
         cfg = load_config(args.config or None)
         es_cfg = cfg.get("elasticsearch") or {}
@@ -2188,11 +2251,20 @@ def main() -> None:
                 gnn_expanded_kw = expand_es_keywords_with_gnn(
                     H_ref_gnn, ref_meta, D_vecs, domains, top_k_per_domain=args.es_expand_k
                 )
-                extra_kw_list = [kw for kws in gnn_expanded_kw.values() for kw in kws]
+                if not args.no_llm:
+                    llm_expanded_kw = expand_es_keywords_with_llm(
+                        session, args.ollama_url, args.model, domains,
+                        region=args.region, top_k_per_domain=args.es_expand_k,
+                    )
+                for src_d in (gnn_expanded_kw, llm_expanded_kw):
+                    for kws in src_d.values():
+                        for kw in kws:
+                            if kw not in extra_kw_list:
+                                extra_kw_list.append(kw)
                 if extra_kw_list:
                     print(
-                        f"[2/4] GNN query expansion ({time.perf_counter()-t_exp:.2f}s) selected {len(extra_kw_list)} keywords: "
-                        + ", ".join(f'"{k}"' for k in extra_kw_list[:10]),
+                        f"[2/4] GNN + LLM query expansion ({time.perf_counter()-t_exp:.2f}s) selected {len(extra_kw_list)} keywords: "
+                        + ", ".join(f'"{k}"' for k in extra_kw_list[:12]),
                         flush=True,
                     )
             t_es = time.perf_counter()
@@ -2259,6 +2331,9 @@ def main() -> None:
         if gnn_expanded_kw:
             kw_line = " | ".join(f"{d}: [{', '.join(kws)}]" for d, kws in gnn_expanded_kw.items())
             print(f"  GNN Keyword Expansion (ES): {kw_line}", flush=True)
+        if llm_expanded_kw:
+            lkw_line = " | ".join(f"{d}: [{', '.join(kws)}]" for d, kws in llm_expanded_kw.items())
+            print(f"  LLM Keyword Expansion (ES): {lkw_line}", flush=True)
         existing_lbls = {_norm_label(b["variable"]) for b in bridges}
         existing_suit = {sd["dataset_id"] for sd in cov_stats.get("suitable_datasets", [])}
         for eb in gnn_es_bridges:
@@ -2544,7 +2619,13 @@ def main() -> None:
                         f"**{d}**: " + ", ".join(f"`{k}`" for k in kws)
                         for d, kws in gnn_expanded_kw.items()
                     )
-                    es_lines.append(f"- **GNN-Expanded Query Keywords (`codata/cdif-leppard` `H_gnn`):** {kw_summary}\n")
+                    es_lines.append(f"- **GNN-Expanded Query Keywords (`codata/cdif-leppard` `H_gnn`):** {kw_summary}")
+                if llm_expanded_kw:
+                    lkw_summary = "; ".join(
+                        f"**{d}**: " + ", ".join(f"`{k}`" for k in kws)
+                        for d, kws in llm_expanded_kw.items()
+                    )
+                    es_lines.append(f"- **LLM-Expanded Query Keywords (`{args.model}`):** {lkw_summary}\n")
                 for idx_name, idx_data in es_results["by_index"].items():
                     if idx_data.get("error"):
                         es_lines.append(f"- **`{idx_name}`**: *(unavailable: {idx_data['error']})*")
@@ -2775,6 +2856,8 @@ def main() -> None:
                 cdif_doc["cdif:joinKeyTaxonomy"] = join_key_taxonomy["categories"]
             if gnn_expanded_kw:
                 cdif_doc["cdif:gnnExpandedQueryKeywords"] = gnn_expanded_kw
+            if llm_expanded_kw:
+                cdif_doc["cdif:llmExpandedQueryKeywords"] = llm_expanded_kw
             if "sssom_data" in locals() and sssom_data:
                 cdif_doc["cdif:sssomMappings"] = sssom_data["rows"]
             if "geo_validation" in locals() and geo_validation:
