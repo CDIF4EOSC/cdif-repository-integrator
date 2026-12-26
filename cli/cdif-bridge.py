@@ -442,6 +442,70 @@ def search_es_datasets(
     return {"es_url": base, "by_index": by_index, "total_hits": total_hits}
 
 
+def enrich_kaggle_es_hits_via_croissant(
+    session: Any,
+    es_results: Dict[str, Any],
+    max_datasets: int = 10,
+    timeout: int = 15,
+) -> int:
+    """For top Kaggle ES hits lacking indexed variables, fetch official Kaggle Croissant JSON-LD
+    (/croissant/download, supporting KGAT_ Bearer tokens or KAGGLE_USERNAME/KAGGLE_KEY) to populate variables."""
+    kg_data = (es_results.get("by_index") or {}).get("kaggle")
+    if not kg_data or kg_data.get("error"):
+        return 0
+    kg_user = os.environ.get("KAGGLE_USERNAME", "").strip()
+    kg_key = os.environ.get("KAGGLE_KEY", "").strip()
+    if not kg_key:
+        kj = Path.home() / ".kaggle" / "kaggle.json"
+        if kj.exists():
+            try:
+                kobj = json.loads(kj.read_text(encoding="utf-8"))
+                kg_user = str(kobj.get("username") or "").strip()
+                kg_key = str(kobj.get("key") or "").strip()
+            except Exception:
+                pass
+    headers = {"Authorization": f"Bearer {kg_key}"} if kg_key.startswith("KGAT_") else {}
+    auth = (kg_user, kg_key) if (kg_user and kg_key and not kg_key.startswith("KGAT_")) else None
+
+    enriched = 0
+    for h in (kg_data.get("hits") or [])[:max_datasets]:
+        if h.get("variables"):
+            continue
+        u = str(h.get("url") or "")
+        m = re.match(r"https?://(?:www\.)?kaggle\.com/datasets/([^/?#]+/[^/?#]+)", u)
+        if not m:
+            continue
+        slug = m.group(1)
+        try:
+            r = session.get(
+                f"https://www.kaggle.com/datasets/{slug}/croissant/download",
+                headers=headers,
+                auth=auth,
+                timeout=timeout,
+            )
+            if not r.ok:
+                continue
+            cr = r.json()
+            vars_found: List[str] = []
+            for rs in (cr.get("recordSet") or []):
+                if not isinstance(rs, dict):
+                    continue
+                for fl in (rs.get("field") or []):
+                    if not isinstance(fl, dict):
+                        continue
+                    fn = str(fl.get("name") or fl.get("@id") or "").strip()
+                    if "/" in fn:
+                        fn = fn.rsplit("/", 1)[-1]
+                    if fn and fn not in vars_found:
+                        vars_found.append(fn)
+            if vars_found:
+                h["variables"] = vars_found[:20]
+                enriched += 1
+        except Exception:
+            continue
+    return enriched
+
+
 def inspect_hf_es_hits(
     session: Any,
     es_results: Dict[str, Any],
@@ -2469,6 +2533,12 @@ def main() -> None:
             )
             summary_es = ", ".join(f"{k}={v.get('total', 0):,}" for k, v in (es_results.get("by_index") or {}).items())
             print(f"  Elasticsearch discovery done in {time.perf_counter()-t_es:.2f}s | hits: {summary_es}", flush=True)
+
+            if not args.dataset and (es_results.get("by_index") or {}).get("kaggle"):
+                t_kg = time.perf_counter()
+                n_kg = enrich_kaggle_es_hits_via_croissant(session, es_results, max_datasets=10)
+                if n_kg:
+                    print(f"  Enriched {n_kg} Kaggle datasets via Croissant API in {time.perf_counter()-t_kg:.2f}s", flush=True)
 
             if not args.no_inspect_hf and not args.dataset:
                 t_hf = time.perf_counter()

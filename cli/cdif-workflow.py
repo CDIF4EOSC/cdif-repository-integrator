@@ -219,9 +219,9 @@ def harvest_dataset(
                 except Exception:
                     pass
 
-        if not (kg_user and kg_key):
+        if not kg_key:
             result["status"] = "metadata_only_kaggle_auth_required"
-            result["error"] = "Set KAGGLE_USERNAME & KAGGLE_KEY (or ~/.kaggle/kaggle.json) to download raw Kaggle files"
+            result["error"] = "Set KAGGLE_KEY (KGAT_ token or legacy KAGGLE_USERNAME+KAGGLE_KEY / ~/.kaggle/kaggle.json) to download raw Kaggle files"
             return result
 
         if dry_run:
@@ -233,7 +233,10 @@ def harvest_dataset(
             extract_dir.mkdir(parents=True, exist_ok=True)
             zip_path = raw_dir / f"kaggle_{_safe_fname(slug)}.zip"
             if not zip_path.exists():
-                dr = session.get(dl_url, auth=(kg_user, kg_key), timeout=timeout, stream=True)
+                if kg_key.startswith("KGAT_"):
+                    dr = session.get(dl_url, headers={"Authorization": f"Bearer {kg_key}"}, timeout=timeout, stream=True)
+                else:
+                    dr = session.get(dl_url, auth=(kg_user, kg_key), timeout=timeout, stream=True)
                 dr.raise_for_status()
                 with zip_path.open("wb") as f:
                     for chunk in dr.iter_content(chunk_size=65536):
