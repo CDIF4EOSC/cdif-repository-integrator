@@ -1,0 +1,2169 @@
+{
+  "@context": {
+    "schema": "http://schema.org/",
+    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+    "cdif": "https://w3id.org/cdif/core/1.1/",
+    "dct": "http://purl.org/dc/terms/",
+    "dcat": "http://www.w3.org/ns/dcat#",
+    "prov": "http://www.w3.org/ns/prov#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "column": "cdif:sourceColumn",
+    "transformation": "cdif:transformation"
+  },
+  "@type": [
+    "schema:Dataset",
+    "dcat:Dataset"
+  ],
+  "dct:conformsTo": "https://w3id.org/cdif/core/1.1",
+  "schema:name": "Automated Candidate Variable Discovery (Unreviewed Draft): quantum computing -> quantum hardware -> quantum error correction",
+  "schema:description": "GNN-clustered and LLM-curated CDIF 1.1 variable schema for 'Cross-Domain Bridges: quantum computing -> quantum hardware -> quantum error correction' (37 variables).",
+  "schema:dateModified": "2026-12-26T12:46:02.802273+00:00",
+  "schema:keywords": [
+    "Cross-Domain Bridges: quantum computing -> quantum hardware -> quantum error correction",
+    "CDIF",
+    "GNN",
+    "study-design"
+  ],
+  "schema:variableMeasured": [
+    {
+      "@id": "#variation",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "circuit_variation",
+      "schema:alternateName": "variation",
+      "schema:description": "The variation metric of a quantum circuit.",
+      "cdif:physicalDataType": "xsd:double",
+      "schema:isPartOf": "Predictor (quantum computing) — quantum-circuits-8k",
+      "prov:wasDerivedFrom": {
+        "@id": "https://huggingface.co/datasets/merileijona/quantum-circuits-8k",
+        "column": "variation",
+        "transformation": "None"
+      },
+      "cdif:canonicalConcept": "cdif:concept/circuit_variation",
+      "cdif:descriptionStatus": "machine_predicted",
+      "cdif:mappingStatus": "machine_predicted",
+      "cdif:aiPrediction": {
+        "cdif:bridgeScore": 0.6912,
+        "cdif:domainScores": {
+          "quantum computing": 0.7248,
+          "quantum hardware": 0.7037,
+          "quantum error correction": 0.6829
+        },
+        "cdif:modelIdentifier": "codata/cdif-leppard",
+        "cdif:modelVersion": "appnp-2layer-768d-v1",
+        "cdif:evaluationTimestamp": "2026-12-26T12:46:02Z",
+        "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
+      }
+    },
+    {
+      "@id": "#is_new_measurement",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "is_new_measurement",
+      "schema:alternateName": "is_new_measurement",
+      "schema:description": "Boolean flag indicating if the calibration measurement is a new instance.",
+      "cdif:physicalDataType": "xsd:boolean",
+      "schema:isPartOf": "Predictor (quantum computing) — qiskit-calibration-drift",
+      "prov:wasDerivedFrom": {
+        "@id": "https://huggingface.co/datasets/phanerozoic/qiskit-calibration-drift",
+        "column": "is_new_measurement",
+        "transformation": "None"
+      },
+      "cdif:canonicalConcept": "cdif:concept/is_new_measurement",
+      "cdif:descriptionStatus": "machine_predicted",
+      "cdif:mappingStatus": "machine_predicted",
+      "cdif:aiPrediction": {
+        "cdif:bridgeScore": 0.6786,
+        "cdif:domainScores": {
+          "quantum computing": 0.7012,
+          "quantum hardware": 0.6751,
+          "quantum error correction": 0.6758
+        },
+        "cdif:modelIdentifier": "codata/cdif-leppard",
+        "cdif:modelVersion": "appnp-2layer-768d-v1",
+        "cdif:evaluationTimestamp": "2026-12-26T12:46:02Z",
+        "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
+      }
+    },
+    {
+      "@id": "#pth_error",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "pth_erasure_error",
+      "schema:alternateName": "pth_error",
+      "schema:description": "Error associated with pth-state erasure conversion in Rydberg atom arrays.",
+      "cdif:physicalDataType": "xsd:double",
+      "schema:isPartOf": "Outcome (quantum error correction) — H9LV4H",
+      "prov:wasDerivedFrom": {
+        "@id": "https://doi.org/10.7910/DVN/H9LV4H",
+        "column": "pth_error",
+        "transformation": "None"
+      },
+      "cdif:canonicalConcept": "cdif:concept/pth_erasure_error",
+      "cdif:descriptionStatus": "machine_predicted",
+      "cdif:mappingStatus": "machine_predicted",
+      "cdif:aiPrediction": {
+        "cdif:bridgeScore": 0.6779,
+        "cdif:domainScores": {
+          "quantum computing": 0.6912,
+          "quantum hardware": 0.6717,
+          "quantum error correction": 0.6991
+        },
+        "cdif:modelIdentifier": "codata/cdif-leppard",
+        "cdif:modelVersion": "appnp-2layer-768d-v1",
+        "cdif:evaluationTimestamp": "2026-12-26T12:46:02Z",
+        "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
+      }
+    },
+    {
+      "@id": "#de_error",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "de_erasure_error",
+      "schema:alternateName": "de_error",
+      "schema:description": "Error associated with de-state erasure conversion in Rydberg atom arrays.",
+      "cdif:physicalDataType": "xsd:double",
+      "schema:isPartOf": "Outcome (quantum error correction) — H9LV4H",
+      "prov:wasDerivedFrom": {
+        "@id": "https://doi.org/10.7910/DVN/H9LV4H",
+        "column": "de_error",
+        "transformation": "None"
+      },
+      "cdif:canonicalConcept": "cdif:concept/de_erasure_error",
+      "cdif:descriptionStatus": "machine_predicted",
+      "cdif:mappingStatus": "machine_predicted",
+      "cdif:aiPrediction": {
+        "cdif:bridgeScore": 0.6625,
+        "cdif:domainScores": {
+          "quantum computing": 0.6805,
+          "quantum hardware": 0.6555,
+          "quantum error correction": 0.6829
+        },
+        "cdif:modelIdentifier": "codata/cdif-leppard",
+        "cdif:modelVersion": "appnp-2layer-768d-v1",
+        "cdif:evaluationTimestamp": "2026-12-26T12:46:02Z",
+        "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
+      }
+    },
+    {
+      "@id": "#qasm",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "open_qasm_code",
+      "schema:alternateName": "qasm",
+      "schema:description": "The quantum assembly language (QASM) representation of the circuit.",
+      "cdif:physicalDataType": "xsd:string",
+      "schema:isPartOf": "Predictor (quantum computing) — quantum-circuits-8k",
+      "prov:wasDerivedFrom": {
+        "@id": "https://huggingface.co/datasets/merileijona/quantum-circuits-8k",
+        "column": "qasm",
+        "transformation": "None"
+      },
+      "cdif:canonicalConcept": "cdif:concept/open_qasm_code",
+      "cdif:descriptionStatus": "machine_predicted",
+      "cdif:mappingStatus": "machine_predicted",
+      "cdif:aiPrediction": {
+        "cdif:bridgeScore": 0.6623,
+        "cdif:domainScores": {
+          "quantum computing": 0.7026,
+          "quantum hardware": 0.6837,
+          "quantum error correction": 0.6512
+        },
+        "cdif:modelIdentifier": "codata/cdif-leppard",
+        "cdif:modelVersion": "appnp-2layer-768d-v1",
+        "cdif:evaluationTimestamp": "2026-12-26T12:46:02Z",
+        "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
+      }
+    },
+    {
+      "@id": "#Re",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "re_state_population",
+      "schema:alternateName": "Re",
+      "schema:description": "Population or parameter of the Re state in Rydberg atom arrays.",
+      "cdif:physicalDataType": "xsd:double",
+      "schema:isPartOf": "Predictor (quantum computing) — H9LV4H",
+      "prov:wasDerivedFrom": {
+        "@id": "https://doi.org/10.7910/DVN/H9LV4H",
+        "column": "Re",
+        "transformation": "None"
+      },
+      "cdif:canonicalConcept": "cdif:concept/re_state_population",
+      "cdif:descriptionStatus": "machine_predicted",
+      "cdif:mappingStatus": "machine_predicted",
+      "cdif:aiPrediction": {
+        "cdif:bridgeScore": 0.6572,
+        "cdif:domainScores": {
+          "quantum computing": 0.679,
+          "quantum hardware": 0.6525,
+          "quantum error correction": 0.6615
+        },
+        "cdif:modelIdentifier": "codata/cdif-leppard",
+        "cdif:modelVersion": "appnp-2layer-768d-v1",
+        "cdif:evaluationTimestamp": "2026-12-26T12:46:02Z",
+        "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
+      }
+    },
+    {
+      "@id": "#pth",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "pth_state_population",
+      "schema:alternateName": "pth",
+      "schema:description": "Population or parameter of the pth state in Rydberg atom arrays.",
+      "cdif:physicalDataType": "xsd:double",
+      "schema:isPartOf": "Predictor (quantum computing) — H9LV4H",
+      "prov:wasDerivedFrom": {
+        "@id": "https://doi.org/10.7910/DVN/H9LV4H",
+        "column": "pth",
+        "transformation": "None"
+      },
+      "cdif:canonicalConcept": "cdif:concept/pth_state_population",
+      "cdif:descriptionStatus": "machine_predicted",
+      "cdif:mappingStatus": "machine_predicted",
+      "cdif:aiPrediction": {
+        "cdif:bridgeScore": 0.6571,
+        "cdif:domainScores": {
+          "quantum computing": 0.6776,
+          "quantum hardware": 0.6593,
+          "quantum error correction": 0.6529
+        },
+        "cdif:modelIdentifier": "codata/cdif-leppard",
+        "cdif:modelVersion": "appnp-2layer-768d-v1",
+        "cdif:evaluationTimestamp": "2026-12-26T12:46:02Z",
+        "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
+      }
+    },
+    {
+      "@id": "#de",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "de_state_population",
+      "schema:alternateName": "de",
+      "schema:description": "Population or parameter of the de state in Rydberg atom arrays.",
+      "cdif:physicalDataType": "xsd:double",
+      "schema:isPartOf": "Predictor (quantum computing) — H9LV4H",
+      "prov:wasDerivedFrom": {
+        "@id": "https://doi.org/10.7910/DVN/H9LV4H",
+        "column": "de",
+        "transformation": "None"
+      },
+      "cdif:canonicalConcept": "cdif:concept/de_state_population",
+      "cdif:descriptionStatus": "machine_predicted",
+      "cdif:mappingStatus": "machine_predicted",
+      "cdif:aiPrediction": {
+        "cdif:bridgeScore": 0.6565,
+        "cdif:domainScores": {
+          "quantum computing": 0.6759,
+          "quantum hardware": 0.6525,
+          "quantum error correction": 0.6592
+        },
+        "cdif:modelIdentifier": "codata/cdif-leppard",
+        "cdif:modelVersion": "appnp-2layer-768d-v1",
+        "cdif:evaluationTimestamp": "2026-12-26T12:46:02Z",
+        "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
+      }
+    },
+    {
+      "@id": "#circuit_qasm",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "circuit_qasm",
+      "schema:alternateName": "circuit_qasm",
+      "schema:description": "The QASM representation of the quantum circuit.",
+      "cdif:physicalDataType": "xsd:string",
+      "schema:isPartOf": "Predictor (quantum computing) — quantum-circuits-8k",
+      "prov:wasDerivedFrom": {
+        "@id": "https://huggingface.co/datasets/merileijona/quantum-circuits-8k",
+        "column": "circuit_qasm",
+        "transformation": "None"
+      },
+      "cdif:canonicalConcept": "cdif:concept/circuit_qasm",
+      "cdif:descriptionStatus": "machine_predicted",
+      "cdif:mappingStatus": "machine_predicted",
+      "cdif:aiPrediction": {
+        "cdif:bridgeScore": 0.6556,
+        "cdif:domainScores": {
+          "quantum computing": 0.6976,
+          "quantum hardware": 0.6793,
+          "quantum error correction": 0.6439
+        },
+        "cdif:modelIdentifier": "codata/cdif-leppard",
+        "cdif:modelVersion": "appnp-2layer-768d-v1",
+        "cdif:evaluationTimestamp": "2026-12-26T12:46:02Z",
+        "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
+      }
+    },
+    {
+      "@id": "#value",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "calibration_value",
+      "schema:alternateName": "value",
+      "schema:description": "The measured numerical value of a calibration property.",
+      "cdif:physicalDataType": "xsd:double",
+      "schema:isPartOf": "Predictor (quantum computing) — qiskit-calibration-drift",
+      "prov:wasDerivedFrom": {
+        "@id": "https://huggingface.co/datasets/phanerozoic/qiskit-calibration-drift",
+        "column": "value",
+        "transformation": "None"
+      },
+      "cdif:canonicalConcept": "cdif:concept/calibration_value",
+      "cdif:descriptionStatus": "machine_predicted",
+      "cdif:mappingStatus": "machine_predicted",
+      "cdif:aiPrediction": {
+        "cdif:bridgeScore": 0.6552,
+        "cdif:domainScores": {
+          "quantum computing": 0.6786,
+          "quantum hardware": 0.6512,
+          "quantum error correction": 0.6536
+        },
+        "cdif:modelIdentifier": "codata/cdif-leppard",
+        "cdif:modelVersion": "appnp-2layer-768d-v1",
+        "cdif:evaluationTimestamp": "2026-12-26T12:46:02Z",
+        "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
+      }
+    },
+    {
+      "@id": "#is_failure_ceiling",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "is_failure_ceiling",
+      "schema:alternateName": "is_failure_ceiling",
+      "schema:description": "Indicator if the calibration failure has reached a maximum threshold.",
+      "cdif:physicalDataType": "xsd:boolean",
+      "schema:isPartOf": "Outcome (quantum error correction) — qiskit-calibration-drift",
+      "prov:wasDerivedFrom": {
+        "@id": "https://huggingface.co/datasets/phanerozoic/qiskit-calibration-drift",
+        "column": "is_failure_ceiling",
+        "transformation": "None"
+      },
+      "cdif:canonicalConcept": "cdif:concept/is_failure_ceiling",
+      "cdif:descriptionStatus": "machine_predicted",
+      "cdif:mappingStatus": "machine_predicted",
+      "cdif:aiPrediction": {
+        "cdif:bridgeScore": 0.6535,
+        "cdif:domainScores": {
+          "quantum computing": 0.6701,
+          "quantum hardware": 0.6472,
+          "quantum error correction": 0.6717
+        },
+        "cdif:modelIdentifier": "codata/cdif-leppard",
+        "cdif:modelVersion": "appnp-2layer-768d-v1",
+        "cdif:evaluationTimestamp": "2026-12-26T12:46:02Z",
+        "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
+      }
+    },
+    {
+      "@id": "#qubit_a",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "qubit_a_id",
+      "schema:alternateName": "qubit_a",
+      "schema:description": "Identifier for the first qubit in a calibration pair.",
+      "cdif:physicalDataType": "xsd:string",
+      "schema:isPartOf": "Predictor (quantum computing) — qiskit-calibration-drift",
+      "prov:wasDerivedFrom": {
+        "@id": "https://huggingface.co/datasets/phanerozoic/qiskit-calibration-drift",
+        "column": "qubit_a",
+        "transformation": "None"
+      },
+      "cdif:canonicalConcept": "cdif:concept/qubit_a_id",
+      "cdif:descriptionStatus": "machine_predicted",
+      "cdif:mappingStatus": "machine_predicted",
+      "cdif:aiPrediction": {
+        "cdif:bridgeScore": 0.6528,
+        "cdif:domainScores": {
+          "quantum computing": 0.6737,
+          "quantum hardware": 0.6498,
+          "quantum error correction": 0.6496
+        },
+        "cdif:modelIdentifier": "codata/cdif-leppard",
+        "cdif:modelVersion": "appnp-2layer-768d-v1",
+        "cdif:evaluationTimestamp": "2026-12-26T12:46:02Z",
+        "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
+      }
+    },
+    {
+      "@id": "#qubit_b",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "qubit_b_id",
+      "schema:alternateName": "qubit_b",
+      "schema:description": "Identifier for the second qubit in a calibration pair.",
+      "cdif:physicalDataType": "xsd:string",
+      "schema:isPartOf": "Predictor (quantum computing) — qiskit-calibration-drift",
+      "prov:wasDerivedFrom": {
+        "@id": "https://huggingface.co/datasets/phanerozoic/qiskit-calibration-drift",
+        "column": "qubit_b",
+        "transformation": "None"
+      },
+      "cdif:canonicalConcept": "cdif:concept/qubit_b_id",
+      "cdif:descriptionStatus": "machine_predicted",
+      "cdif:mappingStatus": "machine_predicted",
+      "cdif:aiPrediction": {
+        "cdif:bridgeScore": 0.6501,
+        "cdif:domainScores": {
+          "quantum computing": 0.6691,
+          "quantum hardware": 0.6467,
+          "quantum error correction": 0.65
+        },
+        "cdif:modelIdentifier": "codata/cdif-leppard",
+        "cdif:modelVersion": "appnp-2layer-768d-v1",
+        "cdif:evaluationTimestamp": "2026-12-26T12:46:02Z",
+        "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
+      }
+    },
+    {
+      "@id": "#solar_zenith_deg",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "solar_zenith_angle",
+      "schema:alternateName": "solar_zenith_deg",
+      "schema:description": "Solar zenith angle measured in degrees, used as an environmental drift factor for hardware.",
+      "cdif:physicalDataType": "xsd:double",
+      "schema:unitText": "°",
+      "schema:unitCode": "http://qudt.org/vocab/unit/DEG",
+      "schema:additionalProperty": [
+        {
+          "@type": "schema:PropertyValue",
+          "schema:name": "SI base (rad)",
+          "schema:unitText": "rad",
+          "schema:unitCode": "http://qudt.org/vocab/unit/RAD"
+        }
+      ],
+      "schema:isPartOf": "Predictor (quantum computing) — qiskit-calibration-drift",
+      "prov:wasDerivedFrom": {
+        "@id": "https://huggingface.co/datasets/phanerozoic/qiskit-calibration-drift",
+        "column": "solar_zenith_deg",
+        "transformation": "None"
+      },
+      "cdif:canonicalConcept": "cdif:concept/solar_zenith_angle",
+      "cdif:descriptionStatus": "machine_predicted",
+      "cdif:mappingStatus": "machine_predicted",
+      "cdif:aiPrediction": {
+        "cdif:bridgeScore": 0.6489,
+        "cdif:domainScores": {
+          "quantum computing": 0.6651,
+          "quantum hardware": 0.6434,
+          "quantum error correction": 0.663
+        },
+        "cdif:modelIdentifier": "codata/cdif-leppard",
+        "cdif:modelVersion": "appnp-2layer-768d-v1",
+        "cdif:evaluationTimestamp": "2026-12-26T12:46:02Z",
+        "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
+      }
+    },
+    {
+      "@id": "#pL_error",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "pL_erasure_error",
+      "schema:alternateName": "pL_error",
+      "schema:description": "Error associated with pL-state erasure conversion in Rydberg atom arrays.",
+      "cdif:physicalDataType": "xsd:double",
+      "schema:isPartOf": "Outcome (quantum error correction) — H9LV4H",
+      "prov:wasDerivedFrom": {
+        "@id": "https://doi.org/10.7910/DVN/H9LV4H",
+        "column": "pL_error",
+        "transformation": "None"
+      },
+      "cdif:canonicalConcept": "cdif:concept/pl_erasure_error",
+      "cdif:descriptionStatus": "machine_predicted",
+      "cdif:mappingStatus": "machine_predicted",
+      "cdif:aiPrediction": {
+        "cdif:bridgeScore": 0.6475,
+        "cdif:domainScores": {
+          "quantum computing": 0.655,
+          "quantum hardware": 0.6376,
+          "quantum error correction": 0.6956
+        },
+        "cdif:modelIdentifier": "codata/cdif-leppard",
+        "cdif:modelVersion": "appnp-2layer-768d-v1",
+        "cdif:evaluationTimestamp": "2026-12-26T12:46:02Z",
+        "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
+      }
+    },
+    {
+      "@id": "#qubits",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "qubit_count",
+      "schema:alternateName": "qubits",
+      "schema:description": "The number of qubits used in the quantum circuit.",
+      "cdif:physicalDataType": "xsd:integer",
+      "schema:isPartOf": "Predictor (quantum computing) — quantum-circuits-8k",
+      "prov:wasDerivedFrom": {
+        "@id": "https://huggingface.co/datasets/merileijona/quantum-circuits-8k",
+        "column": "qubits",
+        "transformation": "None"
+      },
+      "cdif:canonicalConcept": "cdif:concept/qubit_count",
+      "cdif:descriptionStatus": "machine_predicted",
+      "cdif:mappingStatus": "machine_predicted",
+      "cdif:aiPrediction": {
+        "cdif:bridgeScore": 0.6439,
+        "cdif:domainScores": {
+          "quantum computing": 0.6888,
+          "quantum hardware": 0.6643,
+          "quantum error correction": 0.6323
+        },
+        "cdif:modelIdentifier": "codata/cdif-leppard",
+        "cdif:modelVersion": "appnp-2layer-768d-v1",
+        "cdif:evaluationTimestamp": "2026-12-26T12:46:02Z",
+        "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
+      }
+    },
+    {
+      "@id": "#unit",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "calibration_unit",
+      "schema:alternateName": "unit",
+      "schema:description": "The unit of measurement for the calibration property.",
+      "cdif:physicalDataType": "xsd:string",
+      "schema:isPartOf": "Predictor (quantum computing) — qiskit-calibration-drift",
+      "prov:wasDerivedFrom": {
+        "@id": "https://huggingface.co/datasets/phanerozoic/qiskit-calibration-drift",
+        "column": "unit",
+        "transformation": "None"
+      },
+      "cdif:canonicalConcept": "cdif:concept/calibration_unit",
+      "cdif:descriptionStatus": "machine_predicted",
+      "cdif:mappingStatus": "machine_predicted",
+      "cdif:aiPrediction": {
+        "cdif:bridgeScore": 0.6438,
+        "cdif:domainScores": {
+          "quantum computing": 0.6701,
+          "quantum hardware": 0.6388,
+          "quantum error correction": 0.6453
+        },
+        "cdif:modelIdentifier": "codata/cdif-leppard",
+        "cdif:modelVersion": "appnp-2layer-768d-v1",
+        "cdif:evaluationTimestamp": "2026-12-26T12:46:02Z",
+        "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
+      }
+    },
+    {
+      "@id": "#property",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "calibration_property",
+      "schema:alternateName": "property",
+      "schema:description": "The name of the hardware property being calibrated.",
+      "cdif:physicalDataType": "xsd:string",
+      "schema:isPartOf": "Predictor (quantum computing) — qiskit-calibration-drift",
+      "prov:wasDerivedFrom": {
+        "@id": "https://huggingface.co/datasets/phanerozoic/qiskit-calibration-drift",
+        "column": "property",
+        "transformation": "None"
+      },
+      "cdif:canonicalConcept": "cdif:concept/calibration_property",
+      "cdif:descriptionStatus": "machine_predicted",
+      "cdif:mappingStatus": "machine_predicted",
+      "cdif:aiPrediction": {
+        "cdif:bridgeScore": 0.6379,
+        "cdif:domainScores": {
+          "quantum computing": 0.6578,
+          "quantum hardware": 0.6495,
+          "quantum error correction": 0.6323
+        },
+        "cdif:modelIdentifier": "codata/cdif-leppard",
+        "cdif:modelVersion": "appnp-2layer-768d-v1",
+        "cdif:evaluationTimestamp": "2026-12-26T12:46:02Z",
+        "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
+      }
+    },
+    {
+      "@id": "#scope",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "calibration_scope",
+      "schema:alternateName": "scope",
+      "schema:description": "The scope or level (e.g., qubit, gate) of the calibration.",
+      "cdif:physicalDataType": "xsd:string",
+      "schema:isPartOf": "Predictor (quantum computing) — qiskit-calibration-drift",
+      "prov:wasDerivedFrom": {
+        "@id": "https://huggingface.co/datasets/phanerozoic/qiskit-calibration-drift",
+        "column": "scope",
+        "transformation": "None"
+      },
+      "cdif:canonicalConcept": "cdif:concept/calibration_scope",
+      "cdif:descriptionStatus": "machine_predicted",
+      "cdif:mappingStatus": "machine_predicted",
+      "cdif:aiPrediction": {
+        "cdif:bridgeScore": 0.6375,
+        "cdif:domainScores": {
+          "quantum computing": 0.6753,
+          "quantum hardware": 0.6462,
+          "quantum error correction": 0.6292
+        },
+        "cdif:modelIdentifier": "codata/cdif-leppard",
+        "cdif:modelVersion": "appnp-2layer-768d-v1",
+        "cdif:evaluationTimestamp": "2026-12-26T12:46:02Z",
+        "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
+      }
+    },
+    {
+      "@id": "#humidity_pct",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "relative_humidity",
+      "schema:alternateName": "humidity_pct",
+      "schema:description": "Ambient relative humidity measured in percent, used as a drift factor for hardware.",
+      "cdif:physicalDataType": "xsd:double",
+      "schema:unitText": "ng/L",
+      "schema:unitCode": "http://qudt.org/vocab/unit/NanoGM-PER-L",
+      "schema:additionalProperty": [
+        {
+          "@type": "schema:PropertyValue",
+          "schema:name": "Micrograms per liter",
+          "schema:unitText": "µg/L",
+          "schema:unitCode": "http://qudt.org/vocab/unit/MicroGM-PER-L"
+        },
+        {
+          "@type": "schema:PropertyValue",
+          "schema:name": "Milligrams per liter",
+          "schema:unitText": "mg/L",
+          "schema:unitCode": "http://qudt.org/vocab/unit/MilliGM-PER-L"
+        },
+        {
+          "@type": "schema:PropertyValue",
+          "schema:name": "Grams per liter",
+          "schema:unitText": "g/L",
+          "schema:unitCode": "http://qudt.org/vocab/unit/GM-PER-L"
+        }
+      ],
+      "schema:isPartOf": "Predictor (quantum computing) — qiskit-calibration-drift",
+      "prov:wasDerivedFrom": {
+        "@id": "https://huggingface.co/datasets/phanerozoic/qiskit-calibration-drift",
+        "column": "humidity_pct",
+        "transformation": "None"
+      },
+      "cdif:canonicalConcept": "cdif:concept/relative_humidity",
+      "cdif:descriptionStatus": "machine_predicted",
+      "cdif:mappingStatus": "machine_predicted",
+      "cdif:aiPrediction": {
+        "cdif:bridgeScore": 0.635,
+        "cdif:domainScores": {
+          "quantum computing": 0.6508,
+          "quantum hardware": 0.6314,
+          "quantum error correction": 0.639
+        },
+        "cdif:modelIdentifier": "codata/cdif-leppard",
+        "cdif:modelVersion": "appnp-2layer-768d-v1",
+        "cdif:evaluationTimestamp": "2026-12-26T12:46:02Z",
+        "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
+      }
+    },
+    {
+      "@id": "#pL",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "pL_state_population",
+      "schema:alternateName": "pL",
+      "schema:description": "Population or parameter of the pL state in Rydberg atom arrays.",
+      "cdif:physicalDataType": "xsd:double",
+      "schema:isPartOf": "Predictor (quantum computing) — H9LV4H",
+      "prov:wasDerivedFrom": {
+        "@id": "https://doi.org/10.7910/DVN/H9LV4H",
+        "column": "pL",
+        "transformation": "None"
+      },
+      "cdif:canonicalConcept": "cdif:concept/pl_state_population",
+      "cdif:descriptionStatus": "machine_predicted",
+      "cdif:mappingStatus": "machine_predicted",
+      "cdif:aiPrediction": {
+        "cdif:bridgeScore": 0.6341,
+        "cdif:domainScores": {
+          "quantum computing": 0.6478,
+          "quantum hardware": 0.6312,
+          "quantum error correction": 0.6366
+        },
+        "cdif:modelIdentifier": "codata/cdif-leppard",
+        "cdif:modelVersion": "appnp-2layer-768d-v1",
+        "cdif:evaluationTimestamp": "2026-12-26T12:46:02Z",
+        "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
+      }
+    },
+    {
+      "@id": "#mean_grad_var_decay_rate",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "mean_gradient_variance_decay_rate",
+      "schema:alternateName": "mean_grad_var_decay_rate",
+      "schema:description": "The average rate of decay for gradient variance in a quantum neural network or optimization task.",
+      "cdif:physicalDataType": "xsd:double",
+      "schema:isPartOf": "Predictor (quantum computing) — sirius-14k",
+      "prov:wasDerivedFrom": {
+        "@id": "https://huggingface.co/datasets/SiriusQuantum/sirius-14k",
+        "column": "mean_grad_var_decay_rate",
+        "transformation": "None"
+      },
+      "cdif:canonicalConcept": "cdif:concept/mean_gradient_variance_decay_rate",
+      "cdif:descriptionStatus": "machine_predicted",
+      "cdif:mappingStatus": "machine_predicted",
+      "cdif:aiPrediction": {
+        "cdif:bridgeScore": 0.622,
+        "cdif:domainScores": {
+          "quantum computing": 0.6374,
+          "quantum hardware": 0.6193,
+          "quantum error correction": 0.6217
+        },
+        "cdif:modelIdentifier": "codata/cdif-leppard",
+        "cdif:modelVersion": "appnp-2layer-768d-v1",
+        "cdif:evaluationTimestamp": "2026-12-26T12:46:02Z",
+        "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
+      }
+    },
+    {
+      "@id": "#calibration_age_seconds",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "calibration_age",
+      "schema:alternateName": "calibration_age_seconds",
+      "schema:description": "The time elapsed since the last hardware calibration in seconds.",
+      "cdif:physicalDataType": "xsd:double",
+      "schema:unitText": "s",
+      "schema:unitCode": "http://qudt.org/vocab/unit/SEC",
+      "schema:additionalProperty": [
+        {
+          "@type": "schema:PropertyValue",
+          "schema:name": "Minute",
+          "schema:unitText": "min",
+          "schema:unitCode": "http://qudt.org/vocab/unit/MIN"
+        },
+        {
+          "@type": "schema:PropertyValue",
+          "schema:name": "Hour",
+          "schema:unitText": "h",
+          "schema:unitCode": "http://qudt.org/vocab/unit/HR"
+        },
+        {
+          "@type": "schema:PropertyValue",
+          "schema:name": "Day",
+          "schema:unitText": "d",
+          "schema:unitCode": "http://qudt.org/vocab/unit/DAY"
+        },
+        {
+          "@type": "schema:PropertyValue",
+          "schema:name": "Year",
+          "schema:unitText": "yr",
+          "schema:unitCode": "http://qudt.org/vocab/unit/YR"
+        }
+      ],
+      "schema:isPartOf": "Predictor (quantum computing) — qiskit-calibration-drift",
+      "prov:wasDerivedFrom": {
+        "@id": "https://huggingface.co/datasets/phanerozoic/qiskit-calibration-drift",
+        "column": "calibration_age_seconds",
+        "transformation": "None"
+      },
+      "cdif:canonicalConcept": "cdif:concept/calibration_age",
+      "cdif:descriptionStatus": "machine_predicted",
+      "cdif:mappingStatus": "machine_predicted",
+      "cdif:aiPrediction": {
+        "cdif:bridgeScore": 0.6176,
+        "cdif:domainScores": {
+          "quantum computing": 0.639,
+          "quantum hardware": 0.6132,
+          "quantum error correction": 0.6205
+        },
+        "cdif:modelIdentifier": "codata/cdif-leppard",
+        "cdif:modelVersion": "appnp-2layer-768d-v1",
+        "cdif:evaluationTimestamp": "2026-12-26T12:46:02Z",
+        "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
+      }
+    },
+    {
+      "@id": "#backend",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "quantum_backend_id",
+      "schema:alternateName": "backend",
+      "schema:description": "The identifier of the quantum hardware backend used.",
+      "cdif:physicalDataType": "xsd:string",
+      "schema:isPartOf": "Predictor (quantum computing) — qiskit-calibration-drift",
+      "prov:wasDerivedFrom": {
+        "@id": "https://huggingface.co/datasets/phanerozoic/qiskit-calibration-drift",
+        "column": "backend",
+        "transformation": "None"
+      },
+      "cdif:canonicalConcept": "cdif:concept/quantum_backend_id",
+      "cdif:descriptionStatus": "machine_predicted",
+      "cdif:mappingStatus": "machine_predicted",
+      "cdif:aiPrediction": {
+        "cdif:bridgeScore": 0.6153,
+        "cdif:domainScores": {
+          "quantum computing": 0.6253,
+          "quantum hardware": 0.6137,
+          "quantum error correction": 0.6143
+        },
+        "cdif:modelIdentifier": "codata/cdif-leppard",
+        "cdif:modelVersion": "appnp-2layer-768d-v1",
+        "cdif:evaluationTimestamp": "2026-12-26T12:46:02Z",
+        "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
+      }
+    },
+    {
+      "@id": "#neutron_flux",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "neutron_flux",
+      "schema:alternateName": "neutron_flux",
+      "schema:description": "The flux of neutrons, used as an environmental noise factor for quantum hardware.",
+      "cdif:physicalDataType": "xsd:double",
+      "schema:isPartOf": "Predictor (quantum computing) — qiskit-calibration-drift",
+      "prov:wasDerivedFrom": {
+        "@id": "https://huggingface.co/datasets/phanerozoic/qiskit-calibration-drift",
+        "column": "neutron_flux",
+        "transformation": "None"
+      },
+      "cdif:canonicalConcept": "cdif:concept/neutron_flux",
+      "cdif:descriptionStatus": "machine_predicted",
+      "cdif:mappingStatus": "machine_predicted",
+      "cdif:aiPrediction": {
+        "cdif:bridgeScore": 0.6151,
+        "cdif:domainScores": {
+          "quantum computing": 0.6406,
+          "quantum hardware": 0.6087,
+          "quantum error correction": 0.6254
+        },
+        "cdif:modelIdentifier": "codata/cdif-leppard",
+        "cdif:modelVersion": "appnp-2layer-768d-v1",
+        "cdif:evaluationTimestamp": "2026-12-26T12:46:02Z",
+        "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
+      }
+    },
+    {
+      "@id": "#property_family",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "calibration_property_family",
+      "schema:alternateName": "property_family",
+      "schema:description": "The family or group to which a quantum hardware property belongs.",
+      "cdif:physicalDataType": "xsd:string",
+      "schema:isPartOf": "Predictor (quantum computing) — qiskit-calibration-drift",
+      "prov:wasDerivedFrom": {
+        "@id": "https://huggingface.co/datasets/phanerozoic/qiskit-calibration-drift",
+        "column": "property_family",
+        "transformation": "None"
+      },
+      "cdif:canonicalConcept": "cdif:concept/calibration_property_family",
+      "cdif:descriptionStatus": "machine_predicted",
+      "cdif:mappingStatus": "machine_predicted",
+      "cdif:aiPrediction": {
+        "cdif:bridgeScore": 0.6028,
+        "cdif:domainScores": {
+          "quantum computing": 0.6295,
+          "quantum hardware": 0.6226,
+          "quantum error correction": 0.5945
+        },
+        "cdif:modelIdentifier": "codata/cdif-leppard",
+        "cdif:modelVersion": "appnp-2layer-768d-v1",
+        "cdif:evaluationTimestamp": "2026-12-26T12:46:02Z",
+        "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
+      }
+    },
+    {
+      "@id": "#temperature_c",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "ambient_temperature",
+      "schema:alternateName": "temperature_c",
+      "schema:description": "The ambient temperature of the hardware environment in Celsius.",
+      "cdif:physicalDataType": "xsd:double",
+      "schema:unitText": "°C",
+      "schema:unitCode": "http://qudt.org/vocab/unit/DEG_C",
+      "schema:additionalProperty": [
+        {
+          "@type": "schema:PropertyValue",
+          "schema:name": "Kelvin",
+          "schema:unitText": "K",
+          "schema:unitCode": "http://qudt.org/vocab/unit/K"
+        },
+        {
+          "@type": "schema:PropertyValue",
+          "schema:name": "Fahrenheit",
+          "schema:unitText": "°F",
+          "schema:unitCode": "http://qudt.org/vocab/unit/DEG_F"
+        }
+      ],
+      "schema:isPartOf": "Predictor (quantum computing) — qiskit-calibration-drift",
+      "prov:wasDerivedFrom": {
+        "@id": "https://huggingface.co/datasets/phanerozoic/qiskit-calibration-drift",
+        "column": "temperature_c",
+        "transformation": "None"
+      },
+      "cdif:canonicalConcept": "cdif:concept/ambient_temperature",
+      "cdif:descriptionStatus": "machine_predicted",
+      "cdif:mappingStatus": "machine_predicted",
+      "cdif:aiPrediction": {
+        "cdif:bridgeScore": 0.6006,
+        "cdif:domainScores": {
+          "quantum computing": 0.6333,
+          "quantum hardware": 0.5926,
+          "quantum error correction": 0.6126
+        },
+        "cdif:modelIdentifier": "codata/cdif-leppard",
+        "cdif:modelVersion": "appnp-2layer-768d-v1",
+        "cdif:evaluationTimestamp": "2026-12-26T12:46:02Z",
+        "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
+      }
+    },
+    {
+      "@id": "#mean_loss_improvement",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "mean_loss_improvement",
+      "schema:alternateName": "mean_loss_improvement",
+      "schema:description": "The average improvement in loss function for a quantum circuit optimization.",
+      "cdif:physicalDataType": "xsd:double",
+      "schema:isPartOf": "Outcome (quantum error correction) — sirius-14k",
+      "prov:wasDerivedFrom": {
+        "@id": "https://huggingface.co/datasets/SiriusQuantum/sirius-14k",
+        "column": "mean_loss_improvement",
+        "transformation": "None"
+      },
+      "cdif:canonicalConcept": "cdif:concept/mean_loss_improvement",
+      "cdif:descriptionStatus": "machine_predicted",
+      "cdif:mappingStatus": "machine_predicted",
+      "cdif:aiPrediction": {
+        "cdif:bridgeScore": 0.5958,
+        "cdif:domainScores": {
+          "quantum computing": 0.5991,
+          "quantum hardware": 0.5923,
+          "quantum error correction": 0.6121
+        },
+        "cdif:modelIdentifier": "codata/cdif-leppard",
+        "cdif:modelVersion": "appnp-2layer-768d-v1",
+        "cdif:evaluationTimestamp": "2026-12-26T12:46:02Z",
+        "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
+      }
+    },
+    {
+      "@id": "#n_qubits",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "qubit_count",
+      "schema:alternateName": "n_qubits",
+      "schema:description": "The number of qubits in the quantum system.",
+      "cdif:physicalDataType": "xsd:integer",
+      "schema:isPartOf": "Predictor (quantum computing) — sirius-14k",
+      "prov:wasDerivedFrom": {
+        "@id": "https://huggingface.co/datasets/SiriusQuantum/sirius-14k",
+        "column": "n_qubits",
+        "transformation": "None"
+      },
+      "cdif:canonicalConcept": "cdif:concept/qubit_count",
+      "cdif:descriptionStatus": "machine_predicted",
+      "cdif:mappingStatus": "machine_predicted",
+      "cdif:aiPrediction": {
+        "cdif:bridgeScore": 0.5903,
+        "cdif:domainScores": {
+          "quantum computing": 0.6216,
+          "quantum hardware": 0.6072,
+          "quantum error correction": 0.5816
+        },
+        "cdif:modelIdentifier": "codata/cdif-leppard",
+        "cdif:modelVersion": "appnp-2layer-768d-v1",
+        "cdif:evaluationTimestamp": "2026-12-26T12:46:02Z",
+        "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
+      }
+    },
+    {
+      "@id": "#sub_domain",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "quantum_sub_domain",
+      "schema:alternateName": "sub_domain",
+      "schema:description": "The specific sub-domain of quantum computing for an instruction.",
+      "cdif:physicalDataType": "xsd:string",
+      "schema:isPartOf": "Predictor (quantum computing) — QuantumLLMInstruct",
+      "prov:wasDerivedFrom": {
+        "@id": "https://huggingface.co/datasets/BoltzmannEntropy/QuantumLLMInstruct",
+        "column": "sub_domain",
+        "transformation": "None"
+      },
+      "cdif:canonicalConcept": "cdif:concept/quantum_sub_domain",
+      "cdif:descriptionStatus": "machine_predicted",
+      "cdif:mappingStatus": "machine_predicted",
+      "cdif:aiPrediction": {
+        "cdif:bridgeScore": 0.5773,
+        "cdif:domainScores": {
+          "quantum computing": 0.6193,
+          "quantum hardware": 0.6023,
+          "quantum error correction": 0.5654
+        },
+        "cdif:modelIdentifier": "codata/cdif-leppard",
+        "cdif:modelVersion": "appnp-2layer-768d-v1",
+        "cdif:evaluationTimestamp": "2026-12-26T12:46:02Z",
+        "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
+      }
+    },
+    {
+      "@id": "#grad_var_ratio",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "gradient_variance_ratio",
+      "schema:alternateName": "grad_var_ratio",
+      "schema:description": "The ratio of gradient variance in a quantum optimization process.",
+      "cdif:physicalDataType": "xsd:double",
+      "schema:isPartOf": "Predictor (quantum computing) — sirius-14k",
+      "prov:wasDerivedFrom": {
+        "@id": "https://huggingface.co/datasets/SiriusQuantum/sirius-14k",
+        "column": "grad_var_ratio",
+        "transformation": "None"
+      },
+      "cdif:canonicalConcept": "cdif:concept/gradient_variance_ratio",
+      "cdif:descriptionStatus": "machine_predicted",
+      "cdif:mappingStatus": "machine_predicted",
+      "cdif:aiPrediction": {
+        "cdif:bridgeScore": 0.5754,
+        "cdif:domainScores": {
+          "quantum computing": 0.6059,
+          "quantum hardware": 0.5869,
+          "quantum error correction": 0.5678
+        },
+        "cdif:modelIdentifier": "codata/cdif-leppard",
+        "cdif:modelVersion": "appnp-2layer-768d-v1",
+        "cdif:evaluationTimestamp": "2026-12-26T12:46:02Z",
+        "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
+      }
+    },
+    {
+      "@id": "#mean_curvature_proxy",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "mean_curvature_proxy",
+      "schema:alternateName": "mean_curvature_proxy",
+      "schema:description": "A proxy measure for the average curvature of the quantum cost landscape.",
+      "cdif:physicalDataType": "xsd:double",
+      "schema:isPartOf": "Predictor (quantum computing) — sirius-14k",
+      "prov:wasDerivedFrom": {
+        "@id": "https://huggingface.co/datasets/SiriusQuantum/sirius-14k",
+        "column": "mean_curvature_proxy",
+        "transformation": "None"
+      },
+      "cdif:canonicalConcept": "cdif:concept/mean_curvature_proxy",
+      "cdif:descriptionStatus": "machine_predicted",
+      "cdif:mappingStatus": "machine_predicted",
+      "cdif:aiPrediction": {
+        "cdif:bridgeScore": 0.5725,
+        "cdif:domainScores": {
+          "quantum computing": 0.602,
+          "quantum hardware": 0.5913,
+          "quantum error correction": 0.5639
+        },
+        "cdif:modelIdentifier": "codata/cdif-leppard",
+        "cdif:modelVersion": "appnp-2layer-768d-v1",
+        "cdif:evaluationTimestamp": "2026-12-26T12:46:02Z",
+        "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
+      }
+    },
+    {
+      "@id": "#main_domain",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "quantum_main_domain",
+      "schema:alternateName": "main_domain",
+      "schema:description": "The primary domain of quantum computing for an instruction.",
+      "cdif:physicalDataType": "xsd:string",
+      "schema:isPartOf": "Predictor (quantum computing) — QuantumLLMInstruct",
+      "prov:wasDerivedFrom": {
+        "@id": "https://huggingface.co/datasets/BoltzmannEntropy/QuantumLLMInstruct",
+        "column": "main_domain",
+        "transformation": "None"
+      },
+      "cdif:canonicalConcept": "cdif:concept/quantum_main_domain",
+      "cdif:descriptionStatus": "machine_predicted",
+      "cdif:mappingStatus": "machine_predicted",
+      "cdif:aiPrediction": {
+        "cdif:bridgeScore": 0.5657,
+        "cdif:domainScores": {
+          "quantum computing": 0.6005,
+          "quantum hardware": 0.5797,
+          "quantum error correction": 0.557
+        },
+        "cdif:modelIdentifier": "codata/cdif-leppard",
+        "cdif:modelVersion": "appnp-2layer-768d-v1",
+        "cdif:evaluationTimestamp": "2026-12-26T12:46:02Z",
+        "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
+      }
+    },
+    {
+      "@id": "#gate_fidelity",
+      "@type": [
+        "cdi:ConceptualVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "gate fidelity",
+      "schema:alternateName": "gate fidelity",
+      "schema:description": "[STUDY EXPOSURE] User-specified exposure/predictor variable 'gate fidelity' for quantum computing -> quantum hardware -> quantum error correction.",
+      "cdif:physicalDataType": "xsd:double",
+      "schema:isPartOf": "Exposure Variable",
+      "cdif:canonicalConcept": "cdif:concept/gate_fidelity",
+      "cdif:descriptionStatus": "machine_predicted",
+      "cdif:mappingStatus": "machine_predicted",
+      "cdif:variableStatus": "required_exposure"
+    },
+    {
+      "@id": "#coherence_time",
+      "@type": [
+        "cdi:ConceptualVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "coherence time",
+      "schema:alternateName": "coherence time",
+      "schema:description": "[STUDY EXPOSURE] User-specified exposure/predictor variable 'coherence time' for quantum computing -> quantum hardware -> quantum error correction.",
+      "cdif:physicalDataType": "xsd:double",
+      "schema:isPartOf": "Exposure Variable",
+      "cdif:canonicalConcept": "cdif:concept/coherence_time",
+      "cdif:descriptionStatus": "machine_predicted",
+      "cdif:mappingStatus": "machine_predicted",
+      "cdif:variableStatus": "required_exposure"
+    },
+    {
+      "@id": "#quantum_volume",
+      "@type": [
+        "cdi:ConceptualVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "quantum volume",
+      "schema:alternateName": "quantum volume",
+      "schema:description": "[STUDY EXPOSURE] User-specified exposure/predictor variable 'quantum volume' for quantum computing -> quantum hardware -> quantum error correction.",
+      "cdif:physicalDataType": "xsd:double",
+      "schema:isPartOf": "Exposure Variable",
+      "cdif:canonicalConcept": "cdif:concept/quantum_volume",
+      "cdif:descriptionStatus": "machine_predicted",
+      "cdif:mappingStatus": "machine_predicted",
+      "cdif:variableStatus": "required_exposure"
+    },
+    {
+      "@id": "#circuit_depth",
+      "@type": [
+        "cdi:ConceptualVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "circuit depth",
+      "schema:alternateName": "circuit depth",
+      "schema:description": "[STUDY EXPOSURE] User-specified exposure/predictor variable 'circuit depth' for quantum computing -> quantum hardware -> quantum error correction.",
+      "cdif:physicalDataType": "xsd:double",
+      "schema:isPartOf": "Exposure Variable",
+      "cdif:canonicalConcept": "cdif:concept/circuit_depth",
+      "cdif:descriptionStatus": "machine_predicted",
+      "cdif:mappingStatus": "machine_predicted",
+      "cdif:variableStatus": "required_exposure"
+    }
+  ],
+  "schema:distribution": [
+    {
+      "@type": "schema:DataDownload",
+      "@id": "https://huggingface.co/datasets/merileijona/quantum-circuits-8k",
+      "schema:name": "quantum-circuits-8k",
+      "schema:contentUrl": "https://huggingface.co/datasets/merileijona/quantum-circuits-8k"
+    },
+    {
+      "@type": "schema:DataDownload",
+      "@id": "https://huggingface.co/datasets/phanerozoic/qiskit-calibration-drift",
+      "schema:name": "qiskit-calibration-drift",
+      "schema:contentUrl": "https://huggingface.co/datasets/phanerozoic/qiskit-calibration-drift"
+    },
+    {
+      "@type": "schema:DataDownload",
+      "@id": "https://doi.org/10.7910/DVN/H9LV4H",
+      "schema:name": "H9LV4H",
+      "schema:contentUrl": "https://doi.org/10.7910/DVN/H9LV4H"
+    },
+    {
+      "@type": "schema:DataDownload",
+      "@id": "https://huggingface.co/datasets/SiriusQuantum/sirius-14k",
+      "schema:name": "sirius-14k",
+      "schema:contentUrl": "https://huggingface.co/datasets/SiriusQuantum/sirius-14k"
+    },
+    {
+      "@type": "schema:DataDownload",
+      "@id": "https://huggingface.co/datasets/BoltzmannEntropy/QuantumLLMInstruct",
+      "schema:name": "QuantumLLMInstruct",
+      "schema:contentUrl": "https://huggingface.co/datasets/BoltzmannEntropy/QuantumLLMInstruct"
+    }
+  ],
+  "schema:creativeWorkStatus": "Draft",
+  "cdif:curationStatus": "automated_draft_unreviewed",
+  "cdif:manualReviewRequired": true,
+  "cdif:reviewStatus": "pending_human_review",
+  "cdif:queryTemporalFilter": "2010/2026",
+  "cdif:aiValidationMetrics": {
+    "benchmark_id": "es-metadata-gold-standard",
+    "curator_status": "derived_from_es_metadata (8 curated datasets)",
+    "gold_total": 16,
+    "gold_matched": 10,
+    "gold_matched_top_5": 4,
+    "gold_matched_top_10": 5,
+    "gold_matched_top_20": 9,
+    "gold_matched_below_20": 1,
+    "total_predictions_evaluated": 33,
+    "precision_at_5": 0.8,
+    "precision_at_10": 0.5,
+    "precision_at_20": 0.45,
+    "recall_at_5": 0.25,
+    "recall_at_10": 0.3125,
+    "recall_at_20": 0.5625,
+    "ndcg_at_10": 0.3883,
+    "ndcg_at_20": 0.4448,
+    "mrr": 0.5,
+    "map": 0.371,
+    "cross_domain_role_coverage": 0.6667,
+    "covered_roles": [
+      "cross-domain",
+      "quantum error correction"
+    ],
+    "expected_roles": [
+      "cross-domain",
+      "quantum computing",
+      "quantum error correction"
+    ],
+    "negative_controls_tested": 8,
+    "negative_control_rejection": 1.0,
+    "negative_control_hits": [],
+    "matched_variables": [
+      {
+        "rank": 2,
+        "predicted": "is_new_measurement",
+        "gold": "is_new_measurement",
+        "role": "cross-domain",
+        "grade": 2,
+        "bridge_score": 0.6786
+      },
+      {
+        "rank": 3,
+        "predicted": "pth_error",
+        "gold": "pth_error",
+        "role": "quantum error correction",
+        "grade": 2,
+        "bridge_score": 0.6779
+      },
+      {
+        "rank": 4,
+        "predicted": "de_error",
+        "gold": "de_error",
+        "role": "quantum error correction",
+        "grade": 2,
+        "bridge_score": 0.6625
+      },
+      {
+        "rank": 5,
+        "predicted": "qasm",
+        "gold": "circuit_qasm",
+        "role": "cross-domain",
+        "grade": 2,
+        "bridge_score": 0.6623
+      },
+      {
+        "rank": 7,
+        "predicted": "pth",
+        "gold": "depth",
+        "role": "cross-domain",
+        "grade": 2,
+        "bridge_score": 0.6571
+      },
+      {
+        "rank": 12,
+        "predicted": "qubit_a",
+        "gold": "qubit_a",
+        "role": "cross-domain",
+        "grade": 2,
+        "bridge_score": 0.6528
+      },
+      {
+        "rank": 13,
+        "predicted": "qubit_b",
+        "gold": "qubit_b",
+        "role": "cross-domain",
+        "grade": 2,
+        "bridge_score": 0.6501
+      },
+      {
+        "rank": 15,
+        "predicted": "pL_error",
+        "gold": "pL_error",
+        "role": "quantum error correction",
+        "grade": 2,
+        "bridge_score": 0.6475
+      },
+      {
+        "rank": 16,
+        "predicted": "qubits",
+        "gold": "qubits",
+        "role": "cross-domain",
+        "grade": 2,
+        "bridge_score": 0.6439
+      },
+      {
+        "rank": 27,
+        "predicted": "temperature_c",
+        "gold": "temperature_c",
+        "role": "cross-domain",
+        "grade": 2,
+        "bridge_score": 0.6006
+      }
+    ],
+    "missed_variables": [
+      "Quantum_Computing_Investment",
+      "token_count",
+      "error_type",
+      "n_qubits",
+      "mean_trainability_lifetime",
+      "measurement_nodes"
+    ]
+  },
+  "cdif:joinCompatibilityChecks": {
+    "identifier_validation": [],
+    "temporal_alignment": {
+      "status": "FAIL_NO_SHARED_TEMPORAL_KEY",
+      "detail": "No exact shared temporal key across 5 datasets (query window: 2010–2026); align observation years/vintages before joining."
+    },
+    "unit_compatibility": {
+      "status": "FAIL_UNIT_HARMONIZATION_REQUIRED",
+      "detail": "Multiple incompatible units detected within the same domain (quantum computing: ng/L, s, °, °C) — normalize via QUDT/Pint before statistical modeling.",
+      "conflicts": {
+        "quantum computing": [
+          "ng/L",
+          "s",
+          "°",
+          "°C"
+        ]
+      },
+      "missing_units": 29
+    }
+  },
+  "cdif:joinKeyTaxonomy": {
+    "1. Entity / Geographic identifiers": [],
+    "2. Temporal dimensions": [
+      {
+        "variable": "timestamp",
+        "role": "temporal",
+        "dataset_count": 1
+      }
+    ],
+    "3. Geographic attributes (observation location)": [],
+    "4. Geographic classifications": [],
+    "5. Survey questions & analytical attributes": [],
+    "6. Spatial coordinates": [
+      {
+        "variable": "latitude",
+        "role": "spatial",
+        "dataset_count": 1
+      },
+      {
+        "variable": "longitude",
+        "role": "spatial",
+        "dataset_count": 1
+      }
+    ]
+  },
+  "cdif:aiExpandedQueryKeywords": {
+    "gnn": {
+      "quantum computing": [
+        "quantum algorithm"
+      ],
+      "quantum error correction": [
+        "correctedcountscpsspotnumberwavelengthnm"
+      ]
+    },
+    "llm": {
+      "quantum computing": [
+        "quantum circuit depth",
+        "algorithmic complexity",
+        "quantum state fidelity",
+        "gate operation time",
+        "qubit coherence time"
+      ],
+      "quantum hardware": [
+        "qubit connectivity map",
+        "readout error rate",
+        "cross talk noise",
+        "cryogenic temperature stability",
+        "control pulse amplitude"
+      ],
+      "quantum error correction": [
+        "syndrome measurement outcome",
+        "logical error rate",
+        "code distance",
+        "threshold probability",
+        "stabilizer measurement frequency"
+      ]
+    }
+  },
+  "cdif:missingDataPredictions": [
+    {
+      "variable": "physical_qubit_count",
+      "role": "Exposure",
+      "status": "Found, unverified",
+      "source_and_column": "qiskit-calibration-drift: backend",
+      "action": "Map backend IDs to total physical qubit counts for the 2010-2026 timeline",
+      "curation_status": "machine_predicted"
+    },
+    {
+      "variable": "two_qubit_gate_fidelity",
+      "role": "Exposure",
+      "status": "Found, unverified",
+      "source_and_column": "qiskit-calibration-drift: value",
+      "action": "Filter property_family for 'gate' and property for 'fidelity' or 'error_rate'",
+      "curation_status": "machine_predicted"
+    },
+    {
+      "variable": "coherence_time_T2",
+      "role": "Exposure",
+      "status": "Found, unverified",
+      "source_and_column": "qiskit-calibration-drift: value",
+      "action": "Filter property for T1/T2 relaxation and dephasing times",
+      "curation_status": "machine_predicted"
+    },
+    {
+      "variable": "logical_error_rate",
+      "role": "Outcome",
+      "status": "Found, unverified",
+      "source_and_column": "Erasure conversion for fault-tolerant quantum computing in alkaline ea: pL",
+      "action": "Verify if pL represents the logical error rate for specific QEC codes",
+      "curation_status": "machine_predicted"
+    },
+    {
+      "variable": "code_distance",
+      "role": "Mediator",
+      "status": "Needed",
+      "source_and_column": "To be identified",
+      "action": "Search for datasets specifying the distance (d) of the surface or color code used",
+      "curation_status": "machine_predicted"
+    },
+    {
+      "variable": "fault_tolerance_threshold",
+      "role": "Outcome component",
+      "status": "Needed",
+      "source_and_column": "To be identified",
+      "action": "Identify benchmarks comparing physical error rates against the theoretical QEC threshold",
+      "curation_status": "machine_predicted"
+    },
+    {
+      "variable": "hardware_platform_type",
+      "role": "Control",
+      "status": "Needed",
+      "source_and_column": "To be identified",
+      "action": "Categorize data by modality (e.g., Superconducting, Trapped Ion, Neutral Atom)",
+      "curation_status": "machine_predicted"
+    }
+  ],
+  "cdif:sssomMappings": [
+    {
+      "subject_id": "https://huggingface.co/datasets/merileijona/quantum-circuits-8k#variation",
+      "subject_label": "variation",
+      "predicate_id": "skos:relatedMatch",
+      "object_id": "cdif:concept/circuit_variation",
+      "object_label": "circuit_variation",
+      "mapping_justification": "cdif:AIPredictionMatching",
+      "similarity_score": 0.6912,
+      "similarity_measure": "cdif-leppard:appnp_gnn_bridge",
+      "confidence": "",
+      "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
+      "review_status": "machine_predicted",
+      "reviewer_id": "",
+      "source_evidence": "https://huggingface.co/datasets/merileijona/quantum-circuits-8k | The variation metric of a quantum circuit.",
+      "mapping_tool": "codata/cdif-leppard",
+      "mapping_date": "2026-12-26",
+      "comment": "candidate_cross_domain_gnn_bridge"
+    },
+    {
+      "subject_id": "https://huggingface.co/datasets/phanerozoic/qiskit-calibration-drift#is_new_measurement",
+      "subject_label": "is_new_measurement",
+      "predicate_id": "skos:relatedMatch",
+      "object_id": "cdif:concept/is_new_measurement",
+      "object_label": "is_new_measurement",
+      "mapping_justification": "cdif:AIPredictionMatching",
+      "similarity_score": 0.6786,
+      "similarity_measure": "cdif-leppard:appnp_gnn_bridge",
+      "confidence": "",
+      "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
+      "review_status": "machine_predicted",
+      "reviewer_id": "",
+      "source_evidence": "https://huggingface.co/datasets/phanerozoic/qiskit-calibration-drift | Boolean flag indicating if the calibration measurement is a new instance.",
+      "mapping_tool": "codata/cdif-leppard",
+      "mapping_date": "2026-12-26",
+      "comment": "candidate_cross_domain_gnn_bridge"
+    },
+    {
+      "subject_id": "https://doi.org/10.7910/DVN/H9LV4H#pth_error",
+      "subject_label": "pth_error",
+      "predicate_id": "skos:relatedMatch",
+      "object_id": "cdif:concept/pth_erasure_error",
+      "object_label": "pth_erasure_error",
+      "mapping_justification": "cdif:AIPredictionMatching",
+      "similarity_score": 0.6779,
+      "similarity_measure": "cdif-leppard:appnp_gnn_bridge",
+      "confidence": "",
+      "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
+      "review_status": "machine_predicted",
+      "reviewer_id": "",
+      "source_evidence": "https://doi.org/10.7910/DVN/H9LV4H | Error associated with pth-state erasure conversion in Rydberg atom arrays.",
+      "mapping_tool": "codata/cdif-leppard",
+      "mapping_date": "2026-12-26",
+      "comment": "candidate_cross_domain_gnn_bridge"
+    },
+    {
+      "subject_id": "https://doi.org/10.7910/DVN/H9LV4H#de_error",
+      "subject_label": "de_error",
+      "predicate_id": "skos:relatedMatch",
+      "object_id": "cdif:concept/de_erasure_error",
+      "object_label": "de_erasure_error",
+      "mapping_justification": "cdif:AIPredictionMatching",
+      "similarity_score": 0.6625,
+      "similarity_measure": "cdif-leppard:appnp_gnn_bridge",
+      "confidence": "",
+      "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
+      "review_status": "machine_predicted",
+      "reviewer_id": "",
+      "source_evidence": "https://doi.org/10.7910/DVN/H9LV4H | Error associated with de-state erasure conversion in Rydberg atom arrays.",
+      "mapping_tool": "codata/cdif-leppard",
+      "mapping_date": "2026-12-26",
+      "comment": "candidate_cross_domain_gnn_bridge"
+    },
+    {
+      "subject_id": "https://huggingface.co/datasets/merileijona/quantum-circuits-8k#qasm",
+      "subject_label": "qasm",
+      "predicate_id": "skos:relatedMatch",
+      "object_id": "cdif:concept/open_qasm_code",
+      "object_label": "open_qasm_code",
+      "mapping_justification": "cdif:AIPredictionMatching",
+      "similarity_score": 0.6623,
+      "similarity_measure": "cdif-leppard:appnp_gnn_bridge",
+      "confidence": "",
+      "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
+      "review_status": "machine_predicted",
+      "reviewer_id": "",
+      "source_evidence": "https://huggingface.co/datasets/merileijona/quantum-circuits-8k | The quantum assembly language (QASM) representation of the circuit.",
+      "mapping_tool": "codata/cdif-leppard",
+      "mapping_date": "2026-12-26",
+      "comment": "candidate_cross_domain_gnn_bridge"
+    },
+    {
+      "subject_id": "https://doi.org/10.7910/DVN/H9LV4H#Re",
+      "subject_label": "Re",
+      "predicate_id": "skos:relatedMatch",
+      "object_id": "cdif:concept/re_state_population",
+      "object_label": "re_state_population",
+      "mapping_justification": "cdif:AIPredictionMatching",
+      "similarity_score": 0.6572,
+      "similarity_measure": "cdif-leppard:appnp_gnn_bridge",
+      "confidence": "",
+      "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
+      "review_status": "machine_predicted",
+      "reviewer_id": "",
+      "source_evidence": "https://doi.org/10.7910/DVN/H9LV4H | Population or parameter of the Re state in Rydberg atom arrays.",
+      "mapping_tool": "codata/cdif-leppard",
+      "mapping_date": "2026-12-26",
+      "comment": "candidate_cross_domain_gnn_bridge"
+    },
+    {
+      "subject_id": "https://doi.org/10.7910/DVN/H9LV4H#pth",
+      "subject_label": "pth",
+      "predicate_id": "skos:relatedMatch",
+      "object_id": "cdif:concept/pth_state_population",
+      "object_label": "pth_state_population",
+      "mapping_justification": "cdif:AIPredictionMatching",
+      "similarity_score": 0.6571,
+      "similarity_measure": "cdif-leppard:appnp_gnn_bridge",
+      "confidence": "",
+      "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
+      "review_status": "machine_predicted",
+      "reviewer_id": "",
+      "source_evidence": "https://doi.org/10.7910/DVN/H9LV4H | Population or parameter of the pth state in Rydberg atom arrays.",
+      "mapping_tool": "codata/cdif-leppard",
+      "mapping_date": "2026-12-26",
+      "comment": "candidate_cross_domain_gnn_bridge"
+    },
+    {
+      "subject_id": "https://doi.org/10.7910/DVN/H9LV4H#de",
+      "subject_label": "de",
+      "predicate_id": "skos:relatedMatch",
+      "object_id": "cdif:concept/de_state_population",
+      "object_label": "de_state_population",
+      "mapping_justification": "cdif:AIPredictionMatching",
+      "similarity_score": 0.6565,
+      "similarity_measure": "cdif-leppard:appnp_gnn_bridge",
+      "confidence": "",
+      "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
+      "review_status": "machine_predicted",
+      "reviewer_id": "",
+      "source_evidence": "https://doi.org/10.7910/DVN/H9LV4H | Population or parameter of the de state in Rydberg atom arrays.",
+      "mapping_tool": "codata/cdif-leppard",
+      "mapping_date": "2026-12-26",
+      "comment": "candidate_cross_domain_gnn_bridge"
+    },
+    {
+      "subject_id": "https://huggingface.co/datasets/merileijona/quantum-circuits-8k#circuit_qasm",
+      "subject_label": "circuit_qasm",
+      "predicate_id": "skos:relatedMatch",
+      "object_id": "cdif:concept/circuit_qasm",
+      "object_label": "circuit_qasm",
+      "mapping_justification": "cdif:AIPredictionMatching",
+      "similarity_score": 0.6556,
+      "similarity_measure": "cdif-leppard:appnp_gnn_bridge",
+      "confidence": "",
+      "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
+      "review_status": "machine_predicted",
+      "reviewer_id": "",
+      "source_evidence": "https://huggingface.co/datasets/merileijona/quantum-circuits-8k | The QASM representation of the quantum circuit.",
+      "mapping_tool": "codata/cdif-leppard",
+      "mapping_date": "2026-12-26",
+      "comment": "candidate_cross_domain_gnn_bridge"
+    },
+    {
+      "subject_id": "https://huggingface.co/datasets/phanerozoic/qiskit-calibration-drift#value",
+      "subject_label": "value",
+      "predicate_id": "skos:relatedMatch",
+      "object_id": "cdif:concept/calibration_value",
+      "object_label": "calibration_value",
+      "mapping_justification": "cdif:AIPredictionMatching",
+      "similarity_score": 0.6552,
+      "similarity_measure": "cdif-leppard:appnp_gnn_bridge",
+      "confidence": "",
+      "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
+      "review_status": "machine_predicted",
+      "reviewer_id": "",
+      "source_evidence": "https://huggingface.co/datasets/phanerozoic/qiskit-calibration-drift | The measured numerical value of a calibration property.",
+      "mapping_tool": "codata/cdif-leppard",
+      "mapping_date": "2026-12-26",
+      "comment": "candidate_cross_domain_gnn_bridge"
+    },
+    {
+      "subject_id": "https://huggingface.co/datasets/phanerozoic/qiskit-calibration-drift#is_failure_ceiling",
+      "subject_label": "is_failure_ceiling",
+      "predicate_id": "skos:relatedMatch",
+      "object_id": "cdif:concept/is_failure_ceiling",
+      "object_label": "is_failure_ceiling",
+      "mapping_justification": "cdif:AIPredictionMatching",
+      "similarity_score": 0.6535,
+      "similarity_measure": "cdif-leppard:appnp_gnn_bridge",
+      "confidence": "",
+      "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
+      "review_status": "machine_predicted",
+      "reviewer_id": "",
+      "source_evidence": "https://huggingface.co/datasets/phanerozoic/qiskit-calibration-drift | Indicator if the calibration failure has reached a maximum threshold.",
+      "mapping_tool": "codata/cdif-leppard",
+      "mapping_date": "2026-12-26",
+      "comment": "candidate_cross_domain_gnn_bridge"
+    },
+    {
+      "subject_id": "https://huggingface.co/datasets/phanerozoic/qiskit-calibration-drift#qubit_a",
+      "subject_label": "qubit_a",
+      "predicate_id": "skos:relatedMatch",
+      "object_id": "cdif:concept/qubit_a_id",
+      "object_label": "qubit_a_id",
+      "mapping_justification": "cdif:AIPredictionMatching",
+      "similarity_score": 0.6528,
+      "similarity_measure": "cdif-leppard:appnp_gnn_bridge",
+      "confidence": "",
+      "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
+      "review_status": "machine_predicted",
+      "reviewer_id": "",
+      "source_evidence": "https://huggingface.co/datasets/phanerozoic/qiskit-calibration-drift | Identifier for the first qubit in a calibration pair.",
+      "mapping_tool": "codata/cdif-leppard",
+      "mapping_date": "2026-12-26",
+      "comment": "candidate_cross_domain_gnn_bridge"
+    },
+    {
+      "subject_id": "https://huggingface.co/datasets/phanerozoic/qiskit-calibration-drift#qubit_b",
+      "subject_label": "qubit_b",
+      "predicate_id": "skos:relatedMatch",
+      "object_id": "cdif:concept/qubit_b_id",
+      "object_label": "qubit_b_id",
+      "mapping_justification": "cdif:AIPredictionMatching",
+      "similarity_score": 0.6501,
+      "similarity_measure": "cdif-leppard:appnp_gnn_bridge",
+      "confidence": "",
+      "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
+      "review_status": "machine_predicted",
+      "reviewer_id": "",
+      "source_evidence": "https://huggingface.co/datasets/phanerozoic/qiskit-calibration-drift | Identifier for the second qubit in a calibration pair.",
+      "mapping_tool": "codata/cdif-leppard",
+      "mapping_date": "2026-12-26",
+      "comment": "candidate_cross_domain_gnn_bridge"
+    },
+    {
+      "subject_id": "https://huggingface.co/datasets/phanerozoic/qiskit-calibration-drift#solar_zenith_deg",
+      "subject_label": "solar_zenith_deg",
+      "predicate_id": "skos:relatedMatch",
+      "object_id": "cdif:concept/solar_zenith_angle",
+      "object_label": "solar_zenith_angle",
+      "mapping_justification": "cdif:AIPredictionMatching",
+      "similarity_score": 0.6489,
+      "similarity_measure": "cdif-leppard:appnp_gnn_bridge",
+      "confidence": "",
+      "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
+      "review_status": "machine_predicted",
+      "reviewer_id": "",
+      "source_evidence": "https://huggingface.co/datasets/phanerozoic/qiskit-calibration-drift | Solar zenith angle measured in degrees, used as an environmental drift factor for hardware.",
+      "mapping_tool": "codata/cdif-leppard",
+      "mapping_date": "2026-12-26",
+      "comment": "candidate_cross_domain_gnn_bridge"
+    },
+    {
+      "subject_id": "https://doi.org/10.7910/DVN/H9LV4H#pL_error",
+      "subject_label": "pL_error",
+      "predicate_id": "skos:relatedMatch",
+      "object_id": "cdif:concept/pl_erasure_error",
+      "object_label": "pL_erasure_error",
+      "mapping_justification": "cdif:AIPredictionMatching",
+      "similarity_score": 0.6475,
+      "similarity_measure": "cdif-leppard:appnp_gnn_bridge",
+      "confidence": "",
+      "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
+      "review_status": "machine_predicted",
+      "reviewer_id": "",
+      "source_evidence": "https://doi.org/10.7910/DVN/H9LV4H | Error associated with pL-state erasure conversion in Rydberg atom arrays.",
+      "mapping_tool": "codata/cdif-leppard",
+      "mapping_date": "2026-12-26",
+      "comment": "candidate_cross_domain_gnn_bridge"
+    },
+    {
+      "subject_id": "https://huggingface.co/datasets/merileijona/quantum-circuits-8k#qubits",
+      "subject_label": "qubits",
+      "predicate_id": "skos:relatedMatch",
+      "object_id": "cdif:concept/qubit_count",
+      "object_label": "qubit_count",
+      "mapping_justification": "cdif:AIPredictionMatching",
+      "similarity_score": 0.6439,
+      "similarity_measure": "cdif-leppard:appnp_gnn_bridge",
+      "confidence": "",
+      "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
+      "review_status": "machine_predicted",
+      "reviewer_id": "",
+      "source_evidence": "https://huggingface.co/datasets/merileijona/quantum-circuits-8k | The number of qubits used in the quantum circuit.",
+      "mapping_tool": "codata/cdif-leppard",
+      "mapping_date": "2026-12-26",
+      "comment": "candidate_cross_domain_gnn_bridge"
+    },
+    {
+      "subject_id": "https://huggingface.co/datasets/phanerozoic/qiskit-calibration-drift#unit",
+      "subject_label": "unit",
+      "predicate_id": "skos:relatedMatch",
+      "object_id": "cdif:concept/calibration_unit",
+      "object_label": "calibration_unit",
+      "mapping_justification": "cdif:AIPredictionMatching",
+      "similarity_score": 0.6438,
+      "similarity_measure": "cdif-leppard:appnp_gnn_bridge",
+      "confidence": "",
+      "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
+      "review_status": "machine_predicted",
+      "reviewer_id": "",
+      "source_evidence": "https://huggingface.co/datasets/phanerozoic/qiskit-calibration-drift | The unit of measurement for the calibration property.",
+      "mapping_tool": "codata/cdif-leppard",
+      "mapping_date": "2026-12-26",
+      "comment": "candidate_cross_domain_gnn_bridge"
+    },
+    {
+      "subject_id": "https://huggingface.co/datasets/phanerozoic/qiskit-calibration-drift#property",
+      "subject_label": "property",
+      "predicate_id": "skos:relatedMatch",
+      "object_id": "cdif:concept/calibration_property",
+      "object_label": "calibration_property",
+      "mapping_justification": "cdif:AIPredictionMatching",
+      "similarity_score": 0.6379,
+      "similarity_measure": "cdif-leppard:appnp_gnn_bridge",
+      "confidence": "",
+      "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
+      "review_status": "machine_predicted",
+      "reviewer_id": "",
+      "source_evidence": "https://huggingface.co/datasets/phanerozoic/qiskit-calibration-drift | The name of the hardware property being calibrated.",
+      "mapping_tool": "codata/cdif-leppard",
+      "mapping_date": "2026-12-26",
+      "comment": "candidate_cross_domain_gnn_bridge"
+    },
+    {
+      "subject_id": "https://huggingface.co/datasets/phanerozoic/qiskit-calibration-drift#scope",
+      "subject_label": "scope",
+      "predicate_id": "skos:relatedMatch",
+      "object_id": "cdif:concept/calibration_scope",
+      "object_label": "calibration_scope",
+      "mapping_justification": "cdif:AIPredictionMatching",
+      "similarity_score": 0.6375,
+      "similarity_measure": "cdif-leppard:appnp_gnn_bridge",
+      "confidence": "",
+      "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
+      "review_status": "machine_predicted",
+      "reviewer_id": "",
+      "source_evidence": "https://huggingface.co/datasets/phanerozoic/qiskit-calibration-drift | The scope or level (e.g., qubit, gate) of the calibration.",
+      "mapping_tool": "codata/cdif-leppard",
+      "mapping_date": "2026-12-26",
+      "comment": "candidate_cross_domain_gnn_bridge"
+    },
+    {
+      "subject_id": "https://huggingface.co/datasets/phanerozoic/qiskit-calibration-drift#humidity_pct",
+      "subject_label": "humidity_pct",
+      "predicate_id": "skos:relatedMatch",
+      "object_id": "cdif:concept/relative_humidity",
+      "object_label": "relative_humidity",
+      "mapping_justification": "cdif:AIPredictionMatching",
+      "similarity_score": 0.635,
+      "similarity_measure": "cdif-leppard:appnp_gnn_bridge",
+      "confidence": "",
+      "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
+      "review_status": "machine_predicted",
+      "reviewer_id": "",
+      "source_evidence": "https://huggingface.co/datasets/phanerozoic/qiskit-calibration-drift | Ambient relative humidity measured in percent, used as a drift factor for hardware.",
+      "mapping_tool": "codata/cdif-leppard",
+      "mapping_date": "2026-12-26",
+      "comment": "candidate_cross_domain_gnn_bridge"
+    },
+    {
+      "subject_id": "https://doi.org/10.7910/DVN/H9LV4H#pL",
+      "subject_label": "pL",
+      "predicate_id": "skos:relatedMatch",
+      "object_id": "cdif:concept/pl_state_population",
+      "object_label": "pL_state_population",
+      "mapping_justification": "cdif:AIPredictionMatching",
+      "similarity_score": 0.6341,
+      "similarity_measure": "cdif-leppard:appnp_gnn_bridge",
+      "confidence": "",
+      "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
+      "review_status": "machine_predicted",
+      "reviewer_id": "",
+      "source_evidence": "https://doi.org/10.7910/DVN/H9LV4H | Population or parameter of the pL state in Rydberg atom arrays.",
+      "mapping_tool": "codata/cdif-leppard",
+      "mapping_date": "2026-12-26",
+      "comment": "candidate_cross_domain_gnn_bridge"
+    },
+    {
+      "subject_id": "https://huggingface.co/datasets/SiriusQuantum/sirius-14k#mean_grad_var_decay_rate",
+      "subject_label": "mean_grad_var_decay_rate",
+      "predicate_id": "skos:relatedMatch",
+      "object_id": "cdif:concept/mean_gradient_variance_decay_rate",
+      "object_label": "mean_gradient_variance_decay_rate",
+      "mapping_justification": "cdif:AIPredictionMatching",
+      "similarity_score": 0.622,
+      "similarity_measure": "cdif-leppard:appnp_gnn_bridge",
+      "confidence": "",
+      "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
+      "review_status": "machine_predicted",
+      "reviewer_id": "",
+      "source_evidence": "https://huggingface.co/datasets/SiriusQuantum/sirius-14k | The average rate of decay for gradient variance in a quantum neural network or optimization task.",
+      "mapping_tool": "codata/cdif-leppard",
+      "mapping_date": "2026-12-26",
+      "comment": "candidate_cross_domain_gnn_bridge"
+    },
+    {
+      "subject_id": "https://huggingface.co/datasets/phanerozoic/qiskit-calibration-drift#calibration_age_seconds",
+      "subject_label": "calibration_age_seconds",
+      "predicate_id": "skos:relatedMatch",
+      "object_id": "cdif:concept/calibration_age",
+      "object_label": "calibration_age",
+      "mapping_justification": "cdif:AIPredictionMatching",
+      "similarity_score": 0.6176,
+      "similarity_measure": "cdif-leppard:appnp_gnn_bridge",
+      "confidence": "",
+      "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
+      "review_status": "machine_predicted",
+      "reviewer_id": "",
+      "source_evidence": "https://huggingface.co/datasets/phanerozoic/qiskit-calibration-drift | The time elapsed since the last hardware calibration in seconds.",
+      "mapping_tool": "codata/cdif-leppard",
+      "mapping_date": "2026-12-26",
+      "comment": "candidate_cross_domain_gnn_bridge"
+    },
+    {
+      "subject_id": "https://huggingface.co/datasets/phanerozoic/qiskit-calibration-drift#backend",
+      "subject_label": "backend",
+      "predicate_id": "skos:relatedMatch",
+      "object_id": "cdif:concept/quantum_backend_id",
+      "object_label": "quantum_backend_id",
+      "mapping_justification": "cdif:AIPredictionMatching",
+      "similarity_score": 0.6153,
+      "similarity_measure": "cdif-leppard:appnp_gnn_bridge",
+      "confidence": "",
+      "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
+      "review_status": "machine_predicted",
+      "reviewer_id": "",
+      "source_evidence": "https://huggingface.co/datasets/phanerozoic/qiskit-calibration-drift | The identifier of the quantum hardware backend used.",
+      "mapping_tool": "codata/cdif-leppard",
+      "mapping_date": "2026-12-26",
+      "comment": "candidate_cross_domain_gnn_bridge"
+    },
+    {
+      "subject_id": "https://huggingface.co/datasets/phanerozoic/qiskit-calibration-drift#neutron_flux",
+      "subject_label": "neutron_flux",
+      "predicate_id": "skos:relatedMatch",
+      "object_id": "cdif:concept/neutron_flux",
+      "object_label": "neutron_flux",
+      "mapping_justification": "cdif:AIPredictionMatching",
+      "similarity_score": 0.6151,
+      "similarity_measure": "cdif-leppard:appnp_gnn_bridge",
+      "confidence": "",
+      "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
+      "review_status": "machine_predicted",
+      "reviewer_id": "",
+      "source_evidence": "https://huggingface.co/datasets/phanerozoic/qiskit-calibration-drift | The flux of neutrons, used as an environmental noise factor for quantum hardware.",
+      "mapping_tool": "codata/cdif-leppard",
+      "mapping_date": "2026-12-26",
+      "comment": "candidate_cross_domain_gnn_bridge"
+    },
+    {
+      "subject_id": "https://huggingface.co/datasets/phanerozoic/qiskit-calibration-drift#property_family",
+      "subject_label": "property_family",
+      "predicate_id": "skos:relatedMatch",
+      "object_id": "cdif:concept/calibration_property_family",
+      "object_label": "calibration_property_family",
+      "mapping_justification": "cdif:AIPredictionMatching",
+      "similarity_score": 0.6028,
+      "similarity_measure": "cdif-leppard:appnp_gnn_bridge",
+      "confidence": "",
+      "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
+      "review_status": "machine_predicted",
+      "reviewer_id": "",
+      "source_evidence": "https://huggingface.co/datasets/phanerozoic/qiskit-calibration-drift | The family or group to which a quantum hardware property belongs.",
+      "mapping_tool": "codata/cdif-leppard",
+      "mapping_date": "2026-12-26",
+      "comment": "candidate_cross_domain_gnn_bridge"
+    },
+    {
+      "subject_id": "https://huggingface.co/datasets/phanerozoic/qiskit-calibration-drift#temperature_c",
+      "subject_label": "temperature_c",
+      "predicate_id": "skos:relatedMatch",
+      "object_id": "cdif:concept/ambient_temperature",
+      "object_label": "ambient_temperature",
+      "mapping_justification": "cdif:AIPredictionMatching",
+      "similarity_score": 0.6006,
+      "similarity_measure": "cdif-leppard:appnp_gnn_bridge",
+      "confidence": "",
+      "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
+      "review_status": "machine_predicted",
+      "reviewer_id": "",
+      "source_evidence": "https://huggingface.co/datasets/phanerozoic/qiskit-calibration-drift | The ambient temperature of the hardware environment in Celsius.",
+      "mapping_tool": "codata/cdif-leppard",
+      "mapping_date": "2026-12-26",
+      "comment": "candidate_cross_domain_gnn_bridge"
+    },
+    {
+      "subject_id": "https://huggingface.co/datasets/SiriusQuantum/sirius-14k#mean_loss_improvement",
+      "subject_label": "mean_loss_improvement",
+      "predicate_id": "skos:relatedMatch",
+      "object_id": "cdif:concept/mean_loss_improvement",
+      "object_label": "mean_loss_improvement",
+      "mapping_justification": "cdif:AIPredictionMatching",
+      "similarity_score": 0.5958,
+      "similarity_measure": "cdif-leppard:appnp_gnn_bridge",
+      "confidence": "",
+      "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
+      "review_status": "machine_predicted",
+      "reviewer_id": "",
+      "source_evidence": "https://huggingface.co/datasets/SiriusQuantum/sirius-14k | The average improvement in loss function for a quantum circuit optimization.",
+      "mapping_tool": "codata/cdif-leppard",
+      "mapping_date": "2026-12-26",
+      "comment": "candidate_cross_domain_gnn_bridge"
+    },
+    {
+      "subject_id": "https://huggingface.co/datasets/SiriusQuantum/sirius-14k#n_qubits",
+      "subject_label": "n_qubits",
+      "predicate_id": "skos:relatedMatch",
+      "object_id": "cdif:concept/qubit_count",
+      "object_label": "qubit_count",
+      "mapping_justification": "cdif:AIPredictionMatching",
+      "similarity_score": 0.5903,
+      "similarity_measure": "cdif-leppard:appnp_gnn_bridge",
+      "confidence": "",
+      "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
+      "review_status": "machine_predicted",
+      "reviewer_id": "",
+      "source_evidence": "https://huggingface.co/datasets/SiriusQuantum/sirius-14k | The number of qubits in the quantum system.",
+      "mapping_tool": "codata/cdif-leppard",
+      "mapping_date": "2026-12-26",
+      "comment": "candidate_cross_domain_gnn_bridge"
+    },
+    {
+      "subject_id": "https://huggingface.co/datasets/BoltzmannEntropy/QuantumLLMInstruct#sub_domain",
+      "subject_label": "sub_domain",
+      "predicate_id": "skos:relatedMatch",
+      "object_id": "cdif:concept/quantum_sub_domain",
+      "object_label": "quantum_sub_domain",
+      "mapping_justification": "cdif:AIPredictionMatching",
+      "similarity_score": 0.5773,
+      "similarity_measure": "cdif-leppard:appnp_gnn_bridge",
+      "confidence": "",
+      "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
+      "review_status": "machine_predicted",
+      "reviewer_id": "",
+      "source_evidence": "https://huggingface.co/datasets/BoltzmannEntropy/QuantumLLMInstruct | The specific sub-domain of quantum computing for an instruction.",
+      "mapping_tool": "codata/cdif-leppard",
+      "mapping_date": "2026-12-26",
+      "comment": "candidate_cross_domain_gnn_bridge"
+    },
+    {
+      "subject_id": "https://huggingface.co/datasets/SiriusQuantum/sirius-14k#grad_var_ratio",
+      "subject_label": "grad_var_ratio",
+      "predicate_id": "skos:relatedMatch",
+      "object_id": "cdif:concept/gradient_variance_ratio",
+      "object_label": "gradient_variance_ratio",
+      "mapping_justification": "cdif:AIPredictionMatching",
+      "similarity_score": 0.5754,
+      "similarity_measure": "cdif-leppard:appnp_gnn_bridge",
+      "confidence": "",
+      "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
+      "review_status": "machine_predicted",
+      "reviewer_id": "",
+      "source_evidence": "https://huggingface.co/datasets/SiriusQuantum/sirius-14k | The ratio of gradient variance in a quantum optimization process.",
+      "mapping_tool": "codata/cdif-leppard",
+      "mapping_date": "2026-12-26",
+      "comment": "candidate_cross_domain_gnn_bridge"
+    },
+    {
+      "subject_id": "https://huggingface.co/datasets/SiriusQuantum/sirius-14k#mean_curvature_proxy",
+      "subject_label": "mean_curvature_proxy",
+      "predicate_id": "skos:relatedMatch",
+      "object_id": "cdif:concept/mean_curvature_proxy",
+      "object_label": "mean_curvature_proxy",
+      "mapping_justification": "cdif:AIPredictionMatching",
+      "similarity_score": 0.5725,
+      "similarity_measure": "cdif-leppard:appnp_gnn_bridge",
+      "confidence": "",
+      "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
+      "review_status": "machine_predicted",
+      "reviewer_id": "",
+      "source_evidence": "https://huggingface.co/datasets/SiriusQuantum/sirius-14k | A proxy measure for the average curvature of the quantum cost landscape.",
+      "mapping_tool": "codata/cdif-leppard",
+      "mapping_date": "2026-12-26",
+      "comment": "candidate_cross_domain_gnn_bridge"
+    },
+    {
+      "subject_id": "https://huggingface.co/datasets/BoltzmannEntropy/QuantumLLMInstruct#main_domain",
+      "subject_label": "main_domain",
+      "predicate_id": "skos:relatedMatch",
+      "object_id": "cdif:concept/quantum_main_domain",
+      "object_label": "quantum_main_domain",
+      "mapping_justification": "cdif:AIPredictionMatching",
+      "similarity_score": 0.5657,
+      "similarity_measure": "cdif-leppard:appnp_gnn_bridge",
+      "confidence": "",
+      "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
+      "review_status": "machine_predicted",
+      "reviewer_id": "",
+      "source_evidence": "https://huggingface.co/datasets/BoltzmannEntropy/QuantumLLMInstruct | The primary domain of quantum computing for an instruction.",
+      "mapping_tool": "codata/cdif-leppard",
+      "mapping_date": "2026-12-26",
+      "comment": "candidate_cross_domain_gnn_bridge"
+    }
+  ],
+  "cdif:harmonizationValidation": {
+    "standards": [
+      "ISO 3166-1 / 3166-3 (Country identifiers & historical validity)",
+      "US State FIPS (2-digit) / ISO 3166-2",
+      "Census Tract GEOIDs (11-digit) & TIGER/Line boundary vintages",
+      "Explicit geographic hierarchy (Country > State > County > Census Tract > Point)",
+      "Temporal validity of geographical entities"
+    ],
+    "spatial_entities": [
+      {
+        "variable": "latitude",
+        "geo_level": "point_coordinate",
+        "geo_role": "observation_location",
+        "hierarchy_rank": 4,
+        "standard_scheme": "WGS84 / EPSG:4326 (Spatial Geometry)",
+        "representation": "name_or_label",
+        "boundary_vintage": "unspecified"
+      },
+      {
+        "variable": "longitude",
+        "geo_level": "point_coordinate",
+        "geo_role": "observation_location",
+        "hierarchy_rank": 4,
+        "standard_scheme": "WGS84 / EPSG:4326 (Spatial Geometry)",
+        "representation": "name_or_label",
+        "boundary_vintage": "unspecified"
+      },
+      {
+        "variable": "latitude",
+        "geo_level": "point_coordinate",
+        "geo_role": "observation_location",
+        "hierarchy_rank": 4,
+        "standard_scheme": "WGS84 / EPSG:4326 (Spatial Geometry)",
+        "representation": "name_or_label",
+        "boundary_vintage": "unspecified"
+      },
+      {
+        "variable": "longitude",
+        "geo_level": "point_coordinate",
+        "geo_role": "observation_location",
+        "hierarchy_rank": 4,
+        "standard_scheme": "WGS84 / EPSG:4326 (Spatial Geometry)",
+        "representation": "name_or_label",
+        "boundary_vintage": "unspecified"
+      }
+    ],
+    "pair_validations": [],
+    "temporal_warnings": [
+      "Query window (2010–2026) crosses census boundary revision year(s) 2020: Census tract GEOIDs and county/state boundaries may split, merge, or change codes across vintages."
+    ]
+  }
+}

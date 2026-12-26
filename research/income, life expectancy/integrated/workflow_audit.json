@@ -1,0 +1,1063 @@
+{
+  "@context": {
+    "schema": "https://schema.org/",
+    "prov": "http://www.w3.org/ns/prov#",
+    "cdif": "https://w3id.org/cdif/core#"
+  },
+  "@type": [
+    "cdif:WorkflowAudit",
+    "prov:Activity"
+  ],
+  "cdif:conformsToVocabulary": {
+    "@id": "https://w3id.org/cdif/proposals/ai-vocabulary",
+    "label": "CDIF AI & Semantic Integration Vocabulary Proposals",
+    "version": "0.1.0-draft",
+    "path": "cdif-proposals/cdif-ai-vocabulary.jsonld",
+    "terms_count": 31
+  },
+  "package": "research/income, life expectancy",
+  "executed_at": "2026-12-26T13:54:03Z",
+  "duration_seconds": 88.14,
+  "dry_run": false,
+  "harvested_datasets": [
+    {
+      "source_url": "https://doi.org/10.7910/DVN/B6ULET",
+      "provider": "harvard_dataverse",
+      "download_url": "",
+      "local_path": "",
+      "format": "",
+      "sha256": "",
+      "status": "harvest_failed",
+      "error": "Dataverse API HTTP 403",
+      "expected_columns": [
+        "Life expectancy (years)",
+        "Low life expectancy (percentile)",
+        "Adjusted percent of individuals below 200% Federal Poverty Line",
+        "Percent of individuals below 200% Federal Poverty Line",
+        "Median value ($) of owner-occupied housing units (percentile)",
+        "Median value ($) of owner-occupied housing units",
+        "Percent of individuals < 100% Federal Poverty Line (percentile)",
+        "Census tract 2010 ID",
+        "County Name",
+        "Names of Tribal areas within Census tract"
+      ],
+      "cdif:harvestStatus": "harvest_failed"
+    },
+    {
+      "source_url": "https://doi.org/10.7910/DVN/TPZ0OA",
+      "provider": "harvard_dataverse",
+      "download_url": "",
+      "local_path": "",
+      "format": "",
+      "sha256": "",
+      "status": "harvest_failed",
+      "error": "Dataverse API HTTP 403",
+      "expected_columns": [
+        "Median household income as a percent of area median income"
+      ],
+      "cdif:harvestStatus": "harvest_failed"
+    },
+    {
+      "source_url": "https://huggingface.co/datasets/Deydeyi/life-expectancy",
+      "provider": "huggingface",
+      "download_url": "https://huggingface.co/datasets/Deydeyi/life-expectancy/resolve/refs%2Fconvert%2Fparquet/default/train/0000.parquet",
+      "local_path": "research/income, life expectancy/integrated/raw/Deydeyi_life-expectancy.parquet",
+      "format": "parquet",
+      "sha256": "a0267ae738fdb1aaca2cfbbeb2f36dfe2dbab0d2f7ee5bb1ebd7353a3c26bfc1",
+      "status": "harvested",
+      "error": "",
+      "expected_columns": [
+        "Income_composition_of_resources",
+        "Total_expenditure",
+        "percentage_expenditure",
+        "GDP",
+        "Life_expectancy_"
+      ],
+      "hf_restore": {
+        "status": "restored_and_cached",
+        "cdif_path": "/home/slava/.cache/sci-cdif/hf-restore/Deydeyi__life-expectancy.cdif.jsonld",
+        "md_path": "/home/slava/.cache/sci-cdif/hf-restore/Deydeyi__life-expectancy.md",
+        "variables_count": 24,
+        "restored_variables": [
+          {
+            "name": "Split Name",
+            "unit": "",
+            "description": "The name of the dataset split (e.g., train, test, validation)."
+          },
+          {
+            "name": "Split",
+            "unit": "",
+            "description": "The specific split identifier for the data record."
+          },
+          {
+            "name": "Country",
+            "unit": "",
+            "description": "The name of the country or territory the data pertains to."
+          },
+          {
+            "name": "Year",
+            "unit": "",
+            "description": "The calendar year for which the health and economic indicators were recorded."
+          },
+          {
+            "name": "Development Status",
+            "unit": "",
+            "description": "The development status of the country, typically categorized as Developed or Developing."
+          },
+          {
+            "name": "Life Expectancy",
+            "unit": "yr",
+            "description": "The average number of years a newborn is expected to live."
+          },
+          {
+            "name": "Adult Mortality Rate",
+            "unit": "",
+            "description": "The probability of dying between 15 and 60 years of age per 1000 population."
+          },
+          {
+            "name": "Infant Deaths",
+            "unit": "count",
+            "description": "The number of deaths of infants under one year of age."
+          },
+          {
+            "name": "Alcohol Consumption",
+            "unit": "",
+            "description": "Alcohol consumption per person per year."
+          },
+          {
+            "name": "Percentage Expenditure",
+            "unit": "%",
+            "description": "Government expenditure on health as a percentage of the total GDP."
+          },
+          {
+            "name": "Hepatitis B Vaccination Rate",
+            "unit": "%",
+            "description": "The proportion of infants who received the Hepatitis B vaccine at birth."
+          },
+          {
+            "name": "Measles Vaccination Rate",
+            "unit": "%",
+            "description": "The proportion of children who received the measles vaccine."
+          },
+          {
+            "name": "Body Mass Index",
+            "unit": "kg/m²",
+            "description": "The average Body Mass Index (BMI) of the population."
+          },
+          {
+            "name": "Under-Five Mortality Rate",
+            "unit": "",
+            "description": "The probability of dying between birth and exactly five years of age per 1000 live births."
+          },
+          {
+            "name": "Polio Vaccination Rate",
+            "unit": "%",
+            "description": "The proportion of children who received the polio vaccine."
+          },
+          {
+            "name": "Total Health Expenditure",
+            "unit": "",
+            "description": "The total amount spent on health services."
+          },
+          {
+            "name": "Diphtheria Vaccination Rate",
+            "unit": "%",
+            "description": "The proportion of children who received the diphtheria vaccine."
+          },
+          {
+            "name": "HIV/AIDS Prevalence",
+            "unit": "%",
+            "description": "The percentage of the population living with HIV/AIDS."
+          },
+          {
+            "name": "Gross Domestic Product",
+            "unit": "",
+            "description": "The total monetary value of all finished goods and services produced within a country's borders."
+          },
+          {
+            "name": "Population",
+            "unit": "count",
+            "description": "The total number of people residing in the country."
+          },
+          {
+            "name": "Thinness (1-19 Years)",
+            "unit": "%",
+            "description": "The proportion of the population aged 1-19 years with a low BMI."
+          },
+          {
+            "name": "Thinness (5-9 Years)",
+            "unit": "%",
+            "description": "The proportion of the population aged 5-9 years with a low BMI."
+          },
+          {
+            "name": "Income Composition of Resources",
+            "unit": "",
+            "description": "A measure of the economic resources available to the population."
+          },
+          {
+            "name": "Average Schooling Years",
+            "unit": "yr",
+            "description": "The average number of years of education received by the population."
+          }
+        ]
+      },
+      "profile": {
+        "total_rows_loaded": 2938,
+        "total_columns": 22,
+        "columns_preview": [
+          "Country",
+          "Year",
+          "Status",
+          "Life expectancy ",
+          "Adult Mortality",
+          "infant deaths",
+          "Alcohol",
+          "percentage expenditure",
+          "Hepatitis B",
+          "Measles ",
+          " BMI ",
+          "under-five deaths ",
+          "Polio",
+          "Total expenditure",
+          "Diphtheria ",
+          " HIV/AIDS",
+          "GDP",
+          "Population",
+          " thinness  1-19 years",
+          " thinness 5-9 years"
+        ],
+        "verified_variables": [
+          {
+            "expected_column": "Income_composition_of_resources",
+            "matched_column": "Income composition of resources",
+            "exists": true,
+            "row_count": 2938,
+            "missing_count": 167,
+            "percent_missing": 5.68,
+            "unique_non_null": 625
+          },
+          {
+            "expected_column": "Total_expenditure",
+            "matched_column": "Total expenditure",
+            "exists": true,
+            "row_count": 2938,
+            "missing_count": 226,
+            "percent_missing": 7.69,
+            "unique_non_null": 818
+          },
+          {
+            "expected_column": "percentage_expenditure",
+            "matched_column": "percentage expenditure",
+            "exists": true,
+            "row_count": 2938,
+            "missing_count": 0,
+            "percent_missing": 0.0,
+            "unique_non_null": 2328
+          },
+          {
+            "expected_column": "GDP",
+            "matched_column": "GDP",
+            "exists": true,
+            "row_count": 2938,
+            "missing_count": 448,
+            "percent_missing": 15.25,
+            "unique_non_null": 2490
+          },
+          {
+            "expected_column": "Life_expectancy_",
+            "matched_column": "Life expectancy ",
+            "exists": true,
+            "row_count": 2938,
+            "missing_count": 10,
+            "percent_missing": 0.34,
+            "unique_non_null": 362
+          }
+        ]
+      },
+      "cdif:harvestStatus": "harvested"
+    },
+    {
+      "source_url": "https://huggingface.co/datasets/jlh/uci-census-income-94",
+      "provider": "huggingface",
+      "download_url": "https://huggingface.co/datasets/jlh/uci-census-income-94/resolve/refs%2Fconvert%2Fparquet/default/train/0000.parquet",
+      "local_path": "research/income, life expectancy/integrated/raw/jlh_uci-census-income-94.parquet",
+      "format": "parquet",
+      "sha256": "435dc8b99d75dcfa4186808b3db45288527239f81d694ed4a985aa1b8aaca970",
+      "status": "harvested",
+      "error": "",
+      "expected_columns": [
+        "capital_losses",
+        "capital_gains",
+        "income",
+        "dividends_from_stocks"
+      ],
+      "hf_restore": {
+        "status": "restored_and_cached",
+        "cdif_path": "/home/slava/.cache/sci-cdif/hf-restore/jlh__uci-census-income-94.cdif.jsonld",
+        "md_path": "/home/slava/.cache/sci-cdif/hf-restore/jlh__uci-census-income-94.md",
+        "variables_count": 43,
+        "restored_variables": [
+          {
+            "name": "split name",
+            "unit": "",
+            "description": "The name of the dataset split, such as train."
+          },
+          {
+            "name": "split",
+            "unit": "",
+            "description": "The specific data partition identifier."
+          },
+          {
+            "name": "age",
+            "unit": "yr",
+            "description": "The age of the individual."
+          },
+          {
+            "name": "class of worker",
+            "unit": "",
+            "description": "Classification of the individual's worker status."
+          },
+          {
+            "name": "detailed industry recode",
+            "unit": "",
+            "description": "A detailed recoding of the industry in which the individual works."
+          },
+          {
+            "name": "detailed occupation recode",
+            "unit": "",
+            "description": "A detailed recoding of the individual's occupation."
+          },
+          {
+            "name": "education level",
+            "unit": "",
+            "description": "The level of education attained by the individual."
+          },
+          {
+            "name": "wage per hour",
+            "unit": "",
+            "description": "The hourly wage earned by the individual."
+          },
+          {
+            "name": "enrollment in educational institution",
+            "unit": "",
+            "description": "Whether the individual was enrolled in an educational institution during the last week."
+          },
+          {
+            "name": "marital status",
+            "unit": "",
+            "description": "The marital status of the individual."
+          },
+          {
+            "name": "major industry code",
+            "unit": "",
+            "description": "The broad classification code for the individual's industry."
+          },
+          {
+            "name": "major occupation code",
+            "unit": "",
+            "description": "The broad classification code for the individual's occupation."
+          },
+          {
+            "name": "race",
+            "unit": "",
+            "description": "The racial identity of the individual."
+          },
+          {
+            "name": "hispanic origin",
+            "unit": "",
+            "description": "Whether the individual is of Hispanic or Latino origin."
+          },
+          {
+            "name": "sex",
+            "unit": "",
+            "description": "The biological sex of the individual."
+          },
+          {
+            "name": "labor union membership",
+            "unit": "",
+            "description": "Whether the individual is a member of a labor union."
+          },
+          {
+            "name": "reason for unemployment",
+            "unit": "",
+            "description": "The primary reason the individual is currently unemployed."
+          },
+          {
+            "name": "employment status",
+            "unit": "",
+            "description": "Indication of whether the individual is employed full-time or part-time."
+          },
+          {
+            "name": "capital gains",
+            "unit": "",
+            "description": "The amount of capital gains realized by the individual."
+          },
+          {
+            "name": "capital losses",
+            "unit": "",
+            "description": "The amount of capital losses realized by the individual."
+          },
+          {
+            "name": "dividends from stocks",
+            "unit": "",
+            "description": "Income received from stock dividends."
+          },
+          {
+            "name": "tax filer status",
+            "unit": "",
+            "description": "The individual's status for tax filing purposes."
+          },
+          {
+            "name": "previous residence region",
+            "unit": "",
+            "description": "The geographic region where the individual previously resided."
+          },
+          {
+            "name": "previous residence state",
+            "unit": "",
+            "description": "The specific state where the individual previously resided."
+          },
+          {
+            "name": "detailed household and family status",
+            "unit": "",
+            "description": "Detailed information regarding the individual's household and family structure."
+          },
+          {
+            "name": "detailed household summary",
+            "unit": "",
+            "description": "A numerical summary value describing the household composition."
+          },
+          {
+            "name": "migration change in MSA",
+            "unit": "",
+            "description": "Migration code indicating a change in the Metropolitan Statistical Area (MSA)."
+          },
+          {
+            "name": "migration change in region",
+            "unit": "",
+            "description": "Migration code indicating a change in the census region."
+          },
+          {
+            "name": "migration move within region",
+            "unit": "",
+            "description": "Migration code indicating a move within the same census region."
+          },
+          {
+            "name": "residence stability",
+            "unit": "",
+            "description": "Whether the individual lived in the same house one year ago."
+          },
+          {
+            "name": "previous residence in sunbelt",
+            "unit": "",
+            "description": "Whether the individual's previous residence was in the Sunbelt region."
+          },
+          {
+            "name": "employer size",
+            "unit": "count",
+            "description": "The number of people who work for the individual's employer."
+          },
+          {
+            "name": "family members under 18",
+            "unit": "count",
+            "description": "The number of family members under the age of 18 in the household."
+          },
+          {
+            "name": "father's country of birth",
+            "unit": "",
+            "description": "The country where the individual's father was born."
+          },
+          {
+            "name": "mother's country of birth",
+            "unit": "",
+            "description": "The country where the individual's mother was born."
+          },
+          {
+            "name": "individual's country of birth",
+            "unit": "",
+            "description": "The country where the individual was born."
+          },
+          {
+            "name": "citizenship status",
+            "unit": "",
+            "description": "The citizenship status of the individual."
+          },
+          {
+            "name": "self employment status",
+            "unit": "",
+            "description": "Whether the individual owns a business or is self-employed."
+          },
+          {
+            "name": "veterans administration questionnaire",
+            "unit": "",
+            "description": "Whether the income questionnaire was filled for the Veterans Administration."
+          },
+          {
+            "name": "veterans benefits",
+            "unit": "",
+            "description": "Whether the individual receives veterans benefits."
+          },
+          {
+            "name": "weeks worked per year",
+            "unit": "weeks",
+            "description": "The total number of weeks the individual worked in the year."
+          },
+          {
+            "name": "survey year",
+            "unit": "yr",
+            "description": "The calendar year the data was collected."
+          },
+          {
+            "name": "income bracket",
+            "unit": "",
+            "description": "The income bracket of the individual, categorized as less than or greater than 50,000."
+          }
+        ]
+      },
+      "profile": {
+        "total_rows_loaded": 50000,
+        "total_columns": 41,
+        "columns_preview": [
+          "age",
+          "class_of_worker",
+          "detailed_industry_recode",
+          "detailed_occupation_recode",
+          "education",
+          "wage_per_hour",
+          "enroll_in_edu_inst_last_wk",
+          "marital_stat",
+          "major_industry_code",
+          "major_occupation_code",
+          "race",
+          "hispanic_origin",
+          "sex",
+          "member_of_a_labor_union",
+          "reason_for_unemployment",
+          "full_or_part_time_employment_stat",
+          "capital_gains",
+          "capital_losses",
+          "dividends_from_stocks",
+          "tax_filer_stat"
+        ],
+        "verified_variables": [
+          {
+            "expected_column": "capital_losses",
+            "matched_column": "capital_losses",
+            "exists": true,
+            "row_count": 50000,
+            "missing_count": 0,
+            "percent_missing": 0.0,
+            "unique_non_null": 833
+          },
+          {
+            "expected_column": "capital_gains",
+            "matched_column": "capital_gains",
+            "exists": true,
+            "row_count": 50000,
+            "missing_count": 0,
+            "percent_missing": 0.0,
+            "unique_non_null": 102
+          },
+          {
+            "expected_column": "income",
+            "matched_column": "income",
+            "exists": true,
+            "row_count": 50000,
+            "missing_count": 0,
+            "percent_missing": 0.0,
+            "unique_non_null": 2
+          },
+          {
+            "expected_column": "dividends_from_stocks",
+            "matched_column": "dividends_from_stocks",
+            "exists": true,
+            "row_count": 50000,
+            "missing_count": 0,
+            "percent_missing": 0.0,
+            "unique_non_null": 6
+          }
+        ]
+      },
+      "cdif:harvestStatus": "harvested"
+    },
+    {
+      "source_url": "https://huggingface.co/datasets/HHS-Official/us-state-life-expectancy-by-sex-2020",
+      "provider": "huggingface",
+      "download_url": "https://huggingface.co/datasets/HHS-Official/us-state-life-expectancy-by-sex-2020/resolve/refs%2Fconvert%2Fparquet/default/train/0000.parquet",
+      "local_path": "research/income, life expectancy/integrated/raw/HHS-Official_us-state-life-expectancy-by-sex-2020.parquet",
+      "format": "parquet",
+      "sha256": "8e72a8af99513d50b1adc2e9982bf8bc466b6533a2610186b04fd2b4fc2e24c1",
+      "status": "harvested",
+      "error": "",
+      "expected_columns": [
+        "LE"
+      ],
+      "hf_restore": {
+        "status": "restored_and_cached",
+        "cdif_path": "/home/slava/.cache/sci-cdif/hf-restore/HHS-Official__us-state-life-expectancy-by-sex-2020.cdif.jsonld",
+        "md_path": "/home/slava/.cache/sci-cdif/hf-restore/HHS-Official__us-state-life-expectancy-by-sex-2020.md",
+        "variables_count": 7,
+        "restored_variables": [
+          {
+            "name": "split name",
+            "unit": "",
+            "description": "The name of the dataset split containing the record."
+          },
+          {
+            "name": "split",
+            "unit": "",
+            "description": "The specific subset or split of the dataset."
+          },
+          {
+            "name": "state",
+            "unit": "",
+            "description": "The U.S. state or the District of Columbia for which the life expectancy estimate is provided."
+          },
+          {
+            "name": "sex",
+            "unit": "",
+            "description": "The biological sex of the population (Total, Male, or Female)."
+          },
+          {
+            "name": "life expectancy",
+            "unit": "yr",
+            "description": "The estimated life expectancy at birth based on annual complete period life tables for 2020."
+          },
+          {
+            "name": "standard error",
+            "unit": "yr",
+            "description": "The standard error associated with the life expectancy estimate."
+          },
+          {
+            "name": "life expectancy quartile",
+            "unit": "",
+            "description": "The quartile ranking of the state's life expectancy relative to other states."
+          }
+        ]
+      },
+      "profile": {
+        "total_rows_loaded": 156,
+        "total_columns": 5,
+        "columns_preview": [
+          "State",
+          "Sex",
+          "LE",
+          "SE",
+          "Quartile"
+        ],
+        "verified_variables": [
+          {
+            "expected_column": "LE",
+            "matched_column": "LE",
+            "exists": true,
+            "row_count": 156,
+            "missing_count": 0,
+            "percent_missing": 0.0,
+            "unique_non_null": 87
+          }
+        ]
+      },
+      "cdif:harvestStatus": "harvested"
+    },
+    {
+      "source_url": "https://huggingface.co/datasets/AiresPucrs/adult-census-income",
+      "provider": "huggingface",
+      "download_url": "https://huggingface.co/datasets/AiresPucrs/adult-census-income/resolve/refs%2Fconvert%2Fparquet/default/train/0000.parquet",
+      "local_path": "research/income, life expectancy/integrated/raw/AiresPucrs_adult-census-income.parquet",
+      "format": "parquet",
+      "sha256": "50252bccccbb5012ff0cdb083867f12425279558cc006478709e684d30a692f7",
+      "status": "harvested",
+      "error": "",
+      "expected_columns": [
+        "capital.loss"
+      ],
+      "hf_restore": {
+        "status": "restored_and_cached",
+        "cdif_path": "/home/slava/.cache/sci-cdif/hf-restore/AiresPucrs__adult-census-income.cdif.jsonld",
+        "md_path": "/home/slava/.cache/sci-cdif/hf-restore/AiresPucrs__adult-census-income.md",
+        "variables_count": 17,
+        "restored_variables": [
+          {
+            "name": "split name",
+            "unit": "",
+            "description": "The name of the dataset split, used to differentiate between training and testing subsets."
+          },
+          {
+            "name": "split",
+            "unit": "",
+            "description": "The specific split to which the individual record belongs."
+          },
+          {
+            "name": "age",
+            "unit": "yr",
+            "description": "The age of the individual in years."
+          },
+          {
+            "name": "work class",
+            "unit": "",
+            "description": "The employment category or sector of the individual."
+          },
+          {
+            "name": "final weight",
+            "unit": "",
+            "description": "The final weight assigned to the individual, typically used for census population estimation."
+          },
+          {
+            "name": "education level",
+            "unit": "",
+            "description": "The highest level of education attained by the individual."
+          },
+          {
+            "name": "education number",
+            "unit": "",
+            "description": "The numerical representation of the individual's education level."
+          },
+          {
+            "name": "marital status",
+            "unit": "",
+            "description": "The reported marital status of the individual."
+          },
+          {
+            "name": "occupation",
+            "unit": "",
+            "description": "The job or profession of the individual."
+          },
+          {
+            "name": "relationship",
+            "unit": "",
+            "description": "The familial relationship status of the individual within their household."
+          },
+          {
+            "name": "race",
+            "unit": "",
+            "description": "The self-reported racial identity of the individual."
+          },
+          {
+            "name": "sex",
+            "unit": "",
+            "description": "The biological sex of the individual."
+          },
+          {
+            "name": "capital gain",
+            "unit": "",
+            "description": "The amount of capital gain reported by the individual."
+          },
+          {
+            "name": "capital loss",
+            "unit": "",
+            "description": "The amount of capital loss reported by the individual."
+          },
+          {
+            "name": "hours per week",
+            "unit": "h",
+            "description": "The average number of hours worked by the individual per week."
+          },
+          {
+            "name": "native country",
+            "unit": "",
+            "description": "The country of origin or citizenship of the individual."
+          },
+          {
+            "name": "income",
+            "unit": "",
+            "description": "The income classification of the individual, used as the target variable for text classification."
+          }
+        ]
+      },
+      "profile": {
+        "total_rows_loaded": 32561,
+        "total_columns": 15,
+        "columns_preview": [
+          "age",
+          "workclass",
+          "fnlwgt",
+          "education",
+          "education.num",
+          "marital.status",
+          "occupation",
+          "relationship",
+          "race",
+          "sex",
+          "capital.gain",
+          "capital.loss",
+          "hours.per.week",
+          "native.country",
+          "income"
+        ],
+        "verified_variables": [
+          {
+            "expected_column": "capital.loss",
+            "matched_column": "capital.loss",
+            "exists": true,
+            "row_count": 32561,
+            "missing_count": 0,
+            "percent_missing": 0.0,
+            "unique_non_null": 92
+          }
+        ]
+      },
+      "cdif:harvestStatus": "harvested"
+    },
+    {
+      "source_url": "https://huggingface.co/datasets/cestwc/census-income",
+      "provider": "huggingface",
+      "download_url": "https://huggingface.co/datasets/cestwc/census-income/resolve/refs%2Fconvert%2Fparquet/default/test/0000.parquet",
+      "local_path": "research/income, life expectancy/integrated/raw/cestwc_census-income.parquet",
+      "format": "parquet",
+      "sha256": "3f88743380dd75016637ac1cc9be03380c9a857d96fec936d9a08a1888b3e81f",
+      "status": "harvested",
+      "error": "",
+      "expected_columns": [
+        "capital-gain"
+      ],
+      "hf_restore": {
+        "status": "restored_and_cached",
+        "cdif_path": "/home/slava/.cache/sci-cdif/hf-restore/cestwc__census-income.cdif.jsonld",
+        "md_path": "/home/slava/.cache/sci-cdif/hf-restore/cestwc__census-income.md",
+        "variables_count": 17,
+        "restored_variables": [
+          {
+            "name": "split name",
+            "unit": "",
+            "description": "The name of the dataset split, such as train or test."
+          },
+          {
+            "name": "split",
+            "unit": "",
+            "description": "The specific data split identifier."
+          },
+          {
+            "name": "age",
+            "unit": "yr",
+            "description": "The age of the individual in years."
+          },
+          {
+            "name": "work class",
+            "unit": "",
+            "description": "The employment sector or category of the individual, represented as a class label."
+          },
+          {
+            "name": "final weight",
+            "unit": "",
+            "description": "The final weight assigned to the individual for census sampling purposes."
+          },
+          {
+            "name": "education level",
+            "unit": "",
+            "description": "The highest level of education achieved by the individual, represented as a class label."
+          },
+          {
+            "name": "education number",
+            "unit": "",
+            "description": "A numerical representation of the individual's education level."
+          },
+          {
+            "name": "marital status",
+            "unit": "",
+            "description": "The marital status of the individual, represented as a class label."
+          },
+          {
+            "name": "occupation",
+            "unit": "",
+            "description": "The primary job or occupation of the individual, represented as a class label."
+          },
+          {
+            "name": "relationship status",
+            "unit": "",
+            "description": "The relationship status of the individual relative to the census respondent, represented as a class "
+          },
+          {
+            "name": "race",
+            "unit": "",
+            "description": "The racial category of the individual, represented as a class label."
+          },
+          {
+            "name": "sex",
+            "unit": "",
+            "description": "The biological sex of the individual, represented as a class label."
+          },
+          {
+            "name": "capital gain",
+            "unit": "",
+            "description": "The amount of capital gains reported by the individual."
+          },
+          {
+            "name": "capital loss",
+            "unit": "",
+            "description": "The amount of capital losses reported by the individual."
+          },
+          {
+            "name": "hours per week",
+            "unit": "h",
+            "description": "The number of hours worked by the individual per week."
+          },
+          {
+            "name": "native country",
+            "unit": "",
+            "description": "The country of origin of the individual, represented as a class label."
+          },
+          {
+            "name": "income level",
+            "unit": "",
+            "description": "The target classification of the individual's annual income, either less than or equal to 50K, or gr"
+          }
+        ]
+      },
+      "profile": {
+        "total_rows_loaded": 16281,
+        "total_columns": 15,
+        "columns_preview": [
+          "age",
+          "workclass",
+          "fnlwgt",
+          "education",
+          "education-num",
+          "marital-status",
+          "occupation",
+          "relationship",
+          "race",
+          "sex",
+          "capital-gain",
+          "capital-loss",
+          "hours-per-week",
+          "native-country",
+          "income"
+        ],
+        "verified_variables": [
+          {
+            "expected_column": "capital-gain",
+            "matched_column": "capital-gain",
+            "exists": true,
+            "row_count": 16281,
+            "missing_count": 0,
+            "percent_missing": 0.0,
+            "unique_non_null": 113
+          }
+        ]
+      },
+      "cdif:harvestStatus": "harvested"
+    }
+  ],
+  "join_validations": [
+    {
+      "left": "https://huggingface.co/datasets/Deydeyi/life-expectancy",
+      "right": "https://huggingface.co/datasets/jlh/uci-census-income-94",
+      "status": "JOIN_REFUSED",
+      "reason": "No valid shared join-key column found between harvested tables.",
+      "join_key": "",
+      "overlap_count": 0,
+      "cdif:joinExecutionStatus": "JOIN_REFUSED",
+      "cdif:joinCardinality": "",
+      "cdif:joinOverlapCount": 0,
+      "cdif:joinOverlapPercent": 0.0
+    },
+    {
+      "left": "https://huggingface.co/datasets/Deydeyi/life-expectancy",
+      "right": "https://huggingface.co/datasets/HHS-Official/us-state-life-expectancy-by-sex-2020",
+      "status": "JOIN_REFUSED",
+      "reason": "No valid shared join-key column found between harvested tables.",
+      "join_key": "",
+      "overlap_count": 0,
+      "cdif:joinExecutionStatus": "JOIN_REFUSED",
+      "cdif:joinCardinality": "",
+      "cdif:joinOverlapCount": 0,
+      "cdif:joinOverlapPercent": 0.0
+    },
+    {
+      "left": "https://huggingface.co/datasets/Deydeyi/life-expectancy",
+      "right": "https://huggingface.co/datasets/AiresPucrs/adult-census-income",
+      "status": "JOIN_REFUSED",
+      "reason": "No valid shared join-key column found between harvested tables.",
+      "join_key": "",
+      "overlap_count": 0,
+      "cdif:joinExecutionStatus": "JOIN_REFUSED",
+      "cdif:joinCardinality": "",
+      "cdif:joinOverlapCount": 0,
+      "cdif:joinOverlapPercent": 0.0
+    },
+    {
+      "left": "https://huggingface.co/datasets/Deydeyi/life-expectancy",
+      "right": "https://huggingface.co/datasets/cestwc/census-income",
+      "status": "JOIN_REFUSED",
+      "reason": "No valid shared join-key column found between harvested tables.",
+      "join_key": "",
+      "overlap_count": 0,
+      "cdif:joinExecutionStatus": "JOIN_REFUSED",
+      "cdif:joinCardinality": "",
+      "cdif:joinOverlapCount": 0,
+      "cdif:joinOverlapPercent": 0.0
+    },
+    {
+      "left": "https://huggingface.co/datasets/jlh/uci-census-income-94",
+      "right": "https://huggingface.co/datasets/HHS-Official/us-state-life-expectancy-by-sex-2020",
+      "status": "JOIN_REFUSED",
+      "reason": "No valid shared join-key column found between harvested tables.",
+      "join_key": "",
+      "overlap_count": 0,
+      "cdif:joinExecutionStatus": "JOIN_REFUSED",
+      "cdif:joinCardinality": "",
+      "cdif:joinOverlapCount": 0,
+      "cdif:joinOverlapPercent": 0.0
+    },
+    {
+      "left": "https://huggingface.co/datasets/jlh/uci-census-income-94",
+      "right": "https://huggingface.co/datasets/AiresPucrs/adult-census-income",
+      "status": "JOIN_REFUSED",
+      "reason": "No valid shared join-key column found between harvested tables.",
+      "join_key": "",
+      "overlap_count": 0,
+      "cdif:joinExecutionStatus": "JOIN_REFUSED",
+      "cdif:joinCardinality": "",
+      "cdif:joinOverlapCount": 0,
+      "cdif:joinOverlapPercent": 0.0
+    },
+    {
+      "left": "https://huggingface.co/datasets/jlh/uci-census-income-94",
+      "right": "https://huggingface.co/datasets/cestwc/census-income",
+      "status": "JOIN_REFUSED",
+      "reason": "No valid shared join-key column found between harvested tables.",
+      "join_key": "",
+      "overlap_count": 0,
+      "cdif:joinExecutionStatus": "JOIN_REFUSED",
+      "cdif:joinCardinality": "",
+      "cdif:joinOverlapCount": 0,
+      "cdif:joinOverlapPercent": 0.0
+    },
+    {
+      "left": "https://huggingface.co/datasets/HHS-Official/us-state-life-expectancy-by-sex-2020",
+      "right": "https://huggingface.co/datasets/AiresPucrs/adult-census-income",
+      "status": "JOIN_REFUSED",
+      "reason": "No valid shared join-key column found between harvested tables.",
+      "join_key": "",
+      "overlap_count": 0,
+      "cdif:joinExecutionStatus": "JOIN_REFUSED",
+      "cdif:joinCardinality": "",
+      "cdif:joinOverlapCount": 0,
+      "cdif:joinOverlapPercent": 0.0
+    },
+    {
+      "left": "https://huggingface.co/datasets/HHS-Official/us-state-life-expectancy-by-sex-2020",
+      "right": "https://huggingface.co/datasets/cestwc/census-income",
+      "status": "JOIN_REFUSED",
+      "reason": "No valid shared join-key column found between harvested tables.",
+      "join_key": "",
+      "overlap_count": 0,
+      "cdif:joinExecutionStatus": "JOIN_REFUSED",
+      "cdif:joinCardinality": "",
+      "cdif:joinOverlapCount": 0,
+      "cdif:joinOverlapPercent": 0.0
+    },
+    {
+      "left": "https://huggingface.co/datasets/AiresPucrs/adult-census-income",
+      "right": "https://huggingface.co/datasets/cestwc/census-income",
+      "status": "JOIN_REFUSED",
+      "reason": "No valid shared join-key column found between harvested tables.",
+      "join_key": "",
+      "overlap_count": 0,
+      "cdif:joinExecutionStatus": "JOIN_REFUSED",
+      "cdif:joinCardinality": "",
+      "cdif:joinOverlapCount": 0,
+      "cdif:joinOverlapPercent": 0.0
+    }
+  ]
+}

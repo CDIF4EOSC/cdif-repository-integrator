@@ -1,0 +1,25 @@
+PREFIX cdif: <https://w3id.org/cdif/core#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+
+# CDIF Bridges Auditable SPARQL 1.1 Cross-Dataset Integration Query
+# Dataset 1: <https://huggingface.co/datasets/jlh/uci-census-income-94>
+# Dataset 2: <https://huggingface.co/datasets/HHS-Official/us-state-life-expectancy-by-sex-2020>
+# Dataset 3: <https://huggingface.co/datasets/jlh/uci-adult-income>
+# Dataset 4: <https://huggingface.co/datasets/Deydeyi/life-expectancy>
+# Dataset 5: <https://huggingface.co/datasets/cestwc/communities-and-crime-unnormalized>
+# Joins entity summaries from two distinct source datasets sharing a canonical geographic entity (?geoEntity).
+SELECT ?geoEntity ?location ?ds1 ?ds2 ?ds1_obs ?ds2_obs
+WHERE {
+  ?s1 a cdif:EntitySummary ;
+      prov:wasDerivedFrom ?ds1 ;
+      cdif:geoEntity ?geoEntity ;
+      cdif:geoLabel ?location ;
+      cdif:observationCount ?ds1_obs .
+  ?s2 a cdif:EntitySummary ;
+      prov:wasDerivedFrom ?ds2 ;
+      cdif:geoEntity ?geoEntity ;
+      cdif:observationCount ?ds2_obs .
+  FILTER (STR(?ds1) < STR(?ds2))
+}
+ORDER BY DESC(?ds2_obs)
+LIMIT 100

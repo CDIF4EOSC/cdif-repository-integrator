@@ -1,0 +1,768 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "cr": "http://mlcommons.org/croissant/",
+    "dct": "http://purl.org/dc/terms/",
+    "sc": "https://schema.org/",
+    "conformsTo": "dct:conformsTo",
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileObject": "cr:fileObject",
+    "recordSet": "cr:recordSet",
+    "source": "cr:source"
+  },
+  "@type": "sc:Dataset",
+  "conformsTo": "http://mlcommons.org/croissant/1.0",
+  "name": "Automated Candidate Variable Discovery (Unreviewed Draft): quantum computing -> quantum hardware -> quantum error correction",
+  "description": "GNN-clustered and LLM-curated Croissant 1.0 variable schema for 'Cross-Domain Bridges: quantum computing -> quantum hardware -> quantum error correction' (37 variables across 9 groups).",
+  "datePublished": "2026-12-26T12:46:02.805681+00:00",
+  "keywords": [
+    "Cross-Domain Bridges: quantum computing -> quantum hardware -> quantum error correction",
+    "GNN",
+    "Croissant",
+    "study-design"
+  ],
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "https://huggingface.co/datasets/merileijona/quantum-circuits-8k",
+      "name": "quantum-circuits-8k",
+      "contentUrl": "https://huggingface.co/datasets/merileijona/quantum-circuits-8k",
+      "encodingFormat": "text/html",
+      "description": "Dataset DOI landing page — resolve downloadable tabular file before loading"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "https://huggingface.co/datasets/phanerozoic/qiskit-calibration-drift",
+      "name": "qiskit-calibration-drift",
+      "contentUrl": "https://huggingface.co/datasets/phanerozoic/qiskit-calibration-drift",
+      "encodingFormat": "text/html",
+      "description": "Dataset DOI landing page — resolve downloadable tabular file before loading"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "https://doi.org/10.7910/DVN/H9LV4H",
+      "name": "H9LV4H",
+      "contentUrl": "https://doi.org/10.7910/DVN/H9LV4H",
+      "encodingFormat": "text/html",
+      "description": "Dataset DOI landing page — resolve downloadable tabular file before loading"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "https://huggingface.co/datasets/SiriusQuantum/sirius-14k",
+      "name": "sirius-14k",
+      "contentUrl": "https://huggingface.co/datasets/SiriusQuantum/sirius-14k",
+      "encodingFormat": "text/html",
+      "description": "Dataset DOI landing page — resolve downloadable tabular file before loading"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "https://huggingface.co/datasets/BoltzmannEntropy/QuantumLLMInstruct",
+      "name": "QuantumLLMInstruct",
+      "contentUrl": "https://huggingface.co/datasets/BoltzmannEntropy/QuantumLLMInstruct",
+      "encodingFormat": "text/html",
+      "description": "Dataset DOI landing page — resolve downloadable tabular file before loading"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "triz-hypotheses-report-md",
+      "name": "README.md",
+      "description": "TRIZ & GNN Cross-Domain Hypothesis Report (quantum computing -> quantum hardware -> quantum error correction)",
+      "contentUrl": "https://raw.githubusercontent.com/CDIF4EOSC/cdif-repository-integrator/refs/heads/main/research/quantum%20computing%2C%20quantum%20hardware%2C%20quantum%20error%20correction/README.md",
+      "encodingFormat": "text/markdown",
+      "sha256": "3231c923ba4657edcf3c99ce84165db75254107524cb5ba09fc7af4512ecdda7"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "cdif-bridge-schema-jsonld",
+      "name": "schema.cdif.jsonld",
+      "description": "CDIF 1.1 JSON-LD Variable Schema (37 variables)",
+      "contentUrl": "https://raw.githubusercontent.com/CDIF4EOSC/cdif-repository-integrator/refs/heads/main/research/quantum%20computing%2C%20quantum%20hardware%2C%20quantum%20error%20correction/schema.cdif.jsonld",
+      "encodingFormat": "application/ld+json",
+      "conformsTo": "https://w3id.org/cdif/core/1.1",
+      "sha256": "a5de0612eb60d4448658a3bac4256d3ac5980da78825aacd804320cf69aaeae2"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "@id": "group_1",
+      "name": "Predictor (quantum computing) — quantum-circuits-8k",
+      "description": "Curated variable group for 'Cross-Domain Bridges: quantum computing -> quantum hardware -> quantum error correction': Predictor (quantum computing) — quantum-circuits-8k",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "group_1/variation",
+          "name": "circuit_variation",
+          "alternateName": "variation",
+          "description": "The variation metric of a quantum circuit.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "https://huggingface.co/datasets/merileijona/quantum-circuits-8k"
+            },
+            "extract": {
+              "column": "variation"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "group_1/qasm",
+          "name": "open_qasm_code",
+          "alternateName": "qasm",
+          "description": "The quantum assembly language (QASM) representation of the circuit.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "https://huggingface.co/datasets/merileijona/quantum-circuits-8k"
+            },
+            "extract": {
+              "column": "qasm"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "group_1/circuit_qasm",
+          "name": "circuit_qasm",
+          "alternateName": "circuit_qasm",
+          "description": "The QASM representation of the quantum circuit.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "https://huggingface.co/datasets/merileijona/quantum-circuits-8k"
+            },
+            "extract": {
+              "column": "circuit_qasm"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "group_1/qubits",
+          "name": "qubit_count",
+          "alternateName": "qubits",
+          "description": "The number of qubits used in the quantum circuit.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "https://huggingface.co/datasets/merileijona/quantum-circuits-8k"
+            },
+            "extract": {
+              "column": "qubits"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "group_2",
+      "name": "Predictor (quantum computing) — qiskit-calibration-drift",
+      "description": "Curated variable group for 'Cross-Domain Bridges: quantum computing -> quantum hardware -> quantum error correction': Predictor (quantum computing) — qiskit-calibration-drift",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "group_2/is_new_measurement",
+          "name": "is_new_measurement",
+          "alternateName": "is_new_measurement",
+          "description": "Boolean flag indicating if the calibration measurement is a new instance.",
+          "dataType": "sc:Boolean",
+          "source": {
+            "fileObject": {
+              "@id": "https://huggingface.co/datasets/phanerozoic/qiskit-calibration-drift"
+            },
+            "extract": {
+              "column": "is_new_measurement"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "group_2/value",
+          "name": "calibration_value",
+          "alternateName": "value",
+          "description": "The measured numerical value of a calibration property.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "https://huggingface.co/datasets/phanerozoic/qiskit-calibration-drift"
+            },
+            "extract": {
+              "column": "value"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "group_2/qubit_a",
+          "name": "qubit_a_id",
+          "alternateName": "qubit_a",
+          "description": "Identifier for the first qubit in a calibration pair.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "https://huggingface.co/datasets/phanerozoic/qiskit-calibration-drift"
+            },
+            "extract": {
+              "column": "qubit_a"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "group_2/qubit_b",
+          "name": "qubit_b_id",
+          "alternateName": "qubit_b",
+          "description": "Identifier for the second qubit in a calibration pair.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "https://huggingface.co/datasets/phanerozoic/qiskit-calibration-drift"
+            },
+            "extract": {
+              "column": "qubit_b"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "group_2/solar_zenith_deg",
+          "name": "solar_zenith_angle",
+          "alternateName": "solar_zenith_deg",
+          "description": "Solar zenith angle measured in degrees, used as an environmental drift factor for hardware.",
+          "dataType": "sc:Float",
+          "unitText": "°",
+          "source": {
+            "fileObject": {
+              "@id": "https://huggingface.co/datasets/phanerozoic/qiskit-calibration-drift"
+            },
+            "extract": {
+              "column": "solar_zenith_deg"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "group_2/unit",
+          "name": "calibration_unit",
+          "alternateName": "unit",
+          "description": "The unit of measurement for the calibration property.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "https://huggingface.co/datasets/phanerozoic/qiskit-calibration-drift"
+            },
+            "extract": {
+              "column": "unit"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "group_2/property",
+          "name": "calibration_property",
+          "alternateName": "property",
+          "description": "The name of the hardware property being calibrated.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "https://huggingface.co/datasets/phanerozoic/qiskit-calibration-drift"
+            },
+            "extract": {
+              "column": "property"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "group_2/scope",
+          "name": "calibration_scope",
+          "alternateName": "scope",
+          "description": "The scope or level (e.g., qubit, gate) of the calibration.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "https://huggingface.co/datasets/phanerozoic/qiskit-calibration-drift"
+            },
+            "extract": {
+              "column": "scope"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "group_2/humidity_pct",
+          "name": "relative_humidity",
+          "alternateName": "humidity_pct",
+          "description": "Ambient relative humidity measured in percent, used as a drift factor for hardware.",
+          "dataType": "sc:Float",
+          "unitText": "ng/L",
+          "source": {
+            "fileObject": {
+              "@id": "https://huggingface.co/datasets/phanerozoic/qiskit-calibration-drift"
+            },
+            "extract": {
+              "column": "humidity_pct"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "group_2/calibration_age_seconds",
+          "name": "calibration_age",
+          "alternateName": "calibration_age_seconds",
+          "description": "The time elapsed since the last hardware calibration in seconds.",
+          "dataType": "sc:Float",
+          "unitText": "s",
+          "source": {
+            "fileObject": {
+              "@id": "https://huggingface.co/datasets/phanerozoic/qiskit-calibration-drift"
+            },
+            "extract": {
+              "column": "calibration_age_seconds"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "group_2/backend",
+          "name": "quantum_backend_id",
+          "alternateName": "backend",
+          "description": "The identifier of the quantum hardware backend used.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "https://huggingface.co/datasets/phanerozoic/qiskit-calibration-drift"
+            },
+            "extract": {
+              "column": "backend"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "group_2/neutron_flux",
+          "name": "neutron_flux",
+          "alternateName": "neutron_flux",
+          "description": "The flux of neutrons, used as an environmental noise factor for quantum hardware.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "https://huggingface.co/datasets/phanerozoic/qiskit-calibration-drift"
+            },
+            "extract": {
+              "column": "neutron_flux"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "group_2/property_family",
+          "name": "calibration_property_family",
+          "alternateName": "property_family",
+          "description": "The family or group to which a quantum hardware property belongs.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "https://huggingface.co/datasets/phanerozoic/qiskit-calibration-drift"
+            },
+            "extract": {
+              "column": "property_family"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "group_2/temperature_c",
+          "name": "ambient_temperature",
+          "alternateName": "temperature_c",
+          "description": "The ambient temperature of the hardware environment in Celsius.",
+          "dataType": "sc:Float",
+          "unitText": "°C",
+          "source": {
+            "fileObject": {
+              "@id": "https://huggingface.co/datasets/phanerozoic/qiskit-calibration-drift"
+            },
+            "extract": {
+              "column": "temperature_c"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "group_3",
+      "name": "Outcome (quantum error correction) — H9LV4H",
+      "description": "Curated variable group for 'Cross-Domain Bridges: quantum computing -> quantum hardware -> quantum error correction': Outcome (quantum error correction) — H9LV4H",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "group_3/pth_error",
+          "name": "pth_erasure_error",
+          "alternateName": "pth_error",
+          "description": "Error associated with pth-state erasure conversion in Rydberg atom arrays.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "https://doi.org/10.7910/DVN/H9LV4H"
+            },
+            "extract": {
+              "column": "pth_error"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "group_3/de_error",
+          "name": "de_erasure_error",
+          "alternateName": "de_error",
+          "description": "Error associated with de-state erasure conversion in Rydberg atom arrays.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "https://doi.org/10.7910/DVN/H9LV4H"
+            },
+            "extract": {
+              "column": "de_error"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "group_3/pL_error",
+          "name": "pL_erasure_error",
+          "alternateName": "pL_error",
+          "description": "Error associated with pL-state erasure conversion in Rydberg atom arrays.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "https://doi.org/10.7910/DVN/H9LV4H"
+            },
+            "extract": {
+              "column": "pL_error"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "group_4",
+      "name": "Predictor (quantum computing) — H9LV4H",
+      "description": "Curated variable group for 'Cross-Domain Bridges: quantum computing -> quantum hardware -> quantum error correction': Predictor (quantum computing) — H9LV4H",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "group_4/Re",
+          "name": "re_state_population",
+          "alternateName": "Re",
+          "description": "Population or parameter of the Re state in Rydberg atom arrays.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "https://doi.org/10.7910/DVN/H9LV4H"
+            },
+            "extract": {
+              "column": "Re"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "group_4/pth",
+          "name": "pth_state_population",
+          "alternateName": "pth",
+          "description": "Population or parameter of the pth state in Rydberg atom arrays.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "https://doi.org/10.7910/DVN/H9LV4H"
+            },
+            "extract": {
+              "column": "pth"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "group_4/de",
+          "name": "de_state_population",
+          "alternateName": "de",
+          "description": "Population or parameter of the de state in Rydberg atom arrays.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "https://doi.org/10.7910/DVN/H9LV4H"
+            },
+            "extract": {
+              "column": "de"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "group_4/pL",
+          "name": "pL_state_population",
+          "alternateName": "pL",
+          "description": "Population or parameter of the pL state in Rydberg atom arrays.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "https://doi.org/10.7910/DVN/H9LV4H"
+            },
+            "extract": {
+              "column": "pL"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "group_5",
+      "name": "Outcome (quantum error correction) — qiskit-calibration-drift",
+      "description": "Curated variable group for 'Cross-Domain Bridges: quantum computing -> quantum hardware -> quantum error correction': Outcome (quantum error correction) — qiskit-calibration-drift",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "group_5/is_failure_ceiling",
+          "name": "is_failure_ceiling",
+          "alternateName": "is_failure_ceiling",
+          "description": "Indicator if the calibration failure has reached a maximum threshold.",
+          "dataType": "sc:Boolean",
+          "source": {
+            "fileObject": {
+              "@id": "https://huggingface.co/datasets/phanerozoic/qiskit-calibration-drift"
+            },
+            "extract": {
+              "column": "is_failure_ceiling"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "group_6",
+      "name": "Predictor (quantum computing) — sirius-14k",
+      "description": "Curated variable group for 'Cross-Domain Bridges: quantum computing -> quantum hardware -> quantum error correction': Predictor (quantum computing) — sirius-14k",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "group_6/mean_grad_var_decay_rate",
+          "name": "mean_gradient_variance_decay_rate",
+          "alternateName": "mean_grad_var_decay_rate",
+          "description": "The average rate of decay for gradient variance in a quantum neural network or optimization task.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "https://huggingface.co/datasets/SiriusQuantum/sirius-14k"
+            },
+            "extract": {
+              "column": "mean_grad_var_decay_rate"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "group_6/n_qubits",
+          "name": "qubit_count",
+          "alternateName": "n_qubits",
+          "description": "The number of qubits in the quantum system.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "https://huggingface.co/datasets/SiriusQuantum/sirius-14k"
+            },
+            "extract": {
+              "column": "n_qubits"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "group_6/grad_var_ratio",
+          "name": "gradient_variance_ratio",
+          "alternateName": "grad_var_ratio",
+          "description": "The ratio of gradient variance in a quantum optimization process.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "https://huggingface.co/datasets/SiriusQuantum/sirius-14k"
+            },
+            "extract": {
+              "column": "grad_var_ratio"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "group_6/mean_curvature_proxy",
+          "name": "mean_curvature_proxy",
+          "alternateName": "mean_curvature_proxy",
+          "description": "A proxy measure for the average curvature of the quantum cost landscape.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "https://huggingface.co/datasets/SiriusQuantum/sirius-14k"
+            },
+            "extract": {
+              "column": "mean_curvature_proxy"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "group_7",
+      "name": "Outcome (quantum error correction) — sirius-14k",
+      "description": "Curated variable group for 'Cross-Domain Bridges: quantum computing -> quantum hardware -> quantum error correction': Outcome (quantum error correction) — sirius-14k",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "group_7/mean_loss_improvement",
+          "name": "mean_loss_improvement",
+          "alternateName": "mean_loss_improvement",
+          "description": "The average improvement in loss function for a quantum circuit optimization.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "https://huggingface.co/datasets/SiriusQuantum/sirius-14k"
+            },
+            "extract": {
+              "column": "mean_loss_improvement"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "group_8",
+      "name": "Predictor (quantum computing) — QuantumLLMInstruct",
+      "description": "Curated variable group for 'Cross-Domain Bridges: quantum computing -> quantum hardware -> quantum error correction': Predictor (quantum computing) — QuantumLLMInstruct",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "group_8/sub_domain",
+          "name": "quantum_sub_domain",
+          "alternateName": "sub_domain",
+          "description": "The specific sub-domain of quantum computing for an instruction.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "https://huggingface.co/datasets/BoltzmannEntropy/QuantumLLMInstruct"
+            },
+            "extract": {
+              "column": "sub_domain"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "group_8/main_domain",
+          "name": "quantum_main_domain",
+          "alternateName": "main_domain",
+          "description": "The primary domain of quantum computing for an instruction.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "https://huggingface.co/datasets/BoltzmannEntropy/QuantumLLMInstruct"
+            },
+            "extract": {
+              "column": "main_domain"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "group_9",
+      "name": "Exposure Variable",
+      "description": "Curated variable group for 'Cross-Domain Bridges: quantum computing -> quantum hardware -> quantum error correction': Exposure Variable",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "group_9/gate_fidelity",
+          "name": "gate fidelity",
+          "alternateName": "gate fidelity",
+          "description": "[STUDY EXPOSURE] User-specified exposure/predictor variable 'gate fidelity' for quantum computing -> quantum hardware -> quantum error correction.",
+          "dataType": "sc:Float",
+          "transform": [
+            {
+              "description": "External / harmonized exposure variable"
+            }
+          ]
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "group_9/coherence_time",
+          "name": "coherence time",
+          "alternateName": "coherence time",
+          "description": "[STUDY EXPOSURE] User-specified exposure/predictor variable 'coherence time' for quantum computing -> quantum hardware -> quantum error correction.",
+          "dataType": "sc:Float",
+          "transform": [
+            {
+              "description": "External / harmonized exposure variable"
+            }
+          ]
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "group_9/quantum_volume",
+          "name": "quantum volume",
+          "alternateName": "quantum volume",
+          "description": "[STUDY EXPOSURE] User-specified exposure/predictor variable 'quantum volume' for quantum computing -> quantum hardware -> quantum error correction.",
+          "dataType": "sc:Float",
+          "transform": [
+            {
+              "description": "External / harmonized exposure variable"
+            }
+          ]
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "group_9/circuit_depth",
+          "name": "circuit depth",
+          "alternateName": "circuit depth",
+          "description": "[STUDY EXPOSURE] User-specified exposure/predictor variable 'circuit depth' for quantum computing -> quantum hardware -> quantum error correction.",
+          "dataType": "sc:Float",
+          "transform": [
+            {
+              "description": "External / harmonized exposure variable"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "creativeWorkStatus": "Draft",
+  "cdif:curationStatus": "machine_predicted",
+  "cdif:curationStatusVocabulary": {
+    "machine_predicted": "Suggested by GNN or LLM",
+    "source_verified": "Confirmed against the original dataset documentation",
+    "expert_reviewed": "Reviewed by a domain expert",
+    "accepted": "Approved for use in the curated mapping",
+    "rejected": "Found to be incorrect"
+  },
+  "cdif:manualReviewRequired": true,
+  "cdif:reviewStatus": "pending_human_review",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "url": "https://github.com/CDIF4EOSC/cdif-repository-integrator",
+  "creator": {
+    "@type": "Organization",
+    "name": "CDIF4EOSC / CODATA",
+    "url": "https://github.com/CDIF4EOSC/cdif-repository-integrator"
+  },
+  "cdif:queryTemporalFilter": "2010/2026"
+}

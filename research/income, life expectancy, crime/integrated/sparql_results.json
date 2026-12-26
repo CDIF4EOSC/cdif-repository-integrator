@@ -1,0 +1,346 @@
+[
+  {
+    "geoEntity": "https://w3id.org/cdif/geo/us_state_04",
+    "location": "Arizona",
+    "ds1": "https://huggingface.co/datasets/HHS-Official/us-state-life-expectancy-by-sex-2020",
+    "ds2": "https://huggingface.co/datasets/cestwc/communities-and-crime-unnormalized",
+    "ds1_obs": "3",
+    "ds2_obs": "248"
+  },
+  {
+    "geoEntity": "https://w3id.org/cdif/geo/us_state_28",
+    "location": "Mississippi",
+    "ds1": "https://huggingface.co/datasets/HHS-Official/us-state-life-expectancy-by-sex-2020",
+    "ds2": "https://huggingface.co/datasets/cestwc/communities-and-crime-unnormalized",
+    "ds1_obs": "3",
+    "ds2_obs": "190"
+  },
+  {
+    "geoEntity": "https://w3id.org/cdif/geo/us_state_40",
+    "location": "Oklahoma",
+    "ds1": "https://huggingface.co/datasets/HHS-Official/us-state-life-expectancy-by-sex-2020",
+    "ds2": "https://huggingface.co/datasets/cestwc/communities-and-crime-unnormalized",
+    "ds1_obs": "3",
+    "ds2_obs": "149"
+  },
+  {
+    "geoEntity": "https://w3id.org/cdif/geo/us_state_18",
+    "location": "Indiana",
+    "ds1": "https://huggingface.co/datasets/HHS-Official/us-state-life-expectancy-by-sex-2020",
+    "ds2": "https://huggingface.co/datasets/cestwc/communities-and-crime-unnormalized",
+    "ds1_obs": "3",
+    "ds2_obs": "106"
+  },
+  {
+    "geoEntity": "https://w3id.org/cdif/geo/us_state_32",
+    "location": "Nevada",
+    "ds1": "https://huggingface.co/datasets/HHS-Official/us-state-life-expectancy-by-sex-2020",
+    "ds2": "https://huggingface.co/datasets/cestwc/communities-and-crime-unnormalized",
+    "ds1_obs": "3",
+    "ds2_obs": "101"
+  },
+  {
+    "geoEntity": "https://w3id.org/cdif/geo/us_state_21",
+    "location": "Kentucky",
+    "ds1": "https://huggingface.co/datasets/HHS-Official/us-state-life-expectancy-by-sex-2020",
+    "ds2": "https://huggingface.co/datasets/cestwc/communities-and-crime-unnormalized",
+    "ds1_obs": "3",
+    "ds2_obs": "100"
+  },
+  {
+    "geoEntity": "https://w3id.org/cdif/geo/us_state_35",
+    "location": "New Mexico",
+    "ds1": "https://huggingface.co/datasets/HHS-Official/us-state-life-expectancy-by-sex-2020",
+    "ds2": "https://huggingface.co/datasets/cestwc/communities-and-crime-unnormalized",
+    "ds1_obs": "3",
+    "ds2_obs": "95"
+  },
+  {
+    "geoEntity": "https://w3id.org/cdif/geo/us_state_09",
+    "location": "Connecticut",
+    "ds1": "https://huggingface.co/datasets/HHS-Official/us-state-life-expectancy-by-sex-2020",
+    "ds2": "https://huggingface.co/datasets/cestwc/communities-and-crime-unnormalized",
+    "ds1_obs": "3",
+    "ds2_obs": "82"
+  },
+  {
+    "geoEntity": "https://w3id.org/cdif/geo/us_state_06",
+    "location": "California",
+    "ds1": "https://huggingface.co/datasets/HHS-Official/us-state-life-expectancy-by-sex-2020",
+    "ds2": "https://huggingface.co/datasets/cestwc/communities-and-crime-unnormalized",
+    "ds1_obs": "3",
+    "ds2_obs": "63"
+  },
+  {
+    "geoEntity": "https://w3id.org/cdif/geo/us_state_22",
+    "location": "Louisiana",
+    "ds1": "https://huggingface.co/datasets/HHS-Official/us-state-life-expectancy-by-sex-2020",
+    "ds2": "https://huggingface.co/datasets/cestwc/communities-and-crime-unnormalized",
+    "ds1_obs": "3",
+    "ds2_obs": "62"
+  },
+  {
+    "geoEntity": "https://w3id.org/cdif/geo/us_state_45",
+    "location": "South Carolina",
+    "ds1": "https://huggingface.co/datasets/HHS-Official/us-state-life-expectancy-by-sex-2020",
+    "ds2": "https://huggingface.co/datasets/cestwc/communities-and-crime-unnormalized",
+    "ds1_obs": "3",
+    "ds2_obs": "56"
+  },
+  {
+    "geoEntity": "https://w3id.org/cdif/geo/us_state_25",
+    "location": "Massachusetts",
+    "ds1": "https://huggingface.co/datasets/HHS-Official/us-state-life-expectancy-by-sex-2020",
+    "ds2": "https://huggingface.co/datasets/cestwc/communities-and-crime-unnormalized",
+    "ds1_obs": "3",
+    "ds2_obs": "43"
+  },
+  {
+    "geoEntity": "https://w3id.org/cdif/geo/us_state_31",
+    "location": "Nebraska",
+    "ds1": "https://huggingface.co/datasets/HHS-Official/us-state-life-expectancy-by-sex-2020",
+    "ds2": "https://huggingface.co/datasets/cestwc/communities-and-crime-unnormalized",
+    "ds1_obs": "3",
+    "ds2_obs": "41"
+  },
+  {
+    "geoEntity": "https://w3id.org/cdif/geo/us_state_01",
+    "location": "Alabama",
+    "ds1": "https://huggingface.co/datasets/HHS-Official/us-state-life-expectancy-by-sex-2020",
+    "ds2": "https://huggingface.co/datasets/cestwc/communities-and-crime-unnormalized",
+    "ds1_obs": "3",
+    "ds2_obs": "40"
+  },
+  {
+    "geoEntity": "https://w3id.org/cdif/geo/us_state_13",
+    "location": "Georgia",
+    "ds1": "https://huggingface.co/datasets/HHS-Official/us-state-life-expectancy-by-sex-2020",
+    "ds2": "https://huggingface.co/datasets/cestwc/communities-and-crime-unnormalized",
+    "ds1_obs": "3",
+    "ds2_obs": "38"
+  },
+  {
+    "geoEntity": "https://w3id.org/cdif/geo/us_state_23",
+    "location": "Maine",
+    "ds1": "https://huggingface.co/datasets/HHS-Official/us-state-life-expectancy-by-sex-2020",
+    "ds2": "https://huggingface.co/datasets/cestwc/communities-and-crime-unnormalized",
+    "ds1_obs": "3",
+    "ds2_obs": "37"
+  },
+  {
+    "geoEntity": "https://w3id.org/cdif/geo/us_state_44",
+    "location": "Rhode Island",
+    "ds1": "https://huggingface.co/datasets/HHS-Official/us-state-life-expectancy-by-sex-2020",
+    "ds2": "https://huggingface.co/datasets/cestwc/communities-and-crime-unnormalized",
+    "ds1_obs": "3",
+    "ds2_obs": "36"
+  },
+  {
+    "geoEntity": "https://w3id.org/cdif/geo/us_state_10",
+    "location": "Delaware",
+    "ds1": "https://huggingface.co/datasets/HHS-Official/us-state-life-expectancy-by-sex-2020",
+    "ds2": "https://huggingface.co/datasets/cestwc/communities-and-crime-unnormalized",
+    "ds1_obs": "3",
+    "ds2_obs": "34"
+  },
+  {
+    "geoEntity": "https://w3id.org/cdif/geo/us_state_33",
+    "location": "New Hampshire",
+    "ds1": "https://huggingface.co/datasets/HHS-Official/us-state-life-expectancy-by-sex-2020",
+    "ds2": "https://huggingface.co/datasets/cestwc/communities-and-crime-unnormalized",
+    "ds1_obs": "3",
+    "ds2_obs": "30"
+  },
+  {
+    "geoEntity": "https://w3id.org/cdif/geo/us_state_39",
+    "location": "Ohio",
+    "ds1": "https://huggingface.co/datasets/HHS-Official/us-state-life-expectancy-by-sex-2020",
+    "ds2": "https://huggingface.co/datasets/cestwc/communities-and-crime-unnormalized",
+    "ds1_obs": "3",
+    "ds2_obs": "30"
+  },
+  {
+    "geoEntity": "https://w3id.org/cdif/geo/us_state_42",
+    "location": "Pennsylvania",
+    "ds1": "https://huggingface.co/datasets/HHS-Official/us-state-life-expectancy-by-sex-2020",
+    "ds2": "https://huggingface.co/datasets/cestwc/communities-and-crime-unnormalized",
+    "ds1_obs": "3",
+    "ds2_obs": "30"
+  },
+  {
+    "geoEntity": "https://w3id.org/cdif/geo/us_state_34",
+    "location": "New Jersey",
+    "ds1": "https://huggingface.co/datasets/HHS-Official/us-state-life-expectancy-by-sex-2020",
+    "ds2": "https://huggingface.co/datasets/cestwc/communities-and-crime-unnormalized",
+    "ds1_obs": "3",
+    "ds2_obs": "29"
+  },
+  {
+    "geoEntity": "https://w3id.org/cdif/geo/us_state_37",
+    "location": "North Carolina",
+    "ds1": "https://huggingface.co/datasets/HHS-Official/us-state-life-expectancy-by-sex-2020",
+    "ds2": "https://huggingface.co/datasets/cestwc/communities-and-crime-unnormalized",
+    "ds1_obs": "3",
+    "ds2_obs": "27"
+  },
+  {
+    "geoEntity": "https://w3id.org/cdif/geo/us_state_36",
+    "location": "New York",
+    "ds1": "https://huggingface.co/datasets/HHS-Official/us-state-life-expectancy-by-sex-2020",
+    "ds2": "https://huggingface.co/datasets/cestwc/communities-and-crime-unnormalized",
+    "ds1_obs": "3",
+    "ds2_obs": "26"
+  },
+  {
+    "geoEntity": "https://w3id.org/cdif/geo/us_state_16",
+    "location": "Idaho",
+    "ds1": "https://huggingface.co/datasets/HHS-Official/us-state-life-expectancy-by-sex-2020",
+    "ds2": "https://huggingface.co/datasets/cestwc/communities-and-crime-unnormalized",
+    "ds1_obs": "3",
+    "ds2_obs": "24"
+  },
+  {
+    "geoEntity": "https://w3id.org/cdif/geo/us_state_41",
+    "location": "Oregon",
+    "ds1": "https://huggingface.co/datasets/HHS-Official/us-state-life-expectancy-by-sex-2020",
+    "ds2": "https://huggingface.co/datasets/cestwc/communities-and-crime-unnormalized",
+    "ds1_obs": "3",
+    "ds2_obs": "22"
+  },
+  {
+    "geoEntity": "https://w3id.org/cdif/geo/us_state_02",
+    "location": "Alaska",
+    "ds1": "https://huggingface.co/datasets/HHS-Official/us-state-life-expectancy-by-sex-2020",
+    "ds2": "https://huggingface.co/datasets/cestwc/communities-and-crime-unnormalized",
+    "ds1_obs": "3",
+    "ds2_obs": "21"
+  },
+  {
+    "geoEntity": "https://w3id.org/cdif/geo/us_state_05",
+    "location": "Arkansas",
+    "ds1": "https://huggingface.co/datasets/HHS-Official/us-state-life-expectancy-by-sex-2020",
+    "ds2": "https://huggingface.co/datasets/cestwc/communities-and-crime-unnormalized",
+    "ds1_obs": "3",
+    "ds2_obs": "21"
+  },
+  {
+    "geoEntity": "https://w3id.org/cdif/geo/us_state_17",
+    "location": "Illinois",
+    "ds1": "https://huggingface.co/datasets/HHS-Official/us-state-life-expectancy-by-sex-2020",
+    "ds2": "https://huggingface.co/datasets/cestwc/communities-and-crime-unnormalized",
+    "ds1_obs": "3",
+    "ds2_obs": "19"
+  },
+  {
+    "geoEntity": "https://w3id.org/cdif/geo/us_state_11",
+    "location": "District of Columbia",
+    "ds1": "https://huggingface.co/datasets/HHS-Official/us-state-life-expectancy-by-sex-2020",
+    "ds2": "https://huggingface.co/datasets/cestwc/communities-and-crime-unnormalized",
+    "ds1_obs": "3",
+    "ds2_obs": "18"
+  },
+  {
+    "geoEntity": "https://w3id.org/cdif/geo/us_state_20",
+    "location": "Kansas",
+    "ds1": "https://huggingface.co/datasets/HHS-Official/us-state-life-expectancy-by-sex-2020",
+    "ds2": "https://huggingface.co/datasets/cestwc/communities-and-crime-unnormalized",
+    "ds1_obs": "3",
+    "ds2_obs": "17"
+  },
+  {
+    "geoEntity": "https://w3id.org/cdif/geo/us_state_27",
+    "location": "Minnesota",
+    "ds1": "https://huggingface.co/datasets/HHS-Official/us-state-life-expectancy-by-sex-2020",
+    "ds2": "https://huggingface.co/datasets/cestwc/communities-and-crime-unnormalized",
+    "ds1_obs": "3",
+    "ds2_obs": "15"
+  },
+  {
+    "geoEntity": "https://w3id.org/cdif/geo/us_state_24",
+    "location": "Maryland",
+    "ds1": "https://huggingface.co/datasets/HHS-Official/us-state-life-expectancy-by-sex-2020",
+    "ds2": "https://huggingface.co/datasets/cestwc/communities-and-crime-unnormalized",
+    "ds1_obs": "3",
+    "ds2_obs": "14"
+  },
+  {
+    "geoEntity": "https://w3id.org/cdif/geo/us_state_46",
+    "location": "South Dakota",
+    "ds1": "https://huggingface.co/datasets/HHS-Official/us-state-life-expectancy-by-sex-2020",
+    "ds2": "https://huggingface.co/datasets/cestwc/communities-and-crime-unnormalized",
+    "ds1_obs": "3",
+    "ds2_obs": "13"
+  },
+  {
+    "geoEntity": "https://w3id.org/cdif/geo/us_state_19",
+    "location": "Iowa",
+    "ds1": "https://huggingface.co/datasets/HHS-Official/us-state-life-expectancy-by-sex-2020",
+    "ds2": "https://huggingface.co/datasets/cestwc/communities-and-crime-unnormalized",
+    "ds1_obs": "3",
+    "ds2_obs": "12"
+  },
+  {
+    "geoEntity": "https://w3id.org/cdif/geo/us_state_29",
+    "location": "Missouri",
+    "ds1": "https://huggingface.co/datasets/HHS-Official/us-state-life-expectancy-by-sex-2020",
+    "ds2": "https://huggingface.co/datasets/cestwc/communities-and-crime-unnormalized",
+    "ds1_obs": "3",
+    "ds2_obs": "9"
+  },
+  {
+    "geoEntity": "https://w3id.org/cdif/geo/us_state_38",
+    "location": "North Dakota",
+    "ds1": "https://huggingface.co/datasets/HHS-Official/us-state-life-expectancy-by-sex-2020",
+    "ds2": "https://huggingface.co/datasets/cestwc/communities-and-crime-unnormalized",
+    "ds1_obs": "3",
+    "ds2_obs": "9"
+  },
+  {
+    "geoEntity": "https://w3id.org/cdif/geo/us_state_12",
+    "location": "Florida",
+    "ds1": "https://huggingface.co/datasets/HHS-Official/us-state-life-expectancy-by-sex-2020",
+    "ds2": "https://huggingface.co/datasets/cestwc/communities-and-crime-unnormalized",
+    "ds1_obs": "3",
+    "ds2_obs": "7"
+  },
+  {
+    "geoEntity": "https://w3id.org/cdif/geo/us_state_26",
+    "location": "Michigan",
+    "ds1": "https://huggingface.co/datasets/HHS-Official/us-state-life-expectancy-by-sex-2020",
+    "ds2": "https://huggingface.co/datasets/cestwc/communities-and-crime-unnormalized",
+    "ds1_obs": "3",
+    "ds2_obs": "7"
+  },
+  {
+    "geoEntity": "https://w3id.org/cdif/geo/us_state_47",
+    "location": "Tennessee",
+    "ds1": "https://huggingface.co/datasets/HHS-Official/us-state-life-expectancy-by-sex-2020",
+    "ds2": "https://huggingface.co/datasets/cestwc/communities-and-crime-unnormalized",
+    "ds1_obs": "3",
+    "ds2_obs": "7"
+  },
+  {
+    "geoEntity": "https://w3id.org/cdif/geo/us_state_30",
+    "location": "Montana",
+    "ds1": "https://huggingface.co/datasets/HHS-Official/us-state-life-expectancy-by-sex-2020",
+    "ds2": "https://huggingface.co/datasets/cestwc/communities-and-crime-unnormalized",
+    "ds1_obs": "3",
+    "ds2_obs": "5"
+  },
+  {
+    "geoEntity": "https://w3id.org/cdif/geo/us_state_08",
+    "location": "Colorado",
+    "ds1": "https://huggingface.co/datasets/HHS-Official/us-state-life-expectancy-by-sex-2020",
+    "ds2": "https://huggingface.co/datasets/cestwc/communities-and-crime-unnormalized",
+    "ds1_obs": "3",
+    "ds2_obs": "1"
+  },
+  {
+    "geoEntity": "https://w3id.org/cdif/geo/us_state_15",
+    "location": "Hawaii",
+    "ds1": "https://huggingface.co/datasets/HHS-Official/us-state-life-expectancy-by-sex-2020",
+    "ds2": "https://huggingface.co/datasets/cestwc/communities-and-crime-unnormalized",
+    "ds1_obs": "3",
+    "ds2_obs": "1"
+  }
+]
