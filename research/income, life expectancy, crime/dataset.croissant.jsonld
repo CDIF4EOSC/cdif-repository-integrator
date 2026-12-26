@@ -20,7 +20,7 @@
   "conformsTo": "http://mlcommons.org/croissant/1.0",
   "name": "Automated Candidate Variable Discovery (Unreviewed Draft): income -> life expectancy -> crime",
   "description": "GNN-clustered and LLM-curated Croissant 1.0 variable schema for 'Cross-Domain Bridges: income -> life expectancy -> crime' (20 variables across 9 groups).",
-  "datePublished": "2026-12-26T10:20:08.605483+00:00",
+  "datePublished": "2026-12-26T10:26:14.150769+00:00",
   "keywords": [
     "Cross-Domain Bridges: income -> life expectancy -> crime",
     "GNN",
@@ -83,7 +83,7 @@
       "description": "TRIZ & GNN Cross-Domain Hypothesis Report (income -> life expectancy -> crime)",
       "contentUrl": "https://raw.githubusercontent.com/CDIF4EOSC/cdif-repository-integrator/refs/heads/develop/research/income%2C%20life%20expectancy%2C%20crime/report.md",
       "encodingFormat": "text/markdown",
-      "sha256": "8abcaf5cf736296b8307244ab3e5b9a9e6015e7efe5fd48c1cc84891efb1edfc"
+      "sha256": "ecd9724c0ccf64b797a0557c3ba998c148181808dc2c76b832060131666893ee"
     },
     {
       "@type": "cr:FileObject",
@@ -93,7 +93,7 @@
       "contentUrl": "https://raw.githubusercontent.com/CDIF4EOSC/cdif-repository-integrator/refs/heads/develop/research/income%2C%20life%20expectancy%2C%20crime/schema.cdif.jsonld",
       "encodingFormat": "application/ld+json",
       "conformsTo": "https://w3id.org/cdif/core/1.1",
-      "sha256": "24e9c76fbcb821ee5c5660dcd6be4caab2c0c4616df4b5a9fc907149a683356b"
+      "sha256": "4745102aa295543e0942309fdd736f155fab9194331763cbef300b263efeaff1"
     }
   ],
   "recordSet": [
@@ -108,7 +108,7 @@
           "@id": "group_1/Life_expectancy_years_",
           "name": "life_expectancy",
           "alternateName": "Life expectancy (years)",
-          "description": "The average number of years a person is expected to live.",
+          "description": "The average number of years a person is expected to live based on CEJST data.",
           "dataType": "sc:Float",
           "unitText": "years",
           "source": {
@@ -123,9 +123,9 @@
         {
           "@type": "cr:Field",
           "@id": "group_1/Low_life_expectancy_percentile_",
-          "name": "life_expectancy_percentile",
+          "name": "low_life_expectancy_percentile",
           "alternateName": "Low life expectancy (percentile)",
-          "description": "The percentile rank of the area's life expectancy relative to others.",
+          "description": "The percentile rank of an area's life expectancy relative to others in the CEJST tool.",
           "dataType": "sc:Float",
           "unitText": "percentile",
           "source": {
@@ -150,7 +150,7 @@
           "@id": "group_2/Median_household_income_as_a_percent_of_area_median_income",
           "name": "median_household_income_ratio",
           "alternateName": "Median household income as a percent of area median income",
-          "description": "The ratio of median household income to the median income of the surrounding area.",
+          "description": "The median household income of a location expressed as a percentage of the surrounding area's median income.",
           "dataType": "sc:Float",
           "unitText": "%",
           "source": {
@@ -167,7 +167,7 @@
           "@id": "group_2/Adjusted_percent_of_individuals_below_200_Federal_Poverty_Line",
           "name": "poverty_rate_200_fpl",
           "alternateName": "Adjusted percent of individuals below 200% Federal Poverty Line",
-          "description": "Percentage of the population living below twice the federal poverty threshold.",
+          "description": "The adjusted percentage of the population living below twice the federal poverty level.",
           "dataType": "sc:Float",
           "unitText": "%",
           "source": {
@@ -192,7 +192,7 @@
           "@id": "group_3/capital_gains",
           "name": "capital_gains",
           "alternateName": "capital_gains",
-          "description": "Profit from the sale of an asset.",
+          "description": "Profit from the sale of assets, contributing to total individual income.",
           "dataType": "sc:Float",
           "source": {
             "fileObject": {
@@ -208,7 +208,7 @@
           "@id": "group_3/capital_losses",
           "name": "capital_losses",
           "alternateName": "capital_losses",
-          "description": "Losses incurred from the sale of an asset.",
+          "description": "Losses incurred from the sale of assets, reducing total individual income.",
           "dataType": "sc:Float",
           "source": {
             "fileObject": {
@@ -224,7 +224,7 @@
           "@id": "group_3/dividends_from_stocks",
           "name": "stock_dividends",
           "alternateName": "dividends_from_stocks",
-          "description": "Income received from dividends on stocks.",
+          "description": "Income received from stock dividends.",
           "dataType": "sc:Float",
           "source": {
             "fileObject": {
@@ -240,7 +240,7 @@
           "@id": "group_3/income",
           "name": "annual_income",
           "alternateName": "income",
-          "description": "The annual income of the individual.",
+          "description": "The total annual income of the individual.",
           "dataType": "sc:Float",
           "source": {
             "fileObject": {
@@ -264,7 +264,7 @@
           "@id": "group_4/LE",
           "name": "life_expectancy",
           "alternateName": "LE",
-          "description": "Life expectancy measure by sex and state.",
+          "description": "The measured life expectancy for a specific sex in a US state.",
           "dataType": "sc:Float",
           "unitText": "years",
           "source": {
@@ -287,9 +287,9 @@
         {
           "@type": "cr:Field",
           "@id": "group_5/capital-loss",
-          "name": "capital_losses",
+          "name": "capital_loss",
           "alternateName": "capital-loss",
-          "description": "Losses incurred from the sale of an asset.",
+          "description": "Losses incurred from the sale of assets.",
           "dataType": "sc:Float",
           "source": {
             "fileObject": {
@@ -303,9 +303,9 @@
         {
           "@type": "cr:Field",
           "@id": "group_5/capital-gain",
-          "name": "capital_gains",
+          "name": "capital_gain",
           "alternateName": "capital-gain",
-          "description": "Profit from the sale of an asset.",
+          "description": "Profits from the sale of assets.",
           "dataType": "sc:Float",
           "source": {
             "fileObject": {
@@ -327,9 +327,9 @@
         {
           "@type": "cr:Field",
           "@id": "group_6/Income_composition_of_resources",
-          "name": "income_composition",
+          "name": "income_composition_of_resources",
           "alternateName": "Income_composition_of_resources",
-          "description": "A measure of the income composition of available resources.",
+          "description": "A measure of the composition of income resources relative to life expectancy.",
           "dataType": "sc:Float",
           "source": {
             "fileObject": {
@@ -345,7 +345,7 @@
           "@id": "group_6/GDP",
           "name": "gross_domestic_product",
           "alternateName": "GDP",
-          "description": "The total value of goods and services produced in a country.",
+          "description": "The gross domestic product, serving as a measure of income at the country level.",
           "dataType": "sc:Float",
           "source": {
             "fileObject": {
@@ -361,7 +361,7 @@
           "@id": "group_6/Life_expectancy_",
           "name": "life_expectancy",
           "alternateName": "Life_expectancy_",
-          "description": "The average number of years a person is expected to live.",
+          "description": "The life expectancy measurement for the entity in the life-expectancy dataset.",
           "dataType": "sc:Float",
           "unitText": "years",
           "source": {
@@ -386,7 +386,7 @@
           "@id": "group_7/medIncome",
           "name": "median_income",
           "alternateName": "medIncome",
-          "description": "The median income of the community.",
+          "description": "The median income of the community in the communities-and-crime dataset.",
           "dataType": "sc:Float",
           "source": {
             "fileObject": {
@@ -402,7 +402,7 @@
           "@id": "group_7/ViolentCrimesPerPop",
           "name": "violent_crimes_per_capita",
           "alternateName": "ViolentCrimesPerPop",
-          "description": "The number of violent crimes per population unit.",
+          "description": "The number of violent crimes per population unit in the communities-and-crime dataset.",
           "dataType": "sc:Float",
           "source": {
             "fileObject": {
