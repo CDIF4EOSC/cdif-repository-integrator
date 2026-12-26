@@ -20,7 +20,7 @@
   "conformsTo": "http://mlcommons.org/croissant/1.0",
   "name": "Automated Candidate Variable Discovery (Unreviewed Draft): income -> life expectancy",
   "description": "GNN-clustered and LLM-curated Croissant 1.0 variable schema for 'Cross-Domain Bridges: income -> life expectancy' (28 variables across 10 groups).",
-  "datePublished": "2026-12-26T11:49:24.390786+00:00",
+  "datePublished": "2026-12-26T12:13:18.649942+00:00",
   "keywords": [
     "Cross-Domain Bridges: income -> life expectancy",
     "GNN",
@@ -91,7 +91,7 @@
       "description": "TRIZ & GNN Cross-Domain Hypothesis Report (income -> life expectancy)",
       "contentUrl": "https://raw.githubusercontent.com/CDIF4EOSC/cdif-repository-integrator/refs/heads/develop/research/income%2C%20life%20expectancy/README.md",
       "encodingFormat": "text/markdown",
-      "sha256": "312d57eda09b8c15012ca0999122813ec36e366d155f1cc962ec81aee2bdb77e"
+      "sha256": "d3a518a753823bd35a6fee8608c35c28b201ec1bb49757dfbfd015471bfe69b5"
     },
     {
       "@type": "cr:FileObject",
@@ -101,7 +101,7 @@
       "contentUrl": "https://raw.githubusercontent.com/CDIF4EOSC/cdif-repository-integrator/refs/heads/develop/research/income%2C%20life%20expectancy/schema.cdif.jsonld",
       "encodingFormat": "application/ld+json",
       "conformsTo": "https://w3id.org/cdif/core/1.1",
-      "sha256": "81afb7cc64251bd0d3d44f2a76ccf2896a3a3dd0c02572184ec8f696291cd6dd"
+      "sha256": "7d8e11f69ca62de088eb5ce4110f00763a70cea9758d33485352fb67c26eed22"
     }
   ],
   "recordSet": [
@@ -116,7 +116,7 @@
           "@id": "group_1/Life_expectancy_years_",
           "name": "life_expectancy",
           "alternateName": "Life expectancy (years)",
-          "description": "Average number of years a person is expected to live.",
+          "description": "The average number of years a person is expected to live.",
           "dataType": "sc:Float",
           "unitText": "years",
           "source": {
@@ -133,8 +133,8 @@
           "@id": "group_1/Low_life_expectancy_percentile_",
           "name": "life_expectancy_percentile",
           "alternateName": "Low life expectancy (percentile)",
-          "description": "The percentile rank of a region's life expectancy relative to others, identifying low expectancy areas.",
-          "dataType": "sc:Integer",
+          "description": "The relative ranking of an area's life expectancy compared to others.",
+          "dataType": "sc:Float",
           "unitText": "percentile",
           "source": {
             "fileObject": {
@@ -156,7 +156,7 @@
         {
           "@type": "cr:Field",
           "@id": "group_2/Median_household_income_as_a_percent_of_area_median_income",
-          "name": "median_household_income_percentage",
+          "name": "median_household_income_pct_ami",
           "alternateName": "Median household income as a percent of area median income",
           "description": "The median household income expressed as a percentage of the area's median income.",
           "dataType": "sc:Float",
@@ -181,9 +181,9 @@
         {
           "@type": "cr:Field",
           "@id": "group_3/Adjusted_percent_of_individuals_below_200_Federal_Poverty_Line",
-          "name": "poverty_rate_200_fpl_adjusted",
+          "name": "pct_below_200_fpl_adjusted",
           "alternateName": "Adjusted percent of individuals below 200% Federal Poverty Line",
-          "description": "The adjusted percentage of the population living below twice the federal poverty level.",
+          "description": "The adjusted percentage of the population living below twice the Federal Poverty Line.",
           "dataType": "sc:Float",
           "unitText": "%",
           "source": {
@@ -198,9 +198,9 @@
         {
           "@type": "cr:Field",
           "@id": "group_3/Percent_of_individuals_below_200_Federal_Poverty_Line",
-          "name": "poverty_rate_200_fpl",
+          "name": "pct_below_200_fpl",
           "alternateName": "Percent of individuals below 200% Federal Poverty Line",
-          "description": "The percentage of the population living below twice the federal poverty level.",
+          "description": "The percentage of the population living below twice the Federal Poverty Line.",
           "dataType": "sc:Float",
           "unitText": "%",
           "source": {
@@ -215,10 +215,10 @@
         {
           "@type": "cr:Field",
           "@id": "group_3/Median_value_of_owner-occupied_housing_units_percentile_",
-          "name": "housing_value_percentile",
+          "name": "median_housing_value_percentile",
           "alternateName": "Median value ($) of owner-occupied housing units (percentile)",
-          "description": "The percentile rank of the median value of owner-occupied housing units.",
-          "dataType": "sc:Integer",
+          "description": "The percentile ranking of the median value of owner-occupied housing units.",
+          "dataType": "sc:Float",
           "unitText": "percentile",
           "source": {
             "fileObject": {
@@ -234,7 +234,7 @@
           "@id": "group_3/Median_value_of_owner-occupied_housing_units",
           "name": "median_housing_value",
           "alternateName": "Median value ($) of owner-occupied housing units",
-          "description": "The median market value of houses occupied by their owners.",
+          "description": "The median market value of houses owned by the occupants.",
           "dataType": "sc:Float",
           "unitText": "USD",
           "source": {
@@ -249,10 +249,10 @@
         {
           "@type": "cr:Field",
           "@id": "group_3/Percent_of_individuals_100_Federal_Poverty_Line_percentile_",
-          "name": "poverty_rate_100_fpl_percentile",
+          "name": "pct_below_100_fpl_percentile",
           "alternateName": "Percent of individuals < 100% Federal Poverty Line (percentile)",
-          "description": "The percentile rank of the percentage of individuals living below the federal poverty line.",
-          "dataType": "sc:Integer",
+          "description": "The percentile ranking of the percentage of people living below the Federal Poverty Line.",
+          "dataType": "sc:Float",
           "unitText": "percentile",
           "source": {
             "fileObject": {
@@ -292,9 +292,8 @@
           "@id": "group_4/Total_expenditure",
           "name": "total_expenditure",
           "alternateName": "Total_expenditure",
-          "description": "The total amount of money spent on resources and services.",
+          "description": "The total amount of money spent by the entity/population.",
           "dataType": "sc:Float",
-          "unitText": "USD",
           "source": {
             "fileObject": {
               "@id": "https://huggingface.co/datasets/Deydeyi/life-expectancy"
@@ -307,9 +306,9 @@
         {
           "@type": "cr:Field",
           "@id": "group_4/percentage_expenditure",
-          "name": "expenditure_percentage",
+          "name": "percentage_expenditure",
           "alternateName": "percentage_expenditure",
-          "description": "The percentage of resources spent relative to a total amount.",
+          "description": "The percentage of income or budget spent on specific expenditures.",
           "dataType": "sc:Float",
           "unitText": "%",
           "source": {
@@ -326,7 +325,7 @@
           "@id": "group_4/GDP",
           "name": "gross_domestic_product",
           "alternateName": "GDP",
-          "description": "The total monetary value of all finished goods and services produced within a country.",
+          "description": "The total value of goods produced and services provided in a country during one year.",
           "dataType": "sc:Float",
           "unitText": "USD",
           "source": {
@@ -343,7 +342,7 @@
           "@id": "group_4/Adult_Mortality",
           "name": "adult_mortality_rate",
           "alternateName": "Adult_Mortality",
-          "description": "The death rate among adults, impacting overall life expectancy.",
+          "description": "The death rate among adults.",
           "dataType": "sc:Float",
           "source": {
             "fileObject": {
@@ -359,7 +358,7 @@
           "@id": "group_4/infant_deaths",
           "name": "infant_mortality_rate",
           "alternateName": "infant_deaths",
-          "description": "Number of infant deaths, which correlates with life expectancy outcomes.",
+          "description": "The number of infant deaths relative to live births.",
           "dataType": "sc:Float",
           "source": {
             "fileObject": {
@@ -375,7 +374,7 @@
           "@id": "group_4/under-five_deaths_",
           "name": "under_five_mortality_rate",
           "alternateName": "under-five_deaths_",
-          "description": "Number of deaths of children under five years of age.",
+          "description": "The death rate for children under five years of age.",
           "dataType": "sc:Float",
           "source": {
             "fileObject": {
@@ -391,7 +390,7 @@
           "@id": "group_4/Life_expectancy_",
           "name": "life_expectancy",
           "alternateName": "Life_expectancy_",
-          "description": "Average number of years a person is expected to live.",
+          "description": "The average number of years a person is expected to live.",
           "dataType": "sc:Float",
           "unitText": "years",
           "source": {
@@ -416,7 +415,7 @@
           "@id": "group_5/capital_losses",
           "name": "capital_losses",
           "alternateName": "capital_losses",
-          "description": "Financial losses from the sale of capital assets.",
+          "description": "The amount of money lost from the sale of assets.",
           "dataType": "sc:Float",
           "unitText": "USD",
           "source": {
@@ -433,7 +432,7 @@
           "@id": "group_5/capital_gains",
           "name": "capital_gains",
           "alternateName": "capital_gains",
-          "description": "Financial gains from the sale of capital assets.",
+          "description": "The amount of money gained from the sale of assets.",
           "dataType": "sc:Float",
           "unitText": "USD",
           "source": {
@@ -450,7 +449,7 @@
           "@id": "group_5/income",
           "name": "annual_income",
           "alternateName": "income",
-          "description": "The reported annual income of the individual.",
+          "description": "The annual income of the individual.",
           "dataType": "sc:Float",
           "unitText": "USD",
           "source": {
@@ -465,9 +464,9 @@
         {
           "@type": "cr:Field",
           "@id": "group_5/dividends_from_stocks",
-          "name": "dividends_from_stocks",
+          "name": "stock_dividends",
           "alternateName": "dividends_from_stocks",
-          "description": "Income earned from stock dividends.",
+          "description": "Income received from stock dividends.",
           "dataType": "sc:Float",
           "unitText": "USD",
           "source": {
@@ -492,7 +491,7 @@
           "@id": "group_6/LE",
           "name": "life_expectancy",
           "alternateName": "LE",
-          "description": "Life expectancy value from state-level data.",
+          "description": "Life expectancy measured for the given population.",
           "dataType": "sc:Float",
           "unitText": "years",
           "source": {
@@ -517,7 +516,7 @@
           "@id": "group_7/capital.loss",
           "name": "capital_losses",
           "alternateName": "capital.loss",
-          "description": "Financial losses from the sale of capital assets.",
+          "description": "The amount of money lost from the sale of assets.",
           "dataType": "sc:Float",
           "unitText": "USD",
           "source": {
@@ -542,7 +541,7 @@
           "@id": "group_8/capital-gain",
           "name": "capital_gains",
           "alternateName": "capital-gain",
-          "description": "Financial gains from the sale of capital assets.",
+          "description": "The amount of money gained from the sale of assets.",
           "dataType": "sc:Float",
           "unitText": "USD",
           "source": {
