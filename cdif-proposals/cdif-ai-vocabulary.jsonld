@@ -1,0 +1,152 @@
+{
+  "@context": {
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "skos": "http://www.w3.org/2004/02/skos/core#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "schema": "https://schema.org/",
+    "semapv": "https://w3id.org/semapv/vocab/",
+    "cdif": "https://w3id.org/cdif/core#"
+  },
+  "@id": "https://w3id.org/cdif/proposals/ai-vocabulary",
+  "@type": "skos:ConceptScheme",
+  "rdfs:label": "CDIF AI & Semantic Integration Vocabulary Proposals",
+  "schema:version": "0.1.0-draft",
+  "schema:license": "https://creativecommons.org/licenses/by/4.0/",
+  "@graph": [
+    {
+      "@id": "cdif:AIPredictionMatching",
+      "@type": ["rdfs:Class", "skos:Concept"],
+      "rdfs:subClassOf": "semapv:Matching",
+      "rdfs:label": "AI Prediction Matching",
+      "skos:definition": "SSSOM mapping justification for candidate mappings predicted by an AI model (GNN, LLM, or dense embedding model). Similarity scores determine ranking, not semantic equivalence."
+    },
+    {
+      "@id": "cdif:aiPrediction",
+      "@type": "rdf:Property",
+      "rdfs:label": "AI Prediction Metadata",
+      "skos:definition": "Structured metadata block recording AI model relevance scores, model identifier, version, evaluation timestamp, and calibration status."
+    },
+    {
+      "@id": "cdif:bridgeScore",
+      "@type": "rdf:Property",
+      "rdfs:range": "xsd:double",
+      "rdfs:label": "Cross-Domain Bridge Score",
+      "skos:definition": "Uncalibrated cross-domain metadata relevance score produced by an AI discovery model."
+    },
+    {
+      "@id": "cdif:domainScores",
+      "@type": "rdf:Property",
+      "rdfs:label": "Per-Domain Relevance Scores",
+      "skos:definition": "Map of domain names to uncalibrated relevance scores."
+    },
+    {
+      "@id": "cdif:modelIdentifier",
+      "@type": "rdf:Property",
+      "rdfs:range": "xsd:string",
+      "rdfs:label": "AI Model Identifier",
+      "skos:definition": "Identifier or URI of the AI model that generated the prediction (e.g., codata/cdif-leppard)."
+    },
+    {
+      "@id": "cdif:modelVersion",
+      "@type": "rdf:Property",
+      "rdfs:range": "xsd:string",
+      "rdfs:label": "AI Model Version",
+      "skos:definition": "Exact model architecture or release version."
+    },
+    {
+      "@id": "cdif:evaluationTimestamp",
+      "@type": "rdf:Property",
+      "rdfs:range": "xsd:dateTime",
+      "rdfs:label": "Evaluation Timestamp",
+      "skos:definition": "UTC ISO-8601 timestamp when the AI prediction was made."
+    },
+    {
+      "@id": "cdif:scoreCalibrationStatus",
+      "@type": "rdf:Property",
+      "rdfs:range": "xsd:string",
+      "rdfs:label": "Score Calibration Status",
+      "skos:definition": "Declares whether a score has a validated probabilistic interpretation or is an uncalibrated similarity score."
+    },
+    {
+      "@id": "cdif:aiValidationMetrics",
+      "@type": "rdf:Property",
+      "rdfs:label": "AI Validation Metrics",
+      "skos:definition": "Benchmark evaluation metrics (Precision@k, Recall@k, NDCG@k, MRR, MAP, cross-domain coverage, negative-control rejection)."
+    },
+    {
+      "@id": "cdif:aiExpandedQueryKeywords",
+      "@type": "rdf:Property",
+      "rdfs:label": "AI-Expanded Query Keywords",
+      "skos:definition": "Structured record of GNN- and LLM-expanded keywords used during repository discovery."
+    },
+    {
+      "@id": "cdif:canonicalConcept",
+      "@type": "rdf:Property",
+      "rdfs:label": "Canonical Concept URI",
+      "skos:definition": "Shared canonical concept URI (cdif:concept/<slug>) linking a CDIF variable to its corresponding SSSOM mapping(s)."
+    },
+    {
+      "@id": "cdif:sssomMappings",
+      "@type": "rdf:Property",
+      "rdfs:label": "SSSOM Mappings",
+      "skos:definition": "Structured SSSOM ontological mapping rows associated with the dataset or study design."
+    },
+    {
+      "@id": "cdif:descriptionStatus",
+      "@type": "rdf:Property",
+      "rdfs:label": "Variable Description Curation Status",
+      "skos:definition": "Curation status of a variable description (machine_predicted | source_verified | expert_reviewed | accepted | rejected)."
+    },
+    {
+      "@id": "cdif:mappingStatus",
+      "@type": "rdf:Property",
+      "rdfs:label": "Mapping Curation Status",
+      "skos:definition": "Curation status of a variable/concept mapping (machine_predicted | source_verified | expert_reviewed | accepted | rejected)."
+    },
+    {
+      "@id": "cdif:sourceColumn",
+      "@type": "rdf:Property",
+      "rdfs:range": "xsd:string",
+      "rdfs:label": "Source Column",
+      "skos:definition": "Exact column header name in the source data file."
+    },
+    {
+      "@id": "cdif:transformation",
+      "@type": "rdf:Property",
+      "rdfs:range": "xsd:string",
+      "rdfs:label": "Variable Transformation",
+      "skos:definition": "Transformation applied from the source column to the harmonized variable."
+    },
+    {
+      "@id": "cdif:joinCompatibilityChecks",
+      "@type": "rdf:Property",
+      "rdfs:label": "Join Compatibility Checks",
+      "skos:definition": "Strict identifier validation, temporal alignment, and unit compatibility assessments separated from semantic similarity."
+    },
+    {
+      "@id": "cdif:joinKeyTaxonomy",
+      "@type": "rdf:Property",
+      "rdfs:label": "Join-Key Variable Taxonomy",
+      "skos:definition": "Classification of candidate structural fields into entity identifiers, temporal dimensions, geographic attributes, geographic classifications, survey questions, and spatial coordinates."
+    },
+    {
+      "@id": "cdif:harmonizationValidation",
+      "@type": "rdf:Property",
+      "rdfs:label": "Geographic Harmonization Validation",
+      "skos:definition": "Geography-aware semantic validation using ISO 3166, US State FIPS, Census Tract GEOIDs & boundary vintages, hierarchy, geographic role, and temporal validity."
+    },
+    {
+      "@id": "cdif:CurationStatusScheme",
+      "@type": "skos:ConceptScheme",
+      "rdfs:label": "CDIF Curation Status Vocabulary (Semantic Croissant Proposal)",
+      "skos:hasTopConcept": [
+        { "@id": "cdif:status/machine_predicted", "skos:prefLabel": "machine_predicted", "skos:definition": "Suggested by GNN or LLM" },
+        { "@id": "cdif:status/source_verified", "skos:prefLabel": "source_verified", "skos:definition": "Confirmed against the original dataset documentation" },
+        { "@id": "cdif:status/expert_reviewed", "skos:prefLabel": "expert_reviewed", "skos:definition": "Reviewed by a domain expert" },
+        { "@id": "cdif:status/accepted", "skos:prefLabel": "accepted", "skos:definition": "Approved for use in the curated mapping" },
+        { "@id": "cdif:status/rejected", "skos:prefLabel": "rejected", "skos:definition": "Found to be incorrect" }
+      ]
+    }
+  ]
+}
