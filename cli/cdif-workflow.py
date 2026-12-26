@@ -261,6 +261,41 @@ def _norm_col(s: str) -> str:
     return re.sub(r"[^a-z0-9]+", "", (s or "").strip().lower())
 
 
+# Canonical US State Name <-> USPS 2-letter <-> 2-digit FIPS crosswalk
+_US_STATES_TABLE = [
+    ("01", "al", "alabama"), ("02", "ak", "alaska"), ("04", "az", "arizona"), ("05", "ar", "arkansas"),
+    ("06", "ca", "california"), ("08", "co", "colorado"), ("09", "ct", "connecticut"), ("10", "de", "delaware"),
+    ("11", "dc", "district of columbia"), ("12", "fl", "florida"), ("13", "ga", "georgia"), ("15", "hi", "hawaii"),
+    ("16", "id", "idaho"), ("17", "il", "illinois"), ("18", "in", "indiana"), ("19", "ia", "iowa"),
+    ("20", "ks", "kansas"), ("21", "ky", "kentucky"), ("22", "la", "louisiana"), ("23", "me", "maine"),
+    ("24", "md", "maryland"), ("25", "ma", "massachusetts"), ("26", "mi", "michigan"), ("27", "mn", "minnesota"),
+    ("28", "ms", "mississippi"), ("29", "mo", "missouri"), ("30", "mt", "montana"), ("31", "ne", "nebraska"),
+    ("32", "nv", "nevada"), ("33", "nh", "new hampshire"), ("34", "nj", "new jersey"), ("35", "nm", "new mexico"),
+    ("36", "ny", "new york"), ("37", "nc", "north carolina"), ("38", "nd", "north dakota"), ("39", "oh", "ohio"),
+    ("40", "ok", "oklahoma"), ("41", "or", "oregon"), ("42", "pa", "pennsylvania"), ("44", "ri", "rhode island"),
+    ("45", "sc", "south carolina"), ("46", "sd", "south dakota"), ("47", "tn", "tennessee"), ("48", "tx", "texas"),
+    ("49", "ut", "utah"), ("50", "vt", "vermont"), ("51", "va", "virginia"), ("53", "wa", "washington"),
+    ("54", "wv", "west virginia"), ("55", "wi", "wisconsin"), ("56", "wy", "wyoming"), ("72", "pr", "puerto rico"),
+]
+_US_STATE_TO_FIPS: Dict[str, str] = {}
+for _fips, _usps, _name in _US_STATES_TABLE:
+    _US_STATE_TO_FIPS[_fips] = f"us_state_{_fips}"
+    _US_STATE_TO_FIPS[str(int(_fips))] = f"us_state_{_fips}"
+    _US_STATE_TO_FIPS[_usps] = f"us_state_{_fips}"
+    _US_STATE_TO_FIPS[_name] = f"us_state_{_fips}"
+
+
+def _normalize_geo_value(col_name: str, val: Any) -> str:
+    """Normalize geographic key values using standard crosswalks (e.g. US State Name / USPS / FIPS -> us_state_<fips>)."""
+    s = str(val if val is not None else "").strip().lower()
+    if not s or s in ("na", "nan", "none", "null"):
+        return ""
+    if re.search(r"\bstate\b", col_name or "", re.I):
+        if s in _US_STATE_TO_FIPS:
+            return _US_STATE_TO_FIPS[s]
+    return re.sub(r"[^a-z0-9_]+", "_", s).strip("_")
+
+
 def restore_hf_dataset_cached(
     source_url: str,
     cache_dir: Path,
@@ -431,8 +466,10 @@ def validate_and_execute_join(
 
     l_key, r_key = ordered_pairs[0]
     best_key = l_key if l_key == r_key else f"{l_key} <-> {r_key}"
-    l_vals = [str(r.get(l_key)).strip().lower() for r in left_rows if r.get(l_key) not in (None, "", "NA")]
-    r_vals = [str(r.get(r_key)).strip().lower() for r in right_rows if r.get(r_key) not in (None, "", "NA")]
+    l_vals = [_normalize_geo_value(l_key, r.get(l_key)) for r in left_rows]
+    l_vals = [v for v in l_vals if v]
+    r_vals = [_normalize_geo_value(r_key, r.get(r_key)) for r in right_rows]
+    r_vals = [v for v in r_vals if v]
     l_set, r_set = set(l_vals), set(r_vals)
     inter = l_set & r_set
     overlap_pct = round(100.0 * len(inter) / max(1, min(len(l_set), len(r_set))), 2)
@@ -470,13 +507,13 @@ def validate_and_execute_join(
     # Execute inner join (indexed by right_rows; cap at 50k rows)
     r_index: Dict[str, List[Dict[str, Any]]] = {}
     for rr in right_rows:
-        kv = str(rr.get(r_key) or "").strip().lower()
+        kv = _normalize_geo_value(r_key, rr.get(r_key))
         if kv in inter:
             r_index.setdefault(kv, []).append(rr)
 
     joined: List[Dict[str, Any]] = []
     for lr in left_rows:
-        kv = str(lr.get(l_key) or "").strip().lower()
+        kv = _normalize_geo_value(l_key, lr.get(l_key))
         if kv not in r_index:
             continue
         for rr in r_index[kv]:
@@ -570,7 +607,7 @@ def export_rdf_and_sparql(
             obs_id = f"obs:ds{d_i}_r{r_i}"
             parts = [f"a cdif:Observation", f"prov:wasDerivedFrom <{ds_url}>"]
             if geo_col and row.get(geo_col) not in (None, "", "NA"):
-                g_slug = re.sub(r"[^a-z0-9_]+", "_", str(row[geo_col]).strip().lower()).strip("_")
+                g_slug = _normalize_geo_value(geo_col, row[geo_col])
                 if g_slug:
                     parts.append(f"cdif:geoEntity geo:{g_slug}")
                     parts.append(f"cdif:geoLabel {_ttl_escape(row[geo_col])}")
