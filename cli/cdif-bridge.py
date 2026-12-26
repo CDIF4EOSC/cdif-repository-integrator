@@ -88,6 +88,73 @@ def load_config(config_path: Optional[str] = None) -> Dict[str, Any]:
     return {}
 
 
+def expand_es_keywords_with_gnn(
+    H_ref_gnn: np.ndarray,
+    ref_meta: Any,
+    D_vecs: np.ndarray,
+    domains: List[str],
+    top_k_per_domain: int = 5,
+    min_sim: float = 0.65,
+) -> Dict[str, List[str]]:
+    """Query codata/cdif-leppard H_ref_gnn with each domain vector to select clean,
+    high-relevance scientific variable phrases for Elasticsearch query expansion."""
+    if top_k_per_domain <= 0 or H_ref_gnn.size == 0 or D_vecs.size == 0:
+        return {}
+    _bad_kw_re = re.compile(r"(^\d+$|^(yr|year)[\s_-]?\d{4}$|[?:;()]|\b(id|code|fips|geoid|lat|lon|date|time|name|type|status|note|comment|index|total|count|number|percent|percentile|share|ratio|rate|level|value|score)\b)", re.I)
+    N = H_ref_gnn.shape[0]
+    n_dom = len(domains)
+    pool_k = min(60, N)
+    # Chunked top-pool_k per domain
+    best_sims = np.full((n_dom, pool_k), -1e9, dtype=np.float32)
+    best_idxs = np.zeros((n_dom, pool_k), dtype=np.int64)
+    chunk_size = 150_000
+    for start in range(0, N, chunk_size):
+        end = min(start + chunk_size, N)
+        sims_c = D_vecs @ H_ref_gnn[start:end].T  # (n_dom, chunk)
+        k_c = min(pool_k, end - start)
+        p_idx = np.argpartition(-sims_c, k_c - 1, axis=1)[:, :k_c]
+        p_sims = np.take_along_axis(sims_c, p_idx, axis=1)
+        p_glob = p_idx + start
+        comb_s = np.concatenate([best_sims, p_sims], axis=1)
+        comb_i = np.concatenate([best_idxs, p_glob], axis=1)
+        sel = np.argpartition(-comb_s, pool_k - 1, axis=1)[:, :pool_k]
+        best_sims = np.take_along_axis(comb_s, sel, axis=1)
+        best_idxs = np.take_along_axis(comb_i, sel, axis=1)
+
+    order = np.argsort(-best_sims, axis=1)
+    best_sims = np.take_along_axis(best_sims, order, axis=1)
+    best_idxs = np.take_along_axis(best_idxs, order, axis=1)
+
+    existing_doms = {d.strip().lower() for d in domains}
+    expanded: Dict[str, List[str]] = {}
+    seen_global = set(existing_doms)
+    for d_i, dom in enumerate(domains):
+        picked: List[str] = []
+        for j in range(pool_k):
+            if float(best_sims[d_i, j]) < min_sim:
+                break
+            row = ref_meta[int(best_idxs[d_i, j])] if hasattr(ref_meta, "__getitem__") else {}
+            if not isinstance(row, dict):
+                continue
+            lbl = str(row.get("variable") or row.get("label") or row.get("name") or "").strip()
+            lbl = re.sub(r"\s+", " ", lbl.replace("_", " ")).strip()
+            low = lbl.lower()
+            words = lbl.split()
+            if not lbl or len(lbl) < 4 or len(lbl) > 42 or len(words) > 5:
+                continue
+            if low in seen_global or _bad_kw_re.search(lbl):
+                continue
+            if not _NON_JOIN_MEASUREMENT_RE.search(low) and (_SPATIAL_RE.search(low) or _TEMPORAL_RE.search(low)):
+                continue
+            seen_global.add(low)
+            picked.append(lbl)
+            if len(picked) >= top_k_per_domain:
+                break
+        if picked:
+            expanded[dom] = picked
+    return expanded
+
+
 def search_es_datasets(
     session: Any,
     es_url: str,
@@ -96,6 +163,7 @@ def search_es_datasets(
     region: str = "",
     exposures: str = "",
     outcome: str = "",
+    extra_phrases: Optional[List[str]] = None,
     max_hits: int = 10,
     timeout: int = 15,
 ) -> Dict[str, Any]:
@@ -120,6 +188,10 @@ def search_es_datasets(
         oc = re.sub(r"\([^)]*\)", "", outcome).strip()
         if oc and oc not in phrases:
             phrases.append(oc)
+    for ep in (extra_phrases or []):
+        ep = str(ep or "").strip()
+        if ep and ep not in phrases:
+            phrases.append(ep)
     # Quoted phrase OR query prevents single-word noise (e.g. "life" matching medieval archaeology)
     q_str = " | ".join(f'"{p}"' for p in phrases) if phrases else " ".join(domains)
     _es_stop = {"life", "with", "from", "that", "this", "data", "file", "study", "birth", "rate", "level", "per"}
@@ -2014,6 +2086,7 @@ def main() -> None:
     p.add_argument("--config", default="", help="Path to config.json with Elasticsearch endpoint & indexes (default: ./config.json)")
     p.add_argument("--es-url", default="", help="Override Elasticsearch URL from config.json (e.g. http://10.147.18.186:9201)")
     p.add_argument("--no-es", action="store_true", help="Skip Elasticsearch repository dataset check")
+    p.add_argument("--es-expand-k", type=int, default=5, help="Number of GNN-selected keywords per domain to expand the Elasticsearch query (default: 5; 0 to disable)")
     p.add_argument("--no-inspect-hf", action="store_true", help="Skip fetching & analyzing Croissant columns of top Elasticsearch Hugging Face datasets")
     p.add_argument("--hf-inspect-limit", type=int, default=20, help="Max top Hugging Face datasets from ES to inspect via Croissant API (default: 20)")
     p.add_argument("--github", default="", help="Optional raw GitHub base URL for research/ folder (e.g. https://raw.githubusercontent.com/CDIF4EOSC/cdif-repository-integrator/refs/heads/develop/research)")
@@ -2041,26 +2114,53 @@ def main() -> None:
     session = make_session()
     t0 = time.perf_counter()
 
-    # Step 1: Check Elasticsearch repositories first (dataverse, huggingface, etc.) + inspect top HF datasets
+    # Step 1: Load GNN weights first so H_ref_gnn can expand Elasticsearch queries AND score all variables
     d_texts = [f"search_query: {d} {args.region} scientific variables measurements observations".strip() for d in domains]
     D_vecs = embed_texts_local(session, d_texts, args.ollama_url)
 
+    t1 = time.perf_counter()
+    print(f"[1/4] Loading H_gnn & H_raw weights from {args.hf_repo or args.weights_dir}...", flush=True)
+    H_ref_gnn, H_ref_raw, ref_meta, _ = load_hf_weights(
+        weights_dir=None if args.hf_repo else args.weights_dir,
+        hf_repo=args.hf_repo or None,
+        repo_type=args.repo_type,
+        need_gnn=True,
+        need_raw=True,
+    )
+    print(f"  Loaded {len(ref_meta):,} vectors in {time.perf_counter()-t1:.2f}s", flush=True)
+
+    # Step 2: Expand ES query via GNN, check Elasticsearch repositories, then run GNN bridging & merge
     es_results: Dict[str, Any] = {}
     hf_bridges: List[Dict[str, Any]] = []
     hf_struct: List[Dict[str, Any]] = []
+    gnn_expanded_kw: Dict[str, List[str]] = {}
     if not args.no_es:
         cfg = load_config(args.config or None)
         es_cfg = cfg.get("elasticsearch") or {}
         es_url = args.es_url or os.environ.get("ES_URL") or es_cfg.get("url") or ""
         es_indexes = es_cfg.get("indexes") or ["dataverse", "huggingface"]
         if es_url:
+            extra_kw_list: List[str] = []
+            if args.es_expand_k > 0:
+                t_exp = time.perf_counter()
+                gnn_expanded_kw = expand_es_keywords_with_gnn(
+                    H_ref_gnn, ref_meta, D_vecs, domains, top_k_per_domain=args.es_expand_k
+                )
+                extra_kw_list = [kw for kws in gnn_expanded_kw.values() for kw in kws]
+                if extra_kw_list:
+                    print(
+                        f"[2/4] GNN query expansion ({time.perf_counter()-t_exp:.2f}s) selected {len(extra_kw_list)} keywords: "
+                        + ", ".join(f'"{k}"' for k in extra_kw_list[:10]),
+                        flush=True,
+                    )
             t_es = time.perf_counter()
-            print(f"[1/4] Checking Elasticsearch ({es_url}) indexes {es_indexes} for datasets...", flush=True)
+            print(f"  Checking Elasticsearch ({es_url}) indexes {es_indexes} for datasets...", flush=True)
             es_results = search_es_datasets(
                 session, es_url, es_indexes, domains,
                 region=args.region,
                 exposures=args.exposures,
                 outcome=args.outcome,
+                extra_phrases=extra_kw_list,
                 max_hits=int(es_cfg.get("max_hits_per_index", 10)),
                 timeout=int(es_cfg.get("timeout", 15)),
             )
@@ -2080,18 +2180,6 @@ def main() -> None:
                         f"{time.perf_counter()-t_hf:.2f}s -> found {len(hf_bridges)} HF variables",
                         flush=True,
                     )
-
-    # Step 2: Load GNN weights & discover bridging variables, merging ES/HF variables
-    t1 = time.perf_counter()
-    print(f"[2/4] Loading H_gnn & H_raw weights from {args.hf_repo or args.weights_dir}...", flush=True)
-    H_ref_gnn, H_ref_raw, ref_meta, _ = load_hf_weights(
-        weights_dir=None if args.hf_repo else args.weights_dir,
-        hf_repo=args.hf_repo or None,
-        repo_type=args.repo_type,
-        need_gnn=True,
-        need_raw=True,
-    )
-    print(f"  Loaded {len(ref_meta):,} vectors in {time.perf_counter()-t1:.2f}s", flush=True)
 
     t2_g = time.perf_counter()
     scope_parts = []
@@ -2394,6 +2482,12 @@ def main() -> None:
             es_section_md = ""
             if es_results and es_results.get("by_index"):
                 es_lines = [f"\n---\n\n## External Repository Discovery (Elasticsearch: `{es_results['es_url']}`)\n"]
+                if gnn_expanded_kw:
+                    kw_summary = "; ".join(
+                        f"**{d}**: " + ", ".join(f"`{k}`" for k in kws)
+                        for d, kws in gnn_expanded_kw.items()
+                    )
+                    es_lines.append(f"- **GNN-Expanded Query Keywords (`codata/cdif-leppard` `H_gnn`):** {kw_summary}\n")
                 for idx_name, idx_data in es_results["by_index"].items():
                     if idx_data.get("error"):
                         es_lines.append(f"- **`{idx_name}`**: *(unavailable: {idx_data['error']})*")
@@ -2622,6 +2716,8 @@ def main() -> None:
                 }
             if "join_key_taxonomy" in locals() and join_key_taxonomy:
                 cdif_doc["cdif:joinKeyTaxonomy"] = join_key_taxonomy["categories"]
+            if gnn_expanded_kw:
+                cdif_doc["cdif:gnnExpandedQueryKeywords"] = gnn_expanded_kw
             if "sssom_data" in locals() and sssom_data:
                 cdif_doc["cdif:sssomMappings"] = sssom_data["rows"]
             if "geo_validation" in locals() and geo_validation:
