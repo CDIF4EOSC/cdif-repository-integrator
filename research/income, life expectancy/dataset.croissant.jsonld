@@ -19,8 +19,8 @@
   "@type": "sc:Dataset",
   "conformsTo": "http://mlcommons.org/croissant/1.0",
   "name": "Automated Candidate Variable Discovery (Unreviewed Draft): income -> life expectancy",
-  "description": "GNN-clustered and LLM-curated Croissant 1.0 variable schema for 'Cross-Domain Bridges: income -> life expectancy' (34 variables across 11 groups).",
-  "datePublished": "2026-12-26T00:03:46.722906+00:00",
+  "description": "GNN-clustered and LLM-curated Croissant 1.0 variable schema for 'Cross-Domain Bridges: income -> life expectancy' (29 variables across 10 groups).",
+  "datePublished": "2026-12-26T00:10:51.027884+00:00",
   "keywords": [
     "Cross-Domain Bridges: income -> life expectancy",
     "GNN",
@@ -78,14 +78,6 @@
     },
     {
       "@type": "cr:FileObject",
-      "@id": "https://huggingface.co/datasets/Snap997/Adult-census-income",
-      "name": "Adult-census-income",
-      "contentUrl": "https://huggingface.co/datasets/Snap997/Adult-census-income",
-      "encodingFormat": "text/html",
-      "description": "Dataset DOI landing page — resolve downloadable tabular file before loading"
-    },
-    {
-      "@type": "cr:FileObject",
       "@id": "https://huggingface.co/datasets/AgraResearchLab/WorldHappinessIndex_InflationDataset",
       "name": "WorldHappinessIndex_InflationDataset",
       "contentUrl": "https://huggingface.co/datasets/AgraResearchLab/WorldHappinessIndex_InflationDataset",
@@ -99,17 +91,17 @@
       "description": "TRIZ & GNN Cross-Domain Hypothesis Report (income -> life expectancy)",
       "contentUrl": "https://raw.githubusercontent.com/CDIF4EOSC/cdif-repository-integrator/refs/heads/develop/research/income%2C%20life%20expectancy/report.md",
       "encodingFormat": "text/markdown",
-      "sha256": "80420bdfd9095ff1ea1d9438c10e26875eae158b3ebb4239dadd9d97b88335dd"
+      "sha256": "c4937a8c692bedb4345b15e003f25fd3eed23f8d729ea4e5ec1f25ae11bc02d4"
     },
     {
       "@type": "cr:FileObject",
       "@id": "cdif-bridge-schema-jsonld",
       "name": "schema.cdif.jsonld",
-      "description": "CDIF 1.1 JSON-LD Variable Schema (34 variables)",
+      "description": "CDIF 1.1 JSON-LD Variable Schema (29 variables)",
       "contentUrl": "https://raw.githubusercontent.com/CDIF4EOSC/cdif-repository-integrator/refs/heads/develop/research/income%2C%20life%20expectancy/schema.cdif.jsonld",
       "encodingFormat": "application/ld+json",
       "conformsTo": "https://w3id.org/cdif/core/1.1",
-      "sha256": "86309130ae7299aeedb0173e08a71360974ce9556f1bd038fce38b1dc6a4e97d"
+      "sha256": "835110214e4c8c85b3351a7c84349bf71442c1baad81b51a0550e7ae8fcd7120"
     }
   ],
   "recordSet": [
@@ -124,7 +116,7 @@
           "@id": "group_1/Life_expectancy_years_",
           "name": "life_expectancy",
           "alternateName": "Life expectancy (years)",
-          "description": "The average number of years a person is expected to live. [GNN bridge=0.733; income=0.61, life expectancy=0.74]",
+          "description": "The average number of years a person is expected to live.",
           "dataType": "sc:Float",
           "unitText": "years",
           "source": {
@@ -141,7 +133,7 @@
           "@id": "group_1/Low_life_expectancy_percentile_",
           "name": "low_life_expectancy_percentile",
           "alternateName": "Low life expectancy (percentile)",
-          "description": "The percentile rank of an area based on low life expectancy relative to other areas. [GNN bridge=0.730; income=0.62, life expectancy=0.74]",
+          "description": "The relative rank of a geographic area's life expectancy compared to others, identifying those with low expectancy.",
           "dataType": "sc:Float",
           "unitText": "percentile",
           "source": {
@@ -164,9 +156,9 @@
         {
           "@type": "cr:Field",
           "@id": "group_2/Median_household_income_as_a_percent_of_area_median_income",
-          "name": "median_household_income_percentage",
+          "name": "median_household_income_pct_ami",
           "alternateName": "Median household income as a percent of area median income",
-          "description": "The median household income of an area expressed as a percentage of the broader area median income. [GNN bridge=0.718; income=0.71, life expectancy=0.62]",
+          "description": "The median household income expressed as a percentage of the median income for the surrounding area.",
           "dataType": "sc:Float",
           "unitText": "%",
           "source": {
@@ -189,9 +181,9 @@
         {
           "@type": "cr:Field",
           "@id": "group_3/Adjusted_percent_of_individuals_below_200_Federal_Poverty_Line",
-          "name": "poverty_rate_200_fpl_adjusted",
+          "name": "pct_below_200_fpl_adjusted",
           "alternateName": "Adjusted percent of individuals below 200% Federal Poverty Line",
-          "description": "The adjusted percentage of the population living below twice the Federal Poverty Line. [GNN bridge=0.704; income=0.68, life expectancy=0.63]",
+          "description": "The adjusted percentage of the population living below twice the federal poverty threshold.",
           "dataType": "sc:Float",
           "unitText": "%",
           "source": {
@@ -206,9 +198,9 @@
         {
           "@type": "cr:Field",
           "@id": "group_3/Percent_of_individuals_below_200_Federal_Poverty_Line",
-          "name": "poverty_rate_200_fpl",
+          "name": "pct_below_200_fpl",
           "alternateName": "Percent of individuals below 200% Federal Poverty Line",
-          "description": "The percentage of the population living below twice the Federal Poverty Line. [GNN bridge=0.693; income=0.66, life expectancy=0.61]",
+          "description": "The percentage of the population living below twice the federal poverty threshold.",
           "dataType": "sc:Float",
           "unitText": "%",
           "source": {
@@ -225,7 +217,7 @@
           "@id": "group_3/Median_value_of_owner-occupied_housing_units_percentile_",
           "name": "median_housing_value_percentile",
           "alternateName": "Median value ($) of owner-occupied housing units (percentile)",
-          "description": "The percentile rank of the median value of owner-occupied housing units. [GNN bridge=0.692; income=0.66, life expectancy=0.62]",
+          "description": "The percentile rank of the median value of owner-occupied housing units.",
           "dataType": "sc:Float",
           "unitText": "percentile",
           "source": {
@@ -242,9 +234,9 @@
           "@id": "group_3/Median_value_of_owner-occupied_housing_units",
           "name": "median_housing_value",
           "alternateName": "Median value ($) of owner-occupied housing units",
-          "description": "The median market value of houses occupied by their owners. [GNN bridge=0.691; income=0.66, life expectancy=0.61]",
+          "description": "The median market value of housing units occupied by their owners.",
           "dataType": "sc:Float",
-          "unitText": "$",
+          "unitText": "USD",
           "source": {
             "fileObject": {
               "@id": "https://doi.org/10.7910/DVN/B6ULET"
@@ -257,9 +249,9 @@
         {
           "@type": "cr:Field",
           "@id": "group_3/Percent_of_individuals_100_Federal_Poverty_Line_percentile_",
-          "name": "poverty_rate_100_fpl_percentile",
+          "name": "pct_below_100_fpl_percentile",
           "alternateName": "Percent of individuals < 100% Federal Poverty Line (percentile)",
-          "description": "The percentile rank of the percentage of individuals living below the Federal Poverty Line. [GNN bridge=0.691; income=0.66, life expectancy=0.61]",
+          "description": "The percentile rank of the percentage of people living below the federal poverty line.",
           "dataType": "sc:Float",
           "unitText": "percentile",
           "source": {
@@ -284,7 +276,7 @@
           "@id": "group_4/Income_composition_of_resources",
           "name": "income_composition_of_resources",
           "alternateName": "Income_composition_of_resources",
-          "description": "An economic indicator representing the composition of income resources available. [GNN bridge=0.705; income=0.70, life expectancy=0.72]",
+          "description": "An economic indicator representing the composition of income resources available.",
           "dataType": "sc:Float",
           "source": {
             "fileObject": {
@@ -300,8 +292,9 @@
           "@id": "group_4/Total_expenditure",
           "name": "total_expenditure",
           "alternateName": "Total_expenditure",
-          "description": "The total amount of money spent by the entity/country. [GNN bridge=0.654; income=0.63, life expectancy=0.75]",
+          "description": "The total amount of money spent by the entity/country.",
           "dataType": "sc:Float",
+          "unitText": "USD",
           "source": {
             "fileObject": {
               "@id": "https://huggingface.co/datasets/Deydeyi/life-expectancy"
@@ -314,9 +307,9 @@
         {
           "@type": "cr:Field",
           "@id": "group_4/percentage_expenditure",
-          "name": "expenditure_percentage",
+          "name": "percentage_expenditure",
           "alternateName": "percentage_expenditure",
-          "description": "The percentage of resources allocated to expenditure. [GNN bridge=0.643; income=0.62, life expectancy=0.73]",
+          "description": "The percentage of total expenditure relative to a baseline or income.",
           "dataType": "sc:Float",
           "unitText": "%",
           "source": {
@@ -333,9 +326,9 @@
           "@id": "group_4/GDP",
           "name": "gross_domestic_product",
           "alternateName": "GDP",
-          "description": "The total market value of all final goods and services produced within a country. [GNN bridge=0.639; income=0.63, life expectancy=0.69]",
+          "description": "The total market value of all final goods and services produced within a country.",
           "dataType": "sc:Float",
-          "unitText": "$",
+          "unitText": "USD",
           "source": {
             "fileObject": {
               "@id": "https://huggingface.co/datasets/Deydeyi/life-expectancy"
@@ -347,29 +340,11 @@
         },
         {
           "@type": "cr:Field",
-          "@id": "group_4/Schooling",
-          "name": "average_schooling_years",
-          "alternateName": "Schooling",
-          "description": "The average number of years of education received. [GNN bridge=0.638; income=0.62, life expectancy=0.72]",
-          "dataType": "sc:Float",
-          "unitText": "years",
-          "source": {
-            "fileObject": {
-              "@id": "https://huggingface.co/datasets/Deydeyi/life-expectancy"
-            },
-            "extract": {
-              "column": "Schooling"
-            }
-          }
-        },
-        {
-          "@type": "cr:Field",
           "@id": "group_4/Adult_Mortality",
           "name": "adult_mortality_rate",
           "alternateName": "Adult_Mortality",
-          "description": "The death rate among adults per 1000 people. [GNN bridge=0.638; income=0.61, life expectancy=0.78]",
+          "description": "The death rate among adults.",
           "dataType": "sc:Float",
-          "unitText": "count/1000",
           "source": {
             "fileObject": {
               "@id": "https://huggingface.co/datasets/Deydeyi/life-expectancy"
@@ -384,9 +359,8 @@
           "@id": "group_4/infant_deaths",
           "name": "infant_mortality_rate",
           "alternateName": "infant_deaths",
-          "description": "The number of deaths of infants per 1000 live births. [GNN bridge=0.629; income=0.60, life expectancy=0.76]",
+          "description": "The number of infant deaths per 1,000 live births.",
           "dataType": "sc:Float",
-          "unitText": "count/1000",
           "source": {
             "fileObject": {
               "@id": "https://huggingface.co/datasets/Deydeyi/life-expectancy"
@@ -401,9 +375,8 @@
           "@id": "group_4/under-five_deaths_",
           "name": "under_five_mortality_rate",
           "alternateName": "under-five_deaths_",
-          "description": "The number of deaths of children under five per 1000 live births. [GNN bridge=0.622; income=0.59, life expectancy=0.76]",
+          "description": "The death rate for children under the age of five.",
           "dataType": "sc:Float",
-          "unitText": "count/1000",
           "source": {
             "fileObject": {
               "@id": "https://huggingface.co/datasets/Deydeyi/life-expectancy"
@@ -418,7 +391,7 @@
           "@id": "group_4/Life_expectancy_",
           "name": "life_expectancy",
           "alternateName": "Life_expectancy_",
-          "description": "The average number of years a person is expected to live. [GNN bridge=0.619; income=0.59, life expectancy=0.76]",
+          "description": "The average number of years a person is expected to live.",
           "dataType": "sc:Float",
           "unitText": "years",
           "source": {
@@ -443,9 +416,9 @@
           "@id": "group_5/capital_losses",
           "name": "capital_losses",
           "alternateName": "capital_losses",
-          "description": "Total financial losses from the sale of capital assets. [GNN bridge=0.677; income=0.71, life expectancy=0.67]",
+          "description": "The total financial losses incurred from the sale of capital assets.",
           "dataType": "sc:Float",
-          "unitText": "$",
+          "unitText": "USD",
           "source": {
             "fileObject": {
               "@id": "https://huggingface.co/datasets/jlh/uci-census-income-94"
@@ -460,9 +433,9 @@
           "@id": "group_5/capital_gains",
           "name": "capital_gains",
           "alternateName": "capital_gains",
-          "description": "Total financial gains from the sale of capital assets. [GNN bridge=0.675; income=0.75, life expectancy=0.66]",
+          "description": "The total financial gains realized from the sale of capital assets.",
           "dataType": "sc:Float",
-          "unitText": "$",
+          "unitText": "USD",
           "source": {
             "fileObject": {
               "@id": "https://huggingface.co/datasets/jlh/uci-census-income-94"
@@ -474,27 +447,12 @@
         },
         {
           "@type": "cr:Field",
-          "@id": "group_5/education",
-          "name": "education_level",
-          "alternateName": "education",
-          "description": "The highest level of education attained by the individual. [GNN bridge=0.670; income=0.73, life expectancy=0.66]",
-          "dataType": "sc:Text",
-          "source": {
-            "fileObject": {
-              "@id": "https://huggingface.co/datasets/jlh/uci-census-income-94"
-            },
-            "extract": {
-              "column": "education"
-            }
-          }
-        },
-        {
-          "@type": "cr:Field",
           "@id": "group_5/income",
           "name": "annual_income",
           "alternateName": "income",
-          "description": "The annual income level of the individual. [GNN bridge=0.668; income=0.76, life expectancy=0.65]",
-          "dataType": "sc:Text",
+          "description": "The annual income of the individual.",
+          "dataType": "sc:Float",
+          "unitText": "USD",
           "source": {
             "fileObject": {
               "@id": "https://huggingface.co/datasets/jlh/uci-census-income-94"
@@ -507,11 +465,11 @@
         {
           "@type": "cr:Field",
           "@id": "group_5/dividends_from_stocks",
-          "name": "stock_dividends",
+          "name": "dividends_from_stocks",
           "alternateName": "dividends_from_stocks",
-          "description": "Income earned from stock dividends. [GNN bridge=0.654; income=0.71, life expectancy=0.64]",
+          "description": "Income received from stock dividends.",
           "dataType": "sc:Float",
-          "unitText": "$",
+          "unitText": "USD",
           "source": {
             "fileObject": {
               "@id": "https://huggingface.co/datasets/jlh/uci-census-income-94"
@@ -534,7 +492,7 @@
           "@id": "group_6/LE",
           "name": "life_expectancy",
           "alternateName": "LE",
-          "description": "The measured life expectancy value. [GNN bridge=0.672; income=0.65, life expectancy=0.78]",
+          "description": "Life expectancy metric from US state data.",
           "dataType": "sc:Float",
           "unitText": "years",
           "source": {
@@ -559,9 +517,9 @@
           "@id": "group_7/capital-loss",
           "name": "capital_losses",
           "alternateName": "capital-loss",
-          "description": "Total financial losses from the sale of capital assets. [GNN bridge=0.662; income=0.68, life expectancy=0.66]",
+          "description": "The total financial losses incurred from the sale of capital assets.",
           "dataType": "sc:Float",
-          "unitText": "$",
+          "unitText": "USD",
           "source": {
             "fileObject": {
               "@id": "https://huggingface.co/datasets/jlh/uci-adult-income"
@@ -576,9 +534,9 @@
           "@id": "group_7/capital-gain",
           "name": "capital_gains",
           "alternateName": "capital-gain",
-          "description": "Total financial gains from the sale of capital assets. [GNN bridge=0.638; income=0.68, life expectancy=0.63]",
+          "description": "The total financial gains realized from the sale of capital assets.",
           "dataType": "sc:Float",
-          "unitText": "$",
+          "unitText": "USD",
           "source": {
             "fileObject": {
               "@id": "https://huggingface.co/datasets/jlh/uci-adult-income"
@@ -593,87 +551,15 @@
     {
       "@type": "cr:RecordSet",
       "@id": "group_8",
-      "name": "Predictor (income) — Adult-census-income",
-      "description": "Curated variable group for 'Cross-Domain Bridges: income -> life expectancy': Predictor (income) — Adult-census-income",
-      "field": [
-        {
-          "@type": "cr:Field",
-          "@id": "group_8/cat__education_10th",
-          "name": "education_10th_grade_binary",
-          "alternateName": "cat__education_10th",
-          "description": "Categorical indicator for education level of 10th grade. [GNN bridge=0.655; income=0.69, life expectancy=0.65]",
-          "dataType": "sc:Integer",
-          "source": {
-            "fileObject": {
-              "@id": "https://huggingface.co/datasets/Snap997/Adult-census-income"
-            },
-            "extract": {
-              "column": "cat__education_10th"
-            }
-          }
-        },
-        {
-          "@type": "cr:Field",
-          "@id": "group_8/cat__education_12th",
-          "name": "education_12th_grade_binary",
-          "alternateName": "cat__education_12th",
-          "description": "Categorical indicator for education level of 12th grade. [GNN bridge=0.650; income=0.69, life expectancy=0.64]",
-          "dataType": "sc:Integer",
-          "source": {
-            "fileObject": {
-              "@id": "https://huggingface.co/datasets/Snap997/Adult-census-income"
-            },
-            "extract": {
-              "column": "cat__education_12th"
-            }
-          }
-        },
-        {
-          "@type": "cr:Field",
-          "@id": "group_8/cat__education_11th",
-          "name": "education_11th_grade_binary",
-          "alternateName": "cat__education_11th",
-          "description": "Categorical indicator for education level of 11th grade. [GNN bridge=0.650; income=0.69, life expectancy=0.64]",
-          "dataType": "sc:Integer",
-          "source": {
-            "fileObject": {
-              "@id": "https://huggingface.co/datasets/Snap997/Adult-census-income"
-            },
-            "extract": {
-              "column": "cat__education_11th"
-            }
-          }
-        },
-        {
-          "@type": "cr:Field",
-          "@id": "group_8/cat__education_1st-4th",
-          "name": "education_1st_to_4th_grade_binary",
-          "alternateName": "cat__education_1st-4th",
-          "description": "Categorical indicator for education level between 1st and 4th grade. [GNN bridge=0.646; income=0.68, life expectancy=0.64]",
-          "dataType": "sc:Integer",
-          "source": {
-            "fileObject": {
-              "@id": "https://huggingface.co/datasets/Snap997/Adult-census-income"
-            },
-            "extract": {
-              "column": "cat__education_1st-4th"
-            }
-          }
-        }
-      ]
-    },
-    {
-      "@type": "cr:RecordSet",
-      "@id": "group_9",
       "name": "Outcome (life expectancy) — WorldHappinessIndex_InflationDataset",
       "description": "Curated variable group for 'Cross-Domain Bridges: income -> life expectancy': Outcome (life expectancy) — WorldHappinessIndex_InflationDataset",
       "field": [
         {
           "@type": "cr:Field",
-          "@id": "group_9/Healthy_life_expectancy_at_birth",
-          "name": "healthy_life_expectancy",
+          "@id": "group_8/Healthy_life_expectancy_at_birth",
+          "name": "healthy_life_expectancy_at_birth",
           "alternateName": "Healthy_life_expectancy_at_birth",
-          "description": "The average number of years a newborn is expected to live in good health. [GNN bridge=0.646; income=0.62, life expectancy=0.77]",
+          "description": "The number of years a newborn is expected to live in good health.",
           "dataType": "sc:Float",
           "unitText": "years",
           "source": {
@@ -689,13 +575,13 @@
     },
     {
       "@type": "cr:RecordSet",
-      "@id": "group_10",
+      "@id": "group_9",
       "name": "Join Key (Identifier)",
       "description": "Curated variable group for 'Cross-Domain Bridges: income -> life expectancy': Join Key (Identifier)",
       "field": [
         {
           "@type": "cr:Field",
-          "@id": "group_10/Census_tract_2010_ID",
+          "@id": "group_9/Census_tract_2010_ID",
           "name": "Census tract 2010 ID",
           "alternateName": "Census tract 2010 ID",
           "description": "[JOIN KEY] Shared geographic/entity identifier linking 2 dataset(s).",
@@ -711,7 +597,7 @@
         },
         {
           "@type": "cr:Field",
-          "@id": "group_10/County_Name",
+          "@id": "group_9/County_Name",
           "name": "County Name",
           "alternateName": "County Name",
           "description": "[JOIN KEY] Shared geographic/entity identifier linking 2 dataset(s).",
@@ -727,7 +613,7 @@
         },
         {
           "@type": "cr:Field",
-          "@id": "group_10/Does_the_tract_have_at_least_35_acres_in_it_",
+          "@id": "group_9/Does_the_tract_have_at_least_35_acres_in_it_",
           "name": "Does the tract have at least 35 acres in it?",
           "alternateName": "Does the tract have at least 35 acres in it?",
           "description": "[JOIN KEY] Shared geographic/entity identifier linking 2 dataset(s).",
@@ -745,16 +631,29 @@
     },
     {
       "@type": "cr:RecordSet",
-      "@id": "group_11",
+      "@id": "group_10",
       "name": "Exposure Variable",
       "description": "Curated variable group for 'Cross-Domain Bridges: income -> life expectancy': Exposure Variable",
       "field": [
         {
           "@type": "cr:Field",
-          "@id": "group_11/healthcare_expenditure",
+          "@id": "group_10/healthcare_expenditure",
           "name": "healthcare expenditure",
           "alternateName": "healthcare expenditure",
           "description": "[STUDY EXPOSURE] User-specified exposure/predictor variable 'healthcare expenditure' for income -> life expectancy.",
+          "dataType": "sc:Float",
+          "transform": [
+            {
+              "description": "External / harmonized exposure variable"
+            }
+          ]
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "group_10/schooling",
+          "name": "schooling",
+          "alternateName": "schooling",
+          "description": "[STUDY EXPOSURE] User-specified exposure/predictor variable 'schooling' for income -> life expectancy.",
           "dataType": "sc:Float",
           "transform": [
             {
