@@ -2613,7 +2613,7 @@ def main() -> None:
 
             es_section_md = ""
             if es_results and es_results.get("by_index"):
-                es_lines = [f"\n---\n\n## External Repository Discovery (Elasticsearch: `{es_results['es_url']}`)\n"]
+                es_lines = [f"\n---\n\n## References — External Repository Discovery (Elasticsearch: `{es_results['es_url']}`)\n"]
                 if gnn_expanded_kw:
                     kw_summary = "; ".join(
                         f"**{d}**: " + ", ".join(f"`{k}`" for k in kws)
@@ -2659,7 +2659,7 @@ def main() -> None:
             r_path = Path(args.report_output)
             r_path.parent.mkdir(parents=True, exist_ok=True)
             r_path.write_text(
-                cov_header + report_md + triz_verify_md + eval_section_md + es_section_md + join_section_md + join_compat_md + taxonomy_section_md + harmonization_section_md + sssom_section_md + "\n\n" + _VARIABLE_INTEGRATION_GUIDE_MD.strip() + "\n",
+                cov_header + report_md + triz_verify_md + eval_section_md + join_section_md + join_compat_md + taxonomy_section_md + harmonization_section_md + sssom_section_md + "\n\n" + _VARIABLE_INTEGRATION_GUIDE_MD.strip() + "\n" + es_section_md,
                 encoding="utf-8",
             )
             sssom_path = r_path.parent / "mappings.sssom.tsv"
