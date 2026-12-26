@@ -1643,6 +1643,107 @@ def evaluate_join_compatibility(
     }
 
 
+def build_sssom_mappings(
+    bridges: List[Dict[str, Any]],
+    sem_pairs: List[Tuple[float, str, str, str]],
+    model_id: str = "codata/cdif-leppard",
+) -> Dict[str, Any]:
+    """Generate SSSOM (Simple Standard for Sharing Ontological Mappings) rows, TSV, and Markdown section."""
+    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    rows: List[Dict[str, Any]] = []
+
+    for b in (bridges or []):
+        vname = str(b.get("variable") or "").strip()
+        ds_id = str(b.get("dataset_id") or "").strip()
+        subj_id = f"{ds_id}#{re.sub(r'[^A-Za-z0-9_]+', '_', vname).strip('_')}" if ds_id else f"#{re.sub(r'[^A-Za-z0-9_]+', '_', vname).strip('_')}"
+        same_as = str(b.get("same_as") or "").strip()
+        sim = float(b.get("gnn_neighbor_sim") or b.get("bridge_score") or 0.0)
+        if same_as:
+            pred = "skos:exactMatch" if sim >= 0.90 else ("skos:closeMatch" if sim >= 0.80 else "skos:relatedMatch")
+            rows.append({
+                "subject_id": subj_id,
+                "subject_label": vname,
+                "predicate_id": pred,
+                "object_id": same_as,
+                "object_label": b.get("canonical_variable") or vname,
+                "mapping_justification": "semapv:SemanticSimilarityThresholdMatching",
+                "similarity_score": round(sim, 4),
+                "similarity_measure": "cdif-leppard:appnp_gnn_cosine",
+                "mapping_tool": model_id,
+                "mapping_date": today,
+                "comment": "automated_unreviewed_draft; uncalibrated_cosine_similarity",
+            })
+        elif b.get("canonical_variable") and b["canonical_variable"] != vname:
+            rows.append({
+                "subject_id": subj_id,
+                "subject_label": vname,
+                "predicate_id": "skos:relatedMatch",
+                "object_id": f"cdif:concept/{re.sub(r'[^A-Za-z0-9_]+', '_', b['canonical_variable']).strip('_')}",
+                "object_label": b["canonical_variable"],
+                "mapping_justification": "semapv:LexicalMatching",
+                "similarity_score": round(float(b.get("bridge_score") or 0.0), 4),
+                "similarity_measure": "cdif-leppard:appnp_gnn_bridge",
+                "mapping_tool": model_id,
+                "mapping_date": today,
+                "comment": "automated_unreviewed_draft; candidate_cross_domain_bridge",
+            })
+
+    for sc, a, b_name, role in (sem_pairs or [])[:10]:
+        rows.append({
+            "subject_id": f"local:{re.sub(r'[^A-Za-z0-9_]+', '_', a).strip('_')}",
+            "subject_label": a,
+            "predicate_id": "skos:relatedMatch",
+            "object_id": f"local:{re.sub(r'[^A-Za-z0-9_]+', '_', b_name).strip('_')}",
+            "object_label": b_name,
+            "mapping_justification": "semapv:SemanticSimilarityThresholdMatching",
+            "similarity_score": round(float(sc), 4),
+            "similarity_measure": "nomic-embed-text:cosine",
+            "mapping_tool": model_id,
+            "mapping_date": today,
+            "comment": f"structural_{role}_candidate; verify_join_compatibility_before_use",
+        })
+
+    cols = [
+        "subject_id", "subject_label", "predicate_id", "object_id", "object_label",
+        "mapping_justification", "similarity_score", "similarity_measure",
+        "mapping_tool", "mapping_date", "comment",
+    ]
+    tsv_lines = [
+        f"#curie_map:",
+        f"#  skos: http://www.w3.org/2004/02/skos/core#",
+        f"#  semapv: https://w3id.org/semapv/vocab/",
+        f"#  cdif: https://w3id.org/cdif/core#",
+        f"#mapping_set_id: https://w3id.org/cdif/mappings/automated-draft",
+        f"#mapping_date: {today}",
+        f"#license: https://creativecommons.org/licenses/by/4.0/",
+        "\t".join(cols),
+    ]
+    for r in rows:
+        tsv_lines.append("\t".join(str(r.get(c, "")).replace("\t", " ").replace("\n", " ") for c in cols))
+
+    md_lines = [
+        "\n---\n\n## SSSOM (Simple Standard for Sharing Ontological Mappings)\n",
+        f"Exported **{len(rows)}** candidate mappings in [SSSOM](https://mapping-commons.github.io/sssom/) format "
+        f"(`skos:exactMatch` >= 0.90, `skos:closeMatch` >= 0.80, `skos:relatedMatch` < 0.80; `semapv:SemanticSimilarityThresholdMatching`).\n",
+    ]
+    if rows:
+        md_lines.append("| Subject Label | Predicate | Object Label / Target | Similarity | Justification | Status |")
+        md_lines.append("|---|---|---|---:|---|---|")
+        for r in rows[:15]:
+            md_lines.append(
+                f"| `{r['subject_label']}` | `{r['predicate_id']}` | `{r['object_label']}` | "
+                f"{r['similarity_score']:.3f} | `{r['mapping_justification']}` | `{r['comment']}` |"
+            )
+    else:
+        md_lines.append("*(No ontological mappings generated for this run.)*")
+
+    return {
+        "rows": rows,
+        "tsv": "\n".join(tsv_lines) + "\n",
+        "markdown": "\n".join(md_lines) + "\n",
+    }
+
+
 def score_es_variables_with_gnn(
     session: Any,
     es_results: Dict[str, Any],
@@ -2217,6 +2318,12 @@ def main() -> None:
                 end_date=args.end_date,
             )
             join_compat_md = join_compat["markdown"]
+            sssom_data = build_sssom_mappings(
+                bridges=bridges,
+                sem_pairs=sem_pairs,
+                model_id=args.hf_repo or args.weights_dir or "codata/cdif-leppard",
+            )
+            sssom_section_md = sssom_data["markdown"]
             eval_metrics = evaluate_gnn_predictions(bridges, domains, es_results=es_results, gold_path=args.eval_gold)
             eval_section_md = eval_metrics["markdown"] if eval_metrics else ""
             if eval_metrics:
@@ -2279,10 +2386,13 @@ def main() -> None:
             r_path = Path(args.report_output)
             r_path.parent.mkdir(parents=True, exist_ok=True)
             r_path.write_text(
-                cov_header + report_md + triz_verify_md + eval_section_md + es_section_md + join_section_md + join_compat_md + taxonomy_section_md + harmonization_section_md + "\n\n" + _VARIABLE_INTEGRATION_GUIDE_MD.strip() + "\n",
+                cov_header + report_md + triz_verify_md + eval_section_md + es_section_md + join_section_md + join_compat_md + taxonomy_section_md + harmonization_section_md + sssom_section_md + "\n\n" + _VARIABLE_INTEGRATION_GUIDE_MD.strip() + "\n",
                 encoding="utf-8",
             )
+            sssom_path = r_path.parent / "mappings.sssom.tsv"
+            sssom_path.write_text(sssom_data["tsv"], encoding="utf-8")
             print(f"Saved Markdown report to {r_path}")
+            print(f"Saved SSSOM mappings ({len(sssom_data['rows'])} rows) to {sssom_path}")
 
     if args.cdif_output or args.croissant_output:
         chain = " -> ".join(domains)
@@ -2466,6 +2576,8 @@ def main() -> None:
                 }
             if "join_key_taxonomy" in locals() and join_key_taxonomy:
                 cdif_doc["cdif:joinKeyTaxonomy"] = join_key_taxonomy["categories"]
+            if "sssom_data" in locals() and sssom_data:
+                cdif_doc["cdif:sssomMappings"] = sssom_data["rows"]
             if "geo_validation" in locals() and geo_validation:
                 cdif_doc["cdif:harmonizationValidation"] = {
                     k: v for k, v in geo_validation.items() if k != "markdown"
