@@ -1133,18 +1133,31 @@ _GEO_LEVEL_SPECS = [
 
 
 def _classify_geo_entity(name: str) -> Dict[str, Any]:
-    """Classify a spatial variable into geographic hierarchy level, identifier scheme, and boundary vintage."""
+    """Classify a spatial variable into geographic hierarchy level, role, identifier scheme, and boundary vintage."""
     low = re.sub(r"[_\-]+", " ", (name or "").strip())
     vintage_m = re.search(r"\b(19\d{2}|20\d{2})\b", low)
     vintage = vintage_m.group(1) if vintage_m else "unspecified"
     is_code = bool(re.search(r"\b(id|code|fips|geoid|iso|fp|num|number)\b", low, re.I))
     rep_type = "code" if is_code else "name_or_label"
 
+    # G-01 & G-02: distinguish observation_location / geographic_identifier from origin/prior-residence & contextual measurements
+    if re.search(r"\b(native|birth|born|mother|father|parent|previous|prior|former|origin|ancestry|citizenship|nationality)\b", low, re.I):
+        geo_role = "origin_or_prior_residence"
+    elif re.search(r"(\?|does the|is there|at least|percentage|percent|number of|share of|abandoned|acres|disadvantaged|weeks worked|live in this house|employment)", low, re.I):
+        geo_role = "contextual_measurement"
+    elif re.search(r"\b(urban|rural|metro|region|division|zone|tribal|quartile|tier|class|category|stratum)\b", low, re.I):
+        geo_role = "geographic_classification"
+    elif is_code:
+        geo_role = "geographic_identifier"
+    else:
+        geo_role = "observation_location"
+
     for level, rank, standard, rx in _GEO_LEVEL_SPECS:
         if rx.search(low):
             return {
                 "variable": name,
                 "geo_level": level,
+                "geo_role": geo_role,
                 "hierarchy_rank": rank,
                 "standard_scheme": standard,
                 "representation": rep_type,
@@ -1153,6 +1166,7 @@ def _classify_geo_entity(name: str) -> Dict[str, Any]:
     return {
         "variable": name,
         "geo_level": "unspecified_spatial",
+        "geo_role": geo_role,
         "hierarchy_rank": None,
         "standard_scheme": "Unclassified spatial attribute",
         "representation": rep_type,
@@ -1205,8 +1219,16 @@ def validate_geographic_harmonization(
         ca = by_name.get(a) or _classify_geo_entity(a)
         cb = by_name.get(b) or _classify_geo_entity(b)
         ra, rb = ca["hierarchy_rank"], cb["hierarchy_rank"]
+        role_a, role_b = ca.get("geo_role", "observation_location"), cb.get("geo_role", "observation_location")
 
-        if ra == 4 or rb == 4:
+        if "origin_or_prior_residence" in (role_a, role_b) or "contextual_measurement" in (role_a, role_b):
+            verdict = "FAIL_GEOGRAPHIC_ROLE_MISMATCH"
+            valid_key = False
+            action = (
+                f"Geographic-role incompatibility ({role_a} vs {role_b}): birthplace, native-country, previous residence, "
+                "or tract-level contextual questions are analytical attributes, NOT valid direct observation-location join keys."
+            )
+        elif ra == 4 or rb == 4:
             verdict = "SPATIAL_JOIN_REQUIRED"
             valid_key = False
             action = "Use point-in-polygon spatial join (WGS84/EPSG:4326) rather than attribute key equality."
@@ -1309,21 +1331,25 @@ def validate_geographic_harmonization(
 
 
 def build_join_key_taxonomy(struct_list: List[Dict[str, Any]]) -> Dict[str, Any]:
-    """Classify detected candidate join-key variables into 5 distinct categories:
-    1. Entity identifiers
-    2. Geographic attributes
-    3. Geographic classifications
-    4. Survey questions
-    5. Spatial coordinates
+    """Classify detected candidate join-key variables into distinct categories:
+    1. Entity / Geographic identifiers (true coded IDs)
+    2. Temporal dimensions (Year, Date, Survey Wave)
+    3. Observation-location geographic attributes (State, Country, County Name)
+    4. Geographic classifications (Urban/Rural, Region, Quartile)
+    5. Survey questions & analytical/origin attributes (birthplace, employment, tract questions)
+    6. Spatial coordinates (Lat/Lon/Geometry)
     """
     _coord_re = re.compile(r"\b(lat|lon|lng|latitude|longitude|coord|geom|wkt|easting|northing)\b", re.I)
-    _entity_id_re = re.compile(r"\b(geoid|fips|tract.*id|iso[\s_-]?3166|iso[\s_-]?[23]|id|code|uuid|key|identifier)\b", re.I)
-    _geo_class_re = re.compile(
-        r"\b(urban|rural|metro|micropolitan|region|division|zone|tribal|quartile|tier|class|category|stratum|status)\b",
+    _temporal_dim_re = re.compile(r"^(year|yr|date|month|quarter|period|timestamp|survey[\s_-]?year|obs[\s_-]?year)$", re.I)
+    _survey_q_re = re.compile(
+        r"(\?|does the|is there|at least|percentage|percent|number of|rate|expected|loss|score|index|risk|"
+        r"question|survey|response|self[\s_-]?report|enroll|how many|do you|abandoned|acres|disadvantaged|"
+        r"weeks worked|live in this house|employment|marital|native|birth|born|previous residence|mother|father)",
         re.I,
     )
-    _survey_q_re = re.compile(
-        r"\b(number of|percent|rate|expected|loss|score|index|risk|question|survey|response|self[\s_-]?report|enroll|how many|do you)\b",
+    _entity_id_re = re.compile(r"\b(geoid|fips|tract.*id|iso[\s_-]?3166|iso[\s_-]?[23]|uuid|identifier)\b|(^id$|[\s_-]id$)", re.I)
+    _geo_class_re = re.compile(
+        r"\b(urban|rural|metro|micropolitan|region|division|zone|tribal|quartile|tier|class|category|stratum)\b",
         re.I,
     )
     _geo_attr_re = re.compile(
@@ -1332,18 +1358,20 @@ def build_join_key_taxonomy(struct_list: List[Dict[str, Any]]) -> Dict[str, Any]
     )
 
     buckets: Dict[str, List[Dict[str, Any]]] = {
-        "1. Entity identifiers": [],
-        "2. Geographic attributes": [],
-        "3. Geographic classifications": [],
-        "4. Survey questions": [],
-        "5. Spatial coordinates": [],
+        "1. Entity / Geographic identifiers": [],
+        "2. Temporal dimensions": [],
+        "3. Geographic attributes (observation location)": [],
+        "4. Geographic classifications": [],
+        "5. Survey questions & analytical attributes": [],
+        "6. Spatial coordinates": [],
     }
     suitability = {
-        "1. Entity identifiers": ("Primary join-key candidate", "Verify identical coding standard, vintage, and 1-to-1 cardinality."),
-        "2. Geographic attributes": ("Requires normalization", "Standardize labels to ISO 3166 / FIPS codes before joining."),
-        "3. Geographic classifications": ("**Not a 1-to-1 join key**", "Use only for stratification, filtering, or many-to-many grouping."),
-        "4. Survey questions": ("**Not a join key**", "Analytical/measurement item — never use as a cross-file linkage key."),
-        "5. Spatial coordinates": ("Spatial join only", "Requires point-in-polygon or distance join (WGS84 / EPSG:4326), not string equality."),
+        "1. Entity / Geographic identifiers": ("Primary join-key candidate", "Verify identical coding standard, boundary vintage, and 1-to-1 cardinality."),
+        "2. Temporal dimensions": ("Temporal alignment key", "Verify identical granularity (year/wave) and exposure-before-outcome ordering."),
+        "3. Geographic attributes (observation location)": ("Requires normalization", "Standardize labels to ISO 3166 / FIPS codes and confirm observation-location role."),
+        "4. Geographic classifications": ("**Not a 1-to-1 join key**", "Use only for stratification, filtering, or many-to-many grouping."),
+        "5. Survey questions & analytical attributes": ("**Not a join key**", "Analytical, contextual, or origin/birthplace item — never use as a cross-file linkage key."),
+        "6. Spatial coordinates": ("Spatial join only", "Requires point-in-polygon or distance join (WGS84 / EPSG:4326), not string equality."),
     }
 
     seen = set()
@@ -1352,20 +1380,23 @@ def build_join_key_taxonomy(struct_list: List[Dict[str, Any]]) -> Dict[str, Any]
         if not name or name.lower() in seen:
             continue
         seen.add(name.lower())
-        norm = re.sub(r"[_\-]+", " ", name)
+        norm = re.sub(r"[_\-]+", " ", name).strip()
         if _coord_re.search(norm):
-            cat = "5. Spatial coordinates"
+            cat = "6. Spatial coordinates"
         elif _survey_q_re.search(norm):
-            cat = "4. Survey questions"
+            cat = "5. Survey questions & analytical attributes"
+        elif _temporal_dim_re.match(norm):
+            cat = "2. Temporal dimensions"
         elif _entity_id_re.search(norm):
-            cat = "1. Entity identifiers"
+            cat = "1. Entity / Geographic identifiers"
         elif _geo_class_re.search(norm):
-            cat = "3. Geographic classifications"
+            cat = "4. Geographic classifications"
         elif _geo_attr_re.search(norm):
-            cat = "2. Geographic attributes"
+            cat = "3. Geographic attributes (observation location)"
+        elif sv.get("cdif:structuralRole") == "temporal":
+            cat = "2. Temporal dimensions"
         else:
-            # Temporal or generic structural columns fall into Entity identifiers if ID-like, else Geographic attributes
-            cat = "1. Entity identifiers" if sv.get("cdif:structuralRole") == "temporal" else "2. Geographic attributes"
+            cat = "5. Survey questions & analytical attributes"
         buckets[cat].append({
             "variable": name,
             "role": sv.get("cdif:structuralRole", ""),
@@ -1718,10 +1749,14 @@ def evaluate_join_compatibility(
         ca = _classify_geo_entity(a) if role == "spatial" else {"geo_level": "temporal", "hierarchy_rank": 0, "representation": "time", "boundary_vintage": "unspecified", "standard_scheme": "ISO 8601"}
         cb = _classify_geo_entity(b) if role == "spatial" else {"geo_level": "temporal", "hierarchy_rank": 0, "representation": "time", "boundary_vintage": "unspecified", "standard_scheme": "ISO 8601"}
         if role == "spatial":
+            role_a, role_b = ca.get("geo_role", "observation_location"), cb.get("geo_role", "observation_location")
             same_lvl = ca["hierarchy_rank"] is not None and ca["hierarchy_rank"] == cb["hierarchy_rank"] and ca["hierarchy_rank"] != 4
             same_rep = ca["representation"] == cb["representation"]
             vintage_ok = ca["boundary_vintage"] == cb["boundary_vintage"] or "unspecified" in (ca["boundary_vintage"], cb["boundary_vintage"])
-            if same_lvl and same_rep and vintage_ok and ca["representation"] == "code":
+            if "origin_or_prior_residence" in (role_a, role_b) or "contextual_measurement" in (role_a, role_b):
+                compat = "FAIL_GEOGRAPHIC_ROLE_MISMATCH"
+                reason = f"Geographic-role mismatch ({role_a} vs {role_b}): birthplace/native-country/previous-residence or tract questions are NOT observation-location join keys."
+            elif same_lvl and same_rep and vintage_ok and ca["representation"] == "code":
                 compat = "CONDITIONAL_PASS"
                 reason = f"Same level ({ca['geo_level']}) & coded ID; verify identical {ca['standard_scheme']} vintage."
             elif same_lvl:
