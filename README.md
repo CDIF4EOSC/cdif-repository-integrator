@@ -271,3 +271,11 @@ The fact that two datasets share a field name does not automatically make that f
 - Whether the observations refer to comparable years.
 - Whether the variables have compatible definitions.
 - Whether the two records contain independent information or are derived from the same underlying source.
+
+### Benchmark & Evaluation Protocol
+- **Breadth:** 30–50 questions across at least five domains, fixed in advance.
+- **Unanswerable cases:** Include questions with no compatible data, to see whether the pipeline refuses them.
+- **Correctness:** Check relevant variables, column mappings, units, and whether joins actually run.
+- **Scale:** Report time, compute cost, failure rate, and human review time per question.
+- **Consistency:** Repeat runs and measure how much the outputs differ.
+- **Comparison:** Test against keyword search plus an LLM, and against manual work on a subset.
