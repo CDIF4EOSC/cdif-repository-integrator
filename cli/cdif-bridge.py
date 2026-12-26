@@ -217,6 +217,29 @@ def expand_es_keywords_with_llm(
         return {}
 
 
+def _build_region_conflict_re(region: str) -> Optional[re.Pattern]:
+    """Build regex matching explicit conflicting regions/countries when --region is specified."""
+    if not region:
+        return None
+    reg_tokens = {t.strip().lower() for t in re.split(r"[,;/]+", region) if t.strip()}
+    _other_regions = [
+        "africa", "african", "china", "chinese", "india", "indian", "europe", "european",
+        "united kingdom", "britain", "british", "netherlands", "dutch", "dordrecht", "norway", "norwegian",
+        "germany", "german", "france", "french", "spain", "spanish", "italy", "italian",
+        "brazil", "brazilian", "japan", "japanese", "australia", "australian", "canada", "canadian",
+        "nigeria", "kenya", "ghana", "ethiopia", "egypt", "chad", "sudan", "congo", "uganda",
+        "tanzania", "zimbabwe", "mozambique", "cameroon", "senegal", "mali", "niger", "benin",
+        "burkina", "malawi", "zambia", "angola", "namibia", "botswana", "rwanda", "burundi",
+        "somalia", "eritrea", "gambia", "guinea", "liberia", "sierra leone", "togo", "gabon",
+        "lesotho", "eswatini", "madagascar", "mauritius", "comoros", "djibouti", "algeria",
+        "morocco", "tunisia", "libya", "south africa", "ivory coast", "cote d ivoire", "c te d ivoire",
+        "asia", "asian", "latin america", "south america", "middle east", "russia", "russian",
+        "mexico", "mexican", "indonesia", "pakistan", "bangladesh", "vietnam", "thailand", "korea",
+    ]
+    conflict_terms = [r for r in _other_regions if not any(rt in r or r in rt for rt in reg_tokens)]
+    return re.compile(r"\b(" + "|".join(re.escape(c) for c in conflict_terms) + r")\b", re.I) if conflict_terms else None
+
+
 def search_es_datasets(
     session: Any,
     es_url: str,
@@ -263,6 +286,7 @@ def search_es_datasets(
         if len(t) >= 4 and t.lower() not in _es_stop
     ]
     _meta_file_noise = {"dataset.xml", "emd.xml", "files.xml", "manifest.txt", "readme.txt", "readme.md"}
+    _reg_conflict_re = _build_region_conflict_re(region)
     by_index: Dict[str, Any] = {}
     total_hits = 0
     for idx in indexes:
@@ -378,6 +402,10 @@ def search_es_datasets(
                 desc_clean = re.sub(r"\s+", " ", desc_clean).strip()
                 if len(desc_clean) > 160:
                     desc_clean = desc_clean[:157].rstrip() + "..."
+                if _reg_conflict_re is not None:
+                    hit_blob = re.sub(r"[_\-/]+", " ", f"{title} {url} {desc_clean}")
+                    if _reg_conflict_re.search(hit_blob):
+                        continue
 
                 rel_vars = [
                     v for v in raw_vars
@@ -2130,24 +2158,7 @@ def filter_bridges_by_region(
     when --region is specified (e.g. --region 'US,United States' excludes Africa, China, Europe, etc.)."""
     if not region or not bridges:
         return bridges, 0
-    reg_tokens = {t.strip().lower() for t in re.split(r"[,;/]+", region) if t.strip()}
-    # Known non-overlapping major regions/countries; any term NOT matching --region is treated as conflicting
-    _other_regions = [
-        "africa", "african", "china", "chinese", "india", "indian", "europe", "european",
-        "united kingdom", "britain", "british", "netherlands", "dutch", "norway", "norwegian",
-        "germany", "german", "france", "french", "spain", "spanish", "italy", "italian",
-        "brazil", "brazilian", "japan", "japanese", "australia", "australian", "canada", "canadian",
-        "nigeria", "kenya", "ghana", "ethiopia", "egypt", "chad", "sudan", "congo", "uganda",
-        "tanzania", "zimbabwe", "mozambique", "cameroon", "senegal", "mali", "niger", "benin",
-        "burkina", "malawi", "zambia", "angola", "namibia", "botswana", "rwanda", "burundi",
-        "somalia", "eritrea", "gambia", "guinea", "liberia", "sierra leone", "togo", "gabon",
-        "lesotho", "eswatini", "madagascar", "mauritius", "comoros", "djibouti", "algeria",
-        "morocco", "tunisia", "libya", "south africa", "ivory coast", "cote d ivoire", "c te d ivoire",
-        "asia", "asian", "latin america", "south america", "middle east", "russia", "russian",
-        "mexico", "mexican", "indonesia", "pakistan", "bangladesh", "vietnam", "thailand", "korea",
-    ]
-    conflict_terms = [r for r in _other_regions if not any(rt in r or r in rt for rt in reg_tokens)]
-    conflict_re = re.compile(r"\b(" + "|".join(re.escape(c) for c in conflict_terms) + r")\b", re.I) if conflict_terms else None
+    conflict_re = _build_region_conflict_re(region)
     if not conflict_re:
         return bridges, 0
 
