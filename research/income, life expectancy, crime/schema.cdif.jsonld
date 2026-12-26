@@ -16,8 +16,8 @@
   ],
   "dct:conformsTo": "https://w3id.org/cdif/core/1.1",
   "schema:name": "Automated Candidate Variable Discovery (Unreviewed Draft): income -> life expectancy -> crime",
-  "schema:description": "GNN-clustered and LLM-curated CDIF 1.1 variable schema for 'Cross-Domain Bridges: income -> life expectancy -> crime' (42 variables).",
-  "schema:dateModified": "2026-12-26T10:02:41.381899+00:00",
+  "schema:description": "GNN-clustered and LLM-curated CDIF 1.1 variable schema for 'Cross-Domain Bridges: income -> life expectancy -> crime' (28 variables).",
+  "schema:dateModified": "2026-12-26T10:07:58.073333+00:00",
   "schema:keywords": [
     "Cross-Domain Bridges: income -> life expectancy -> crime",
     "CDIF",
@@ -33,7 +33,7 @@
       ],
       "schema:name": "life_expectancy",
       "schema:alternateName": "Life expectancy (years)",
-      "schema:description": "The average number of years a person is expected to live.",
+      "schema:description": "Average number of years a person is expected to live within a specific area.",
       "cdif:physicalDataType": "xsd:double",
       "schema:unitText": "yr",
       "schema:isPartOf": "Predictor (life expectancy) — XRNMXK",
@@ -54,7 +54,7 @@
         },
         "cdif:modelIdentifier": "codata/cdif-leppard",
         "cdif:modelVersion": "appnp-2layer-768d-v1",
-        "cdif:evaluationTimestamp": "2026-12-26T10:02:40Z",
+        "cdif:evaluationTimestamp": "2026-12-26T10:07:57Z",
         "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
       }
     },
@@ -66,7 +66,7 @@
       ],
       "schema:name": "low_life_expectancy_percentile",
       "schema:alternateName": "Low life expectancy (percentile)",
-      "schema:description": "The percentile rank of a location based on low life expectancy relative to others.",
+      "schema:description": "The percentile rank of an area's life expectancy relative to other areas, indicating a higher likelihood of low life expectancy.",
       "cdif:physicalDataType": "xsd:double",
       "schema:unitText": "percentile",
       "schema:isPartOf": "Predictor (life expectancy) — XRNMXK",
@@ -87,7 +87,7 @@
         },
         "cdif:modelIdentifier": "codata/cdif-leppard",
         "cdif:modelVersion": "appnp-2layer-768d-v1",
-        "cdif:evaluationTimestamp": "2026-12-26T10:02:40Z",
+        "cdif:evaluationTimestamp": "2026-12-26T10:07:57Z",
         "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
       }
     },
@@ -97,9 +97,9 @@
         "cdi:InstanceVariable",
         "schema:PropertyValue"
       ],
-      "schema:name": "median_household_income_pct_ami",
+      "schema:name": "median_household_income_percentage",
       "schema:alternateName": "Median household income as a percent of area median income",
-      "schema:description": "The median household income expressed as a percentage of the area median income.",
+      "schema:description": "The median household income of a specific area expressed as a percentage of the broader area's median income.",
       "cdif:physicalDataType": "xsd:double",
       "schema:unitText": "%",
       "schema:unitCode": "http://qudt.org/vocab/unit/PERCENT",
@@ -109,7 +109,7 @@
         "column": "Median household income as a percent of area median income",
         "transformation": "None"
       },
-      "cdif:canonicalConcept": "cdif:concept/median_household_income_pct_ami",
+      "cdif:canonicalConcept": "cdif:concept/median_household_income_percentage",
       "cdif:descriptionStatus": "machine_predicted",
       "cdif:mappingStatus": "machine_predicted",
       "cdif:gnnPrediction": {
@@ -121,7 +121,7 @@
         },
         "cdif:modelIdentifier": "codata/cdif-leppard",
         "cdif:modelVersion": "appnp-2layer-768d-v1",
-        "cdif:evaluationTimestamp": "2026-12-26T10:02:40Z",
+        "cdif:evaluationTimestamp": "2026-12-26T10:07:57Z",
         "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
       }
     },
@@ -131,9 +131,9 @@
         "cdi:InstanceVariable",
         "schema:PropertyValue"
       ],
-      "schema:name": "pct_below_200pct_fpl",
+      "schema:name": "poverty_rate_200_fpl",
       "schema:alternateName": "Adjusted percent of individuals below 200% Federal Poverty Line",
-      "schema:description": "The adjusted percentage of the population living below twice the Federal Poverty Line.",
+      "schema:description": "The percentage of the population living below twice the Federal Poverty Line.",
       "cdif:physicalDataType": "xsd:double",
       "schema:unitText": "%",
       "schema:unitCode": "http://qudt.org/vocab/unit/PERCENT",
@@ -143,7 +143,7 @@
         "column": "Adjusted percent of individuals below 200% Federal Poverty Line",
         "transformation": "None"
       },
-      "cdif:canonicalConcept": "cdif:concept/pct_below_200pct_fpl",
+      "cdif:canonicalConcept": "cdif:concept/poverty_rate_200_fpl",
       "cdif:descriptionStatus": "machine_predicted",
       "cdif:mappingStatus": "machine_predicted",
       "cdif:gnnPrediction": {
@@ -155,39 +155,41 @@
         },
         "cdif:modelIdentifier": "codata/cdif-leppard",
         "cdif:modelVersion": "appnp-2layer-768d-v1",
-        "cdif:evaluationTimestamp": "2026-12-26T10:02:40Z",
+        "cdif:evaluationTimestamp": "2026-12-26T10:07:57Z",
         "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
       }
     },
     {
-      "@id": "#deathrate",
+      "@id": "#Percent_age_over_64",
       "@type": [
         "cdi:InstanceVariable",
         "schema:PropertyValue"
       ],
-      "schema:name": "mortality_rate",
-      "schema:alternateName": "deathrate",
-      "schema:description": "The rate of deaths in the population within the context of industrialization and pollution.",
+      "schema:name": "population_percent_over_64",
+      "schema:alternateName": "Percent age over 64",
+      "schema:description": "The percentage of the population aged 65 years or older.",
       "cdif:physicalDataType": "xsd:double",
-      "schema:isPartOf": "Predictor (life expectancy) — TNAQB0",
+      "schema:unitText": "%",
+      "schema:unitCode": "http://qudt.org/vocab/unit/PERCENT",
+      "schema:isPartOf": "Predictor (life expectancy) — XRNMXK",
       "prov:wasDerivedFrom": {
-        "@id": "https://doi.org/10.7910/DVN/TNAQB0",
-        "column": "deathrate",
+        "@id": "https://doi.org/10.7910/DVN/XRNMXK",
+        "column": "Percent age over 64",
         "transformation": "None"
       },
-      "cdif:canonicalConcept": "cdif:concept/mortality_rate",
+      "cdif:canonicalConcept": "cdif:concept/population_percent_over_64",
       "cdif:descriptionStatus": "machine_predicted",
       "cdif:mappingStatus": "machine_predicted",
       "cdif:gnnPrediction": {
-        "cdif:bridgeScore": 0.6656,
+        "cdif:bridgeScore": 0.6652,
         "cdif:domainScores": {
-          "income": 0.593,
-          "life expectancy": 0.692,
-          "crime": 0.614
+          "income": 0.598,
+          "life expectancy": 0.663,
+          "crime": 0.581
         },
         "cdif:modelIdentifier": "codata/cdif-leppard",
         "cdif:modelVersion": "appnp-2layer-768d-v1",
-        "cdif:evaluationTimestamp": "2026-12-26T10:02:40Z",
+        "cdif:evaluationTimestamp": "2026-12-26T10:07:57Z",
         "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
       }
     },
@@ -219,7 +221,7 @@
         },
         "cdif:modelIdentifier": "codata/cdif-leppard",
         "cdif:modelVersion": "appnp-2layer-768d-v1",
-        "cdif:evaluationTimestamp": "2026-12-26T10:02:40Z",
+        "cdif:evaluationTimestamp": "2026-12-26T10:07:57Z",
         "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
       }
     },
@@ -231,7 +233,7 @@
       ],
       "schema:name": "life_expectancy",
       "schema:alternateName": "LE",
-      "schema:description": "Life expectancy measurement per state and sex.",
+      "schema:description": "Average life expectancy value.",
       "cdif:physicalDataType": "xsd:double",
       "schema:unitText": "yr",
       "schema:isPartOf": "Predictor (life expectancy) — us-state-life-expectancy-by-sex-2020",
@@ -252,7 +254,39 @@
         },
         "cdif:modelIdentifier": "codata/cdif-leppard",
         "cdif:modelVersion": "appnp-2layer-768d-v1",
-        "cdif:evaluationTimestamp": "2026-12-26T10:02:40Z",
+        "cdif:evaluationTimestamp": "2026-12-26T10:07:57Z",
+        "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
+      }
+    },
+    {
+      "@id": "#education",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "education_level",
+      "schema:alternateName": "education",
+      "schema:description": "The highest level of education attained by the individual.",
+      "cdif:physicalDataType": "xsd:string",
+      "schema:isPartOf": "Predictor (income) — uci-census-income-94",
+      "prov:wasDerivedFrom": {
+        "@id": "https://huggingface.co/datasets/jlh/uci-census-income-94",
+        "column": "education",
+        "transformation": "None"
+      },
+      "cdif:canonicalConcept": "cdif:concept/education_level",
+      "cdif:descriptionStatus": "machine_predicted",
+      "cdif:mappingStatus": "machine_predicted",
+      "cdif:gnnPrediction": {
+        "cdif:bridgeScore": 0.6401,
+        "cdif:domainScores": {
+          "income": 0.7311,
+          "life expectancy": 0.6556,
+          "crime": 0.6216
+        },
+        "cdif:modelIdentifier": "codata/cdif-leppard",
+        "cdif:modelVersion": "appnp-2layer-768d-v1",
+        "cdif:evaluationTimestamp": "2026-12-26T10:07:57Z",
         "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
       }
     },
@@ -284,40 +318,7 @@
         },
         "cdif:modelIdentifier": "codata/cdif-leppard",
         "cdif:modelVersion": "appnp-2layer-768d-v1",
-        "cdif:evaluationTimestamp": "2026-12-26T10:02:40Z",
-        "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
-      }
-    },
-    {
-      "@id": "#C_te_d_Ivoire",
-      "@type": [
-        "cdi:InstanceVariable",
-        "schema:PropertyValue"
-      ],
-      "schema:name": "healthy_life_expectancy_cote_divoire",
-      "schema:alternateName": "C_te_d_Ivoire",
-      "schema:description": "Healthy life expectancy at birth for Côte d'Ivoire.",
-      "cdif:physicalDataType": "xsd:double",
-      "schema:unitText": "yr",
-      "schema:isPartOf": "Predictor (life expectancy) — Healthy-Life-Expectancy-At-Birth-Years-for-African-Countries",
-      "prov:wasDerivedFrom": {
-        "@id": "https://huggingface.co/datasets/electricsheepafrica/Healthy-Life-Expectancy-At-Birth-Years-for-African-Countries",
-        "column": "C_te_d_Ivoire",
-        "transformation": "None"
-      },
-      "cdif:canonicalConcept": "cdif:concept/healthy_life_expectancy_cote_divoire",
-      "cdif:descriptionStatus": "machine_predicted",
-      "cdif:mappingStatus": "machine_predicted",
-      "cdif:gnnPrediction": {
-        "cdif:bridgeScore": 0.633,
-        "cdif:domainScores": {
-          "income": 0.642,
-          "life expectancy": 0.7638,
-          "crime": 0.6093
-        },
-        "cdif:modelIdentifier": "codata/cdif-leppard",
-        "cdif:modelVersion": "appnp-2layer-768d-v1",
-        "cdif:evaluationTimestamp": "2026-12-26T10:02:40Z",
+        "cdif:evaluationTimestamp": "2026-12-26T10:07:57Z",
         "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
       }
     },
@@ -327,9 +328,9 @@
         "cdi:InstanceVariable",
         "schema:PropertyValue"
       ],
-      "schema:name": "stock_dividends",
+      "schema:name": "dividend_income",
       "schema:alternateName": "dividends_from_stocks",
-      "schema:description": "Income received as dividends from stock holdings.",
+      "schema:description": "Income received from stock dividends.",
       "cdif:physicalDataType": "xsd:double",
       "schema:isPartOf": "Predictor (income) — uci-census-income-94",
       "prov:wasDerivedFrom": {
@@ -337,7 +338,7 @@
         "column": "dividends_from_stocks",
         "transformation": "None"
       },
-      "cdif:canonicalConcept": "cdif:concept/stock_dividends",
+      "cdif:canonicalConcept": "cdif:concept/dividend_income",
       "cdif:descriptionStatus": "machine_predicted",
       "cdif:mappingStatus": "machine_predicted",
       "cdif:gnnPrediction": {
@@ -349,7 +350,7 @@
         },
         "cdif:modelIdentifier": "codata/cdif-leppard",
         "cdif:modelVersion": "appnp-2layer-768d-v1",
-        "cdif:evaluationTimestamp": "2026-12-26T10:02:40Z",
+        "cdif:evaluationTimestamp": "2026-12-26T10:07:57Z",
         "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
       }
     },
@@ -361,7 +362,7 @@
       ],
       "schema:name": "annual_income",
       "schema:alternateName": "income",
-      "schema:description": "The total annual income of the individual.",
+      "schema:description": "Total annual income of the individual.",
       "cdif:physicalDataType": "xsd:double",
       "schema:isPartOf": "Predictor (income) — uci-census-income-94",
       "prov:wasDerivedFrom": {
@@ -381,139 +382,7 @@
         },
         "cdif:modelIdentifier": "codata/cdif-leppard",
         "cdif:modelVersion": "appnp-2layer-768d-v1",
-        "cdif:evaluationTimestamp": "2026-12-26T10:02:40Z",
-        "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
-      }
-    },
-    {
-      "@id": "#Egypt",
-      "@type": [
-        "cdi:InstanceVariable",
-        "schema:PropertyValue"
-      ],
-      "schema:name": "healthy_life_expectancy_egypt",
-      "schema:alternateName": "Egypt",
-      "schema:description": "Healthy life expectancy at birth for Egypt.",
-      "cdif:physicalDataType": "xsd:double",
-      "schema:unitText": "yr",
-      "schema:isPartOf": "Predictor (life expectancy) — Healthy-Life-Expectancy-At-Birth-Years-for-African-Countries",
-      "prov:wasDerivedFrom": {
-        "@id": "https://huggingface.co/datasets/electricsheepafrica/Healthy-Life-Expectancy-At-Birth-Years-for-African-Countries",
-        "column": "Egypt",
-        "transformation": "None"
-      },
-      "cdif:canonicalConcept": "cdif:concept/healthy_life_expectancy_egypt",
-      "cdif:descriptionStatus": "machine_predicted",
-      "cdif:mappingStatus": "machine_predicted",
-      "cdif:gnnPrediction": {
-        "cdif:bridgeScore": 0.6304,
-        "cdif:domainScores": {
-          "income": 0.6435,
-          "life expectancy": 0.7134,
-          "crime": 0.6136
-        },
-        "cdif:modelIdentifier": "codata/cdif-leppard",
-        "cdif:modelVersion": "appnp-2layer-768d-v1",
-        "cdif:evaluationTimestamp": "2026-12-26T10:02:40Z",
-        "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
-      }
-    },
-    {
-      "@id": "#Chad",
-      "@type": [
-        "cdi:InstanceVariable",
-        "schema:PropertyValue"
-      ],
-      "schema:name": "healthy_life_expectancy_chad",
-      "schema:alternateName": "Chad",
-      "schema:description": "Healthy life expectancy at birth for Chad.",
-      "cdif:physicalDataType": "xsd:double",
-      "schema:unitText": "yr",
-      "schema:isPartOf": "Predictor (life expectancy) — Healthy-Life-Expectancy-At-Birth-Years-for-African-Countries",
-      "prov:wasDerivedFrom": {
-        "@id": "https://huggingface.co/datasets/electricsheepafrica/Healthy-Life-Expectancy-At-Birth-Years-for-African-Countries",
-        "column": "Chad",
-        "transformation": "None"
-      },
-      "cdif:canonicalConcept": "cdif:concept/healthy_life_expectancy_chad",
-      "cdif:descriptionStatus": "machine_predicted",
-      "cdif:mappingStatus": "machine_predicted",
-      "cdif:gnnPrediction": {
-        "cdif:bridgeScore": 0.6302,
-        "cdif:domainScores": {
-          "income": 0.6615,
-          "life expectancy": 0.7412,
-          "crime": 0.6056
-        },
-        "cdif:modelIdentifier": "codata/cdif-leppard",
-        "cdif:modelVersion": "appnp-2layer-768d-v1",
-        "cdif:evaluationTimestamp": "2026-12-26T10:02:40Z",
-        "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
-      }
-    },
-    {
-      "@id": "#Democratic_Republic_of_the_Congo",
-      "@type": [
-        "cdi:InstanceVariable",
-        "schema:PropertyValue"
-      ],
-      "schema:name": "healthy_life_expectancy_drc",
-      "schema:alternateName": "Democratic_Republic_of_the_Congo",
-      "schema:description": "Healthy life expectancy at birth for the Democratic Republic of the Congo.",
-      "cdif:physicalDataType": "xsd:double",
-      "schema:unitText": "yr",
-      "schema:isPartOf": "Predictor (life expectancy) — Healthy-Life-Expectancy-At-Birth-Years-for-African-Countries",
-      "prov:wasDerivedFrom": {
-        "@id": "https://huggingface.co/datasets/electricsheepafrica/Healthy-Life-Expectancy-At-Birth-Years-for-African-Countries",
-        "column": "Democratic_Republic_of_the_Congo",
-        "transformation": "None"
-      },
-      "cdif:canonicalConcept": "cdif:concept/healthy_life_expectancy_drc",
-      "cdif:descriptionStatus": "machine_predicted",
-      "cdif:mappingStatus": "machine_predicted",
-      "cdif:gnnPrediction": {
-        "cdif:bridgeScore": 0.6295,
-        "cdif:domainScores": {
-          "income": 0.6336,
-          "life expectancy": 0.7439,
-          "crime": 0.6094
-        },
-        "cdif:modelIdentifier": "codata/cdif-leppard",
-        "cdif:modelVersion": "appnp-2layer-768d-v1",
-        "cdif:evaluationTimestamp": "2026-12-26T10:02:40Z",
-        "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
-      }
-    },
-    {
-      "@id": "#Comoros",
-      "@type": [
-        "cdi:InstanceVariable",
-        "schema:PropertyValue"
-      ],
-      "schema:name": "healthy_life_expectancy_comoros",
-      "schema:alternateName": "Comoros",
-      "schema:description": "Healthy life expectancy at birth for Comoros.",
-      "cdif:physicalDataType": "xsd:double",
-      "schema:unitText": "yr",
-      "schema:isPartOf": "Predictor (life expectancy) — Healthy-Life-Expectancy-At-Birth-Years-for-African-Countries",
-      "prov:wasDerivedFrom": {
-        "@id": "https://huggingface.co/datasets/electricsheepafrica/Healthy-Life-Expectancy-At-Birth-Years-for-African-Countries",
-        "column": "Comoros",
-        "transformation": "None"
-      },
-      "cdif:canonicalConcept": "cdif:concept/healthy_life_expectancy_comoros",
-      "cdif:descriptionStatus": "machine_predicted",
-      "cdif:mappingStatus": "machine_predicted",
-      "cdif:gnnPrediction": {
-        "cdif:bridgeScore": 0.6258,
-        "cdif:domainScores": {
-          "income": 0.6287,
-          "life expectancy": 0.7578,
-          "crime": 0.6031
-        },
-        "cdif:modelIdentifier": "codata/cdif-leppard",
-        "cdif:modelVersion": "appnp-2layer-768d-v1",
-        "cdif:evaluationTimestamp": "2026-12-26T10:02:40Z",
+        "cdif:evaluationTimestamp": "2026-12-26T10:07:57Z",
         "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
       }
     },
@@ -525,7 +394,7 @@
       ],
       "schema:name": "capital_losses",
       "schema:alternateName": "capital-loss",
-      "schema:description": "Loss from the sale of an asset.",
+      "schema:description": "Financial loss resulting from the sale of a capital asset.",
       "cdif:physicalDataType": "xsd:double",
       "schema:isPartOf": "Predictor (income) — uci-adult-income",
       "prov:wasDerivedFrom": {
@@ -545,73 +414,72 @@
         },
         "cdif:modelIdentifier": "codata/cdif-leppard",
         "cdif:modelVersion": "appnp-2layer-768d-v1",
-        "cdif:evaluationTimestamp": "2026-12-26T10:02:40Z",
+        "cdif:evaluationTimestamp": "2026-12-26T10:07:57Z",
         "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
       }
     },
     {
-      "@id": "#Djibouti",
+      "@id": "#age",
       "@type": [
         "cdi:InstanceVariable",
         "schema:PropertyValue"
       ],
-      "schema:name": "healthy_life_expectancy_djibouti",
-      "schema:alternateName": "Djibouti",
-      "schema:description": "Healthy life expectancy at birth for Djibouti.",
-      "cdif:physicalDataType": "xsd:double",
+      "schema:name": "age",
+      "schema:alternateName": "age",
+      "schema:description": "Age of the individual in years.",
+      "cdif:physicalDataType": "xsd:integer",
       "schema:unitText": "yr",
-      "schema:isPartOf": "Predictor (life expectancy) — Healthy-Life-Expectancy-At-Birth-Years-for-African-Countries",
+      "schema:isPartOf": "Predictor (life expectancy) — uci-census-income-94",
       "prov:wasDerivedFrom": {
-        "@id": "https://huggingface.co/datasets/electricsheepafrica/Healthy-Life-Expectancy-At-Birth-Years-for-African-Countries",
-        "column": "Djibouti",
+        "@id": "https://huggingface.co/datasets/jlh/uci-census-income-94",
+        "column": "age",
         "transformation": "None"
       },
-      "cdif:canonicalConcept": "cdif:concept/healthy_life_expectancy_djibouti",
+      "cdif:canonicalConcept": "cdif:concept/age",
       "cdif:descriptionStatus": "machine_predicted",
       "cdif:mappingStatus": "machine_predicted",
       "cdif:gnnPrediction": {
-        "cdif:bridgeScore": 0.6218,
+        "cdif:bridgeScore": 0.6225,
         "cdif:domainScores": {
-          "income": 0.6259,
-          "life expectancy": 0.7802,
-          "crime": 0.5948
+          "income": 0.6809,
+          "life expectancy": 0.6881,
+          "crime": 0.6006
         },
         "cdif:modelIdentifier": "codata/cdif-leppard",
         "cdif:modelVersion": "appnp-2layer-768d-v1",
-        "cdif:evaluationTimestamp": "2026-12-26T10:02:40Z",
+        "cdif:evaluationTimestamp": "2026-12-26T10:07:57Z",
         "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
       }
     },
     {
-      "@id": "#Algeria",
+      "@id": "#Total_expenditure",
       "@type": [
         "cdi:InstanceVariable",
         "schema:PropertyValue"
       ],
-      "schema:name": "healthy_life_expectancy_algeria",
-      "schema:alternateName": "Algeria",
-      "schema:description": "Healthy life expectancy at birth for Algeria.",
+      "schema:name": "total_health_expenditure",
+      "schema:alternateName": "Total_expenditure",
+      "schema:description": "Total expenditure on health in a given country.",
       "cdif:physicalDataType": "xsd:double",
-      "schema:unitText": "yr",
-      "schema:isPartOf": "Predictor (life expectancy) — Healthy-Life-Expectancy-At-Birth-Years-for-African-Countries",
+      "schema:isPartOf": "Predictor (life expectancy) — life-expectancy",
       "prov:wasDerivedFrom": {
-        "@id": "https://huggingface.co/datasets/electricsheepafrica/Healthy-Life-Expectancy-At-Birth-Years-for-African-Countries",
-        "column": "Algeria",
+        "@id": "https://huggingface.co/datasets/Deydeyi/life-expectancy",
+        "column": "Total_expenditure",
         "transformation": "None"
       },
-      "cdif:canonicalConcept": "cdif:concept/healthy_life_expectancy_algeria",
+      "cdif:canonicalConcept": "cdif:concept/total_health_expenditure",
       "cdif:descriptionStatus": "machine_predicted",
       "cdif:mappingStatus": "machine_predicted",
       "cdif:gnnPrediction": {
-        "cdif:bridgeScore": 0.62,
+        "cdif:bridgeScore": 0.6215,
         "cdif:domainScores": {
-          "income": 0.6373,
-          "life expectancy": 0.7034,
-          "crime": 0.6024
+          "income": 0.6319,
+          "life expectancy": 0.7493,
+          "crime": 0.5981
         },
         "cdif:modelIdentifier": "codata/cdif-leppard",
         "cdif:modelVersion": "appnp-2layer-768d-v1",
-        "cdif:evaluationTimestamp": "2026-12-26T10:02:40Z",
+        "cdif:evaluationTimestamp": "2026-12-26T10:07:57Z",
         "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
       }
     },
@@ -623,7 +491,7 @@
       ],
       "schema:name": "income_composition_of_resources",
       "schema:alternateName": "Income_composition_of_resources",
-      "schema:description": "A measure of the composition of income resources relative to life expectancy.",
+      "schema:description": "Econometric measure of the composition of resources/income available to a population.",
       "cdif:physicalDataType": "xsd:double",
       "schema:isPartOf": "Predictor (life expectancy) — life-expectancy",
       "prov:wasDerivedFrom": {
@@ -643,106 +511,7 @@
         },
         "cdif:modelIdentifier": "codata/cdif-leppard",
         "cdif:modelVersion": "appnp-2layer-768d-v1",
-        "cdif:evaluationTimestamp": "2026-12-26T10:02:40Z",
-        "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
-      }
-    },
-    {
-      "@id": "#Eritrea",
-      "@type": [
-        "cdi:InstanceVariable",
-        "schema:PropertyValue"
-      ],
-      "schema:name": "healthy_life_expectancy_eritrea",
-      "schema:alternateName": "Eritrea",
-      "schema:description": "Healthy life expectancy at birth for Eritrea.",
-      "cdif:physicalDataType": "xsd:double",
-      "schema:unitText": "yr",
-      "schema:isPartOf": "Predictor (life expectancy) — Healthy-Life-Expectancy-At-Birth-Years-for-African-Countries",
-      "prov:wasDerivedFrom": {
-        "@id": "https://huggingface.co/datasets/electricsheepafrica/Healthy-Life-Expectancy-At-Birth-Years-for-African-Countries",
-        "column": "Eritrea",
-        "transformation": "None"
-      },
-      "cdif:canonicalConcept": "cdif:concept/healthy_life_expectancy_eritrea",
-      "cdif:descriptionStatus": "machine_predicted",
-      "cdif:mappingStatus": "machine_predicted",
-      "cdif:gnnPrediction": {
-        "cdif:bridgeScore": 0.6197,
-        "cdif:domainScores": {
-          "income": 0.6274,
-          "life expectancy": 0.7556,
-          "crime": 0.5956
-        },
-        "cdif:modelIdentifier": "codata/cdif-leppard",
-        "cdif:modelVersion": "appnp-2layer-768d-v1",
-        "cdif:evaluationTimestamp": "2026-12-26T10:02:40Z",
-        "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
-      }
-    },
-    {
-      "@id": "#Congo",
-      "@type": [
-        "cdi:InstanceVariable",
-        "schema:PropertyValue"
-      ],
-      "schema:name": "healthy_life_expectancy_congo",
-      "schema:alternateName": "Congo",
-      "schema:description": "Healthy life expectancy at birth for Congo.",
-      "cdif:physicalDataType": "xsd:double",
-      "schema:unitText": "yr",
-      "schema:isPartOf": "Predictor (life expectancy) — Healthy-Life-Expectancy-At-Birth-Years-for-African-Countries",
-      "prov:wasDerivedFrom": {
-        "@id": "https://huggingface.co/datasets/electricsheepafrica/Healthy-Life-Expectancy-At-Birth-Years-for-African-Countries",
-        "column": "Congo",
-        "transformation": "None"
-      },
-      "cdif:canonicalConcept": "cdif:concept/healthy_life_expectancy_congo",
-      "cdif:descriptionStatus": "machine_predicted",
-      "cdif:mappingStatus": "machine_predicted",
-      "cdif:gnnPrediction": {
-        "cdif:bridgeScore": 0.6196,
-        "cdif:domainScores": {
-          "income": 0.6233,
-          "life expectancy": 0.7558,
-          "crime": 0.5961
-        },
-        "cdif:modelIdentifier": "codata/cdif-leppard",
-        "cdif:modelVersion": "appnp-2layer-768d-v1",
-        "cdif:evaluationTimestamp": "2026-12-26T10:02:40Z",
-        "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
-      }
-    },
-    {
-      "@id": "#Central_African_Republic",
-      "@type": [
-        "cdi:InstanceVariable",
-        "schema:PropertyValue"
-      ],
-      "schema:name": "healthy_life_expectancy_car",
-      "schema:alternateName": "Central_African_Republic",
-      "schema:description": "Healthy life expectancy at birth for the Central African Republic.",
-      "cdif:physicalDataType": "xsd:double",
-      "schema:unitText": "yr",
-      "schema:isPartOf": "Predictor (life expectancy) — Healthy-Life-Expectancy-At-Birth-Years-for-African-Countries",
-      "prov:wasDerivedFrom": {
-        "@id": "https://huggingface.co/datasets/electricsheepafrica/Healthy-Life-Expectancy-At-Birth-Years-for-African-Countries",
-        "column": "Central_African_Republic",
-        "transformation": "None"
-      },
-      "cdif:canonicalConcept": "cdif:concept/healthy_life_expectancy_car",
-      "cdif:descriptionStatus": "machine_predicted",
-      "cdif:mappingStatus": "machine_predicted",
-      "cdif:gnnPrediction": {
-        "cdif:bridgeScore": 0.6182,
-        "cdif:domainScores": {
-          "income": 0.607,
-          "life expectancy": 0.7413,
-          "crime": 0.5996
-        },
-        "cdif:modelIdentifier": "codata/cdif-leppard",
-        "cdif:modelVersion": "appnp-2layer-768d-v1",
-        "cdif:evaluationTimestamp": "2026-12-26T10:02:40Z",
+        "cdif:evaluationTimestamp": "2026-12-26T10:07:57Z",
         "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
       }
     },
@@ -754,7 +523,7 @@
       ],
       "schema:name": "capital_gains",
       "schema:alternateName": "capital-gain",
-      "schema:description": "Profit from the sale of an asset.",
+      "schema:description": "Financial gain resulting from the sale of a capital asset.",
       "cdif:physicalDataType": "xsd:double",
       "schema:isPartOf": "Predictor (income) — uci-adult-income",
       "prov:wasDerivedFrom": {
@@ -774,40 +543,40 @@
         },
         "cdif:modelIdentifier": "codata/cdif-leppard",
         "cdif:modelVersion": "appnp-2layer-768d-v1",
-        "cdif:evaluationTimestamp": "2026-12-26T10:02:40Z",
+        "cdif:evaluationTimestamp": "2026-12-26T10:07:57Z",
         "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
       }
     },
     {
-      "@id": "#Burkina_Faso",
+      "@id": "#Schooling",
       "@type": [
         "cdi:InstanceVariable",
         "schema:PropertyValue"
       ],
-      "schema:name": "healthy_life_expectancy_burkina_faso",
-      "schema:alternateName": "Burkina_Faso",
-      "schema:description": "Healthy life expectancy at birth for Burkina Faso.",
+      "schema:name": "average_years_of_schooling",
+      "schema:alternateName": "Schooling",
+      "schema:description": "Average number of years of education received by the population.",
       "cdif:physicalDataType": "xsd:double",
       "schema:unitText": "yr",
-      "schema:isPartOf": "Predictor (life expectancy) — Healthy-Life-Expectancy-At-Birth-Years-for-African-Countries",
+      "schema:isPartOf": "Predictor (life expectancy) — life-expectancy",
       "prov:wasDerivedFrom": {
-        "@id": "https://huggingface.co/datasets/electricsheepafrica/Healthy-Life-Expectancy-At-Birth-Years-for-African-Countries",
-        "column": "Burkina_Faso",
+        "@id": "https://huggingface.co/datasets/Deydeyi/life-expectancy",
+        "column": "Schooling",
         "transformation": "None"
       },
-      "cdif:canonicalConcept": "cdif:concept/healthy_life_expectancy_burkina_faso",
+      "cdif:canonicalConcept": "cdif:concept/average_years_of_schooling",
       "cdif:descriptionStatus": "machine_predicted",
       "cdif:mappingStatus": "machine_predicted",
       "cdif:gnnPrediction": {
-        "cdif:bridgeScore": 0.6155,
+        "cdif:bridgeScore": 0.616,
         "cdif:domainScores": {
-          "income": 0.6273,
-          "life expectancy": 0.752,
-          "crime": 0.5905
+          "income": 0.6191,
+          "life expectancy": 0.7173,
+          "crime": 0.5981
         },
         "cdif:modelIdentifier": "codata/cdif-leppard",
         "cdif:modelVersion": "appnp-2layer-768d-v1",
-        "cdif:evaluationTimestamp": "2026-12-26T10:02:40Z",
+        "cdif:evaluationTimestamp": "2026-12-26T10:07:57Z",
         "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
       }
     },
@@ -819,7 +588,7 @@
       ],
       "schema:name": "under_five_mortality_rate",
       "schema:alternateName": "under-five_deaths_",
-      "schema:description": "The number of deaths of children under five years of age.",
+      "schema:description": "Probability of dying before age 5 per 1000 live births.",
       "cdif:physicalDataType": "xsd:double",
       "schema:isPartOf": "Predictor (life expectancy) — life-expectancy",
       "prov:wasDerivedFrom": {
@@ -839,40 +608,7 @@
         },
         "cdif:modelIdentifier": "codata/cdif-leppard",
         "cdif:modelVersion": "appnp-2layer-768d-v1",
-        "cdif:evaluationTimestamp": "2026-12-26T10:02:40Z",
-        "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
-      }
-    },
-    {
-      "@id": "#Cabo_Verde",
-      "@type": [
-        "cdi:InstanceVariable",
-        "schema:PropertyValue"
-      ],
-      "schema:name": "healthy_life_expectancy_cabo_verde",
-      "schema:alternateName": "Cabo_Verde",
-      "schema:description": "Healthy life expectancy at birth for Cabo Verde.",
-      "cdif:physicalDataType": "xsd:double",
-      "schema:unitText": "yr",
-      "schema:isPartOf": "Predictor (life expectancy) — Healthy-Life-Expectancy-At-Birth-Years-for-African-Countries",
-      "prov:wasDerivedFrom": {
-        "@id": "https://huggingface.co/datasets/electricsheepafrica/Healthy-Life-Expectancy-At-Birth-Years-for-African-Countries",
-        "column": "Cabo_Verde",
-        "transformation": "None"
-      },
-      "cdif:canonicalConcept": "cdif:concept/healthy_life_expectancy_cabo_verde",
-      "cdif:descriptionStatus": "machine_predicted",
-      "cdif:mappingStatus": "machine_predicted",
-      "cdif:gnnPrediction": {
-        "cdif:bridgeScore": 0.6112,
-        "cdif:domainScores": {
-          "income": 0.6302,
-          "life expectancy": 0.7592,
-          "crime": 0.5831
-        },
-        "cdif:modelIdentifier": "codata/cdif-leppard",
-        "cdif:modelVersion": "appnp-2layer-768d-v1",
-        "cdif:evaluationTimestamp": "2026-12-26T10:02:40Z",
+        "cdif:evaluationTimestamp": "2026-12-26T10:07:57Z",
         "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
       }
     },
@@ -884,7 +620,7 @@
       ],
       "schema:name": "adult_mortality_rate",
       "schema:alternateName": "Adult_Mortality",
-      "schema:description": "The death rate among adults.",
+      "schema:description": "Death rate among adults per 1000 population.",
       "cdif:physicalDataType": "xsd:double",
       "schema:isPartOf": "Predictor (life expectancy) — life-expectancy",
       "prov:wasDerivedFrom": {
@@ -904,7 +640,7 @@
         },
         "cdif:modelIdentifier": "codata/cdif-leppard",
         "cdif:modelVersion": "appnp-2layer-768d-v1",
-        "cdif:evaluationTimestamp": "2026-12-26T10:02:40Z",
+        "cdif:evaluationTimestamp": "2026-12-26T10:07:57Z",
         "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
       }
     },
@@ -916,7 +652,7 @@
       ],
       "schema:name": "gross_domestic_product",
       "schema:alternateName": "GDP",
-      "schema:description": "The gross domestic product of the region/country.",
+      "schema:description": "The total market value of all final goods and services produced within a country.",
       "cdif:physicalDataType": "xsd:double",
       "schema:isPartOf": "Predictor (life expectancy) — life-expectancy",
       "prov:wasDerivedFrom": {
@@ -936,73 +672,41 @@
         },
         "cdif:modelIdentifier": "codata/cdif-leppard",
         "cdif:modelVersion": "appnp-2layer-768d-v1",
-        "cdif:evaluationTimestamp": "2026-12-26T10:02:40Z",
+        "cdif:evaluationTimestamp": "2026-12-26T10:07:57Z",
         "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
       }
     },
     {
-      "@id": "#Equatorial_Guinea",
+      "@id": "#percentage_expenditure",
       "@type": [
         "cdi:InstanceVariable",
         "schema:PropertyValue"
       ],
-      "schema:name": "healthy_life_expectancy_equatorial_guinea",
-      "schema:alternateName": "Equatorial_Guinea",
-      "schema:description": "Healthy life expectancy at birth for Equatorial Guinea.",
+      "schema:name": "health_expenditure_percentage",
+      "schema:alternateName": "percentage_expenditure",
+      "schema:description": "Government expenditure on health as a percentage of the total GDP.",
       "cdif:physicalDataType": "xsd:double",
-      "schema:unitText": "yr",
-      "schema:isPartOf": "Predictor (life expectancy) — Healthy-Life-Expectancy-At-Birth-Years-for-African-Countries",
+      "schema:unitText": "%",
+      "schema:unitCode": "http://qudt.org/vocab/unit/PERCENT",
+      "schema:isPartOf": "Predictor (life expectancy) — life-expectancy",
       "prov:wasDerivedFrom": {
-        "@id": "https://huggingface.co/datasets/electricsheepafrica/Healthy-Life-Expectancy-At-Birth-Years-for-African-Countries",
-        "column": "Equatorial_Guinea",
+        "@id": "https://huggingface.co/datasets/Deydeyi/life-expectancy",
+        "column": "percentage_expenditure",
         "transformation": "None"
       },
-      "cdif:canonicalConcept": "cdif:concept/healthy_life_expectancy_equatorial_guinea",
-      "cdif:descriptionStatus": "machine_predicted",
-      "cdif:mappingStatus": "machine_predicted",
-      "cdif:gnnPrediction": {
-        "cdif:bridgeScore": 0.6103,
-        "cdif:domainScores": {
-          "income": 0.6036,
-          "life expectancy": 0.7288,
-          "crime": 0.5916
-        },
-        "cdif:modelIdentifier": "codata/cdif-leppard",
-        "cdif:modelVersion": "appnp-2layer-768d-v1",
-        "cdif:evaluationTimestamp": "2026-12-26T10:02:40Z",
-        "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
-      }
-    },
-    {
-      "@id": "#Benin",
-      "@type": [
-        "cdi:InstanceVariable",
-        "schema:PropertyValue"
-      ],
-      "schema:name": "healthy_life_expectancy_benin",
-      "schema:alternateName": "Benin",
-      "schema:description": "Healthy life expectancy at birth for Benin.",
-      "cdif:physicalDataType": "xsd:double",
-      "schema:unitText": "yr",
-      "schema:isPartOf": "Predictor (life expectancy) — Healthy-Life-Expectancy-At-Birth-Years-for-African-Countries",
-      "prov:wasDerivedFrom": {
-        "@id": "https://huggingface.co/datasets/electricsheepafrica/Healthy-Life-Expectancy-At-Birth-Years-for-African-Countries",
-        "column": "Benin",
-        "transformation": "None"
-      },
-      "cdif:canonicalConcept": "cdif:concept/healthy_life_expectancy_benin",
+      "cdif:canonicalConcept": "cdif:concept/health_expenditure_percentage",
       "cdif:descriptionStatus": "machine_predicted",
       "cdif:mappingStatus": "machine_predicted",
       "cdif:gnnPrediction": {
         "cdif:bridgeScore": 0.6085,
         "cdif:domainScores": {
-          "income": 0.6049,
-          "life expectancy": 0.761,
-          "crime": 0.584
+          "income": 0.623,
+          "life expectancy": 0.7274,
+          "crime": 0.5857
         },
         "cdif:modelIdentifier": "codata/cdif-leppard",
         "cdif:modelVersion": "appnp-2layer-768d-v1",
-        "cdif:evaluationTimestamp": "2026-12-26T10:02:40Z",
+        "cdif:evaluationTimestamp": "2026-12-26T10:07:57Z",
         "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
       }
     },
@@ -1014,7 +718,7 @@
       ],
       "schema:name": "infant_mortality_rate",
       "schema:alternateName": "infant_deaths",
-      "schema:description": "The number of deaths of infants.",
+      "schema:description": "Number of infant deaths per 1000 live births.",
       "cdif:physicalDataType": "xsd:double",
       "schema:isPartOf": "Predictor (life expectancy) — life-expectancy",
       "prov:wasDerivedFrom": {
@@ -1034,139 +738,7 @@
         },
         "cdif:modelIdentifier": "codata/cdif-leppard",
         "cdif:modelVersion": "appnp-2layer-768d-v1",
-        "cdif:evaluationTimestamp": "2026-12-26T10:02:40Z",
-        "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
-      }
-    },
-    {
-      "@id": "#Cameroon",
-      "@type": [
-        "cdi:InstanceVariable",
-        "schema:PropertyValue"
-      ],
-      "schema:name": "healthy_life_expectancy_cameroon",
-      "schema:alternateName": "Cameroon",
-      "schema:description": "Healthy life expectancy at birth for Cameroon.",
-      "cdif:physicalDataType": "xsd:double",
-      "schema:unitText": "yr",
-      "schema:isPartOf": "Predictor (life expectancy) — Healthy-Life-Expectancy-At-Birth-Years-for-African-Countries",
-      "prov:wasDerivedFrom": {
-        "@id": "https://huggingface.co/datasets/electricsheepafrica/Healthy-Life-Expectancy-At-Birth-Years-for-African-Countries",
-        "column": "Cameroon",
-        "transformation": "None"
-      },
-      "cdif:canonicalConcept": "cdif:concept/healthy_life_expectancy_cameroon",
-      "cdif:descriptionStatus": "machine_predicted",
-      "cdif:mappingStatus": "machine_predicted",
-      "cdif:gnnPrediction": {
-        "cdif:bridgeScore": 0.602,
-        "cdif:domainScores": {
-          "income": 0.5998,
-          "life expectancy": 0.7516,
-          "crime": 0.5776
-        },
-        "cdif:modelIdentifier": "codata/cdif-leppard",
-        "cdif:modelVersion": "appnp-2layer-768d-v1",
-        "cdif:evaluationTimestamp": "2026-12-26T10:02:40Z",
-        "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
-      }
-    },
-    {
-      "@id": "#Angola",
-      "@type": [
-        "cdi:InstanceVariable",
-        "schema:PropertyValue"
-      ],
-      "schema:name": "healthy_life_expectancy_angola",
-      "schema:alternateName": "Angola",
-      "schema:description": "Healthy life expectancy at birth for Angola.",
-      "cdif:physicalDataType": "xsd:double",
-      "schema:unitText": "yr",
-      "schema:isPartOf": "Predictor (life expectancy) — Healthy-Life-Expectancy-At-Birth-Years-for-African-Countries",
-      "prov:wasDerivedFrom": {
-        "@id": "https://huggingface.co/datasets/electricsheepafrica/Healthy-Life-Expectancy-At-Birth-Years-for-African-Countries",
-        "column": "Angola",
-        "transformation": "None"
-      },
-      "cdif:canonicalConcept": "cdif:concept/healthy_life_expectancy_angola",
-      "cdif:descriptionStatus": "machine_predicted",
-      "cdif:mappingStatus": "machine_predicted",
-      "cdif:gnnPrediction": {
-        "cdif:bridgeScore": 0.6016,
-        "cdif:domainScores": {
-          "income": 0.5838,
-          "life expectancy": 0.7266,
-          "crime": 0.5844
-        },
-        "cdif:modelIdentifier": "codata/cdif-leppard",
-        "cdif:modelVersion": "appnp-2layer-768d-v1",
-        "cdif:evaluationTimestamp": "2026-12-26T10:02:40Z",
-        "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
-      }
-    },
-    {
-      "@id": "#Botswana",
-      "@type": [
-        "cdi:InstanceVariable",
-        "schema:PropertyValue"
-      ],
-      "schema:name": "healthy_life_expectancy_botswana",
-      "schema:alternateName": "Botswana",
-      "schema:description": "Healthy life expectancy at birth for Botswana.",
-      "cdif:physicalDataType": "xsd:double",
-      "schema:unitText": "yr",
-      "schema:isPartOf": "Predictor (life expectancy) — Healthy-Life-Expectancy-At-Birth-Years-for-African-Countries",
-      "prov:wasDerivedFrom": {
-        "@id": "https://huggingface.co/datasets/electricsheepafrica/Healthy-Life-Expectancy-At-Birth-Years-for-African-Countries",
-        "column": "Botswana",
-        "transformation": "None"
-      },
-      "cdif:canonicalConcept": "cdif:concept/healthy_life_expectancy_botswana",
-      "cdif:descriptionStatus": "machine_predicted",
-      "cdif:mappingStatus": "machine_predicted",
-      "cdif:gnnPrediction": {
-        "cdif:bridgeScore": 0.6014,
-        "cdif:domainScores": {
-          "income": 0.5997,
-          "life expectancy": 0.7601,
-          "crime": 0.5756
-        },
-        "cdif:modelIdentifier": "codata/cdif-leppard",
-        "cdif:modelVersion": "appnp-2layer-768d-v1",
-        "cdif:evaluationTimestamp": "2026-12-26T10:02:40Z",
-        "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
-      }
-    },
-    {
-      "@id": "#Burundi",
-      "@type": [
-        "cdi:InstanceVariable",
-        "schema:PropertyValue"
-      ],
-      "schema:name": "healthy_life_expectancy_burundi",
-      "schema:alternateName": "Burundi",
-      "schema:description": "Healthy life expectancy at birth for Burundi.",
-      "cdif:physicalDataType": "xsd:double",
-      "schema:unitText": "yr",
-      "schema:isPartOf": "Predictor (life expectancy) — Healthy-Life-Expectancy-At-Birth-Years-for-African-Countries",
-      "prov:wasDerivedFrom": {
-        "@id": "https://huggingface.co/datasets/electricsheepafrica/Healthy-Life-Expectancy-At-Birth-Years-for-African-Countries",
-        "column": "Burundi",
-        "transformation": "None"
-      },
-      "cdif:canonicalConcept": "cdif:concept/healthy_life_expectancy_burundi",
-      "cdif:descriptionStatus": "machine_predicted",
-      "cdif:mappingStatus": "machine_predicted",
-      "cdif:gnnPrediction": {
-        "cdif:bridgeScore": 0.5975,
-        "cdif:domainScores": {
-          "income": 0.582,
-          "life expectancy": 0.75,
-          "crime": 0.5752
-        },
-        "cdif:modelIdentifier": "codata/cdif-leppard",
-        "cdif:modelVersion": "appnp-2layer-768d-v1",
-        "cdif:evaluationTimestamp": "2026-12-26T10:02:40Z",
+        "cdif:evaluationTimestamp": "2026-12-26T10:07:57Z",
         "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
       }
     },
@@ -1178,7 +750,7 @@
       ],
       "schema:name": "life_expectancy",
       "schema:alternateName": "Life_expectancy_",
-      "schema:description": "The average life expectancy of the population.",
+      "schema:description": "Average life expectancy at birth.",
       "cdif:physicalDataType": "xsd:double",
       "schema:unitText": "yr",
       "schema:isPartOf": "Predictor (life expectancy) — life-expectancy",
@@ -1199,7 +771,7 @@
         },
         "cdif:modelIdentifier": "codata/cdif-leppard",
         "cdif:modelVersion": "appnp-2layer-768d-v1",
-        "cdif:evaluationTimestamp": "2026-12-26T10:02:40Z",
+        "cdif:evaluationTimestamp": "2026-12-26T10:07:57Z",
         "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
       }
     },
@@ -1231,7 +803,41 @@
         },
         "cdif:modelIdentifier": "codata/cdif-leppard",
         "cdif:modelVersion": "appnp-2layer-768d-v1",
-        "cdif:evaluationTimestamp": "2026-12-26T10:02:40Z",
+        "cdif:evaluationTimestamp": "2026-12-26T10:07:57Z",
+        "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
+      }
+    },
+    {
+      "@id": "#agePct65up",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "population_percent_65_plus",
+      "schema:alternateName": "agePct65up",
+      "schema:description": "The percentage of the population aged 65 and older.",
+      "cdif:physicalDataType": "xsd:double",
+      "schema:unitText": "%",
+      "schema:unitCode": "http://qudt.org/vocab/unit/PERCENT",
+      "schema:isPartOf": "Predictor (life expectancy) — communities-and-crime-unnormalized",
+      "prov:wasDerivedFrom": {
+        "@id": "https://huggingface.co/datasets/cestwc/communities-and-crime-unnormalized",
+        "column": "agePct65up",
+        "transformation": "None"
+      },
+      "cdif:canonicalConcept": "cdif:concept/population_percent_65_plus",
+      "cdif:descriptionStatus": "machine_predicted",
+      "cdif:mappingStatus": "machine_predicted",
+      "cdif:gnnPrediction": {
+        "cdif:bridgeScore": 0.5528,
+        "cdif:domainScores": {
+          "income": 0.5292,
+          "life expectancy": 0.6241,
+          "crime": 0.6158
+        },
+        "cdif:modelIdentifier": "codata/cdif-leppard",
+        "cdif:modelVersion": "appnp-2layer-768d-v1",
+        "cdif:evaluationTimestamp": "2026-12-26T10:07:57Z",
         "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
       }
     },
@@ -1241,7 +847,7 @@
         "cdi:InstanceVariable",
         "schema:PropertyValue"
       ],
-      "schema:name": "violent_crimes_per_capita",
+      "schema:name": "violent_crime_rate",
       "schema:alternateName": "ViolentCrimesPerPop",
       "schema:description": "The number of violent crimes per population unit.",
       "cdif:physicalDataType": "xsd:double",
@@ -1251,7 +857,7 @@
         "column": "ViolentCrimesPerPop",
         "transformation": "None"
       },
-      "cdif:canonicalConcept": "cdif:concept/violent_crimes_per_capita",
+      "cdif:canonicalConcept": "cdif:concept/violent_crime_rate",
       "cdif:descriptionStatus": "machine_predicted",
       "cdif:mappingStatus": "machine_predicted",
       "cdif:gnnPrediction": {
@@ -1263,7 +869,7 @@
         },
         "cdif:modelIdentifier": "codata/cdif-leppard",
         "cdif:modelVersion": "appnp-2layer-768d-v1",
-        "cdif:evaluationTimestamp": "2026-12-26T10:02:40Z",
+        "cdif:evaluationTimestamp": "2026-12-26T10:07:57Z",
         "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
       }
     },
@@ -1304,38 +910,6 @@
       "cdif:descriptionStatus": "machine_predicted",
       "cdif:mappingStatus": "machine_predicted",
       "cdif:variableStatus": "required_exposure"
-    },
-    {
-      "@id": "#schooling",
-      "@type": [
-        "cdi:ConceptualVariable",
-        "schema:PropertyValue"
-      ],
-      "schema:name": "schooling",
-      "schema:alternateName": "schooling",
-      "schema:description": "[STUDY EXPOSURE] User-specified exposure/predictor variable 'schooling' for income -> life expectancy -> crime.",
-      "cdif:physicalDataType": "xsd:double",
-      "schema:isPartOf": "Exposure Variable",
-      "cdif:canonicalConcept": "cdif:concept/schooling",
-      "cdif:descriptionStatus": "machine_predicted",
-      "cdif:mappingStatus": "machine_predicted",
-      "cdif:variableStatus": "required_exposure"
-    },
-    {
-      "@id": "#crime_rate",
-      "@type": [
-        "cdi:ConceptualVariable",
-        "schema:PropertyValue"
-      ],
-      "schema:name": "crime rate",
-      "schema:alternateName": "crime rate",
-      "schema:description": "[STUDY EXPOSURE] User-specified exposure/predictor variable 'crime rate' for income -> life expectancy -> crime.",
-      "cdif:physicalDataType": "xsd:double",
-      "schema:isPartOf": "Exposure Variable",
-      "cdif:canonicalConcept": "cdif:concept/crime_rate",
-      "cdif:descriptionStatus": "machine_predicted",
-      "cdif:mappingStatus": "machine_predicted",
-      "cdif:variableStatus": "required_exposure"
     }
   ],
   "schema:distribution": [
@@ -1344,12 +918,6 @@
       "@id": "https://doi.org/10.7910/DVN/XRNMXK",
       "schema:name": "XRNMXK",
       "schema:contentUrl": "https://doi.org/10.7910/DVN/XRNMXK"
-    },
-    {
-      "@type": "schema:DataDownload",
-      "@id": "https://doi.org/10.7910/DVN/TNAQB0",
-      "schema:name": "TNAQB0",
-      "schema:contentUrl": "https://doi.org/10.7910/DVN/TNAQB0"
     },
     {
       "@type": "schema:DataDownload",
@@ -1362,12 +930,6 @@
       "@id": "https://huggingface.co/datasets/HHS-Official/us-state-life-expectancy-by-sex-2020",
       "schema:name": "us-state-life-expectancy-by-sex-2020",
       "schema:contentUrl": "https://huggingface.co/datasets/HHS-Official/us-state-life-expectancy-by-sex-2020"
-    },
-    {
-      "@type": "schema:DataDownload",
-      "@id": "https://huggingface.co/datasets/electricsheepafrica/Healthy-Life-Expectancy-At-Birth-Years-for-African-Countries",
-      "schema:name": "Healthy-Life-Expectancy-At-Birth-Years-for-African-Countries",
-      "schema:contentUrl": "https://huggingface.co/datasets/electricsheepafrica/Healthy-Life-Expectancy-At-Birth-Years-for-African-Countries"
     },
     {
       "@type": "schema:DataDownload",
@@ -1401,22 +963,22 @@
     "benchmark_id": "es-metadata-gold-standard",
     "curator_status": "derived_from_es_metadata (30 curated datasets)",
     "gold_total": 30,
-    "gold_matched": 7,
+    "gold_matched": 8,
     "gold_matched_top_5": 2,
     "gold_matched_top_10": 5,
-    "gold_matched_top_20": 5,
-    "gold_matched_below_20": 2,
-    "total_predictions_evaluated": 38,
+    "gold_matched_top_20": 7,
+    "gold_matched_below_20": 1,
+    "total_predictions_evaluated": 26,
     "precision_at_5": 0.4,
     "precision_at_10": 0.5,
-    "precision_at_20": 0.25,
+    "precision_at_20": 0.35,
     "recall_at_5": 0.0667,
     "recall_at_10": 0.1667,
-    "recall_at_20": 0.1667,
-    "ndcg_at_10": 0.5513,
-    "ndcg_at_20": 0.3558,
+    "recall_at_20": 0.2333,
+    "ndcg_at_10": 0.5482,
+    "ndcg_at_20": 0.4234,
     "mrr": 1.0,
-    "map": 0.1254,
+    "map": 0.1471,
     "cross_domain_role_coverage": 1.0,
     "covered_roles": [
       "crime",
@@ -1467,7 +1029,7 @@
         "bridge_score": 0.6423
       },
       {
-        "rank": 8,
+        "rank": 9,
         "predicted": "capital_losses",
         "gold": "capital-loss",
         "role": "cross-domain",
@@ -1475,7 +1037,15 @@
         "bridge_score": 0.6396
       },
       {
-        "rank": 28,
+        "rank": 13,
+        "predicted": "age",
+        "gold": "National mean income at p5 pooling ages and years: M",
+        "role": "income",
+        "grade": 3,
+        "bridge_score": 0.6225
+      },
+      {
+        "rank": 20,
         "predicted": "GDP",
         "gold": "GDP_per_Capita",
         "role": "cross-domain",
@@ -1483,7 +1053,7 @@
         "bridge_score": 0.6107
       },
       {
-        "rank": 38,
+        "rank": 26,
         "predicted": "ViolentCrimesPerPop",
         "gold": "ViolentCrimesPerPop",
         "role": "crime",
@@ -1508,7 +1078,6 @@
       "czN_le_IncomeControl",
       "rho_M_le_IncomeControl",
       "rho_F_le_IncomeControl",
-      "National mean income at p5 pooling ages and years: M",
       "Income at p10, averaging men and women",
       "HarmonizedIncomeDatasetversion1.0",
       "t_income_personal",
@@ -1534,34 +1103,6 @@
         "reason": "Temporal fields; verify identical granularity (year/quarter/month) and survey wave alignment."
       },
       {
-        "pair": "Year <-> year",
-        "role": "temporal",
-        "semantic_similarity": 1.0,
-        "join_compatibility": "CONDITIONAL_PASS",
-        "reason": "Temporal fields; verify identical granularity (year/quarter/month) and survey wave alignment."
-      },
-      {
-        "pair": "Year <-> Year",
-        "role": "temporal",
-        "semantic_similarity": 1.0,
-        "join_compatibility": "CONDITIONAL_PASS",
-        "reason": "Temporal fields; verify identical granularity (year/quarter/month) and survey wave alignment."
-      },
-      {
-        "pair": "Year <-> Year",
-        "role": "temporal",
-        "semantic_similarity": 1.0,
-        "join_compatibility": "CONDITIONAL_PASS",
-        "reason": "Temporal fields; verify identical granularity (year/quarter/month) and survey wave alignment."
-      },
-      {
-        "pair": "Year <-> Year",
-        "role": "temporal",
-        "semantic_similarity": 1.0,
-        "join_compatibility": "CONDITIONAL_PASS",
-        "reason": "Temporal fields; verify identical granularity (year/quarter/month) and survey wave alignment."
-      },
-      {
         "pair": "state <-> State",
         "role": "spatial",
         "semantic_similarity": 1.0,
@@ -1581,13 +1122,6 @@
         "semantic_similarity": 1.0,
         "join_compatibility": "FAIL_NORMALIZATION_REQUIRED",
         "reason": "Same level (state_province) but representation/vintage mismatch (name_or_label/unspecified vs name_or_label/unspecified)."
-      },
-      {
-        "pair": "County Name <-> county",
-        "role": "spatial",
-        "semantic_similarity": 0.971,
-        "join_compatibility": "FAIL_NORMALIZATION_REQUIRED",
-        "reason": "Same level (county_municipality) but representation/vintage mismatch (name_or_label/unspecified vs name_or_label/unspecified)."
       },
       {
         "pair": "State/Territory <-> state",
@@ -1681,28 +1215,7 @@
         "reason": "Semantically similar (sim=0.89) but incompatible join entities (state_province vs country)."
       },
       {
-        "pair": "county <-> Country",
-        "role": "spatial",
-        "semantic_similarity": 0.879,
-        "join_compatibility": "FAIL_INCOMPATIBLE_ENTITIES",
-        "reason": "Semantically similar (sim=0.88) but incompatible join entities (county_municipality vs country)."
-      },
-      {
-        "pair": "county <-> Country",
-        "role": "spatial",
-        "semantic_similarity": 0.879,
-        "join_compatibility": "FAIL_INCOMPATIBLE_ENTITIES",
-        "reason": "Semantically similar (sim=0.88) but incompatible join entities (county_municipality vs country)."
-      },
-      {
         "pair": "weeks_worked_in_year <-> Year",
-        "role": "temporal",
-        "semantic_similarity": 0.878,
-        "join_compatibility": "CONDITIONAL_PASS",
-        "reason": "Temporal fields; verify identical granularity (year/quarter/month) and survey wave alignment."
-      },
-      {
-        "pair": "Year <-> weeks_worked_in_year",
         "role": "temporal",
         "semantic_similarity": 0.878,
         "join_compatibility": "CONDITIONAL_PASS",
@@ -1763,48 +1276,6 @@
         "semantic_similarity": 0.866,
         "join_compatibility": "FAIL_INCOMPATIBLE_ENTITIES",
         "reason": "Semantically similar (sim=0.87) but incompatible join entities (county_municipality vs country)."
-      },
-      {
-        "pair": "State/Territory <-> county",
-        "role": "spatial",
-        "semantic_similarity": 0.864,
-        "join_compatibility": "FAIL_INCOMPATIBLE_ENTITIES",
-        "reason": "Semantically similar (sim=0.86) but incompatible join entities (state_province vs county_municipality)."
-      },
-      {
-        "pair": "City <-> Country",
-        "role": "spatial",
-        "semantic_similarity": 0.86,
-        "join_compatibility": "FAIL_INCOMPATIBLE_ENTITIES",
-        "reason": "Semantically similar (sim=0.86) but incompatible join entities (unspecified_spatial vs country)."
-      },
-      {
-        "pair": "City <-> Country",
-        "role": "spatial",
-        "semantic_similarity": 0.86,
-        "join_compatibility": "FAIL_INCOMPATIBLE_ENTITIES",
-        "reason": "Semantically similar (sim=0.86) but incompatible join entities (unspecified_spatial vs country)."
-      },
-      {
-        "pair": "county <-> state",
-        "role": "spatial",
-        "semantic_similarity": 0.856,
-        "join_compatibility": "FAIL_INCOMPATIBLE_ENTITIES",
-        "reason": "Semantically similar (sim=0.86) but incompatible join entities (county_municipality vs state_province)."
-      },
-      {
-        "pair": "county <-> State",
-        "role": "spatial",
-        "semantic_similarity": 0.856,
-        "join_compatibility": "FAIL_INCOMPATIBLE_ENTITIES",
-        "reason": "Semantically similar (sim=0.86) but incompatible join entities (county_municipality vs state_province)."
-      },
-      {
-        "pair": "county <-> State",
-        "role": "spatial",
-        "semantic_similarity": 0.856,
-        "join_compatibility": "FAIL_INCOMPATIBLE_ENTITIES",
-        "reason": "Semantically similar (sim=0.86) but incompatible join entities (county_municipality vs state_province)."
       },
       {
         "pair": "State/Territory <-> state_of_previous_residence",
@@ -1870,48 +1341,6 @@
         "reason": "Temporal fields; verify identical granularity (year/quarter/month) and survey wave alignment."
       },
       {
-        "pair": "Year <-> live_in_this_house_1_year_ago",
-        "role": "temporal",
-        "semantic_similarity": 0.851,
-        "join_compatibility": "CONDITIONAL_PASS",
-        "reason": "Temporal fields; verify identical granularity (year/quarter/month) and survey wave alignment."
-      },
-      {
-        "pair": "City <-> state",
-        "role": "spatial",
-        "semantic_similarity": 0.841,
-        "join_compatibility": "FAIL_INCOMPATIBLE_ENTITIES",
-        "reason": "Semantically similar (sim=0.84) but incompatible join entities (unspecified_spatial vs state_province)."
-      },
-      {
-        "pair": "City <-> State",
-        "role": "spatial",
-        "semantic_similarity": 0.841,
-        "join_compatibility": "FAIL_INCOMPATIBLE_ENTITIES",
-        "reason": "Semantically similar (sim=0.84) but incompatible join entities (unspecified_spatial vs state_province)."
-      },
-      {
-        "pair": "City <-> State",
-        "role": "spatial",
-        "semantic_similarity": 0.841,
-        "join_compatibility": "FAIL_INCOMPATIBLE_ENTITIES",
-        "reason": "Semantically similar (sim=0.84) but incompatible join entities (unspecified_spatial vs state_province)."
-      },
-      {
-        "pair": "State/Territory <-> City",
-        "role": "spatial",
-        "semantic_similarity": 0.84,
-        "join_compatibility": "FAIL_INCOMPATIBLE_ENTITIES",
-        "reason": "Semantically similar (sim=0.84) but incompatible join entities (state_province vs unspecified_spatial)."
-      },
-      {
-        "pair": "County Name <-> City",
-        "role": "spatial",
-        "semantic_similarity": 0.838,
-        "join_compatibility": "FAIL_INCOMPATIBLE_ENTITIES",
-        "reason": "Semantically similar (sim=0.84) but incompatible join entities (county_municipality vs unspecified_spatial)."
-      },
-      {
         "pair": "County Name <-> state",
         "role": "spatial",
         "semantic_similarity": 0.835,
@@ -1975,13 +1404,6 @@
         "reason": "Same level (country) but representation/vintage mismatch (name_or_label/unspecified vs name_or_label/unspecified)."
       },
       {
-        "pair": "Census tract 2010 ID <-> county",
-        "role": "spatial",
-        "semantic_similarity": 0.825,
-        "join_compatibility": "FAIL_INCOMPATIBLE_ENTITIES",
-        "reason": "Semantically similar (sim=0.83) but incompatible join entities (census_tract_block vs county_municipality)."
-      },
-      {
         "pair": "State/Territory <-> region_of_previous_residence",
         "role": "spatial",
         "semantic_similarity": 0.824,
@@ -2001,20 +1423,6 @@
         "semantic_similarity": 0.819,
         "join_compatibility": "FAIL_INCOMPATIBLE_ENTITIES",
         "reason": "Semantically similar (sim=0.82) but incompatible join entities (country vs state_province)."
-      },
-      {
-        "pair": "county <-> native-country",
-        "role": "spatial",
-        "semantic_similarity": 0.817,
-        "join_compatibility": "FAIL_INCOMPATIBLE_ENTITIES",
-        "reason": "Semantically similar (sim=0.82) but incompatible join entities (county_municipality vs country)."
-      },
-      {
-        "pair": "county <-> native-country",
-        "role": "spatial",
-        "semantic_similarity": 0.817,
-        "join_compatibility": "FAIL_INCOMPATIBLE_ENTITIES",
-        "reason": "Semantically similar (sim=0.82) but incompatible join entities (county_municipality vs country)."
       },
       {
         "pair": "country_of_birth_father <-> native-country",
@@ -2052,13 +1460,6 @@
         "reason": "Semantically similar (sim=0.81) but incompatible join entities (county_municipality vs country)."
       },
       {
-        "pair": "county <-> region_of_previous_residence",
-        "role": "spatial",
-        "semantic_similarity": 0.804,
-        "join_compatibility": "FAIL_INCOMPATIBLE_ENTITIES",
-        "reason": "Semantically similar (sim=0.80) but incompatible join entities (county_municipality vs state_province)."
-      },
-      {
         "pair": "state_of_previous_residence <-> Country",
         "role": "spatial",
         "semantic_similarity": 0.803,
@@ -2073,25 +1474,11 @@
         "reason": "Semantically similar (sim=0.80) but incompatible join entities (country vs state_province)."
       },
       {
-        "pair": "county <-> state_of_previous_residence",
-        "role": "spatial",
-        "semantic_similarity": 0.802,
-        "join_compatibility": "FAIL_INCOMPATIBLE_ENTITIES",
-        "reason": "Semantically similar (sim=0.80) but incompatible join entities (county_municipality vs state_province)."
-      },
-      {
         "pair": "County Name <-> region_of_previous_residence",
         "role": "spatial",
         "semantic_similarity": 0.797,
         "join_compatibility": "FAIL_INCOMPATIBLE_ENTITIES",
         "reason": "Semantically similar (sim=0.80) but incompatible join entities (county_municipality vs state_province)."
-      },
-      {
-        "pair": "Names of Tribal areas within Census tract <-> county",
-        "role": "spatial",
-        "semantic_similarity": 0.796,
-        "join_compatibility": "FAIL_INCOMPATIBLE_ENTITIES",
-        "reason": "Semantically similar (sim=0.80) but incompatible join entities (census_tract_block vs county_municipality)."
       },
       {
         "pair": "region_of_previous_residence <-> state",
@@ -2115,25 +1502,11 @@
         "reason": "Same level (state_province) but representation/vintage mismatch (name_or_label/unspecified vs name_or_label/unspecified)."
       },
       {
-        "pair": "county <-> country_of_birth_self",
-        "role": "spatial",
-        "semantic_similarity": 0.792,
-        "join_compatibility": "FAIL_INCOMPATIBLE_ENTITIES",
-        "reason": "Semantically similar (sim=0.79) but incompatible join entities (county_municipality vs country)."
-      },
-      {
         "pair": "County Name <-> country_of_birth_self",
         "role": "spatial",
         "semantic_similarity": 0.792,
         "join_compatibility": "FAIL_INCOMPATIBLE_ENTITIES",
         "reason": "Semantically similar (sim=0.79) but incompatible join entities (county_municipality vs country)."
-      },
-      {
-        "pair": "City <-> country_of_birth_self",
-        "role": "spatial",
-        "semantic_similarity": 0.791,
-        "join_compatibility": "FAIL_INCOMPATIBLE_ENTITIES",
-        "reason": "Semantically similar (sim=0.79) but incompatible join entities (unspecified_spatial vs country)."
       },
       {
         "pair": "State/Territory <-> country_of_birth_mother",
@@ -2148,13 +1521,6 @@
         "semantic_similarity": 0.79,
         "join_compatibility": "FAIL_INCOMPATIBLE_ENTITIES",
         "reason": "Semantically similar (sim=0.79) but incompatible join entities (county_municipality vs state_province)."
-      },
-      {
-        "pair": "City <-> state_of_previous_residence",
-        "role": "spatial",
-        "semantic_similarity": 0.79,
-        "join_compatibility": "FAIL_INCOMPATIBLE_ENTITIES",
-        "reason": "Semantically similar (sim=0.79) but incompatible join entities (unspecified_spatial vs state_province)."
       },
       {
         "pair": "County Name <-> country_of_birth_mother",
@@ -2206,13 +1572,6 @@
         "reason": "Semantically similar (sim=0.79) but incompatible join entities (state_province vs country)."
       },
       {
-        "pair": "county <-> country_of_birth_mother",
-        "role": "spatial",
-        "semantic_similarity": 0.785,
-        "join_compatibility": "FAIL_INCOMPATIBLE_ENTITIES",
-        "reason": "Semantically similar (sim=0.79) but incompatible join entities (county_municipality vs country)."
-      },
-      {
         "pair": "Census tract 2010 ID <-> Country",
         "role": "spatial",
         "semantic_similarity": 0.785,
@@ -2225,20 +1584,6 @@
         "semantic_similarity": 0.785,
         "join_compatibility": "FAIL_INCOMPATIBLE_ENTITIES",
         "reason": "Semantically similar (sim=0.78) but incompatible join entities (census_tract_block vs country)."
-      },
-      {
-        "pair": "City <-> native-country",
-        "role": "spatial",
-        "semantic_similarity": 0.784,
-        "join_compatibility": "FAIL_INCOMPATIBLE_ENTITIES",
-        "reason": "Semantically similar (sim=0.78) but incompatible join entities (unspecified_spatial vs country)."
-      },
-      {
-        "pair": "City <-> native-country",
-        "role": "spatial",
-        "semantic_similarity": 0.784,
-        "join_compatibility": "FAIL_INCOMPATIBLE_ENTITIES",
-        "reason": "Semantically similar (sim=0.78) but incompatible join entities (unspecified_spatial vs country)."
       },
       {
         "pair": "County Name <-> country_of_birth_father",
@@ -2246,13 +1591,6 @@
         "semantic_similarity": 0.784,
         "join_compatibility": "FAIL_INCOMPATIBLE_ENTITIES",
         "reason": "Semantically similar (sim=0.78) but incompatible join entities (county_municipality vs country)."
-      },
-      {
-        "pair": "City <-> region_of_previous_residence",
-        "role": "spatial",
-        "semantic_similarity": 0.784,
-        "join_compatibility": "FAIL_INCOMPATIBLE_ENTITIES",
-        "reason": "Semantically similar (sim=0.78) but incompatible join entities (unspecified_spatial vs state_province)."
       },
       {
         "pair": "country_of_birth_self <-> state",
@@ -2277,8 +1615,8 @@
       }
     ],
     "temporal_alignment": {
-      "status": "CONDITIONAL_PASS",
-      "detail": "Shared temporal key(s) detected (Year); verify that observation years/survey waves overlap and exposure precedes outcome."
+      "status": "FAIL_NO_SHARED_TEMPORAL_KEY",
+      "detail": "No exact shared temporal key across 6 datasets (query window: 1950–2026); align observation years/vintages before joining."
     },
     "unit_compatibility": {
       "status": "FAIL_UNIT_HARMONIZATION_REQUIRED",
@@ -2289,7 +1627,7 @@
           "years"
         ]
       },
-      "missing_units": 14
+      "missing_units": 15
     }
   },
   "cdif:joinKeyTaxonomy": {
@@ -2348,16 +1686,6 @@
       },
       {
         "variable": "Tract experienced historic underinvestment",
-        "role": "spatial",
-        "dataset_count": 1
-      },
-      {
-        "variable": "county",
-        "role": "spatial",
-        "dataset_count": 1
-      },
-      {
-        "variable": "City",
         "role": "spatial",
         "dataset_count": 1
       },
@@ -2449,7 +1777,7 @@
       "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
       "review_status": "machine_predicted",
       "reviewer_id": "",
-      "source_evidence": "https://doi.org/10.7910/DVN/XRNMXK | The average number of years a person is expected to live.",
+      "source_evidence": "https://doi.org/10.7910/DVN/XRNMXK | Average number of years a person is expected to live within a specific area.",
       "mapping_tool": "codata/cdif-leppard",
       "mapping_date": "2026-12-26",
       "comment": "candidate_cross_domain_gnn_bridge"
@@ -2467,7 +1795,7 @@
       "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
       "review_status": "machine_predicted",
       "reviewer_id": "",
-      "source_evidence": "https://doi.org/10.7910/DVN/XRNMXK | The percentile rank of a location based on low life expectancy relative to others.",
+      "source_evidence": "https://doi.org/10.7910/DVN/XRNMXK | The percentile rank of an area's life expectancy relative to other areas, indicating a higher likelihood of low life expectancy.",
       "mapping_tool": "codata/cdif-leppard",
       "mapping_date": "2026-12-26",
       "comment": "candidate_cross_domain_gnn_bridge"
@@ -2476,8 +1804,8 @@
       "subject_id": "https://doi.org/10.7910/DVN/XRNMXK#Median_household_income_as_a_percent_of_area_median_income",
       "subject_label": "Median household income as a percent of area median income",
       "predicate_id": "skos:relatedMatch",
-      "object_id": "cdif:concept/median_household_income_pct_ami",
-      "object_label": "median_household_income_pct_ami",
+      "object_id": "cdif:concept/median_household_income_percentage",
+      "object_label": "median_household_income_percentage",
       "mapping_justification": "cdif:GraphNeuralNetworkPredictionMatching",
       "similarity_score": 0.6885,
       "similarity_measure": "cdif-leppard:appnp_gnn_bridge",
@@ -2485,7 +1813,7 @@
       "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
       "review_status": "machine_predicted",
       "reviewer_id": "",
-      "source_evidence": "https://doi.org/10.7910/DVN/XRNMXK | The median household income expressed as a percentage of the area median income.",
+      "source_evidence": "https://doi.org/10.7910/DVN/XRNMXK | The median household income of a specific area expressed as a percentage of the broader area's median income.",
       "mapping_tool": "codata/cdif-leppard",
       "mapping_date": "2026-12-26",
       "comment": "candidate_cross_domain_gnn_bridge"
@@ -2494,8 +1822,8 @@
       "subject_id": "https://doi.org/10.7910/DVN/XRNMXK#Adjusted_percent_of_individuals_below_200_Federal_Poverty_Line",
       "subject_label": "Adjusted percent of individuals below 200% Federal Poverty Line",
       "predicate_id": "skos:relatedMatch",
-      "object_id": "cdif:concept/pct_below_200pct_fpl",
-      "object_label": "pct_below_200pct_fpl",
+      "object_id": "cdif:concept/poverty_rate_200_fpl",
+      "object_label": "poverty_rate_200_fpl",
       "mapping_justification": "cdif:GraphNeuralNetworkPredictionMatching",
       "similarity_score": 0.6759,
       "similarity_measure": "cdif-leppard:appnp_gnn_bridge",
@@ -2503,25 +1831,25 @@
       "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
       "review_status": "machine_predicted",
       "reviewer_id": "",
-      "source_evidence": "https://doi.org/10.7910/DVN/XRNMXK | The adjusted percentage of the population living below twice the Federal Poverty Line.",
+      "source_evidence": "https://doi.org/10.7910/DVN/XRNMXK | The percentage of the population living below twice the Federal Poverty Line.",
       "mapping_tool": "codata/cdif-leppard",
       "mapping_date": "2026-12-26",
       "comment": "candidate_cross_domain_gnn_bridge"
     },
     {
-      "subject_id": "https://doi.org/10.7910/DVN/TNAQB0#deathrate",
-      "subject_label": "deathrate",
+      "subject_id": "https://doi.org/10.7910/DVN/XRNMXK#Percent_age_over_64",
+      "subject_label": "Percent age over 64",
       "predicate_id": "skos:relatedMatch",
-      "object_id": "cdif:concept/mortality_rate",
-      "object_label": "mortality_rate",
+      "object_id": "cdif:concept/population_percent_over_64",
+      "object_label": "population_percent_over_64",
       "mapping_justification": "cdif:GraphNeuralNetworkPredictionMatching",
-      "similarity_score": 0.6656,
+      "similarity_score": 0.6652,
       "similarity_measure": "cdif-leppard:appnp_gnn_bridge",
       "confidence": "",
       "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
       "review_status": "machine_predicted",
       "reviewer_id": "",
-      "source_evidence": "https://doi.org/10.7910/DVN/TNAQB0 | The rate of deaths in the population within the context of industrialization and pollution.",
+      "source_evidence": "https://doi.org/10.7910/DVN/XRNMXK | The percentage of the population aged 65 years or older.",
       "mapping_tool": "codata/cdif-leppard",
       "mapping_date": "2026-12-26",
       "comment": "candidate_cross_domain_gnn_bridge"
@@ -2557,7 +1885,25 @@
       "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
       "review_status": "machine_predicted",
       "reviewer_id": "",
-      "source_evidence": "https://huggingface.co/datasets/HHS-Official/us-state-life-expectancy-by-sex-2020 | Life expectancy measurement per state and sex.",
+      "source_evidence": "https://huggingface.co/datasets/HHS-Official/us-state-life-expectancy-by-sex-2020 | Average life expectancy value.",
+      "mapping_tool": "codata/cdif-leppard",
+      "mapping_date": "2026-12-26",
+      "comment": "candidate_cross_domain_gnn_bridge"
+    },
+    {
+      "subject_id": "https://huggingface.co/datasets/jlh/uci-census-income-94#education",
+      "subject_label": "education",
+      "predicate_id": "skos:relatedMatch",
+      "object_id": "cdif:concept/education_level",
+      "object_label": "education_level",
+      "mapping_justification": "cdif:GraphNeuralNetworkPredictionMatching",
+      "similarity_score": 0.6401,
+      "similarity_measure": "cdif-leppard:appnp_gnn_bridge",
+      "confidence": "",
+      "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
+      "review_status": "machine_predicted",
+      "reviewer_id": "",
+      "source_evidence": "https://huggingface.co/datasets/jlh/uci-census-income-94 | The highest level of education attained by the individual.",
       "mapping_tool": "codata/cdif-leppard",
       "mapping_date": "2026-12-26",
       "comment": "candidate_cross_domain_gnn_bridge"
@@ -2581,29 +1927,11 @@
       "comment": "candidate_cross_domain_gnn_bridge"
     },
     {
-      "subject_id": "https://huggingface.co/datasets/electricsheepafrica/Healthy-Life-Expectancy-At-Birth-Years-for-African-Countries#C_te_d_Ivoire",
-      "subject_label": "C_te_d_Ivoire",
-      "predicate_id": "skos:relatedMatch",
-      "object_id": "cdif:concept/healthy_life_expectancy_cote_divoire",
-      "object_label": "healthy_life_expectancy_cote_divoire",
-      "mapping_justification": "cdif:GraphNeuralNetworkPredictionMatching",
-      "similarity_score": 0.633,
-      "similarity_measure": "cdif-leppard:appnp_gnn_bridge",
-      "confidence": "",
-      "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
-      "review_status": "machine_predicted",
-      "reviewer_id": "",
-      "source_evidence": "https://huggingface.co/datasets/electricsheepafrica/Healthy-Life-Expectancy-At-Birth-Years-for-African-Countries | Healthy life expectancy at birth for Côte d'Ivoire.",
-      "mapping_tool": "codata/cdif-leppard",
-      "mapping_date": "2026-12-26",
-      "comment": "candidate_cross_domain_gnn_bridge"
-    },
-    {
       "subject_id": "https://huggingface.co/datasets/jlh/uci-census-income-94#dividends_from_stocks",
       "subject_label": "dividends_from_stocks",
       "predicate_id": "skos:relatedMatch",
-      "object_id": "cdif:concept/stock_dividends",
-      "object_label": "stock_dividends",
+      "object_id": "cdif:concept/dividend_income",
+      "object_label": "dividend_income",
       "mapping_justification": "cdif:GraphNeuralNetworkPredictionMatching",
       "similarity_score": 0.6317,
       "similarity_measure": "cdif-leppard:appnp_gnn_bridge",
@@ -2611,7 +1939,7 @@
       "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
       "review_status": "machine_predicted",
       "reviewer_id": "",
-      "source_evidence": "https://huggingface.co/datasets/jlh/uci-census-income-94 | Income received as dividends from stock holdings.",
+      "source_evidence": "https://huggingface.co/datasets/jlh/uci-census-income-94 | Income received from stock dividends.",
       "mapping_tool": "codata/cdif-leppard",
       "mapping_date": "2026-12-26",
       "comment": "candidate_cross_domain_gnn_bridge"
@@ -2629,79 +1957,7 @@
       "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
       "review_status": "machine_predicted",
       "reviewer_id": "",
-      "source_evidence": "https://huggingface.co/datasets/jlh/uci-census-income-94 | The total annual income of the individual.",
-      "mapping_tool": "codata/cdif-leppard",
-      "mapping_date": "2026-12-26",
-      "comment": "candidate_cross_domain_gnn_bridge"
-    },
-    {
-      "subject_id": "https://huggingface.co/datasets/electricsheepafrica/Healthy-Life-Expectancy-At-Birth-Years-for-African-Countries#Egypt",
-      "subject_label": "Egypt",
-      "predicate_id": "skos:relatedMatch",
-      "object_id": "cdif:concept/healthy_life_expectancy_egypt",
-      "object_label": "healthy_life_expectancy_egypt",
-      "mapping_justification": "cdif:GraphNeuralNetworkPredictionMatching",
-      "similarity_score": 0.6304,
-      "similarity_measure": "cdif-leppard:appnp_gnn_bridge",
-      "confidence": "",
-      "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
-      "review_status": "machine_predicted",
-      "reviewer_id": "",
-      "source_evidence": "https://huggingface.co/datasets/electricsheepafrica/Healthy-Life-Expectancy-At-Birth-Years-for-African-Countries | Healthy life expectancy at birth for Egypt.",
-      "mapping_tool": "codata/cdif-leppard",
-      "mapping_date": "2026-12-26",
-      "comment": "candidate_cross_domain_gnn_bridge"
-    },
-    {
-      "subject_id": "https://huggingface.co/datasets/electricsheepafrica/Healthy-Life-Expectancy-At-Birth-Years-for-African-Countries#Chad",
-      "subject_label": "Chad",
-      "predicate_id": "skos:relatedMatch",
-      "object_id": "cdif:concept/healthy_life_expectancy_chad",
-      "object_label": "healthy_life_expectancy_chad",
-      "mapping_justification": "cdif:GraphNeuralNetworkPredictionMatching",
-      "similarity_score": 0.6302,
-      "similarity_measure": "cdif-leppard:appnp_gnn_bridge",
-      "confidence": "",
-      "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
-      "review_status": "machine_predicted",
-      "reviewer_id": "",
-      "source_evidence": "https://huggingface.co/datasets/electricsheepafrica/Healthy-Life-Expectancy-At-Birth-Years-for-African-Countries | Healthy life expectancy at birth for Chad.",
-      "mapping_tool": "codata/cdif-leppard",
-      "mapping_date": "2026-12-26",
-      "comment": "candidate_cross_domain_gnn_bridge"
-    },
-    {
-      "subject_id": "https://huggingface.co/datasets/electricsheepafrica/Healthy-Life-Expectancy-At-Birth-Years-for-African-Countries#Democratic_Republic_of_the_Congo",
-      "subject_label": "Democratic_Republic_of_the_Congo",
-      "predicate_id": "skos:relatedMatch",
-      "object_id": "cdif:concept/healthy_life_expectancy_drc",
-      "object_label": "healthy_life_expectancy_drc",
-      "mapping_justification": "cdif:GraphNeuralNetworkPredictionMatching",
-      "similarity_score": 0.6295,
-      "similarity_measure": "cdif-leppard:appnp_gnn_bridge",
-      "confidence": "",
-      "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
-      "review_status": "machine_predicted",
-      "reviewer_id": "",
-      "source_evidence": "https://huggingface.co/datasets/electricsheepafrica/Healthy-Life-Expectancy-At-Birth-Years-for-African-Countries | Healthy life expectancy at birth for the Democratic Republic of the Congo.",
-      "mapping_tool": "codata/cdif-leppard",
-      "mapping_date": "2026-12-26",
-      "comment": "candidate_cross_domain_gnn_bridge"
-    },
-    {
-      "subject_id": "https://huggingface.co/datasets/electricsheepafrica/Healthy-Life-Expectancy-At-Birth-Years-for-African-Countries#Comoros",
-      "subject_label": "Comoros",
-      "predicate_id": "skos:relatedMatch",
-      "object_id": "cdif:concept/healthy_life_expectancy_comoros",
-      "object_label": "healthy_life_expectancy_comoros",
-      "mapping_justification": "cdif:GraphNeuralNetworkPredictionMatching",
-      "similarity_score": 0.6258,
-      "similarity_measure": "cdif-leppard:appnp_gnn_bridge",
-      "confidence": "",
-      "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
-      "review_status": "machine_predicted",
-      "reviewer_id": "",
-      "source_evidence": "https://huggingface.co/datasets/electricsheepafrica/Healthy-Life-Expectancy-At-Birth-Years-for-African-Countries | Healthy life expectancy at birth for Comoros.",
+      "source_evidence": "https://huggingface.co/datasets/jlh/uci-census-income-94 | Total annual income of the individual.",
       "mapping_tool": "codata/cdif-leppard",
       "mapping_date": "2026-12-26",
       "comment": "candidate_cross_domain_gnn_bridge"
@@ -2719,43 +1975,43 @@
       "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
       "review_status": "machine_predicted",
       "reviewer_id": "",
-      "source_evidence": "https://huggingface.co/datasets/jlh/uci-adult-income | Loss from the sale of an asset.",
+      "source_evidence": "https://huggingface.co/datasets/jlh/uci-adult-income | Financial loss resulting from the sale of a capital asset.",
       "mapping_tool": "codata/cdif-leppard",
       "mapping_date": "2026-12-26",
       "comment": "candidate_cross_domain_gnn_bridge"
     },
     {
-      "subject_id": "https://huggingface.co/datasets/electricsheepafrica/Healthy-Life-Expectancy-At-Birth-Years-for-African-Countries#Djibouti",
-      "subject_label": "Djibouti",
+      "subject_id": "https://huggingface.co/datasets/jlh/uci-census-income-94#age",
+      "subject_label": "age",
       "predicate_id": "skos:relatedMatch",
-      "object_id": "cdif:concept/healthy_life_expectancy_djibouti",
-      "object_label": "healthy_life_expectancy_djibouti",
+      "object_id": "cdif:concept/age",
+      "object_label": "age",
       "mapping_justification": "cdif:GraphNeuralNetworkPredictionMatching",
-      "similarity_score": 0.6218,
+      "similarity_score": 0.6225,
       "similarity_measure": "cdif-leppard:appnp_gnn_bridge",
       "confidence": "",
       "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
       "review_status": "machine_predicted",
       "reviewer_id": "",
-      "source_evidence": "https://huggingface.co/datasets/electricsheepafrica/Healthy-Life-Expectancy-At-Birth-Years-for-African-Countries | Healthy life expectancy at birth for Djibouti.",
+      "source_evidence": "https://huggingface.co/datasets/jlh/uci-census-income-94 | Age of the individual in years.",
       "mapping_tool": "codata/cdif-leppard",
       "mapping_date": "2026-12-26",
       "comment": "candidate_cross_domain_gnn_bridge"
     },
     {
-      "subject_id": "https://huggingface.co/datasets/electricsheepafrica/Healthy-Life-Expectancy-At-Birth-Years-for-African-Countries#Algeria",
-      "subject_label": "Algeria",
+      "subject_id": "https://huggingface.co/datasets/Deydeyi/life-expectancy#Total_expenditure",
+      "subject_label": "Total_expenditure",
       "predicate_id": "skos:relatedMatch",
-      "object_id": "cdif:concept/healthy_life_expectancy_algeria",
-      "object_label": "healthy_life_expectancy_algeria",
+      "object_id": "cdif:concept/total_health_expenditure",
+      "object_label": "total_health_expenditure",
       "mapping_justification": "cdif:GraphNeuralNetworkPredictionMatching",
-      "similarity_score": 0.62,
+      "similarity_score": 0.6215,
       "similarity_measure": "cdif-leppard:appnp_gnn_bridge",
       "confidence": "",
       "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
       "review_status": "machine_predicted",
       "reviewer_id": "",
-      "source_evidence": "https://huggingface.co/datasets/electricsheepafrica/Healthy-Life-Expectancy-At-Birth-Years-for-African-Countries | Healthy life expectancy at birth for Algeria.",
+      "source_evidence": "https://huggingface.co/datasets/Deydeyi/life-expectancy | Total expenditure on health in a given country.",
       "mapping_tool": "codata/cdif-leppard",
       "mapping_date": "2026-12-26",
       "comment": "candidate_cross_domain_gnn_bridge"
@@ -2773,61 +2029,7 @@
       "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
       "review_status": "machine_predicted",
       "reviewer_id": "",
-      "source_evidence": "https://huggingface.co/datasets/Deydeyi/life-expectancy | A measure of the composition of income resources relative to life expectancy.",
-      "mapping_tool": "codata/cdif-leppard",
-      "mapping_date": "2026-12-26",
-      "comment": "candidate_cross_domain_gnn_bridge"
-    },
-    {
-      "subject_id": "https://huggingface.co/datasets/electricsheepafrica/Healthy-Life-Expectancy-At-Birth-Years-for-African-Countries#Eritrea",
-      "subject_label": "Eritrea",
-      "predicate_id": "skos:relatedMatch",
-      "object_id": "cdif:concept/healthy_life_expectancy_eritrea",
-      "object_label": "healthy_life_expectancy_eritrea",
-      "mapping_justification": "cdif:GraphNeuralNetworkPredictionMatching",
-      "similarity_score": 0.6197,
-      "similarity_measure": "cdif-leppard:appnp_gnn_bridge",
-      "confidence": "",
-      "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
-      "review_status": "machine_predicted",
-      "reviewer_id": "",
-      "source_evidence": "https://huggingface.co/datasets/electricsheepafrica/Healthy-Life-Expectancy-At-Birth-Years-for-African-Countries | Healthy life expectancy at birth for Eritrea.",
-      "mapping_tool": "codata/cdif-leppard",
-      "mapping_date": "2026-12-26",
-      "comment": "candidate_cross_domain_gnn_bridge"
-    },
-    {
-      "subject_id": "https://huggingface.co/datasets/electricsheepafrica/Healthy-Life-Expectancy-At-Birth-Years-for-African-Countries#Congo",
-      "subject_label": "Congo",
-      "predicate_id": "skos:relatedMatch",
-      "object_id": "cdif:concept/healthy_life_expectancy_congo",
-      "object_label": "healthy_life_expectancy_congo",
-      "mapping_justification": "cdif:GraphNeuralNetworkPredictionMatching",
-      "similarity_score": 0.6196,
-      "similarity_measure": "cdif-leppard:appnp_gnn_bridge",
-      "confidence": "",
-      "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
-      "review_status": "machine_predicted",
-      "reviewer_id": "",
-      "source_evidence": "https://huggingface.co/datasets/electricsheepafrica/Healthy-Life-Expectancy-At-Birth-Years-for-African-Countries | Healthy life expectancy at birth for Congo.",
-      "mapping_tool": "codata/cdif-leppard",
-      "mapping_date": "2026-12-26",
-      "comment": "candidate_cross_domain_gnn_bridge"
-    },
-    {
-      "subject_id": "https://huggingface.co/datasets/electricsheepafrica/Healthy-Life-Expectancy-At-Birth-Years-for-African-Countries#Central_African_Republic",
-      "subject_label": "Central_African_Republic",
-      "predicate_id": "skos:relatedMatch",
-      "object_id": "cdif:concept/healthy_life_expectancy_car",
-      "object_label": "healthy_life_expectancy_car",
-      "mapping_justification": "cdif:GraphNeuralNetworkPredictionMatching",
-      "similarity_score": 0.6182,
-      "similarity_measure": "cdif-leppard:appnp_gnn_bridge",
-      "confidence": "",
-      "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
-      "review_status": "machine_predicted",
-      "reviewer_id": "",
-      "source_evidence": "https://huggingface.co/datasets/electricsheepafrica/Healthy-Life-Expectancy-At-Birth-Years-for-African-Countries | Healthy life expectancy at birth for the Central African Republic.",
+      "source_evidence": "https://huggingface.co/datasets/Deydeyi/life-expectancy | Econometric measure of the composition of resources/income available to a population.",
       "mapping_tool": "codata/cdif-leppard",
       "mapping_date": "2026-12-26",
       "comment": "candidate_cross_domain_gnn_bridge"
@@ -2845,25 +2047,25 @@
       "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
       "review_status": "machine_predicted",
       "reviewer_id": "",
-      "source_evidence": "https://huggingface.co/datasets/jlh/uci-adult-income | Profit from the sale of an asset.",
+      "source_evidence": "https://huggingface.co/datasets/jlh/uci-adult-income | Financial gain resulting from the sale of a capital asset.",
       "mapping_tool": "codata/cdif-leppard",
       "mapping_date": "2026-12-26",
       "comment": "candidate_cross_domain_gnn_bridge"
     },
     {
-      "subject_id": "https://huggingface.co/datasets/electricsheepafrica/Healthy-Life-Expectancy-At-Birth-Years-for-African-Countries#Burkina_Faso",
-      "subject_label": "Burkina_Faso",
+      "subject_id": "https://huggingface.co/datasets/Deydeyi/life-expectancy#Schooling",
+      "subject_label": "Schooling",
       "predicate_id": "skos:relatedMatch",
-      "object_id": "cdif:concept/healthy_life_expectancy_burkina_faso",
-      "object_label": "healthy_life_expectancy_burkina_faso",
+      "object_id": "cdif:concept/average_years_of_schooling",
+      "object_label": "average_years_of_schooling",
       "mapping_justification": "cdif:GraphNeuralNetworkPredictionMatching",
-      "similarity_score": 0.6155,
+      "similarity_score": 0.616,
       "similarity_measure": "cdif-leppard:appnp_gnn_bridge",
       "confidence": "",
       "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
       "review_status": "machine_predicted",
       "reviewer_id": "",
-      "source_evidence": "https://huggingface.co/datasets/electricsheepafrica/Healthy-Life-Expectancy-At-Birth-Years-for-African-Countries | Healthy life expectancy at birth for Burkina Faso.",
+      "source_evidence": "https://huggingface.co/datasets/Deydeyi/life-expectancy | Average number of years of education received by the population.",
       "mapping_tool": "codata/cdif-leppard",
       "mapping_date": "2026-12-26",
       "comment": "candidate_cross_domain_gnn_bridge"
@@ -2881,25 +2083,7 @@
       "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
       "review_status": "machine_predicted",
       "reviewer_id": "",
-      "source_evidence": "https://huggingface.co/datasets/Deydeyi/life-expectancy | The number of deaths of children under five years of age.",
-      "mapping_tool": "codata/cdif-leppard",
-      "mapping_date": "2026-12-26",
-      "comment": "candidate_cross_domain_gnn_bridge"
-    },
-    {
-      "subject_id": "https://huggingface.co/datasets/electricsheepafrica/Healthy-Life-Expectancy-At-Birth-Years-for-African-Countries#Cabo_Verde",
-      "subject_label": "Cabo_Verde",
-      "predicate_id": "skos:relatedMatch",
-      "object_id": "cdif:concept/healthy_life_expectancy_cabo_verde",
-      "object_label": "healthy_life_expectancy_cabo_verde",
-      "mapping_justification": "cdif:GraphNeuralNetworkPredictionMatching",
-      "similarity_score": 0.6112,
-      "similarity_measure": "cdif-leppard:appnp_gnn_bridge",
-      "confidence": "",
-      "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
-      "review_status": "machine_predicted",
-      "reviewer_id": "",
-      "source_evidence": "https://huggingface.co/datasets/electricsheepafrica/Healthy-Life-Expectancy-At-Birth-Years-for-African-Countries | Healthy life expectancy at birth for Cabo Verde.",
+      "source_evidence": "https://huggingface.co/datasets/Deydeyi/life-expectancy | Probability of dying before age 5 per 1000 live births.",
       "mapping_tool": "codata/cdif-leppard",
       "mapping_date": "2026-12-26",
       "comment": "candidate_cross_domain_gnn_bridge"
@@ -2917,7 +2101,7 @@
       "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
       "review_status": "machine_predicted",
       "reviewer_id": "",
-      "source_evidence": "https://huggingface.co/datasets/Deydeyi/life-expectancy | The death rate among adults.",
+      "source_evidence": "https://huggingface.co/datasets/Deydeyi/life-expectancy | Death rate among adults per 1000 population.",
       "mapping_tool": "codata/cdif-leppard",
       "mapping_date": "2026-12-26",
       "comment": "candidate_cross_domain_gnn_bridge"
@@ -2935,35 +2119,17 @@
       "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
       "review_status": "machine_predicted",
       "reviewer_id": "",
-      "source_evidence": "https://huggingface.co/datasets/Deydeyi/life-expectancy | The gross domestic product of the region/country. | gnn_sameAs=https://ai.now.museum/export?ds=https%3A%2F%2Fdoi.org%2F10.17026%2FDANS-Z5Y-CKEZ&file=https%3A%2F%2Fssh.datastations.nl%2Fapi%2Faccess%2Fdatafile%2F211886%3Fformat%3Doriginal",
+      "source_evidence": "https://huggingface.co/datasets/Deydeyi/life-expectancy | The total market value of all final goods and services produced within a country. | gnn_sameAs=https://ai.now.museum/export?ds=https%3A%2F%2Fdoi.org%2F10.17026%2FDANS-Z5Y-CKEZ&file=https%3A%2F%2Fssh.datastations.nl%2Fapi%2Faccess%2Fdatafile%2F211886%3Fformat%3Doriginal",
       "mapping_tool": "codata/cdif-leppard",
       "mapping_date": "2026-12-26",
       "comment": "automated_gnn_neighbor_mapping"
     },
     {
-      "subject_id": "https://huggingface.co/datasets/electricsheepafrica/Healthy-Life-Expectancy-At-Birth-Years-for-African-Countries#Equatorial_Guinea",
-      "subject_label": "Equatorial_Guinea",
+      "subject_id": "https://huggingface.co/datasets/Deydeyi/life-expectancy#percentage_expenditure",
+      "subject_label": "percentage_expenditure",
       "predicate_id": "skos:relatedMatch",
-      "object_id": "cdif:concept/healthy_life_expectancy_equatorial_guinea",
-      "object_label": "healthy_life_expectancy_equatorial_guinea",
-      "mapping_justification": "cdif:GraphNeuralNetworkPredictionMatching",
-      "similarity_score": 0.6103,
-      "similarity_measure": "cdif-leppard:appnp_gnn_bridge",
-      "confidence": "",
-      "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
-      "review_status": "machine_predicted",
-      "reviewer_id": "",
-      "source_evidence": "https://huggingface.co/datasets/electricsheepafrica/Healthy-Life-Expectancy-At-Birth-Years-for-African-Countries | Healthy life expectancy at birth for Equatorial Guinea.",
-      "mapping_tool": "codata/cdif-leppard",
-      "mapping_date": "2026-12-26",
-      "comment": "candidate_cross_domain_gnn_bridge"
-    },
-    {
-      "subject_id": "https://huggingface.co/datasets/electricsheepafrica/Healthy-Life-Expectancy-At-Birth-Years-for-African-Countries#Benin",
-      "subject_label": "Benin",
-      "predicate_id": "skos:relatedMatch",
-      "object_id": "cdif:concept/healthy_life_expectancy_benin",
-      "object_label": "healthy_life_expectancy_benin",
+      "object_id": "cdif:concept/health_expenditure_percentage",
+      "object_label": "health_expenditure_percentage",
       "mapping_justification": "cdif:GraphNeuralNetworkPredictionMatching",
       "similarity_score": 0.6085,
       "similarity_measure": "cdif-leppard:appnp_gnn_bridge",
@@ -2971,7 +2137,7 @@
       "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
       "review_status": "machine_predicted",
       "reviewer_id": "",
-      "source_evidence": "https://huggingface.co/datasets/electricsheepafrica/Healthy-Life-Expectancy-At-Birth-Years-for-African-Countries | Healthy life expectancy at birth for Benin.",
+      "source_evidence": "https://huggingface.co/datasets/Deydeyi/life-expectancy | Government expenditure on health as a percentage of the total GDP.",
       "mapping_tool": "codata/cdif-leppard",
       "mapping_date": "2026-12-26",
       "comment": "candidate_cross_domain_gnn_bridge"
@@ -2989,79 +2155,7 @@
       "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
       "review_status": "machine_predicted",
       "reviewer_id": "",
-      "source_evidence": "https://huggingface.co/datasets/Deydeyi/life-expectancy | The number of deaths of infants.",
-      "mapping_tool": "codata/cdif-leppard",
-      "mapping_date": "2026-12-26",
-      "comment": "candidate_cross_domain_gnn_bridge"
-    },
-    {
-      "subject_id": "https://huggingface.co/datasets/electricsheepafrica/Healthy-Life-Expectancy-At-Birth-Years-for-African-Countries#Cameroon",
-      "subject_label": "Cameroon",
-      "predicate_id": "skos:relatedMatch",
-      "object_id": "cdif:concept/healthy_life_expectancy_cameroon",
-      "object_label": "healthy_life_expectancy_cameroon",
-      "mapping_justification": "cdif:GraphNeuralNetworkPredictionMatching",
-      "similarity_score": 0.602,
-      "similarity_measure": "cdif-leppard:appnp_gnn_bridge",
-      "confidence": "",
-      "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
-      "review_status": "machine_predicted",
-      "reviewer_id": "",
-      "source_evidence": "https://huggingface.co/datasets/electricsheepafrica/Healthy-Life-Expectancy-At-Birth-Years-for-African-Countries | Healthy life expectancy at birth for Cameroon.",
-      "mapping_tool": "codata/cdif-leppard",
-      "mapping_date": "2026-12-26",
-      "comment": "candidate_cross_domain_gnn_bridge"
-    },
-    {
-      "subject_id": "https://huggingface.co/datasets/electricsheepafrica/Healthy-Life-Expectancy-At-Birth-Years-for-African-Countries#Angola",
-      "subject_label": "Angola",
-      "predicate_id": "skos:relatedMatch",
-      "object_id": "cdif:concept/healthy_life_expectancy_angola",
-      "object_label": "healthy_life_expectancy_angola",
-      "mapping_justification": "cdif:GraphNeuralNetworkPredictionMatching",
-      "similarity_score": 0.6016,
-      "similarity_measure": "cdif-leppard:appnp_gnn_bridge",
-      "confidence": "",
-      "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
-      "review_status": "machine_predicted",
-      "reviewer_id": "",
-      "source_evidence": "https://huggingface.co/datasets/electricsheepafrica/Healthy-Life-Expectancy-At-Birth-Years-for-African-Countries | Healthy life expectancy at birth for Angola.",
-      "mapping_tool": "codata/cdif-leppard",
-      "mapping_date": "2026-12-26",
-      "comment": "candidate_cross_domain_gnn_bridge"
-    },
-    {
-      "subject_id": "https://huggingface.co/datasets/electricsheepafrica/Healthy-Life-Expectancy-At-Birth-Years-for-African-Countries#Botswana",
-      "subject_label": "Botswana",
-      "predicate_id": "skos:relatedMatch",
-      "object_id": "cdif:concept/healthy_life_expectancy_botswana",
-      "object_label": "healthy_life_expectancy_botswana",
-      "mapping_justification": "cdif:GraphNeuralNetworkPredictionMatching",
-      "similarity_score": 0.6014,
-      "similarity_measure": "cdif-leppard:appnp_gnn_bridge",
-      "confidence": "",
-      "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
-      "review_status": "machine_predicted",
-      "reviewer_id": "",
-      "source_evidence": "https://huggingface.co/datasets/electricsheepafrica/Healthy-Life-Expectancy-At-Birth-Years-for-African-Countries | Healthy life expectancy at birth for Botswana.",
-      "mapping_tool": "codata/cdif-leppard",
-      "mapping_date": "2026-12-26",
-      "comment": "candidate_cross_domain_gnn_bridge"
-    },
-    {
-      "subject_id": "https://huggingface.co/datasets/electricsheepafrica/Healthy-Life-Expectancy-At-Birth-Years-for-African-Countries#Burundi",
-      "subject_label": "Burundi",
-      "predicate_id": "skos:relatedMatch",
-      "object_id": "cdif:concept/healthy_life_expectancy_burundi",
-      "object_label": "healthy_life_expectancy_burundi",
-      "mapping_justification": "cdif:GraphNeuralNetworkPredictionMatching",
-      "similarity_score": 0.5975,
-      "similarity_measure": "cdif-leppard:appnp_gnn_bridge",
-      "confidence": "",
-      "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
-      "review_status": "machine_predicted",
-      "reviewer_id": "",
-      "source_evidence": "https://huggingface.co/datasets/electricsheepafrica/Healthy-Life-Expectancy-At-Birth-Years-for-African-Countries | Healthy life expectancy at birth for Burundi.",
+      "source_evidence": "https://huggingface.co/datasets/Deydeyi/life-expectancy | Number of infant deaths per 1000 live births.",
       "mapping_tool": "codata/cdif-leppard",
       "mapping_date": "2026-12-26",
       "comment": "candidate_cross_domain_gnn_bridge"
@@ -3079,7 +2173,7 @@
       "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
       "review_status": "machine_predicted",
       "reviewer_id": "",
-      "source_evidence": "https://huggingface.co/datasets/Deydeyi/life-expectancy | The average life expectancy of the population. | gnn_sameAs=https://doi.org/10.7910/DVN/XRNMXK",
+      "source_evidence": "https://huggingface.co/datasets/Deydeyi/life-expectancy | Average life expectancy at birth. | gnn_sameAs=https://doi.org/10.7910/DVN/XRNMXK",
       "mapping_tool": "codata/cdif-leppard",
       "mapping_date": "2026-12-26",
       "comment": "automated_gnn_neighbor_mapping"
@@ -3103,11 +2197,29 @@
       "comment": "candidate_cross_domain_gnn_bridge"
     },
     {
+      "subject_id": "https://huggingface.co/datasets/cestwc/communities-and-crime-unnormalized#agePct65up",
+      "subject_label": "agePct65up",
+      "predicate_id": "skos:relatedMatch",
+      "object_id": "cdif:concept/population_percent_65_plus",
+      "object_label": "population_percent_65_plus",
+      "mapping_justification": "cdif:GraphNeuralNetworkPredictionMatching",
+      "similarity_score": 0.5528,
+      "similarity_measure": "cdif-leppard:appnp_gnn_bridge",
+      "confidence": "",
+      "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
+      "review_status": "machine_predicted",
+      "reviewer_id": "",
+      "source_evidence": "https://huggingface.co/datasets/cestwc/communities-and-crime-unnormalized | The percentage of the population aged 65 and older.",
+      "mapping_tool": "codata/cdif-leppard",
+      "mapping_date": "2026-12-26",
+      "comment": "candidate_cross_domain_gnn_bridge"
+    },
+    {
       "subject_id": "https://huggingface.co/datasets/cestwc/communities-and-crime-unnormalized#ViolentCrimesPerPop",
       "subject_label": "ViolentCrimesPerPop",
       "predicate_id": "skos:relatedMatch",
-      "object_id": "cdif:concept/violent_crimes_per_capita",
-      "object_label": "violent_crimes_per_capita",
+      "object_id": "cdif:concept/violent_crime_rate",
+      "object_label": "violent_crime_rate",
       "mapping_justification": "cdif:GraphNeuralNetworkPredictionMatching",
       "similarity_score": 0.5449,
       "similarity_measure": "cdif-leppard:appnp_gnn_bridge",
@@ -3144,78 +2256,6 @@
       "predicate_id": "skos:relatedMatch",
       "object_id": "local:year",
       "object_label": "year",
-      "mapping_justification": "semapv:SemanticSimilarityThresholdMatching",
-      "similarity_score": 1.0,
-      "similarity_measure": "nomic-embed-text:cosine",
-      "confidence": "",
-      "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
-      "review_status": "machine_predicted",
-      "reviewer_id": "",
-      "source_evidence": "structural_temporal_header_pair; verify_data_dictionary_before_joining",
-      "mapping_tool": "codata/cdif-leppard",
-      "mapping_date": "2026-12-26",
-      "comment": "structural_temporal_candidate"
-    },
-    {
-      "subject_id": "local:Year",
-      "subject_label": "Year",
-      "predicate_id": "skos:relatedMatch",
-      "object_id": "local:year",
-      "object_label": "year",
-      "mapping_justification": "semapv:SemanticSimilarityThresholdMatching",
-      "similarity_score": 1.0,
-      "similarity_measure": "nomic-embed-text:cosine",
-      "confidence": "",
-      "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
-      "review_status": "machine_predicted",
-      "reviewer_id": "",
-      "source_evidence": "structural_temporal_header_pair; verify_data_dictionary_before_joining",
-      "mapping_tool": "codata/cdif-leppard",
-      "mapping_date": "2026-12-26",
-      "comment": "structural_temporal_candidate"
-    },
-    {
-      "subject_id": "local:Year",
-      "subject_label": "Year",
-      "predicate_id": "skos:relatedMatch",
-      "object_id": "local:Year",
-      "object_label": "Year",
-      "mapping_justification": "semapv:SemanticSimilarityThresholdMatching",
-      "similarity_score": 1.0,
-      "similarity_measure": "nomic-embed-text:cosine",
-      "confidence": "",
-      "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
-      "review_status": "machine_predicted",
-      "reviewer_id": "",
-      "source_evidence": "structural_temporal_header_pair; verify_data_dictionary_before_joining",
-      "mapping_tool": "codata/cdif-leppard",
-      "mapping_date": "2026-12-26",
-      "comment": "structural_temporal_candidate"
-    },
-    {
-      "subject_id": "local:Year",
-      "subject_label": "Year",
-      "predicate_id": "skos:relatedMatch",
-      "object_id": "local:Year",
-      "object_label": "Year",
-      "mapping_justification": "semapv:SemanticSimilarityThresholdMatching",
-      "similarity_score": 1.0,
-      "similarity_measure": "nomic-embed-text:cosine",
-      "confidence": "",
-      "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
-      "review_status": "machine_predicted",
-      "reviewer_id": "",
-      "source_evidence": "structural_temporal_header_pair; verify_data_dictionary_before_joining",
-      "mapping_tool": "codata/cdif-leppard",
-      "mapping_date": "2026-12-26",
-      "comment": "structural_temporal_candidate"
-    },
-    {
-      "subject_id": "local:Year",
-      "subject_label": "Year",
-      "predicate_id": "skos:relatedMatch",
-      "object_id": "local:Year",
-      "object_label": "Year",
       "mapping_justification": "semapv:SemanticSimilarityThresholdMatching",
       "similarity_score": 1.0,
       "similarity_measure": "nomic-embed-text:cosine",
@@ -3283,13 +2323,85 @@
       "comment": "structural_spatial_candidate"
     },
     {
-      "subject_id": "local:County_Name",
-      "subject_label": "County Name",
+      "subject_id": "local:State_Territory",
+      "subject_label": "State/Territory",
       "predicate_id": "skos:relatedMatch",
-      "object_id": "local:county",
-      "object_label": "county",
+      "object_id": "local:state",
+      "object_label": "state",
       "mapping_justification": "semapv:SemanticSimilarityThresholdMatching",
-      "similarity_score": 0.9706,
+      "similarity_score": 0.9228,
+      "similarity_measure": "nomic-embed-text:cosine",
+      "confidence": "",
+      "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
+      "review_status": "machine_predicted",
+      "reviewer_id": "",
+      "source_evidence": "structural_spatial_header_pair; verify_data_dictionary_before_joining",
+      "mapping_tool": "codata/cdif-leppard",
+      "mapping_date": "2026-12-26",
+      "comment": "structural_spatial_candidate"
+    },
+    {
+      "subject_id": "local:State_Territory",
+      "subject_label": "State/Territory",
+      "predicate_id": "skos:relatedMatch",
+      "object_id": "local:State",
+      "object_label": "State",
+      "mapping_justification": "semapv:SemanticSimilarityThresholdMatching",
+      "similarity_score": 0.9228,
+      "similarity_measure": "nomic-embed-text:cosine",
+      "confidence": "",
+      "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
+      "review_status": "machine_predicted",
+      "reviewer_id": "",
+      "source_evidence": "structural_spatial_header_pair; verify_data_dictionary_before_joining",
+      "mapping_tool": "codata/cdif-leppard",
+      "mapping_date": "2026-12-26",
+      "comment": "structural_spatial_candidate"
+    },
+    {
+      "subject_id": "local:State_Territory",
+      "subject_label": "State/Territory",
+      "predicate_id": "skos:relatedMatch",
+      "object_id": "local:State",
+      "object_label": "State",
+      "mapping_justification": "semapv:SemanticSimilarityThresholdMatching",
+      "similarity_score": 0.9228,
+      "similarity_measure": "nomic-embed-text:cosine",
+      "confidence": "",
+      "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
+      "review_status": "machine_predicted",
+      "reviewer_id": "",
+      "source_evidence": "structural_spatial_header_pair; verify_data_dictionary_before_joining",
+      "mapping_tool": "codata/cdif-leppard",
+      "mapping_date": "2026-12-26",
+      "comment": "structural_spatial_candidate"
+    },
+    {
+      "subject_id": "local:native_country",
+      "subject_label": "native-country",
+      "predicate_id": "skos:relatedMatch",
+      "object_id": "local:Country",
+      "object_label": "Country",
+      "mapping_justification": "semapv:SemanticSimilarityThresholdMatching",
+      "similarity_score": 0.9095,
+      "similarity_measure": "nomic-embed-text:cosine",
+      "confidence": "",
+      "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
+      "review_status": "machine_predicted",
+      "reviewer_id": "",
+      "source_evidence": "structural_spatial_header_pair; verify_data_dictionary_before_joining",
+      "mapping_tool": "codata/cdif-leppard",
+      "mapping_date": "2026-12-26",
+      "comment": "structural_spatial_candidate"
+    },
+    {
+      "subject_id": "local:Country",
+      "subject_label": "Country",
+      "predicate_id": "skos:relatedMatch",
+      "object_id": "local:native_country",
+      "object_label": "native-country",
+      "mapping_justification": "semapv:SemanticSimilarityThresholdMatching",
+      "similarity_score": 0.9095,
       "similarity_measure": "nomic-embed-text:cosine",
       "confidence": "",
       "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
@@ -3375,22 +2487,6 @@
         "boundary_vintage": "unspecified"
       },
       {
-        "variable": "county",
-        "geo_level": "county_municipality",
-        "hierarchy_rank": 2,
-        "standard_scheme": "US County FIPS (5-digit) / LAU-NUTS",
-        "representation": "name_or_label",
-        "boundary_vintage": "unspecified"
-      },
-      {
-        "variable": "City",
-        "geo_level": "unspecified_spatial",
-        "hierarchy_rank": null,
-        "standard_scheme": "Unclassified spatial attribute",
-        "representation": "name_or_label",
-        "boundary_vintage": "unspecified"
-      },
-      {
         "variable": "State",
         "geo_level": "state_province",
         "hierarchy_rank": 1,
@@ -3469,6 +2565,22 @@
         "standard_scheme": "US State FIPS (2-digit) / ISO 3166-2",
         "representation": "name_or_label",
         "boundary_vintage": "unspecified"
+      },
+      {
+        "variable": "Country",
+        "geo_level": "country",
+        "hierarchy_rank": 0,
+        "standard_scheme": "ISO 3166-1 (alpha-2 / alpha-3 / numeric)",
+        "representation": "name_or_label",
+        "boundary_vintage": "unspecified"
+      },
+      {
+        "variable": "native-country",
+        "geo_level": "country",
+        "hierarchy_rank": 0,
+        "standard_scheme": "ISO 3166-1 (alpha-2 / alpha-3 / numeric)",
+        "representation": "name_or_label",
+        "boundary_vintage": "unspecified"
       }
     ],
     "pair_validations": [
@@ -3491,16 +2603,6 @@
         "verdict": "CANDIDATE_DIRECT_KEY_PENDING_VINTAGE_CHECK",
         "is_valid_direct_integration_key": true,
         "required_action": "Compatible level (state_province); verify identical US State FIPS (2-digit) / ISO 3166-2 coding and temporal validity."
-      },
-      {
-        "left": "County Name",
-        "right": "county",
-        "gnn_similarity": 0.971,
-        "left_level": "county_municipality",
-        "right_level": "county_municipality",
-        "verdict": "CANDIDATE_DIRECT_KEY_PENDING_VINTAGE_CHECK",
-        "is_valid_direct_integration_key": true,
-        "required_action": "Compatible level (county_municipality); verify identical US County FIPS (5-digit) / LAU-NUTS coding and temporal validity."
       },
       {
         "left": "State/Territory",
@@ -3563,16 +2665,6 @@
         "required_action": "Semantically related (state_province vs country) but NOT interchangeable 1-to-1 keys. Link only via explicit geographic hierarchy roll-up/aggregation (Country > State > County > Census Tract)."
       },
       {
-        "left": "county",
-        "right": "Country",
-        "gnn_similarity": 0.879,
-        "left_level": "county_municipality",
-        "right_level": "country",
-        "verdict": "NOT_INTERCHANGEABLE_HIERARCHY_MISMATCH",
-        "is_valid_direct_integration_key": false,
-        "required_action": "Semantically related (county_municipality vs country) but NOT interchangeable 1-to-1 keys. Link only via explicit geographic hierarchy roll-up/aggregation (Country > State > County > Census Tract)."
-      },
-      {
         "left": "country_of_birth_father",
         "right": "Country",
         "gnn_similarity": 0.875,
@@ -3614,46 +2706,6 @@
       },
       {
         "left": "State/Territory",
-        "right": "county",
-        "gnn_similarity": 0.864,
-        "left_level": "state_province",
-        "right_level": "county_municipality",
-        "verdict": "NOT_INTERCHANGEABLE_HIERARCHY_MISMATCH",
-        "is_valid_direct_integration_key": false,
-        "required_action": "Semantically related (state_province vs county_municipality) but NOT interchangeable 1-to-1 keys. Link only via explicit geographic hierarchy roll-up/aggregation (Country > State > County > Census Tract)."
-      },
-      {
-        "left": "City",
-        "right": "Country",
-        "gnn_similarity": 0.86,
-        "left_level": "unspecified_spatial",
-        "right_level": "country",
-        "verdict": "MANUAL_GEOGRAPHIC_REVIEW_REQUIRED",
-        "is_valid_direct_integration_key": false,
-        "required_action": "Geographic granularity could not be inferred automatically; confirm entity level and coding standard."
-      },
-      {
-        "left": "county",
-        "right": "state",
-        "gnn_similarity": 0.856,
-        "left_level": "county_municipality",
-        "right_level": "state_province",
-        "verdict": "NOT_INTERCHANGEABLE_HIERARCHY_MISMATCH",
-        "is_valid_direct_integration_key": false,
-        "required_action": "Semantically related (county_municipality vs state_province) but NOT interchangeable 1-to-1 keys. Link only via explicit geographic hierarchy roll-up/aggregation (Country > State > County > Census Tract)."
-      },
-      {
-        "left": "county",
-        "right": "State",
-        "gnn_similarity": 0.856,
-        "left_level": "county_municipality",
-        "right_level": "state_province",
-        "verdict": "NOT_INTERCHANGEABLE_HIERARCHY_MISMATCH",
-        "is_valid_direct_integration_key": false,
-        "required_action": "Semantically related (county_municipality vs state_province) but NOT interchangeable 1-to-1 keys. Link only via explicit geographic hierarchy roll-up/aggregation (Country > State > County > Census Tract)."
-      },
-      {
-        "left": "State/Territory",
         "right": "state_of_previous_residence",
         "gnn_similarity": 0.855,
         "left_level": "state_province",
@@ -3681,46 +2733,6 @@
         "verdict": "NOT_INTERCHANGEABLE_HIERARCHY_MISMATCH",
         "is_valid_direct_integration_key": false,
         "required_action": "Semantically related (state_province vs country) but NOT interchangeable 1-to-1 keys. Link only via explicit geographic hierarchy roll-up/aggregation (Country > State > County > Census Tract)."
-      },
-      {
-        "left": "City",
-        "right": "state",
-        "gnn_similarity": 0.841,
-        "left_level": "unspecified_spatial",
-        "right_level": "state_province",
-        "verdict": "MANUAL_GEOGRAPHIC_REVIEW_REQUIRED",
-        "is_valid_direct_integration_key": false,
-        "required_action": "Geographic granularity could not be inferred automatically; confirm entity level and coding standard."
-      },
-      {
-        "left": "City",
-        "right": "State",
-        "gnn_similarity": 0.841,
-        "left_level": "unspecified_spatial",
-        "right_level": "state_province",
-        "verdict": "MANUAL_GEOGRAPHIC_REVIEW_REQUIRED",
-        "is_valid_direct_integration_key": false,
-        "required_action": "Geographic granularity could not be inferred automatically; confirm entity level and coding standard."
-      },
-      {
-        "left": "State/Territory",
-        "right": "City",
-        "gnn_similarity": 0.84,
-        "left_level": "state_province",
-        "right_level": "unspecified_spatial",
-        "verdict": "MANUAL_GEOGRAPHIC_REVIEW_REQUIRED",
-        "is_valid_direct_integration_key": false,
-        "required_action": "Geographic granularity could not be inferred automatically; confirm entity level and coding standard."
-      },
-      {
-        "left": "County Name",
-        "right": "City",
-        "gnn_similarity": 0.838,
-        "left_level": "county_municipality",
-        "right_level": "unspecified_spatial",
-        "verdict": "MANUAL_GEOGRAPHIC_REVIEW_REQUIRED",
-        "is_valid_direct_integration_key": false,
-        "required_action": "Geographic granularity could not be inferred automatically; confirm entity level and coding standard."
       },
       {
         "left": "County Name",
@@ -3773,16 +2785,6 @@
         "required_action": "Compatible level (country); verify identical ISO 3166-1 (alpha-2 / alpha-3 / numeric) coding and temporal validity."
       },
       {
-        "left": "Census tract 2010 ID",
-        "right": "county",
-        "gnn_similarity": 0.825,
-        "left_level": "census_tract_block",
-        "right_level": "county_municipality",
-        "verdict": "NOT_INTERCHANGEABLE_HIERARCHY_MISMATCH",
-        "is_valid_direct_integration_key": false,
-        "required_action": "Semantically related (census_tract_block vs county_municipality) but NOT interchangeable 1-to-1 keys. Link only via explicit geographic hierarchy roll-up/aggregation (Country > State > County > Census Tract)."
-      },
-      {
         "left": "State/Territory",
         "right": "region_of_previous_residence",
         "gnn_similarity": 0.824,
@@ -3801,16 +2803,6 @@
         "verdict": "NOT_INTERCHANGEABLE_HIERARCHY_MISMATCH",
         "is_valid_direct_integration_key": false,
         "required_action": "Semantically related (state_province vs country) but NOT interchangeable 1-to-1 keys. Link only via explicit geographic hierarchy roll-up/aggregation (Country > State > County > Census Tract)."
-      },
-      {
-        "left": "county",
-        "right": "native-country",
-        "gnn_similarity": 0.817,
-        "left_level": "county_municipality",
-        "right_level": "country",
-        "verdict": "NOT_INTERCHANGEABLE_HIERARCHY_MISMATCH",
-        "is_valid_direct_integration_key": false,
-        "required_action": "Semantically related (county_municipality vs country) but NOT interchangeable 1-to-1 keys. Link only via explicit geographic hierarchy roll-up/aggregation (Country > State > County > Census Tract)."
       },
       {
         "left": "country_of_birth_father",
@@ -3843,16 +2835,6 @@
         "required_action": "Semantically related (county_municipality vs country) but NOT interchangeable 1-to-1 keys. Link only via explicit geographic hierarchy roll-up/aggregation (Country > State > County > Census Tract)."
       },
       {
-        "left": "county",
-        "right": "region_of_previous_residence",
-        "gnn_similarity": 0.804,
-        "left_level": "county_municipality",
-        "right_level": "state_province",
-        "verdict": "NOT_INTERCHANGEABLE_HIERARCHY_MISMATCH",
-        "is_valid_direct_integration_key": false,
-        "required_action": "Semantically related (county_municipality vs state_province) but NOT interchangeable 1-to-1 keys. Link only via explicit geographic hierarchy roll-up/aggregation (Country > State > County > Census Tract)."
-      },
-      {
         "left": "state_of_previous_residence",
         "right": "Country",
         "gnn_similarity": 0.803,
@@ -3863,16 +2845,6 @@
         "required_action": "Semantically related (state_province vs country) but NOT interchangeable 1-to-1 keys. Link only via explicit geographic hierarchy roll-up/aggregation (Country > State > County > Census Tract)."
       },
       {
-        "left": "county",
-        "right": "state_of_previous_residence",
-        "gnn_similarity": 0.802,
-        "left_level": "county_municipality",
-        "right_level": "state_province",
-        "verdict": "NOT_INTERCHANGEABLE_HIERARCHY_MISMATCH",
-        "is_valid_direct_integration_key": false,
-        "required_action": "Semantically related (county_municipality vs state_province) but NOT interchangeable 1-to-1 keys. Link only via explicit geographic hierarchy roll-up/aggregation (Country > State > County > Census Tract)."
-      },
-      {
         "left": "County Name",
         "right": "region_of_previous_residence",
         "gnn_similarity": 0.797,
@@ -3881,16 +2853,6 @@
         "verdict": "NOT_INTERCHANGEABLE_HIERARCHY_MISMATCH",
         "is_valid_direct_integration_key": false,
         "required_action": "Semantically related (county_municipality vs state_province) but NOT interchangeable 1-to-1 keys. Link only via explicit geographic hierarchy roll-up/aggregation (Country > State > County > Census Tract)."
-      },
-      {
-        "left": "Names of Tribal areas within Census tract",
-        "right": "county",
-        "gnn_similarity": 0.796,
-        "left_level": "census_tract_block",
-        "right_level": "county_municipality",
-        "verdict": "NOT_INTERCHANGEABLE_HIERARCHY_MISMATCH",
-        "is_valid_direct_integration_key": false,
-        "required_action": "Semantically related (census_tract_block vs county_municipality) but NOT interchangeable 1-to-1 keys. Link only via explicit geographic hierarchy roll-up/aggregation (Country > State > County > Census Tract)."
       },
       {
         "left": "region_of_previous_residence",
@@ -3913,16 +2875,6 @@
         "required_action": "Compatible level (state_province); verify identical US State FIPS (2-digit) / ISO 3166-2 coding and temporal validity."
       },
       {
-        "left": "county",
-        "right": "country_of_birth_self",
-        "gnn_similarity": 0.792,
-        "left_level": "county_municipality",
-        "right_level": "country",
-        "verdict": "NOT_INTERCHANGEABLE_HIERARCHY_MISMATCH",
-        "is_valid_direct_integration_key": false,
-        "required_action": "Semantically related (county_municipality vs country) but NOT interchangeable 1-to-1 keys. Link only via explicit geographic hierarchy roll-up/aggregation (Country > State > County > Census Tract)."
-      },
-      {
         "left": "County Name",
         "right": "country_of_birth_self",
         "gnn_similarity": 0.792,
@@ -3931,16 +2883,6 @@
         "verdict": "NOT_INTERCHANGEABLE_HIERARCHY_MISMATCH",
         "is_valid_direct_integration_key": false,
         "required_action": "Semantically related (county_municipality vs country) but NOT interchangeable 1-to-1 keys. Link only via explicit geographic hierarchy roll-up/aggregation (Country > State > County > Census Tract)."
-      },
-      {
-        "left": "City",
-        "right": "country_of_birth_self",
-        "gnn_similarity": 0.791,
-        "left_level": "unspecified_spatial",
-        "right_level": "country",
-        "verdict": "MANUAL_GEOGRAPHIC_REVIEW_REQUIRED",
-        "is_valid_direct_integration_key": false,
-        "required_action": "Geographic granularity could not be inferred automatically; confirm entity level and coding standard."
       },
       {
         "left": "State/Territory",
@@ -3961,16 +2903,6 @@
         "verdict": "NOT_INTERCHANGEABLE_HIERARCHY_MISMATCH",
         "is_valid_direct_integration_key": false,
         "required_action": "Semantically related (county_municipality vs state_province) but NOT interchangeable 1-to-1 keys. Link only via explicit geographic hierarchy roll-up/aggregation (Country > State > County > Census Tract)."
-      },
-      {
-        "left": "City",
-        "right": "state_of_previous_residence",
-        "gnn_similarity": 0.79,
-        "left_level": "unspecified_spatial",
-        "right_level": "state_province",
-        "verdict": "MANUAL_GEOGRAPHIC_REVIEW_REQUIRED",
-        "is_valid_direct_integration_key": false,
-        "required_action": "Geographic granularity could not be inferred automatically; confirm entity level and coding standard."
       },
       {
         "left": "County Name",
@@ -4003,16 +2935,6 @@
         "required_action": "Semantically related (country vs state_province) but NOT interchangeable 1-to-1 keys. Link only via explicit geographic hierarchy roll-up/aggregation (Country > State > County > Census Tract)."
       },
       {
-        "left": "county",
-        "right": "country_of_birth_mother",
-        "gnn_similarity": 0.785,
-        "left_level": "county_municipality",
-        "right_level": "country",
-        "verdict": "NOT_INTERCHANGEABLE_HIERARCHY_MISMATCH",
-        "is_valid_direct_integration_key": false,
-        "required_action": "Semantically related (county_municipality vs country) but NOT interchangeable 1-to-1 keys. Link only via explicit geographic hierarchy roll-up/aggregation (Country > State > County > Census Tract)."
-      },
-      {
         "left": "Census tract 2010 ID",
         "right": "Country",
         "gnn_similarity": 0.785,
@@ -4023,16 +2945,6 @@
         "required_action": "Semantically related (census_tract_block vs country) but NOT interchangeable 1-to-1 keys. Link only via explicit geographic hierarchy roll-up/aggregation (Country > State > County > Census Tract)."
       },
       {
-        "left": "City",
-        "right": "native-country",
-        "gnn_similarity": 0.784,
-        "left_level": "unspecified_spatial",
-        "right_level": "country",
-        "verdict": "MANUAL_GEOGRAPHIC_REVIEW_REQUIRED",
-        "is_valid_direct_integration_key": false,
-        "required_action": "Geographic granularity could not be inferred automatically; confirm entity level and coding standard."
-      },
-      {
         "left": "County Name",
         "right": "country_of_birth_father",
         "gnn_similarity": 0.784,
@@ -4041,16 +2953,6 @@
         "verdict": "NOT_INTERCHANGEABLE_HIERARCHY_MISMATCH",
         "is_valid_direct_integration_key": false,
         "required_action": "Semantically related (county_municipality vs country) but NOT interchangeable 1-to-1 keys. Link only via explicit geographic hierarchy roll-up/aggregation (Country > State > County > Census Tract)."
-      },
-      {
-        "left": "City",
-        "right": "region_of_previous_residence",
-        "gnn_similarity": 0.784,
-        "left_level": "unspecified_spatial",
-        "right_level": "state_province",
-        "verdict": "MANUAL_GEOGRAPHIC_REVIEW_REQUIRED",
-        "is_valid_direct_integration_key": false,
-        "required_action": "Geographic granularity could not be inferred automatically; confirm entity level and coding standard."
       },
       {
         "left": "country_of_birth_self",
