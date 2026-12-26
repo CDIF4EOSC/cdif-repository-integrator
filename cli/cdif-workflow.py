@@ -397,8 +397,27 @@ def main() -> None:
     p.add_argument("--output-dir", "-o", default="", help="Output directory for harvested files, audit JSON, and integrated CSV (default: <package>/integrated)")
     p.add_argument("--join-key", default="", help="Optional explicit join key column name to prioritize")
     p.add_argument("--max-rows", type=int, default=50000, help="Max rows to load per dataset for profiling/joining (default: 50000)")
+    p.add_argument("--vocabulary", default="cdif-proposals/cdif-ai-vocabulary.jsonld", help="Path to CDIF AI & Workflow vocabulary JSON-LD (default: cdif-proposals/cdif-ai-vocabulary.jsonld)")
     p.add_argument("--dry-run", action="store_true", help="Resolve download URLs and validate metadata without downloading data files")
     args = p.parse_args()
+
+    vocab_info: Dict[str, Any] = {}
+    if args.vocabulary:
+        vp = Path(args.vocabulary)
+        if not vp.exists():
+            vp = Path(__file__).resolve().parent.parent / args.vocabulary
+        if vp.exists():
+            try:
+                vdoc = json.loads(vp.read_text(encoding="utf-8"))
+                vocab_info = {
+                    "@id": vdoc.get("@id", str(vp)),
+                    "label": vdoc.get("rdfs:label", "CDIF AI & Semantic Integration Vocabulary"),
+                    "version": vdoc.get("schema:version", ""),
+                    "path": str(vp),
+                    "terms_count": len(vdoc.get("@graph") or []),
+                }
+            except Exception:
+                pass
 
     t0 = time.perf_counter()
     pkg = load_package(Path(args.package))
@@ -477,15 +496,40 @@ def main() -> None:
             jres.pop("joined_rows", None)
             join_results.append(jres)
 
-    # Write machine-readable audit JSON + Markdown workflow report
-    audit = {
+    # Write machine-readable JSON-LD audit (cdif:WorkflowAudit) + Markdown workflow report
+    audit: Dict[str, Any] = {
+        "@context": {
+            "schema": "https://schema.org/",
+            "prov": "http://www.w3.org/ns/prov#",
+            "cdif": "https://w3id.org/cdif/core#",
+        },
+        "@type": ["cdif:WorkflowAudit", "prov:Activity"],
+        "cdif:conformsToVocabulary": vocab_info or args.vocabulary,
         "package": str(pkg["dir"]),
         "executed_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "duration_seconds": round(time.perf_counter() - t0, 2),
         "dry_run": args.dry_run,
-        "harvested_datasets": harvest_results,
-        "join_validations": join_results,
+        "harvested_datasets": [
+            {**h, "cdif:harvestStatus": h.get("status")} for h in harvest_results
+        ],
+        "join_validations": [
+            {
+                **j,
+                "cdif:joinExecutionStatus": j.get("status"),
+                "cdif:joinCardinality": j.get("cardinality", ""),
+                "cdif:joinOverlapCount": j.get("overlap_count", 0),
+                "cdif:joinOverlapPercent": j.get("overlap_pct", 0.0),
+            }
+            for j in join_results
+        ],
     }
+    if integrated_path:
+        audit["prov:generated"] = {
+            "@type": ["cdif:IntegratedDataset", "schema:Dataset", "prov:Entity"],
+            "schema:name": integrated_path.name,
+            "schema:contentUrl": str(integrated_path),
+            "sha256": sha256_file(integrated_path),
+        }
     audit_path = out_dir / "workflow_audit.json"
     audit_path.write_text(json.dumps(audit, indent=2, ensure_ascii=False), encoding="utf-8")
 
