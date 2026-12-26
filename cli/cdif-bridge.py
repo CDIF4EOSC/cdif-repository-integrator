@@ -24,6 +24,7 @@ import importlib.util
 import json
 import math
 import os
+from datetime import datetime, timezone
 import re
 import sys
 import time
@@ -2286,8 +2287,9 @@ def main() -> None:
     if args.cdif_output or args.croissant_output:
         chain = " -> ".join(domains)
         design_vars = []
+        eval_ts = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        model_id = args.hf_repo or args.weights_dir or "codata/cdif-leppard"
         for b in bridges:
-            d_str = ", ".join(f"{k}={v:.2f}" for k, v in b["domain_scores"].items())
             base_desc = b.get("description") or (
                 f"Variable '{b['variable']}' from dataset '{b['dataset_name']}'." if b.get("dataset_name") else f"Variable '{b['variable']}'."
             )
@@ -2305,11 +2307,19 @@ def main() -> None:
                 "group": f"{role_lbl} ({p_dom}) — {ds_short}",
                 "original_field": b["variable"],
                 "canonical_variable": b.get("canonical_variable") or b["variable"],
-                "definition": f"{base_desc} [GNN bridge={b['bridge_score']:.3f}; {d_str}]",
+                "definition": base_desc,
                 "unit": v_unit,
                 "data_type": v_dtype,
                 "source_dataset": b["dataset_id"],
                 "transformation": "None",
+                "gnn_prediction": {
+                    "cdif:bridgeScore": round(float(b["bridge_score"]), 4),
+                    "cdif:domainScores": {k: round(float(v), 4) for k, v in (b.get("domain_scores") or {}).items()},
+                    "cdif:modelIdentifier": model_id,
+                    "cdif:modelVersion": "appnp-2layer-768d-v1",
+                    "cdif:evaluationTimestamp": eval_ts,
+                    "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability",
+                },
             })
         # Include detected exact shared join key(s) (e.g., Census tract 2010 ID) explicitly in schema:variableMeasured
         for sv in (locals().get("sp_exact") or [])[:3]:
@@ -2402,6 +2412,8 @@ def main() -> None:
             cdif_doc["cdif:reviewStatus"] = "pending_human_review"
             _absurd_time_units = {"second", "seconds", "minute", "minutes", "hour", "hours", "day", "days", "s", "min", "h", "d"}
             for v_obj, dv in zip(cdif_doc.get("schema:variableMeasured", []), design_vars):
+                if dv.get("gnn_prediction"):
+                    v_obj["cdif:gnnPrediction"] = dv["gnn_prediction"]
                 if dv.get("is_join_key"):
                     v_obj["@type"] = ["cdi:IdentifierComponent", "cdi:InstanceVariable", "schema:PropertyValue"]
                     v_obj["cdif:variableRole"] = "join_key"
