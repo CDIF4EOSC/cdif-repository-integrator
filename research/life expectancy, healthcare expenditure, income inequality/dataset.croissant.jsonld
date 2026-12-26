@@ -1,0 +1,1289 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "cr": "http://mlcommons.org/croissant/",
+    "dct": "http://purl.org/dc/terms/",
+    "sc": "https://schema.org/",
+    "conformsTo": "dct:conformsTo",
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileObject": "cr:fileObject",
+    "recordSet": "cr:recordSet",
+    "source": "cr:source"
+  },
+  "@type": "sc:Dataset",
+  "conformsTo": "http://mlcommons.org/croissant/1.0",
+  "name": "Automated Candidate Variable Discovery (Unreviewed Draft): life expectancy -> healthcare expenditure -> income inequality",
+  "description": "GNN-clustered and LLM-curated Croissant 1.0 variable schema for 'Cross-Domain Bridges: life expectancy -> healthcare expenditure -> income inequality' (61 variables across 17 groups).",
+  "datePublished": "2026-12-26T23:21:41.779158+00:00",
+  "keywords": [
+    "Cross-Domain Bridges: life expectancy -> healthcare expenditure -> income inequality",
+    "GNN",
+    "Croissant",
+    "study-design"
+  ],
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "https://doi.org/10.7910/DVN/B6ULET",
+      "name": "B6ULET",
+      "contentUrl": "https://doi.org/10.7910/DVN/B6ULET",
+      "encodingFormat": "text/html",
+      "description": "Dataset DOI landing page — resolve downloadable tabular file before loading"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "https://doi.org/10.7910/DVN/TPZ0OA",
+      "name": "TPZ0OA",
+      "contentUrl": "https://doi.org/10.7910/DVN/TPZ0OA",
+      "encodingFormat": "text/html",
+      "description": "Dataset DOI landing page — resolve downloadable tabular file before loading"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "https://doi.org/10.7910/DVN/XRNMXK",
+      "name": "XRNMXK",
+      "contentUrl": "https://doi.org/10.7910/DVN/XRNMXK",
+      "encodingFormat": "text/html",
+      "description": "Dataset DOI landing page — resolve downloadable tabular file before loading"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "https://huggingface.co/datasets/electricsheepeurope/europe-owid-difference-in-life-expectancy-between-females-and-males-vs-child-mortality",
+      "name": "europe-owid-difference-in-life-expectancy-between-females-and-males-vs-child-mortality",
+      "contentUrl": "https://huggingface.co/datasets/electricsheepeurope/europe-owid-difference-in-life-expectancy-between-females-and-males-vs-child-mortality",
+      "encodingFormat": "text/html",
+      "description": "Dataset DOI landing page — resolve downloadable tabular file before loading"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "https://huggingface.co/datasets/electricsheepeurope/europe-owid-difference-in-life-expectancy-between-females-and-males-vs-gdp-per-capita",
+      "name": "europe-owid-difference-in-life-expectancy-between-females-and-males-vs-gdp-per-capita",
+      "contentUrl": "https://huggingface.co/datasets/electricsheepeurope/europe-owid-difference-in-life-expectancy-between-females-and-males-vs-gdp-per-capita",
+      "encodingFormat": "text/html",
+      "description": "Dataset DOI landing page — resolve downloadable tabular file before loading"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "https://huggingface.co/datasets/electricsheepeurope/europe-owid-child-mortality-gdp-per-capita",
+      "name": "europe-owid-child-mortality-gdp-per-capita",
+      "contentUrl": "https://huggingface.co/datasets/electricsheepeurope/europe-owid-child-mortality-gdp-per-capita",
+      "encodingFormat": "text/html",
+      "description": "Dataset DOI landing page — resolve downloadable tabular file before loading"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "https://www.kaggle.com/datasets/bushraqurban/world-health-indicators-dataset/versions/1",
+      "name": "1",
+      "contentUrl": "https://www.kaggle.com/datasets/bushraqurban/world-health-indicators-dataset/versions/1",
+      "encodingFormat": "text/html",
+      "description": "Dataset DOI landing page — resolve downloadable tabular file before loading"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "https://doi.org/10.7910/DVN/PQUUEF",
+      "name": "PQUUEF",
+      "contentUrl": "https://doi.org/10.7910/DVN/PQUUEF",
+      "encodingFormat": "text/html",
+      "description": "Dataset DOI landing page — resolve downloadable tabular file before loading"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "https://www.kaggle.com/datasets/mikhail1681/adult-mortality-rate-2019-2021/versions/10",
+      "name": "10",
+      "contentUrl": "https://www.kaggle.com/datasets/mikhail1681/adult-mortality-rate-2019-2021/versions/10",
+      "encodingFormat": "text/html",
+      "description": "Dataset DOI landing page — resolve downloadable tabular file before loading"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "https://huggingface.co/datasets/electricsheepeurope/europe-owid-difference-in-female-and-male-life-expectancy-at-birth",
+      "name": "europe-owid-difference-in-female-and-male-life-expectancy-at-birth",
+      "contentUrl": "https://huggingface.co/datasets/electricsheepeurope/europe-owid-difference-in-female-and-male-life-expectancy-at-birth",
+      "encodingFormat": "text/html",
+      "description": "Dataset DOI landing page — resolve downloadable tabular file before loading"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "https://doi.org/10.7910/DVN/GJQNEQ",
+      "name": "GJQNEQ",
+      "contentUrl": "https://doi.org/10.7910/DVN/GJQNEQ",
+      "encodingFormat": "text/html",
+      "description": "Dataset DOI landing page — resolve downloadable tabular file before loading"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "https://www.kaggle.com/datasets/iamsouravbanerjee/human-development-index-dataset/versions/7",
+      "name": "7",
+      "contentUrl": "https://www.kaggle.com/datasets/iamsouravbanerjee/human-development-index-dataset/versions/7",
+      "encodingFormat": "text/html",
+      "description": "Dataset DOI landing page — resolve downloadable tabular file before loading"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "triz-hypotheses-report-md",
+      "name": "README.md",
+      "description": "TRIZ & GNN Cross-Domain Hypothesis Report (life expectancy -> healthcare expenditure -> income inequality)",
+      "contentUrl": "https://raw.githubusercontent.com/CDIF4EOSC/cdif-repository-integrator/refs/heads/main/research/life%20expectancy%2C%20healthcare%20expenditure%2C%20income%20inequality/README.md",
+      "encodingFormat": "text/markdown",
+      "sha256": "79b1146627866f101d06af300912b8eb9e42f2de585edcb14936ccb595a7de0b"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "cdif-bridge-schema-jsonld",
+      "name": "schema.cdif.jsonld",
+      "description": "CDIF 1.1 JSON-LD Variable Schema (61 variables)",
+      "contentUrl": "https://raw.githubusercontent.com/CDIF4EOSC/cdif-repository-integrator/refs/heads/main/research/life%20expectancy%2C%20healthcare%20expenditure%2C%20income%20inequality/schema.cdif.jsonld",
+      "encodingFormat": "application/ld+json",
+      "conformsTo": "https://w3id.org/cdif/core/1.1",
+      "sha256": "27a7c289cd06ce2345fcfde259bf6e11f40e9893c2ffa9aef3fda6a94d44c673"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "@id": "group_1",
+      "name": "Predictor (life expectancy) — B6ULET",
+      "description": "Curated variable group for 'Cross-Domain Bridges: life expectancy -> healthcare expenditure -> income inequality': Predictor (life expectancy) — B6ULET",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "group_1/Life_expectancy_years_",
+          "name": "life_expectancy",
+          "alternateName": "Life expectancy (years)",
+          "description": "The average number of years a newborn is expected to live based on current mortality rates.",
+          "dataType": "sc:Float",
+          "unitText": "years",
+          "source": {
+            "fileObject": {
+              "@id": "https://doi.org/10.7910/DVN/B6ULET"
+            },
+            "extract": {
+              "column": "Life expectancy (years)"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "group_1/Low_life_expectancy_percentile_",
+          "name": "low_life_expectancy_percentile",
+          "alternateName": "Low life expectancy (percentile)",
+          "description": "The percentile rank of a geographic area based on low life expectancy relative to other areas.",
+          "dataType": "sc:Float",
+          "unitText": "percentile",
+          "source": {
+            "fileObject": {
+              "@id": "https://doi.org/10.7910/DVN/B6ULET"
+            },
+            "extract": {
+              "column": "Low life expectancy (percentile)"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "group_2",
+      "name": "Outcome (income inequality) — TPZ0OA",
+      "description": "Curated variable group for 'Cross-Domain Bridges: life expectancy -> healthcare expenditure -> income inequality': Outcome (income inequality) — TPZ0OA",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "group_2/Median_household_income_as_a_percent_of_area_median_income",
+          "name": "median_household_income_percent_of_ami",
+          "alternateName": "Median household income as a percent of area median income",
+          "description": "The median household income of a specific area expressed as a percentage of the broader area's median income.",
+          "dataType": "sc:Float",
+          "unitText": "%",
+          "source": {
+            "fileObject": {
+              "@id": "https://doi.org/10.7910/DVN/TPZ0OA"
+            },
+            "extract": {
+              "column": "Median household income as a percent of area median income"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "group_3",
+      "name": "Outcome (income inequality) — XRNMXK",
+      "description": "Curated variable group for 'Cross-Domain Bridges: life expectancy -> healthcare expenditure -> income inequality': Outcome (income inequality) — XRNMXK",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "group_3/Adjusted_percent_of_individuals_below_200_Federal_Poverty_Line",
+          "name": "adjusted_percent_below_200_fpl",
+          "alternateName": "Adjusted percent of individuals below 200% Federal Poverty Line",
+          "description": "The adjusted percentage of the population living below twice the federal poverty threshold.",
+          "dataType": "sc:Float",
+          "unitText": "%",
+          "source": {
+            "fileObject": {
+              "@id": "https://doi.org/10.7910/DVN/XRNMXK"
+            },
+            "extract": {
+              "column": "Adjusted percent of individuals below 200% Federal Poverty Line"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "group_4",
+      "name": "Outcome (income inequality) — B6ULET",
+      "description": "Curated variable group for 'Cross-Domain Bridges: life expectancy -> healthcare expenditure -> income inequality': Outcome (income inequality) — B6ULET",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "group_4/Percent_of_individuals_below_200_Federal_Poverty_Line",
+          "name": "percent_below_200_fpl",
+          "alternateName": "Percent of individuals below 200% Federal Poverty Line",
+          "description": "The percentage of the population living below twice the federal poverty threshold.",
+          "dataType": "sc:Float",
+          "unitText": "%",
+          "source": {
+            "fileObject": {
+              "@id": "https://doi.org/10.7910/DVN/B6ULET"
+            },
+            "extract": {
+              "column": "Percent of individuals below 200% Federal Poverty Line"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "group_4/Percent_of_individuals_100_Federal_Poverty_Line_percentile_",
+          "name": "percent_below_100_fpl_percentile",
+          "alternateName": "Percent of individuals < 100% Federal Poverty Line (percentile)",
+          "description": "The percentile rank of a geographic area based on the proportion of people living below the federal poverty line.",
+          "dataType": "sc:Float",
+          "unitText": "percentile",
+          "source": {
+            "fileObject": {
+              "@id": "https://doi.org/10.7910/DVN/B6ULET"
+            },
+            "extract": {
+              "column": "Percent of individuals < 100% Federal Poverty Line (percentile)"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "group_5",
+      "name": "Predictor (life expectancy) — europe-owid-difference-in-life-expectancy-between-females-and-males-vs-child-mortality",
+      "description": "Curated variable group for 'Cross-Domain Bridges: life expectancy -> healthcare expenditure -> income inequality': Predictor (life expectancy) — europe-owid-difference-in-life-expectancy-between-females-and-males-vs-child-mortality",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "group_5/World_Bank_s_2025_income_classification",
+          "name": "world_bank_income_classification",
+          "alternateName": "World_Bank_s_2025_income_classification",
+          "description": "The categorical classification of a country's income level as defined by the World Bank.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "https://huggingface.co/datasets/electricsheepeurope/europe-owid-difference-in-life-expectancy-between-females-and-males-vs-child-mortality"
+            },
+            "extract": {
+              "column": "World_Bank_s_2025_income_classification"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "group_5/Child_mortality",
+          "name": "child_mortality",
+          "alternateName": "Child_mortality",
+          "description": "The number of deaths of children under five per 1,000 live births.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "https://huggingface.co/datasets/electricsheepeurope/europe-owid-difference-in-life-expectancy-between-females-and-males-vs-child-mortality"
+            },
+            "extract": {
+              "column": "Child_mortality"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "group_6",
+      "name": "Predictor (life expectancy) — europe-owid-difference-in-life-expectancy-between-females-and-males-vs-gdp-per-capita",
+      "description": "Curated variable group for 'Cross-Domain Bridges: life expectancy -> healthcare expenditure -> income inequality': Predictor (life expectancy) — europe-owid-difference-in-life-expectancy-between-females-and-males-vs-gdp-per-capita",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "group_6/Female_minus_male_life_expectancy",
+          "name": "life_expectancy_gender_gap",
+          "alternateName": "Female_minus_male_life_expectancy",
+          "description": "The difference in life expectancy between females and males.",
+          "dataType": "sc:Float",
+          "unitText": "years",
+          "source": {
+            "fileObject": {
+              "@id": "https://huggingface.co/datasets/electricsheepeurope/europe-owid-difference-in-life-expectancy-between-females-and-males-vs-gdp-per-capita"
+            },
+            "extract": {
+              "column": "Female_minus_male_life_expectancy"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "group_6/GDP_per_capita",
+          "name": "gdp_per_capita",
+          "alternateName": "GDP_per_capita",
+          "description": "Gross Domestic Product divided by the midyear population, serving as a proxy for average income.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "https://huggingface.co/datasets/electricsheepeurope/europe-owid-difference-in-life-expectancy-between-females-and-males-vs-gdp-per-capita"
+            },
+            "extract": {
+              "column": "GDP_per_capita"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "group_7",
+      "name": "Predictor (life expectancy) — europe-owid-child-mortality-gdp-per-capita",
+      "description": "Curated variable group for 'Cross-Domain Bridges: life expectancy -> healthcare expenditure -> income inequality': Predictor (life expectancy) — europe-owid-child-mortality-gdp-per-capita",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "group_7/Child_mortality_rate",
+          "name": "child_mortality_rate",
+          "alternateName": "Child_mortality_rate",
+          "description": "The probability of dying between birth and exactly five years of age.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "https://huggingface.co/datasets/electricsheepeurope/europe-owid-child-mortality-gdp-per-capita"
+            },
+            "extract": {
+              "column": "Child_mortality_rate"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "group_7/GDP_per_capita__int-__",
+          "name": "gdp_per_capita_international",
+          "alternateName": "GDP_per_capita__int-__",
+          "description": "Gross Domestic Product per capita adjusted for purchasing power parity (international dollars).",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "https://huggingface.co/datasets/electricsheepeurope/europe-owid-child-mortality-gdp-per-capita"
+            },
+            "extract": {
+              "column": "GDP_per_capita__int-__"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "group_8",
+      "name": "Outcome (income inequality) — 1",
+      "description": "Curated variable group for 'Cross-Domain Bridges: life expectancy -> healthcare expenditure -> income inequality': Outcome (income inequality) — 1",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "group_8/prev_undernourishment",
+          "name": "prevalence_of_undernourishment",
+          "alternateName": "prev_undernourishment",
+          "description": "The proportion of the population whose habitual food consumption is insufficient to provide the dietary energy requirements.",
+          "dataType": "sc:Float",
+          "unitText": "%",
+          "source": {
+            "fileObject": {
+              "@id": "https://www.kaggle.com/datasets/bushraqurban/world-health-indicators-dataset/versions/1"
+            },
+            "extract": {
+              "column": "prev_undernourishment"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "group_8/inci_tuberc",
+          "name": "incidence_of_tuberculosis",
+          "alternateName": "inci_tuberc",
+          "description": "The number of new tuberculosis cases per 100,000 population.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "https://www.kaggle.com/datasets/bushraqurban/world-health-indicators-dataset/versions/1"
+            },
+            "extract": {
+              "column": "inci_tuberc"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "group_9",
+      "name": "Outcome (income inequality) — PQUUEF",
+      "description": "Curated variable group for 'Cross-Domain Bridges: life expectancy -> healthcare expenditure -> income inequality': Outcome (income inequality) — PQUUEF",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "group_9/public_welf_total_exp",
+          "name": "public_welfare_total_expenditure",
+          "alternateName": "public_welf_total_exp",
+          "description": "Total government spending on public welfare programs.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "https://doi.org/10.7910/DVN/PQUUEF"
+            },
+            "extract": {
+              "column": "public_welf_total_exp"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "group_9/lagPregini_hh_con",
+          "name": "lagged_gini_coefficient_household_consumption",
+          "alternateName": "lagPregini_hh_con",
+          "description": "The Gini coefficient for household consumption from a previous time period.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "https://doi.org/10.7910/DVN/PQUUEF"
+            },
+            "extract": {
+              "column": "lagPregini_hh_con"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "group_9/rWelfDirExpDir",
+          "name": "ratio_welfare_direct_expenditure",
+          "alternateName": "rWelfDirExpDir",
+          "description": "Ratio of direct welfare expenditures relative to a specified base.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "https://doi.org/10.7910/DVN/PQUUEF"
+            },
+            "extract": {
+              "column": "rWelfDirExpDir"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "group_9/lagPregini_p_con",
+          "name": "lagged_gini_coefficient_personal_consumption",
+          "alternateName": "lagPregini_p_con",
+          "description": "The Gini coefficient for personal consumption from a previous time period.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "https://doi.org/10.7910/DVN/PQUUEF"
+            },
+            "extract": {
+              "column": "lagPregini_p_con"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "group_9/rWelfTotExpTot",
+          "name": "ratio_total_welfare_expenditure",
+          "alternateName": "rWelfTotExpTot",
+          "description": "Ratio of total welfare expenditures relative to total expenditures.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "https://doi.org/10.7910/DVN/PQUUEF"
+            },
+            "extract": {
+              "column": "rWelfTotExpTot"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "group_9/healthhosptotexp_pc",
+          "name": "healthcare_hospital_expenditure_per_capita",
+          "alternateName": "healthhosptotexp_pc",
+          "description": "Total per capita expenditure on healthcare and hospital services.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "https://doi.org/10.7910/DVN/PQUUEF"
+            },
+            "extract": {
+              "column": "healthhosptotexp_pc"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "group_9/lnWelfTotPC",
+          "name": "log_welfare_expenditure_per_capita",
+          "alternateName": "lnWelfTotPC",
+          "description": "The natural logarithm of total welfare expenditure per capita.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "https://doi.org/10.7910/DVN/PQUUEF"
+            },
+            "extract": {
+              "column": "lnWelfTotPC"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "group_9/lnWelfDirPC",
+          "name": "log_direct_welfare_expenditure_per_capita",
+          "alternateName": "lnWelfDirPC",
+          "description": "The natural logarithm of direct welfare expenditure per capita.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "https://doi.org/10.7910/DVN/PQUUEF"
+            },
+            "extract": {
+              "column": "lnWelfDirPC"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "group_9/totalexpenditure_pc",
+          "name": "total_expenditure_per_capita",
+          "alternateName": "totalexpenditure_pc",
+          "description": "Total government expenditure per person.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "https://doi.org/10.7910/DVN/PQUUEF"
+            },
+            "extract": {
+              "column": "totalexpenditure_pc"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "group_9/rAdjwelftotexptot",
+          "name": "ratio_adjusted_welfare_total_expenditure",
+          "alternateName": "rAdjwelftotexptot",
+          "description": "The ratio of adjusted total welfare expenditure to total expenditures.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "https://doi.org/10.7910/DVN/PQUUEF"
+            },
+            "extract": {
+              "column": "rAdjwelftotexptot"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "group_9/pregini_p_con",
+          "name": "gini_coefficient_personal_consumption",
+          "alternateName": "pregini_p_con",
+          "description": "The Gini coefficient measuring inequality in personal consumption.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "https://doi.org/10.7910/DVN/PQUUEF"
+            },
+            "extract": {
+              "column": "pregini_p_con"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "group_9/pregini_hh_con",
+          "name": "gini_coefficient_household_consumption",
+          "alternateName": "pregini_hh_con",
+          "description": "The Gini coefficient measuring inequality in household consumption.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "https://doi.org/10.7910/DVN/PQUUEF"
+            },
+            "extract": {
+              "column": "pregini_hh_con"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "group_9/publicwelftotalexp_pc",
+          "name": "public_welfare_expenditure_per_capita",
+          "alternateName": "publicwelftotalexp_pc",
+          "description": "Total public welfare expenditure divided by the population.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "https://doi.org/10.7910/DVN/PQUUEF"
+            },
+            "extract": {
+              "column": "publicwelftotalexp_pc"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "group_9/meanMedianDiff",
+          "name": "mean_median_income_difference",
+          "alternateName": "meanMedianDiff",
+          "description": "The difference between the mean and median income, used as a measure of skewness/inequality.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "https://doi.org/10.7910/DVN/PQUUEF"
+            },
+            "extract": {
+              "column": "meanMedianDiff"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "group_9/gspgrowth",
+          "name": "gross_state_product_growth",
+          "alternateName": "gspgrowth",
+          "description": "The growth rate of the Gross State Product.",
+          "dataType": "sc:Float",
+          "unitText": "%",
+          "source": {
+            "fileObject": {
+              "@id": "https://doi.org/10.7910/DVN/PQUUEF"
+            },
+            "extract": {
+              "column": "gspgrowth"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "group_9/unemploy",
+          "name": "unemployment_rate",
+          "alternateName": "unemploy",
+          "description": "The percentage of the labor force that is unemployed.",
+          "dataType": "sc:Float",
+          "unitText": "%",
+          "source": {
+            "fileObject": {
+              "@id": "https://doi.org/10.7910/DVN/PQUUEF"
+            },
+            "extract": {
+              "column": "unemploy"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "group_10",
+      "name": "Predictor (life expectancy) — 10",
+      "description": "Curated variable group for 'Cross-Domain Bridges: life expectancy -> healthcare expenditure -> income inequality': Predictor (life expectancy) — 10",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "group_10/Average_HEXP_",
+          "name": "average_healthcare_expenditure",
+          "alternateName": "Average_HEXP($)",
+          "description": "The mean health expenditure for the given population.",
+          "dataType": "sc:Float",
+          "unitText": "$",
+          "source": {
+            "fileObject": {
+              "@id": "https://www.kaggle.com/datasets/mikhail1681/adult-mortality-rate-2019-2021/versions/10"
+            },
+            "extract": {
+              "column": "Average_HEXP($)"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "group_10/Average_GDP_M_",
+          "name": "average_gdp_millions",
+          "alternateName": "Average_GDP(M$)",
+          "description": "The average Gross Domestic Product expressed in millions of dollars.",
+          "dataType": "sc:Float",
+          "unitText": "M$",
+          "source": {
+            "fileObject": {
+              "@id": "https://www.kaggle.com/datasets/mikhail1681/adult-mortality-rate-2019-2021/versions/10"
+            },
+            "extract": {
+              "column": "Average_GDP(M$)"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "group_10/Average_GDP_per_capita_",
+          "name": "average_gdp_per_capita",
+          "alternateName": "Average_GDP_per_capita($)",
+          "description": "The mean Gross Domestic Product per person.",
+          "dataType": "sc:Float",
+          "unitText": "$",
+          "source": {
+            "fileObject": {
+              "@id": "https://www.kaggle.com/datasets/mikhail1681/adult-mortality-rate-2019-2021/versions/10"
+            },
+            "extract": {
+              "column": "Average_GDP_per_capita($)"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "group_10/AMR_male_per_1000_male_adults_",
+          "name": "adult_mortality_rate_male",
+          "alternateName": "AMR_male(per_1000_male_adults)",
+          "description": "The number of adult male deaths per 1,000 male adults.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "https://www.kaggle.com/datasets/mikhail1681/adult-mortality-rate-2019-2021/versions/10"
+            },
+            "extract": {
+              "column": "AMR_male(per_1000_male_adults)"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "group_10/AMR_female_per_1000_female_adults_",
+          "name": "adult_mortality_rate_female",
+          "alternateName": "AMR_female(per_1000_female_adults)",
+          "description": "The number of adult female deaths per 1,000 female adults.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "https://www.kaggle.com/datasets/mikhail1681/adult-mortality-rate-2019-2021/versions/10"
+            },
+            "extract": {
+              "column": "AMR_female(per_1000_female_adults)"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "group_10/Average_CDR",
+          "name": "average_crude_death_rate",
+          "alternateName": "Average_CDR",
+          "description": "The average number of deaths per 1,000 people per year.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "https://www.kaggle.com/datasets/mikhail1681/adult-mortality-rate-2019-2021/versions/10"
+            },
+            "extract": {
+              "column": "Average_CDR"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "group_11",
+      "name": "Predictor (life expectancy) — europe-owid-difference-in-female-and-male-life-expectancy-at-birth",
+      "description": "Curated variable group for 'Cross-Domain Bridges: life expectancy -> healthcare expenditure -> income inequality': Predictor (life expectancy) — europe-owid-difference-in-female-and-male-life-expectancy-at-birth",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "group_11/Life_expectancy__female-male_difference__at_birth__period",
+          "name": "life_expectancy_gender_diff_at_birth",
+          "alternateName": "Life_expectancy__female-male_difference__at_birth__period",
+          "description": "The difference in life expectancy at birth between females and males for a specific period.",
+          "dataType": "sc:Float",
+          "unitText": "years",
+          "source": {
+            "fileObject": {
+              "@id": "https://huggingface.co/datasets/electricsheepeurope/europe-owid-difference-in-female-and-male-life-expectancy-at-birth"
+            },
+            "extract": {
+              "column": "Life_expectancy__female-male_difference__at_birth__period"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "group_12",
+      "name": "Predictor (life expectancy) — 1",
+      "description": "Curated variable group for 'Cross-Domain Bridges: life expectancy -> healthcare expenditure -> income inequality': Predictor (life expectancy) — 1",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "group_12/under_5_mortality",
+          "name": "under_five_mortality_rate",
+          "alternateName": "under_5_mortality",
+          "description": "The probability of dying between birth and age five.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "https://www.kaggle.com/datasets/bushraqurban/world-health-indicators-dataset/versions/1"
+            },
+            "extract": {
+              "column": "under_5_mortality"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "group_12/infant_mortality",
+          "name": "infant_mortality_rate",
+          "alternateName": "infant_mortality",
+          "description": "The number of deaths of infants under one year of age per 1,000 live births.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "https://www.kaggle.com/datasets/bushraqurban/world-health-indicators-dataset/versions/1"
+            },
+            "extract": {
+              "column": "infant_mortality"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "group_12/life_expect",
+          "name": "life_expectancy",
+          "alternateName": "life_expect",
+          "description": "The average number of years a person is expected to live.",
+          "dataType": "sc:Float",
+          "unitText": "years",
+          "source": {
+            "fileObject": {
+              "@id": "https://www.kaggle.com/datasets/bushraqurban/world-health-indicators-dataset/versions/1"
+            },
+            "extract": {
+              "column": "life_expect"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "group_12/maternal_mortality",
+          "name": "maternal_mortality_rate",
+          "alternateName": "maternal_mortality",
+          "description": "The number of maternal deaths per 100,000 live births.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "https://www.kaggle.com/datasets/bushraqurban/world-health-indicators-dataset/versions/1"
+            },
+            "extract": {
+              "column": "maternal_mortality"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "group_12/prev_hiv",
+          "name": "hiv_prevalence",
+          "alternateName": "prev_hiv",
+          "description": "The percentage of the population living with HIV/AIDS.",
+          "dataType": "sc:Float",
+          "unitText": "%",
+          "source": {
+            "fileObject": {
+              "@id": "https://www.kaggle.com/datasets/bushraqurban/world-health-indicators-dataset/versions/1"
+            },
+            "extract": {
+              "column": "prev_hiv"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "group_12/health_exp",
+          "name": "healthcare_expenditure",
+          "alternateName": "health_exp",
+          "description": "The total amount spent on healthcare services.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "https://www.kaggle.com/datasets/bushraqurban/world-health-indicators-dataset/versions/1"
+            },
+            "extract": {
+              "column": "health_exp"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "group_12/neonatal_mortality",
+          "name": "neonatal_mortality_rate",
+          "alternateName": "neonatal_mortality",
+          "description": "The number of infant deaths within the first 28 days of life per 1,000 live births.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "https://www.kaggle.com/datasets/bushraqurban/world-health-indicators-dataset/versions/1"
+            },
+            "extract": {
+              "column": "neonatal_mortality"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "group_13",
+      "name": "Outcome (income inequality) — GJQNEQ",
+      "description": "Curated variable group for 'Cross-Domain Bridges: life expectancy -> healthcare expenditure -> income inequality': Outcome (income inequality) — GJQNEQ",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "group_13/_quot_gdpPercap_1982_quot_",
+          "name": "gdp_per_capita_1982",
+          "alternateName": "&quot;gdpPercap_1982&quot;",
+          "description": "Gross Domestic Product per capita for the year 1982.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "https://doi.org/10.7910/DVN/GJQNEQ"
+            },
+            "extract": {
+              "column": "&quot;gdpPercap_1982&quot;"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "group_13/_quot_gdpPercap_1967_quot_",
+          "name": "gdp_per_capita_1967",
+          "alternateName": "&quot;gdpPercap_1967&quot;",
+          "description": "Gross Domestic Product per capita for the year 1967.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "https://doi.org/10.7910/DVN/GJQNEQ"
+            },
+            "extract": {
+              "column": "&quot;gdpPercap_1967&quot;"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "group_13/_quot_gdpPercap_1962_quot_",
+          "name": "gdp_per_capita_1962",
+          "alternateName": "&quot;gdpPercap_1962&quot;",
+          "description": "Gross Domestic Product per capita for the year 1962.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "https://doi.org/10.7910/DVN/GJQNEQ"
+            },
+            "extract": {
+              "column": "&quot;gdpPercap_1962&quot;"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "group_13/_quot_gdpPercap_1977_quot_",
+          "name": "gdp_per_capita_1977",
+          "alternateName": "&quot;gdpPercap_1977&quot;",
+          "description": "Gross Domestic Product per capita for the year 1977.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "https://doi.org/10.7910/DVN/GJQNEQ"
+            },
+            "extract": {
+              "column": "&quot;gdpPercap_1977&quot;"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "group_13/_quot_gdpPercap_1957_quot_",
+          "name": "gdp_per_capita_1957",
+          "alternateName": "&quot;gdpPercap_1957&quot;",
+          "description": "Gross Domestic Product per capita for the year 1957.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "https://doi.org/10.7910/DVN/GJQNEQ"
+            },
+            "extract": {
+              "column": "&quot;gdpPercap_1957&quot;"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "group_13/_quot_gdpPercap_1952_quot_",
+          "name": "gdp_per_capita_1952",
+          "alternateName": "&quot;gdpPercap_1952&quot;",
+          "description": "Gross Domestic Product per capita for the year 1952.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "https://doi.org/10.7910/DVN/GJQNEQ"
+            },
+            "extract": {
+              "column": "&quot;gdpPercap_1952&quot;"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "group_13/_quot_gdpPercap_1972_quot_",
+          "name": "gdp_per_capita_1972",
+          "alternateName": "&quot;gdpPercap_1972&quot;",
+          "description": "Gross Domestic Product per capita for the year 1972.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "https://doi.org/10.7910/DVN/GJQNEQ"
+            },
+            "extract": {
+              "column": "&quot;gdpPercap_1972&quot;"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "group_13/gdpPercap",
+          "name": "gdp_per_capita",
+          "alternateName": "gdpPercap",
+          "description": "Gross Domestic Product divided by the population.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "https://doi.org/10.7910/DVN/GJQNEQ"
+            },
+            "extract": {
+              "column": "gdpPercap"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "group_14",
+      "name": "Predictor (life expectancy) — 7",
+      "description": "Curated variable group for 'Cross-Domain Bridges: life expectancy -> healthcare expenditure -> income inequality': Predictor (life expectancy) — 7",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "group_14/HDI_Rank_2021_",
+          "name": "hdi_rank_2021",
+          "alternateName": "HDI Rank (2021)",
+          "description": "The rank of a country based on the Human Development Index for 2021.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "https://www.kaggle.com/datasets/iamsouravbanerjee/human-development-index-dataset/versions/7"
+            },
+            "extract": {
+              "column": "HDI Rank (2021)"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "group_15",
+      "name": "Predictor (life expectancy) — GJQNEQ",
+      "description": "Curated variable group for 'Cross-Domain Bridges: life expectancy -> healthcare expenditure -> income inequality': Predictor (life expectancy) — GJQNEQ",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "group_15/lifeExp",
+          "name": "life_expectancy",
+          "alternateName": "lifeExp",
+          "description": "Average number of years a person is expected to live.",
+          "dataType": "sc:Float",
+          "unitText": "years",
+          "source": {
+            "fileObject": {
+              "@id": "https://doi.org/10.7910/DVN/GJQNEQ"
+            },
+            "extract": {
+              "column": "lifeExp"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "group_16",
+      "name": "Join Key (Identifier)",
+      "description": "Curated variable group for 'Cross-Domain Bridges: life expectancy -> healthcare expenditure -> income inequality': Join Key (Identifier)",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "group_16/Census_tract_2010_ID",
+          "name": "Census tract 2010 ID",
+          "alternateName": "Census tract 2010 ID",
+          "description": "[JOIN KEY] Shared geographic/entity identifier linking 3 dataset(s).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "https://doi.org/10.7910/DVN/B6ULET"
+            },
+            "extract": {
+              "column": "Census tract 2010 ID"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "group_16/County_Name",
+          "name": "County Name",
+          "alternateName": "County Name",
+          "description": "[JOIN KEY] Shared geographic/entity identifier linking 3 dataset(s).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "https://doi.org/10.7910/DVN/B6ULET"
+            },
+            "extract": {
+              "column": "County Name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "group_16/Names_of_Tribal_areas_within_Census_tract",
+          "name": "Names of Tribal areas within Census tract",
+          "alternateName": "Names of Tribal areas within Census tract",
+          "description": "[JOIN KEY] Shared geographic/entity identifier linking 3 dataset(s).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "https://doi.org/10.7910/DVN/B6ULET"
+            },
+            "extract": {
+              "column": "Names of Tribal areas within Census tract"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "group_17",
+      "name": "Exposure Variable",
+      "description": "Curated variable group for 'Cross-Domain Bridges: life expectancy -> healthcare expenditure -> income inequality': Exposure Variable",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "group_17/universal_health_coverage",
+          "name": "universal health coverage",
+          "alternateName": "universal health coverage",
+          "description": "[STUDY EXPOSURE] User-specified exposure/predictor variable 'universal health coverage' for life expectancy -> healthcare expenditure -> income inequality.",
+          "dataType": "sc:Float",
+          "transform": [
+            {
+              "description": "External / harmonized exposure variable"
+            }
+          ]
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "group_17/Gini_index",
+          "name": "Gini index",
+          "alternateName": "Gini index",
+          "description": "[STUDY EXPOSURE] User-specified exposure/predictor variable 'Gini index' for life expectancy -> healthcare expenditure -> income inequality.",
+          "dataType": "sc:Float",
+          "transform": [
+            {
+              "description": "External / harmonized exposure variable"
+            }
+          ]
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "group_17/schooling",
+          "name": "schooling",
+          "alternateName": "schooling",
+          "description": "[STUDY EXPOSURE] User-specified exposure/predictor variable 'schooling' for life expectancy -> healthcare expenditure -> income inequality.",
+          "dataType": "sc:Float",
+          "transform": [
+            {
+              "description": "External / harmonized exposure variable"
+            }
+          ]
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "group_17/obesity_rate",
+          "name": "obesity rate",
+          "alternateName": "obesity rate",
+          "description": "[STUDY EXPOSURE] User-specified exposure/predictor variable 'obesity rate' for life expectancy -> healthcare expenditure -> income inequality.",
+          "dataType": "sc:Float",
+          "transform": [
+            {
+              "description": "External / harmonized exposure variable"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "creativeWorkStatus": "Draft",
+  "cdif:curationStatus": "machine_predicted",
+  "cdif:curationStatusVocabulary": {
+    "machine_predicted": "Suggested by GNN or LLM",
+    "source_verified": "Confirmed against the original dataset documentation",
+    "expert_reviewed": "Reviewed by a domain expert",
+    "accepted": "Approved for use in the curated mapping",
+    "rejected": "Found to be incorrect"
+  },
+  "cdif:manualReviewRequired": true,
+  "cdif:reviewStatus": "pending_human_review",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "url": "https://github.com/CDIF4EOSC/cdif-repository-integrator",
+  "creator": {
+    "@type": "Organization",
+    "name": "CDIF4EOSC / CODATA",
+    "url": "https://github.com/CDIF4EOSC/cdif-repository-integrator"
+  },
+  "spatialCoverage": {
+    "@type": "Place",
+    "name": "Europe,European,US,United States"
+  },
+  "cdif:queryTemporalFilter": "2000/2026"
+}

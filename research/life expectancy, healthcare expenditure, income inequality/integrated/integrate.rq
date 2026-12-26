@@ -1,0 +1,27 @@
+PREFIX cdif: <https://w3id.org/cdif/core#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+
+# CDIF Bridges Auditable SPARQL 1.1 Cross-Dataset Integration Query
+# Dataset 1: <https://huggingface.co/datasets/electricsheepeurope/europe-owid-difference-in-life-expectancy-between-females-and-males-vs-child-mortality>
+# Dataset 2: <https://huggingface.co/datasets/electricsheepeurope/europe-owid-difference-in-life-expectancy-between-females-and-males-vs-gdp-per-capita>
+# Dataset 3: <https://huggingface.co/datasets/electricsheepeurope/europe-owid-child-mortality-gdp-per-capita>
+# Dataset 4: <https://www.kaggle.com/datasets/bushraqurban/world-health-indicators-dataset/versions/1>
+# Dataset 5: <https://www.kaggle.com/datasets/mikhail1681/adult-mortality-rate-2019-2021/versions/10>
+# Dataset 6: <https://huggingface.co/datasets/electricsheepeurope/europe-owid-difference-in-female-and-male-life-expectancy-at-birth>
+# Dataset 7: <https://www.kaggle.com/datasets/iamsouravbanerjee/human-development-index-dataset/versions/7>
+# Joins entity summaries from two distinct source datasets sharing a canonical geographic entity (?geoEntity).
+SELECT ?geoEntity ?location ?ds1 ?ds2 ?ds1_obs ?ds2_obs
+WHERE {
+  ?s1 a cdif:EntitySummary ;
+      prov:wasDerivedFrom ?ds1 ;
+      cdif:geoEntity ?geoEntity ;
+      cdif:geoLabel ?location ;
+      cdif:observationCount ?ds1_obs .
+  ?s2 a cdif:EntitySummary ;
+      prov:wasDerivedFrom ?ds2 ;
+      cdif:geoEntity ?geoEntity ;
+      cdif:observationCount ?ds2_obs .
+  FILTER (STR(?ds1) < STR(?ds2))
+}
+ORDER BY DESC(?ds2_obs)
+LIMIT 100
