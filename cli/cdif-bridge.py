@@ -2214,6 +2214,9 @@ def main() -> None:
             f"{time.perf_counter()-t_gnn_es:.2f}s -> {len(gnn_es_bridges)} bridged variables",
             flush=True,
         )
+        if gnn_expanded_kw:
+            kw_line = " | ".join(f"{d}: [{', '.join(kws)}]" for d, kws in gnn_expanded_kw.items())
+            print(f"  GNN Keyword Expansion (ES): {kw_line}", flush=True)
         existing_lbls = {_norm_label(b["variable"]) for b in bridges}
         existing_suit = {sd["dataset_id"] for sd in cov_stats.get("suitable_datasets", [])}
         for eb in gnn_es_bridges:
