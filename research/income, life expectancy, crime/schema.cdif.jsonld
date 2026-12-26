@@ -17,7 +17,7 @@
   "dct:conformsTo": "https://w3id.org/cdif/core/1.1",
   "schema:name": "Automated Candidate Variable Discovery (Unreviewed Draft): income -> life expectancy -> crime",
   "schema:description": "GNN-clustered and LLM-curated CDIF 1.1 variable schema for 'Cross-Domain Bridges: income -> life expectancy -> crime' (20 variables).",
-  "schema:dateModified": "2026-12-26T10:26:14.140326+00:00",
+  "schema:dateModified": "2026-12-26T11:13:43.519509+00:00",
   "schema:keywords": [
     "Cross-Domain Bridges: income -> life expectancy -> crime",
     "CDIF",
@@ -33,7 +33,7 @@
       ],
       "schema:name": "life_expectancy",
       "schema:alternateName": "Life expectancy (years)",
-      "schema:description": "The average number of years a person is expected to live based on CEJST data.",
+      "schema:description": "The average number of years a person is expected to live.",
       "cdif:physicalDataType": "xsd:double",
       "schema:unitText": "yr",
       "schema:isPartOf": "Predictor (life expectancy) — XRNMXK",
@@ -45,7 +45,7 @@
       "cdif:canonicalConcept": "cdif:concept/life_expectancy",
       "cdif:descriptionStatus": "machine_predicted",
       "cdif:mappingStatus": "machine_predicted",
-      "cdif:gnnPrediction": {
+      "cdif:aiPrediction": {
         "cdif:bridgeScore": 0.7046,
         "cdif:domainScores": {
           "income": 0.61,
@@ -54,7 +54,7 @@
         },
         "cdif:modelIdentifier": "codata/cdif-leppard",
         "cdif:modelVersion": "appnp-2layer-768d-v1",
-        "cdif:evaluationTimestamp": "2026-12-26T10:26:13Z",
+        "cdif:evaluationTimestamp": "2026-12-26T11:13:43Z",
         "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
       }
     },
@@ -66,7 +66,7 @@
       ],
       "schema:name": "low_life_expectancy_percentile",
       "schema:alternateName": "Low life expectancy (percentile)",
-      "schema:description": "The percentile rank of an area's life expectancy relative to others in the CEJST tool.",
+      "schema:description": "The percentile ranking of areas with low life expectancy relative to others.",
       "cdif:physicalDataType": "xsd:double",
       "schema:unitText": "percentile",
       "schema:isPartOf": "Predictor (life expectancy) — XRNMXK",
@@ -78,7 +78,7 @@
       "cdif:canonicalConcept": "cdif:concept/low_life_expectancy_percentile",
       "cdif:descriptionStatus": "machine_predicted",
       "cdif:mappingStatus": "machine_predicted",
-      "cdif:gnnPrediction": {
+      "cdif:aiPrediction": {
         "cdif:bridgeScore": 0.7019,
         "cdif:domainScores": {
           "income": 0.623,
@@ -87,7 +87,7 @@
         },
         "cdif:modelIdentifier": "codata/cdif-leppard",
         "cdif:modelVersion": "appnp-2layer-768d-v1",
-        "cdif:evaluationTimestamp": "2026-12-26T10:26:13Z",
+        "cdif:evaluationTimestamp": "2026-12-26T11:13:43Z",
         "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
       }
     },
@@ -97,9 +97,9 @@
         "cdi:InstanceVariable",
         "schema:PropertyValue"
       ],
-      "schema:name": "median_household_income_ratio",
+      "schema:name": "median_household_income_relative",
       "schema:alternateName": "Median household income as a percent of area median income",
-      "schema:description": "The median household income of a location expressed as a percentage of the surrounding area's median income.",
+      "schema:description": "The median household income expressed as a percentage of the area's median income.",
       "cdif:physicalDataType": "xsd:double",
       "schema:unitText": "%",
       "schema:unitCode": "http://qudt.org/vocab/unit/PERCENT",
@@ -109,10 +109,10 @@
         "column": "Median household income as a percent of area median income",
         "transformation": "None"
       },
-      "cdif:canonicalConcept": "cdif:concept/median_household_income_ratio",
+      "cdif:canonicalConcept": "cdif:concept/median_household_income_relative",
       "cdif:descriptionStatus": "machine_predicted",
       "cdif:mappingStatus": "machine_predicted",
-      "cdif:gnnPrediction": {
+      "cdif:aiPrediction": {
         "cdif:bridgeScore": 0.6885,
         "cdif:domainScores": {
           "income": 0.71,
@@ -121,7 +121,7 @@
         },
         "cdif:modelIdentifier": "codata/cdif-leppard",
         "cdif:modelVersion": "appnp-2layer-768d-v1",
-        "cdif:evaluationTimestamp": "2026-12-26T10:26:13Z",
+        "cdif:evaluationTimestamp": "2026-12-26T11:13:43Z",
         "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
       }
     },
@@ -133,7 +133,7 @@
       ],
       "schema:name": "poverty_rate_200_fpl",
       "schema:alternateName": "Adjusted percent of individuals below 200% Federal Poverty Line",
-      "schema:description": "The adjusted percentage of the population living below twice the federal poverty level.",
+      "schema:description": "The adjusted percentage of the population living below twice the Federal Poverty Line.",
       "cdif:physicalDataType": "xsd:double",
       "schema:unitText": "%",
       "schema:unitCode": "http://qudt.org/vocab/unit/PERCENT",
@@ -146,7 +146,7 @@
       "cdif:canonicalConcept": "cdif:concept/poverty_rate_200_fpl",
       "cdif:descriptionStatus": "machine_predicted",
       "cdif:mappingStatus": "machine_predicted",
-      "cdif:gnnPrediction": {
+      "cdif:aiPrediction": {
         "cdif:bridgeScore": 0.6759,
         "cdif:domainScores": {
           "income": 0.684,
@@ -155,7 +155,7 @@
         },
         "cdif:modelIdentifier": "codata/cdif-leppard",
         "cdif:modelVersion": "appnp-2layer-768d-v1",
-        "cdif:evaluationTimestamp": "2026-12-26T10:26:13Z",
+        "cdif:evaluationTimestamp": "2026-12-26T11:13:43Z",
         "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
       }
     },
@@ -167,7 +167,7 @@
       ],
       "schema:name": "capital_gains",
       "schema:alternateName": "capital_gains",
-      "schema:description": "Profit from the sale of assets, contributing to total individual income.",
+      "schema:description": "Profit from the sale of an asset.",
       "cdif:physicalDataType": "xsd:double",
       "schema:isPartOf": "Predictor (income) — uci-census-income-94",
       "prov:wasDerivedFrom": {
@@ -178,7 +178,7 @@
       "cdif:canonicalConcept": "cdif:concept/capital_gains",
       "cdif:descriptionStatus": "machine_predicted",
       "cdif:mappingStatus": "machine_predicted",
-      "cdif:gnnPrediction": {
+      "cdif:aiPrediction": {
         "cdif:bridgeScore": 0.653,
         "cdif:domainScores": {
           "income": 0.7461,
@@ -187,7 +187,7 @@
         },
         "cdif:modelIdentifier": "codata/cdif-leppard",
         "cdif:modelVersion": "appnp-2layer-768d-v1",
-        "cdif:evaluationTimestamp": "2026-12-26T10:26:13Z",
+        "cdif:evaluationTimestamp": "2026-12-26T11:13:43Z",
         "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
       }
     },
@@ -199,7 +199,7 @@
       ],
       "schema:name": "life_expectancy",
       "schema:alternateName": "LE",
-      "schema:description": "The measured life expectancy for a specific sex in a US state.",
+      "schema:description": "Life expectancy estimate for the specific state and sex.",
       "cdif:physicalDataType": "xsd:double",
       "schema:unitText": "yr",
       "schema:isPartOf": "Predictor (life expectancy) — us-state-life-expectancy-by-sex-2020",
@@ -211,7 +211,7 @@
       "cdif:canonicalConcept": "cdif:concept/life_expectancy",
       "cdif:descriptionStatus": "machine_predicted",
       "cdif:mappingStatus": "machine_predicted",
-      "cdif:gnnPrediction": {
+      "cdif:aiPrediction": {
         "cdif:bridgeScore": 0.6423,
         "cdif:domainScores": {
           "income": 0.6458,
@@ -220,7 +220,7 @@
         },
         "cdif:modelIdentifier": "codata/cdif-leppard",
         "cdif:modelVersion": "appnp-2layer-768d-v1",
-        "cdif:evaluationTimestamp": "2026-12-26T10:26:13Z",
+        "cdif:evaluationTimestamp": "2026-12-26T11:13:43Z",
         "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
       }
     },
@@ -232,7 +232,7 @@
       ],
       "schema:name": "capital_losses",
       "schema:alternateName": "capital_losses",
-      "schema:description": "Losses incurred from the sale of assets, reducing total individual income.",
+      "schema:description": "Losses incurred from the sale of an asset.",
       "cdif:physicalDataType": "xsd:double",
       "schema:isPartOf": "Predictor (income) — uci-census-income-94",
       "prov:wasDerivedFrom": {
@@ -243,7 +243,7 @@
       "cdif:canonicalConcept": "cdif:concept/capital_losses",
       "cdif:descriptionStatus": "machine_predicted",
       "cdif:mappingStatus": "machine_predicted",
-      "cdif:gnnPrediction": {
+      "cdif:aiPrediction": {
         "cdif:bridgeScore": 0.6396,
         "cdif:domainScores": {
           "income": 0.7111,
@@ -252,7 +252,7 @@
         },
         "cdif:modelIdentifier": "codata/cdif-leppard",
         "cdif:modelVersion": "appnp-2layer-768d-v1",
-        "cdif:evaluationTimestamp": "2026-12-26T10:26:13Z",
+        "cdif:evaluationTimestamp": "2026-12-26T11:13:43Z",
         "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
       }
     },
@@ -275,7 +275,7 @@
       "cdif:canonicalConcept": "cdif:concept/stock_dividends",
       "cdif:descriptionStatus": "machine_predicted",
       "cdif:mappingStatus": "machine_predicted",
-      "cdif:gnnPrediction": {
+      "cdif:aiPrediction": {
         "cdif:bridgeScore": 0.6317,
         "cdif:domainScores": {
           "income": 0.711,
@@ -284,7 +284,7 @@
         },
         "cdif:modelIdentifier": "codata/cdif-leppard",
         "cdif:modelVersion": "appnp-2layer-768d-v1",
-        "cdif:evaluationTimestamp": "2026-12-26T10:26:13Z",
+        "cdif:evaluationTimestamp": "2026-12-26T11:13:43Z",
         "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
       }
     },
@@ -296,7 +296,7 @@
       ],
       "schema:name": "annual_income",
       "schema:alternateName": "income",
-      "schema:description": "The total annual income of the individual.",
+      "schema:description": "The annual income of the individual.",
       "cdif:physicalDataType": "xsd:double",
       "schema:isPartOf": "Predictor (income) — uci-census-income-94",
       "prov:wasDerivedFrom": {
@@ -307,7 +307,7 @@
       "cdif:canonicalConcept": "cdif:concept/annual_income",
       "cdif:descriptionStatus": "machine_predicted",
       "cdif:mappingStatus": "machine_predicted",
-      "cdif:gnnPrediction": {
+      "cdif:aiPrediction": {
         "cdif:bridgeScore": 0.6312,
         "cdif:domainScores": {
           "income": 0.7617,
@@ -316,39 +316,71 @@
         },
         "cdif:modelIdentifier": "codata/cdif-leppard",
         "cdif:modelVersion": "appnp-2layer-768d-v1",
-        "cdif:evaluationTimestamp": "2026-12-26T10:26:13Z",
+        "cdif:evaluationTimestamp": "2026-12-26T11:13:43Z",
         "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
       }
     },
     {
-      "@id": "#capital-loss",
+      "@id": "#capital.loss",
       "@type": [
         "cdi:InstanceVariable",
         "schema:PropertyValue"
       ],
-      "schema:name": "capital_loss",
-      "schema:alternateName": "capital-loss",
-      "schema:description": "Losses incurred from the sale of assets.",
+      "schema:name": "capital_losses",
+      "schema:alternateName": "capital.loss",
+      "schema:description": "Losses incurred from the sale of an asset.",
       "cdif:physicalDataType": "xsd:double",
-      "schema:isPartOf": "Predictor (income) — uci-adult-income",
+      "schema:isPartOf": "Predictor (income) — adult-census-income",
       "prov:wasDerivedFrom": {
-        "@id": "https://huggingface.co/datasets/jlh/uci-adult-income",
-        "column": "capital-loss",
+        "@id": "https://huggingface.co/datasets/AiresPucrs/adult-census-income",
+        "column": "capital.loss",
         "transformation": "None"
       },
-      "cdif:canonicalConcept": "cdif:concept/capital_loss",
+      "cdif:canonicalConcept": "cdif:concept/capital_losses",
       "cdif:descriptionStatus": "machine_predicted",
       "cdif:mappingStatus": "machine_predicted",
-      "cdif:gnnPrediction": {
-        "cdif:bridgeScore": 0.6258,
+      "cdif:aiPrediction": {
+        "cdif:bridgeScore": 0.6306,
         "cdif:domainScores": {
-          "income": 0.6774,
-          "life expectancy": 0.6583,
-          "crime": 0.6108
+          "income": 0.6938,
+          "life expectancy": 0.6609,
+          "crime": 0.614
         },
         "cdif:modelIdentifier": "codata/cdif-leppard",
         "cdif:modelVersion": "appnp-2layer-768d-v1",
-        "cdif:evaluationTimestamp": "2026-12-26T10:26:13Z",
+        "cdif:evaluationTimestamp": "2026-12-26T11:13:43Z",
+        "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
+      }
+    },
+    {
+      "@id": "#capital.gain",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "capital_gains",
+      "schema:alternateName": "capital.gain",
+      "schema:description": "Profit from the sale of an asset.",
+      "cdif:physicalDataType": "xsd:double",
+      "schema:isPartOf": "Predictor (income) — adult-census-income",
+      "prov:wasDerivedFrom": {
+        "@id": "https://huggingface.co/datasets/AiresPucrs/adult-census-income",
+        "column": "capital.gain",
+        "transformation": "None"
+      },
+      "cdif:canonicalConcept": "cdif:concept/capital_gains",
+      "cdif:descriptionStatus": "machine_predicted",
+      "cdif:mappingStatus": "machine_predicted",
+      "cdif:aiPrediction": {
+        "cdif:bridgeScore": 0.6232,
+        "cdif:domainScores": {
+          "income": 0.6694,
+          "life expectancy": 0.6216,
+          "crime": 0.6154
+        },
+        "cdif:modelIdentifier": "codata/cdif-leppard",
+        "cdif:modelVersion": "appnp-2layer-768d-v1",
+        "cdif:evaluationTimestamp": "2026-12-26T11:13:43Z",
         "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
       }
     },
@@ -360,7 +392,7 @@
       ],
       "schema:name": "income_composition_of_resources",
       "schema:alternateName": "Income_composition_of_resources",
-      "schema:description": "A measure of the composition of income resources relative to life expectancy.",
+      "schema:description": "A measure of the income composition of resources available.",
       "cdif:physicalDataType": "xsd:double",
       "schema:isPartOf": "Predictor (life expectancy) — life-expectancy",
       "prov:wasDerivedFrom": {
@@ -371,7 +403,7 @@
       "cdif:canonicalConcept": "cdif:concept/income_composition_of_resources",
       "cdif:descriptionStatus": "machine_predicted",
       "cdif:mappingStatus": "machine_predicted",
-      "cdif:gnnPrediction": {
+      "cdif:aiPrediction": {
         "cdif:bridgeScore": 0.6198,
         "cdif:domainScores": {
           "income": 0.7009,
@@ -380,39 +412,7 @@
         },
         "cdif:modelIdentifier": "codata/cdif-leppard",
         "cdif:modelVersion": "appnp-2layer-768d-v1",
-        "cdif:evaluationTimestamp": "2026-12-26T10:26:13Z",
-        "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
-      }
-    },
-    {
-      "@id": "#capital-gain",
-      "@type": [
-        "cdi:InstanceVariable",
-        "schema:PropertyValue"
-      ],
-      "schema:name": "capital_gain",
-      "schema:alternateName": "capital-gain",
-      "schema:description": "Profits from the sale of assets.",
-      "cdif:physicalDataType": "xsd:double",
-      "schema:isPartOf": "Predictor (income) — uci-adult-income",
-      "prov:wasDerivedFrom": {
-        "@id": "https://huggingface.co/datasets/jlh/uci-adult-income",
-        "column": "capital-gain",
-        "transformation": "None"
-      },
-      "cdif:canonicalConcept": "cdif:concept/capital_gain",
-      "cdif:descriptionStatus": "machine_predicted",
-      "cdif:mappingStatus": "machine_predicted",
-      "cdif:gnnPrediction": {
-        "cdif:bridgeScore": 0.6173,
-        "cdif:domainScores": {
-          "income": 0.6846,
-          "life expectancy": 0.6265,
-          "crime": 0.6039
-        },
-        "cdif:modelIdentifier": "codata/cdif-leppard",
-        "cdif:modelVersion": "appnp-2layer-768d-v1",
-        "cdif:evaluationTimestamp": "2026-12-26T10:26:13Z",
+        "cdif:evaluationTimestamp": "2026-12-26T11:13:43Z",
         "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
       }
     },
@@ -424,7 +424,7 @@
       ],
       "schema:name": "gross_domestic_product",
       "schema:alternateName": "GDP",
-      "schema:description": "The gross domestic product, serving as a measure of income at the country level.",
+      "schema:description": "Gross Domestic Product per capita.",
       "cdif:physicalDataType": "xsd:double",
       "schema:isPartOf": "Predictor (life expectancy) — life-expectancy",
       "prov:wasDerivedFrom": {
@@ -435,7 +435,7 @@
       "cdif:canonicalConcept": "cdif:concept/gross_domestic_product",
       "cdif:descriptionStatus": "machine_predicted",
       "cdif:mappingStatus": "machine_predicted",
-      "cdif:gnnPrediction": {
+      "cdif:aiPrediction": {
         "cdif:bridgeScore": 0.6107,
         "cdif:domainScores": {
           "income": 0.6259,
@@ -444,7 +444,7 @@
         },
         "cdif:modelIdentifier": "codata/cdif-leppard",
         "cdif:modelVersion": "appnp-2layer-768d-v1",
-        "cdif:evaluationTimestamp": "2026-12-26T10:26:13Z",
+        "cdif:evaluationTimestamp": "2026-12-26T11:13:43Z",
         "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
       }
     },
@@ -456,7 +456,7 @@
       ],
       "schema:name": "life_expectancy",
       "schema:alternateName": "Life_expectancy_",
-      "schema:description": "The life expectancy measurement for the entity in the life-expectancy dataset.",
+      "schema:description": "The life expectancy of the population.",
       "cdif:physicalDataType": "xsd:double",
       "schema:unitText": "yr",
       "schema:isPartOf": "Predictor (life expectancy) — life-expectancy",
@@ -468,7 +468,7 @@
       "cdif:canonicalConcept": "cdif:concept/life_expectancy",
       "cdif:descriptionStatus": "machine_predicted",
       "cdif:mappingStatus": "machine_predicted",
-      "cdif:gnnPrediction": {
+      "cdif:aiPrediction": {
         "cdif:bridgeScore": 0.5843,
         "cdif:domainScores": {
           "income": 0.5854,
@@ -477,7 +477,7 @@
         },
         "cdif:modelIdentifier": "codata/cdif-leppard",
         "cdif:modelVersion": "appnp-2layer-768d-v1",
-        "cdif:evaluationTimestamp": "2026-12-26T10:26:13Z",
+        "cdif:evaluationTimestamp": "2026-12-26T11:13:43Z",
         "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
       }
     },
@@ -489,7 +489,7 @@
       ],
       "schema:name": "median_income",
       "schema:alternateName": "medIncome",
-      "schema:description": "The median income of the community in the communities-and-crime dataset.",
+      "schema:description": "The median income of the community.",
       "cdif:physicalDataType": "xsd:double",
       "schema:isPartOf": "Outcome (crime) — communities-and-crime-unnormalized",
       "prov:wasDerivedFrom": {
@@ -500,7 +500,7 @@
       "cdif:canonicalConcept": "cdif:concept/median_income",
       "cdif:descriptionStatus": "machine_predicted",
       "cdif:mappingStatus": "machine_predicted",
-      "cdif:gnnPrediction": {
+      "cdif:aiPrediction": {
         "cdif:bridgeScore": 0.5546,
         "cdif:domainScores": {
           "income": 0.5376,
@@ -509,7 +509,7 @@
         },
         "cdif:modelIdentifier": "codata/cdif-leppard",
         "cdif:modelVersion": "appnp-2layer-768d-v1",
-        "cdif:evaluationTimestamp": "2026-12-26T10:26:13Z",
+        "cdif:evaluationTimestamp": "2026-12-26T11:13:43Z",
         "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
       }
     },
@@ -521,7 +521,7 @@
       ],
       "schema:name": "violent_crimes_per_capita",
       "schema:alternateName": "ViolentCrimesPerPop",
-      "schema:description": "The number of violent crimes per population unit in the communities-and-crime dataset.",
+      "schema:description": "Number of violent crimes per person in the population.",
       "cdif:physicalDataType": "xsd:double",
       "schema:isPartOf": "Outcome (crime) — communities-and-crime-unnormalized",
       "prov:wasDerivedFrom": {
@@ -532,7 +532,7 @@
       "cdif:canonicalConcept": "cdif:concept/violent_crimes_per_capita",
       "cdif:descriptionStatus": "machine_predicted",
       "cdif:mappingStatus": "machine_predicted",
-      "cdif:gnnPrediction": {
+      "cdif:aiPrediction": {
         "cdif:bridgeScore": 0.5449,
         "cdif:domainScores": {
           "income": 0.5214,
@@ -541,7 +541,7 @@
         },
         "cdif:modelIdentifier": "codata/cdif-leppard",
         "cdif:modelVersion": "appnp-2layer-768d-v1",
-        "cdif:evaluationTimestamp": "2026-12-26T10:26:13Z",
+        "cdif:evaluationTimestamp": "2026-12-26T11:13:43Z",
         "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
       }
     },
@@ -637,9 +637,9 @@
     },
     {
       "@type": "schema:DataDownload",
-      "@id": "https://huggingface.co/datasets/jlh/uci-adult-income",
-      "schema:name": "uci-adult-income",
-      "schema:contentUrl": "https://huggingface.co/datasets/jlh/uci-adult-income"
+      "@id": "https://huggingface.co/datasets/AiresPucrs/adult-census-income",
+      "schema:name": "adult-census-income",
+      "schema:contentUrl": "https://huggingface.co/datasets/AiresPucrs/adult-census-income"
     },
     {
       "@type": "schema:DataDownload",
@@ -663,7 +663,7 @@
     "schema:name": "US,United States"
   },
   "cdif:queryTemporalFilter": "1950/2026",
-  "cdif:gnnValidationMetrics": {
+  "cdif:aiValidationMetrics": {
     "benchmark_id": "es-metadata-gold-standard",
     "curator_status": "derived_from_es_metadata (31 curated datasets)",
     "gold_total": 30,
@@ -751,7 +751,6 @@
     ],
     "missed_variables": [
       "Arrest",
-      "gender",
       "Income_composition_of_resources",
       "medIncome",
       "monthly_income",
@@ -773,7 +772,8 @@
       "incelastmeanshareshighincome",
       "crime_total",
       "incomecorr_M",
-      "incomecorr_F"
+      "incomecorr_F",
+      "czN_le_IncomeControl"
     ]
   },
   "cdif:joinCompatibilityChecks": {
@@ -835,30 +835,16 @@
         "reason": "Same level (state_province) but representation/vintage mismatch (name_or_label/unspecified vs name_or_label/unspecified)."
       },
       {
-        "pair": "native-country <-> Country",
+        "pair": "native.country <-> Country",
         "role": "spatial",
-        "semantic_similarity": 0.909,
+        "semantic_similarity": 0.917,
         "join_compatibility": "FAIL_GEOGRAPHIC_ROLE_MISMATCH",
         "reason": "Geographic-role mismatch (origin_or_prior_residence vs observation_location): birthplace/native-country/previous-residence or tract questions are NOT observation-location join keys."
       },
       {
-        "pair": "Country <-> native-country",
+        "pair": "Country <-> native.country",
         "role": "spatial",
-        "semantic_similarity": 0.909,
-        "join_compatibility": "FAIL_GEOGRAPHIC_ROLE_MISMATCH",
-        "reason": "Geographic-role mismatch (observation_location vs origin_or_prior_residence): birthplace/native-country/previous-residence or tract questions are NOT observation-location join keys."
-      },
-      {
-        "pair": "Country <-> native-country",
-        "role": "spatial",
-        "semantic_similarity": 0.909,
-        "join_compatibility": "FAIL_GEOGRAPHIC_ROLE_MISMATCH",
-        "reason": "Geographic-role mismatch (observation_location vs origin_or_prior_residence): birthplace/native-country/previous-residence or tract questions are NOT observation-location join keys."
-      },
-      {
-        "pair": "Country <-> native-country",
-        "role": "spatial",
-        "semantic_similarity": 0.909,
+        "semantic_similarity": 0.917,
         "join_compatibility": "FAIL_GEOGRAPHIC_ROLE_MISMATCH",
         "reason": "Geographic-role mismatch (observation_location vs origin_or_prior_residence): birthplace/native-country/previous-residence or tract questions are NOT observation-location join keys."
       },
@@ -1031,6 +1017,20 @@
         "reason": "Temporal fields; verify identical granularity (year/quarter/month) and survey wave alignment."
       },
       {
+        "pair": "country_of_birth_self <-> native.country",
+        "role": "spatial",
+        "semantic_similarity": 0.847,
+        "join_compatibility": "FAIL_GEOGRAPHIC_ROLE_MISMATCH",
+        "reason": "Geographic-role mismatch (origin_or_prior_residence vs origin_or_prior_residence): birthplace/native-country/previous-residence or tract questions are NOT observation-location join keys."
+      },
+      {
+        "pair": "country_of_birth_mother <-> native.country",
+        "role": "spatial",
+        "semantic_similarity": 0.843,
+        "join_compatibility": "FAIL_GEOGRAPHIC_ROLE_MISMATCH",
+        "reason": "Geographic-role mismatch (origin_or_prior_residence vs origin_or_prior_residence): birthplace/native-country/previous-residence or tract questions are NOT observation-location join keys."
+      },
+      {
         "pair": "County Name <-> state",
         "role": "spatial",
         "semantic_similarity": 0.835,
@@ -1052,46 +1052,11 @@
         "reason": "Semantically similar (sim=0.83) but incompatible join entities (county_municipality vs state_province)."
       },
       {
-        "pair": "State/Territory <-> native-country",
-        "role": "spatial",
-        "semantic_similarity": 0.834,
-        "join_compatibility": "FAIL_GEOGRAPHIC_ROLE_MISMATCH",
-        "reason": "Geographic-role mismatch (observation_location vs origin_or_prior_residence): birthplace/native-country/previous-residence or tract questions are NOT observation-location join keys."
-      },
-      {
-        "pair": "State/Territory <-> native-country",
-        "role": "spatial",
-        "semantic_similarity": 0.834,
-        "join_compatibility": "FAIL_GEOGRAPHIC_ROLE_MISMATCH",
-        "reason": "Geographic-role mismatch (observation_location vs origin_or_prior_residence): birthplace/native-country/previous-residence or tract questions are NOT observation-location join keys."
-      },
-      {
-        "pair": "country_of_birth_self <-> native-country",
+        "pair": "State/Territory <-> native.country",
         "role": "spatial",
         "semantic_similarity": 0.833,
         "join_compatibility": "FAIL_GEOGRAPHIC_ROLE_MISMATCH",
-        "reason": "Geographic-role mismatch (origin_or_prior_residence vs origin_or_prior_residence): birthplace/native-country/previous-residence or tract questions are NOT observation-location join keys."
-      },
-      {
-        "pair": "country_of_birth_self <-> native-country",
-        "role": "spatial",
-        "semantic_similarity": 0.833,
-        "join_compatibility": "FAIL_GEOGRAPHIC_ROLE_MISMATCH",
-        "reason": "Geographic-role mismatch (origin_or_prior_residence vs origin_or_prior_residence): birthplace/native-country/previous-residence or tract questions are NOT observation-location join keys."
-      },
-      {
-        "pair": "country_of_birth_mother <-> native-country",
-        "role": "spatial",
-        "semantic_similarity": 0.831,
-        "join_compatibility": "FAIL_GEOGRAPHIC_ROLE_MISMATCH",
-        "reason": "Geographic-role mismatch (origin_or_prior_residence vs origin_or_prior_residence): birthplace/native-country/previous-residence or tract questions are NOT observation-location join keys."
-      },
-      {
-        "pair": "country_of_birth_mother <-> native-country",
-        "role": "spatial",
-        "semantic_similarity": 0.831,
-        "join_compatibility": "FAIL_GEOGRAPHIC_ROLE_MISMATCH",
-        "reason": "Geographic-role mismatch (origin_or_prior_residence vs origin_or_prior_residence): birthplace/native-country/previous-residence or tract questions are NOT observation-location join keys."
+        "reason": "Geographic-role mismatch (observation_location vs origin_or_prior_residence): birthplace/native-country/previous-residence or tract questions are NOT observation-location join keys."
       },
       {
         "pair": "State/Territory <-> region_of_previous_residence",
@@ -1099,6 +1064,13 @@
         "semantic_similarity": 0.824,
         "join_compatibility": "FAIL_GEOGRAPHIC_ROLE_MISMATCH",
         "reason": "Geographic-role mismatch (observation_location vs origin_or_prior_residence): birthplace/native-country/previous-residence or tract questions are NOT observation-location join keys."
+      },
+      {
+        "pair": "country_of_birth_father <-> native.country",
+        "role": "spatial",
+        "semantic_similarity": 0.821,
+        "join_compatibility": "FAIL_GEOGRAPHIC_ROLE_MISMATCH",
+        "reason": "Geographic-role mismatch (origin_or_prior_residence vs origin_or_prior_residence): birthplace/native-country/previous-residence or tract questions are NOT observation-location join keys."
       },
       {
         "pair": "region_of_previous_residence <-> Country",
@@ -1115,37 +1087,9 @@
         "reason": "Geographic-role mismatch (observation_location vs origin_or_prior_residence): birthplace/native-country/previous-residence or tract questions are NOT observation-location join keys."
       },
       {
-        "pair": "country_of_birth_father <-> native-country",
-        "role": "spatial",
-        "semantic_similarity": 0.814,
-        "join_compatibility": "FAIL_GEOGRAPHIC_ROLE_MISMATCH",
-        "reason": "Geographic-role mismatch (origin_or_prior_residence vs origin_or_prior_residence): birthplace/native-country/previous-residence or tract questions are NOT observation-location join keys."
-      },
-      {
-        "pair": "country_of_birth_father <-> native-country",
-        "role": "spatial",
-        "semantic_similarity": 0.814,
-        "join_compatibility": "FAIL_GEOGRAPHIC_ROLE_MISMATCH",
-        "reason": "Geographic-role mismatch (origin_or_prior_residence vs origin_or_prior_residence): birthplace/native-country/previous-residence or tract questions are NOT observation-location join keys."
-      },
-      {
         "pair": "State/Territory <-> country_of_birth_self",
         "role": "spatial",
         "semantic_similarity": 0.813,
-        "join_compatibility": "FAIL_GEOGRAPHIC_ROLE_MISMATCH",
-        "reason": "Geographic-role mismatch (observation_location vs origin_or_prior_residence): birthplace/native-country/previous-residence or tract questions are NOT observation-location join keys."
-      },
-      {
-        "pair": "County Name <-> native-country",
-        "role": "spatial",
-        "semantic_similarity": 0.805,
-        "join_compatibility": "FAIL_GEOGRAPHIC_ROLE_MISMATCH",
-        "reason": "Geographic-role mismatch (observation_location vs origin_or_prior_residence): birthplace/native-country/previous-residence or tract questions are NOT observation-location join keys."
-      },
-      {
-        "pair": "County Name <-> native-country",
-        "role": "spatial",
-        "semantic_similarity": 0.805,
         "join_compatibility": "FAIL_GEOGRAPHIC_ROLE_MISMATCH",
         "reason": "Geographic-role mismatch (observation_location vs origin_or_prior_residence): birthplace/native-country/previous-residence or tract questions are NOT observation-location join keys."
       },
@@ -1158,6 +1102,13 @@
       },
       {
         "pair": "Country <-> state_of_previous_residence",
+        "role": "spatial",
+        "semantic_similarity": 0.803,
+        "join_compatibility": "FAIL_GEOGRAPHIC_ROLE_MISMATCH",
+        "reason": "Geographic-role mismatch (observation_location vs origin_or_prior_residence): birthplace/native-country/previous-residence or tract questions are NOT observation-location join keys."
+      },
+      {
+        "pair": "County Name <-> native.country",
         "role": "spatial",
         "semantic_similarity": 0.803,
         "join_compatibility": "FAIL_GEOGRAPHIC_ROLE_MISMATCH",
@@ -1220,42 +1171,21 @@
         "reason": "Geographic-role mismatch (observation_location vs origin_or_prior_residence): birthplace/native-country/previous-residence or tract questions are NOT observation-location join keys."
       },
       {
-        "pair": "state <-> native-country",
+        "pair": "state <-> native.country",
         "role": "spatial",
         "semantic_similarity": 0.787,
         "join_compatibility": "FAIL_GEOGRAPHIC_ROLE_MISMATCH",
         "reason": "Geographic-role mismatch (observation_location vs origin_or_prior_residence): birthplace/native-country/previous-residence or tract questions are NOT observation-location join keys."
       },
       {
-        "pair": "state <-> native-country",
-        "role": "spatial",
-        "semantic_similarity": 0.787,
-        "join_compatibility": "FAIL_GEOGRAPHIC_ROLE_MISMATCH",
-        "reason": "Geographic-role mismatch (observation_location vs origin_or_prior_residence): birthplace/native-country/previous-residence or tract questions are NOT observation-location join keys."
-      },
-      {
-        "pair": "native-country <-> State",
+        "pair": "native.country <-> State",
         "role": "spatial",
         "semantic_similarity": 0.787,
         "join_compatibility": "FAIL_GEOGRAPHIC_ROLE_MISMATCH",
         "reason": "Geographic-role mismatch (origin_or_prior_residence vs observation_location): birthplace/native-country/previous-residence or tract questions are NOT observation-location join keys."
       },
       {
-        "pair": "State <-> native-country",
-        "role": "spatial",
-        "semantic_similarity": 0.787,
-        "join_compatibility": "FAIL_GEOGRAPHIC_ROLE_MISMATCH",
-        "reason": "Geographic-role mismatch (observation_location vs origin_or_prior_residence): birthplace/native-country/previous-residence or tract questions are NOT observation-location join keys."
-      },
-      {
-        "pair": "State <-> native-country",
-        "role": "spatial",
-        "semantic_similarity": 0.787,
-        "join_compatibility": "FAIL_GEOGRAPHIC_ROLE_MISMATCH",
-        "reason": "Geographic-role mismatch (observation_location vs origin_or_prior_residence): birthplace/native-country/previous-residence or tract questions are NOT observation-location join keys."
-      },
-      {
-        "pair": "State <-> native-country",
+        "pair": "State <-> native.country",
         "role": "spatial",
         "semantic_similarity": 0.787,
         "join_compatibility": "FAIL_GEOGRAPHIC_ROLE_MISMATCH",
@@ -1426,44 +1356,111 @@
         "dataset_count": 1
       },
       {
-        "variable": "native-country",
+        "variable": "native.country",
         "role": "spatial",
         "dataset_count": 1
       }
     ],
     "6. Spatial coordinates": []
   },
-  "cdif:gnnExpandedQueryKeywords": {
-    "life expectancy": [
-      "mlife",
-      "deathrate",
-      "white.infant.mortality",
-      "YRSQUAL T"
-    ]
+  "cdif:aiExpandedQueryKeywords": {
+    "gnn": {
+      "life expectancy": [
+        "mlife",
+        "deathrate",
+        "white.infant.mortality",
+        "YRSQUAL T"
+      ]
+    },
+    "llm": {
+      "income": [
+        "median household income",
+        "per capita income",
+        "annual family income",
+        "poverty rate",
+        "income distribution"
+      ],
+      "life expectancy": [
+        "average life expectancy",
+        "infant mortality rate",
+        "adult mortality rate",
+        "healthy life expectancy",
+        "life expectancy gap"
+      ],
+      "crime": [
+        "violent crime rate",
+        "property crime rate",
+        "homicide rate",
+        "arrest rate",
+        "crime victimization rate"
+      ]
+    }
   },
-  "cdif:llmExpandedQueryKeywords": {
-    "income": [
-      "median household income",
-      "per capita income",
-      "poverty rate",
-      "annual family income",
-      "income distribution"
-    ],
-    "life expectancy": [
-      "average life expectancy",
-      "infant mortality rate",
-      "adult mortality rate",
-      "healthy life expectancy",
-      "life expectancy gender"
-    ],
-    "crime": [
-      "violent crime rate",
-      "property crime rate",
-      "homicide rate",
-      "arrest rate",
-      "crime victimization rate"
-    ]
-  },
+  "cdif:missingDataPredictions": [
+    {
+      "variable": "Adult Mortality",
+      "role": "mediator",
+      "availability": "in_discovered_datasets",
+      "expected_unit": "deaths per 1000",
+      "rationale": "Acts as a primary biological mechanism linking socioeconomic status and healthcare access to overall life expectancy.",
+      "suggested_source": "life-expectancy",
+      "curation_status": "machine_predicted"
+    },
+    {
+      "variable": "Education Level",
+      "role": "exposure",
+      "availability": "in_discovered_datasets",
+      "expected_unit": "years",
+      "rationale": "Schooling is a core component of the research question and a known driver of both income and health literacy.",
+      "suggested_source": "uci-adult-income",
+      "curation_status": "machine_predicted"
+    },
+    {
+      "variable": "Infant Deaths",
+      "role": "mediator",
+      "availability": "in_discovered_datasets",
+      "expected_unit": "deaths per 1000 live births",
+      "rationale": "Infant mortality is a highly sensitive indicator of healthcare expenditure and systemic poverty.",
+      "suggested_source": "life-expectancy",
+      "curation_status": "machine_predicted"
+    },
+    {
+      "variable": "Alcohol Consumption",
+      "role": "confounder",
+      "availability": "in_discovered_datasets",
+      "expected_unit": "liters per capita",
+      "rationale": "Lifestyle factors like alcohol use confound the relationship between income and life expectancy.",
+      "suggested_source": "life-expectancy",
+      "curation_status": "machine_predicted"
+    },
+    {
+      "variable": "Healthcare Expenditure",
+      "role": "exposure",
+      "availability": "in_discovered_datasets",
+      "expected_unit": "% of GDP",
+      "rationale": "Directly requested in the research question to explain differences in life expectancy.",
+      "suggested_source": "life-expectancy",
+      "curation_status": "machine_predicted"
+    },
+    {
+      "variable": "Population Density",
+      "role": "control",
+      "availability": "in_discovered_datasets",
+      "expected_unit": "people per sq km",
+      "rationale": "Urbanization affects both the delivery of healthcare and the prevalence of certain crime types.",
+      "suggested_source": "communities-and-crime-unnormalized",
+      "curation_status": "machine_predicted"
+    },
+    {
+      "variable": "Poverty Rate",
+      "role": "mediator",
+      "availability": "external_data_required",
+      "expected_unit": "%",
+      "rationale": "The distribution of income (poverty) often impacts life expectancy more than the average GDP per capita.",
+      "suggested_source": "World Bank",
+      "curation_status": "machine_predicted"
+    }
+  ],
   "cdif:sssomMappings": [
     {
       "subject_id": "https://doi.org/10.7910/DVN/XRNMXK#Life_expectancy_years",
@@ -1471,14 +1468,14 @@
       "predicate_id": "skos:relatedMatch",
       "object_id": "cdif:concept/life_expectancy",
       "object_label": "life_expectancy",
-      "mapping_justification": "cdif:GraphNeuralNetworkPredictionMatching",
+      "mapping_justification": "cdif:AIPredictionMatching",
       "similarity_score": 0.7046,
       "similarity_measure": "cdif-leppard:appnp_gnn_bridge",
       "confidence": "",
       "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
       "review_status": "machine_predicted",
       "reviewer_id": "",
-      "source_evidence": "https://doi.org/10.7910/DVN/XRNMXK | The average number of years a person is expected to live based on CEJST data.",
+      "source_evidence": "https://doi.org/10.7910/DVN/XRNMXK | The average number of years a person is expected to live.",
       "mapping_tool": "codata/cdif-leppard",
       "mapping_date": "2026-12-26",
       "comment": "candidate_cross_domain_gnn_bridge"
@@ -1489,14 +1486,14 @@
       "predicate_id": "skos:relatedMatch",
       "object_id": "cdif:concept/low_life_expectancy_percentile",
       "object_label": "low_life_expectancy_percentile",
-      "mapping_justification": "cdif:GraphNeuralNetworkPredictionMatching",
+      "mapping_justification": "cdif:AIPredictionMatching",
       "similarity_score": 0.7019,
       "similarity_measure": "cdif-leppard:appnp_gnn_bridge",
       "confidence": "",
       "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
       "review_status": "machine_predicted",
       "reviewer_id": "",
-      "source_evidence": "https://doi.org/10.7910/DVN/XRNMXK | The percentile rank of an area's life expectancy relative to others in the CEJST tool.",
+      "source_evidence": "https://doi.org/10.7910/DVN/XRNMXK | The percentile ranking of areas with low life expectancy relative to others.",
       "mapping_tool": "codata/cdif-leppard",
       "mapping_date": "2026-12-26",
       "comment": "candidate_cross_domain_gnn_bridge"
@@ -1505,16 +1502,16 @@
       "subject_id": "https://doi.org/10.7910/DVN/XRNMXK#Median_household_income_as_a_percent_of_area_median_income",
       "subject_label": "Median household income as a percent of area median income",
       "predicate_id": "skos:relatedMatch",
-      "object_id": "cdif:concept/median_household_income_ratio",
-      "object_label": "median_household_income_ratio",
-      "mapping_justification": "cdif:GraphNeuralNetworkPredictionMatching",
+      "object_id": "cdif:concept/median_household_income_relative",
+      "object_label": "median_household_income_relative",
+      "mapping_justification": "cdif:AIPredictionMatching",
       "similarity_score": 0.6885,
       "similarity_measure": "cdif-leppard:appnp_gnn_bridge",
       "confidence": "",
       "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
       "review_status": "machine_predicted",
       "reviewer_id": "",
-      "source_evidence": "https://doi.org/10.7910/DVN/XRNMXK | The median household income of a location expressed as a percentage of the surrounding area's median income.",
+      "source_evidence": "https://doi.org/10.7910/DVN/XRNMXK | The median household income expressed as a percentage of the area's median income.",
       "mapping_tool": "codata/cdif-leppard",
       "mapping_date": "2026-12-26",
       "comment": "candidate_cross_domain_gnn_bridge"
@@ -1525,14 +1522,14 @@
       "predicate_id": "skos:relatedMatch",
       "object_id": "cdif:concept/poverty_rate_200_fpl",
       "object_label": "poverty_rate_200_fpl",
-      "mapping_justification": "cdif:GraphNeuralNetworkPredictionMatching",
+      "mapping_justification": "cdif:AIPredictionMatching",
       "similarity_score": 0.6759,
       "similarity_measure": "cdif-leppard:appnp_gnn_bridge",
       "confidence": "",
       "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
       "review_status": "machine_predicted",
       "reviewer_id": "",
-      "source_evidence": "https://doi.org/10.7910/DVN/XRNMXK | The adjusted percentage of the population living below twice the federal poverty level.",
+      "source_evidence": "https://doi.org/10.7910/DVN/XRNMXK | The adjusted percentage of the population living below twice the Federal Poverty Line.",
       "mapping_tool": "codata/cdif-leppard",
       "mapping_date": "2026-12-26",
       "comment": "candidate_cross_domain_gnn_bridge"
@@ -1543,14 +1540,14 @@
       "predicate_id": "skos:relatedMatch",
       "object_id": "cdif:concept/capital_gains",
       "object_label": "capital_gains",
-      "mapping_justification": "cdif:GraphNeuralNetworkPredictionMatching",
+      "mapping_justification": "cdif:AIPredictionMatching",
       "similarity_score": 0.653,
       "similarity_measure": "cdif-leppard:appnp_gnn_bridge",
       "confidence": "",
       "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
       "review_status": "machine_predicted",
       "reviewer_id": "",
-      "source_evidence": "https://huggingface.co/datasets/jlh/uci-census-income-94 | Profit from the sale of assets, contributing to total individual income.",
+      "source_evidence": "https://huggingface.co/datasets/jlh/uci-census-income-94 | Profit from the sale of an asset.",
       "mapping_tool": "codata/cdif-leppard",
       "mapping_date": "2026-12-26",
       "comment": "candidate_cross_domain_gnn_bridge"
@@ -1561,14 +1558,14 @@
       "predicate_id": "skos:relatedMatch",
       "object_id": "cdif:concept/life_expectancy",
       "object_label": "life_expectancy",
-      "mapping_justification": "cdif:GraphNeuralNetworkPredictionMatching",
+      "mapping_justification": "cdif:AIPredictionMatching",
       "similarity_score": 0.6423,
       "similarity_measure": "cdif-leppard:appnp_gnn_bridge",
       "confidence": "",
       "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
       "review_status": "machine_predicted",
       "reviewer_id": "",
-      "source_evidence": "https://huggingface.co/datasets/HHS-Official/us-state-life-expectancy-by-sex-2020 | The measured life expectancy for a specific sex in a US state.",
+      "source_evidence": "https://huggingface.co/datasets/HHS-Official/us-state-life-expectancy-by-sex-2020 | Life expectancy estimate for the specific state and sex.",
       "mapping_tool": "codata/cdif-leppard",
       "mapping_date": "2026-12-26",
       "comment": "candidate_cross_domain_gnn_bridge"
@@ -1579,14 +1576,14 @@
       "predicate_id": "skos:relatedMatch",
       "object_id": "cdif:concept/capital_losses",
       "object_label": "capital_losses",
-      "mapping_justification": "cdif:GraphNeuralNetworkPredictionMatching",
+      "mapping_justification": "cdif:AIPredictionMatching",
       "similarity_score": 0.6396,
       "similarity_measure": "cdif-leppard:appnp_gnn_bridge",
       "confidence": "",
       "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
       "review_status": "machine_predicted",
       "reviewer_id": "",
-      "source_evidence": "https://huggingface.co/datasets/jlh/uci-census-income-94 | Losses incurred from the sale of assets, reducing total individual income.",
+      "source_evidence": "https://huggingface.co/datasets/jlh/uci-census-income-94 | Losses incurred from the sale of an asset.",
       "mapping_tool": "codata/cdif-leppard",
       "mapping_date": "2026-12-26",
       "comment": "candidate_cross_domain_gnn_bridge"
@@ -1597,7 +1594,7 @@
       "predicate_id": "skos:relatedMatch",
       "object_id": "cdif:concept/stock_dividends",
       "object_label": "stock_dividends",
-      "mapping_justification": "cdif:GraphNeuralNetworkPredictionMatching",
+      "mapping_justification": "cdif:AIPredictionMatching",
       "similarity_score": 0.6317,
       "similarity_measure": "cdif-leppard:appnp_gnn_bridge",
       "confidence": "",
@@ -1615,32 +1612,50 @@
       "predicate_id": "skos:relatedMatch",
       "object_id": "cdif:concept/annual_income",
       "object_label": "annual_income",
-      "mapping_justification": "cdif:GraphNeuralNetworkPredictionMatching",
+      "mapping_justification": "cdif:AIPredictionMatching",
       "similarity_score": 0.6312,
       "similarity_measure": "cdif-leppard:appnp_gnn_bridge",
       "confidence": "",
       "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
       "review_status": "machine_predicted",
       "reviewer_id": "",
-      "source_evidence": "https://huggingface.co/datasets/jlh/uci-census-income-94 | The total annual income of the individual.",
+      "source_evidence": "https://huggingface.co/datasets/jlh/uci-census-income-94 | The annual income of the individual.",
       "mapping_tool": "codata/cdif-leppard",
       "mapping_date": "2026-12-26",
       "comment": "candidate_cross_domain_gnn_bridge"
     },
     {
-      "subject_id": "https://huggingface.co/datasets/jlh/uci-adult-income#capital_loss",
-      "subject_label": "capital-loss",
+      "subject_id": "https://huggingface.co/datasets/AiresPucrs/adult-census-income#capital_loss",
+      "subject_label": "capital.loss",
       "predicate_id": "skos:relatedMatch",
-      "object_id": "cdif:concept/capital_loss",
-      "object_label": "capital_loss",
-      "mapping_justification": "cdif:GraphNeuralNetworkPredictionMatching",
-      "similarity_score": 0.6258,
+      "object_id": "cdif:concept/capital_losses",
+      "object_label": "capital_losses",
+      "mapping_justification": "cdif:AIPredictionMatching",
+      "similarity_score": 0.6306,
       "similarity_measure": "cdif-leppard:appnp_gnn_bridge",
       "confidence": "",
       "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
       "review_status": "machine_predicted",
       "reviewer_id": "",
-      "source_evidence": "https://huggingface.co/datasets/jlh/uci-adult-income | Losses incurred from the sale of assets.",
+      "source_evidence": "https://huggingface.co/datasets/AiresPucrs/adult-census-income | Losses incurred from the sale of an asset.",
+      "mapping_tool": "codata/cdif-leppard",
+      "mapping_date": "2026-12-26",
+      "comment": "candidate_cross_domain_gnn_bridge"
+    },
+    {
+      "subject_id": "https://huggingface.co/datasets/AiresPucrs/adult-census-income#capital_gain",
+      "subject_label": "capital.gain",
+      "predicate_id": "skos:relatedMatch",
+      "object_id": "cdif:concept/capital_gains",
+      "object_label": "capital_gains",
+      "mapping_justification": "cdif:AIPredictionMatching",
+      "similarity_score": 0.6232,
+      "similarity_measure": "cdif-leppard:appnp_gnn_bridge",
+      "confidence": "",
+      "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
+      "review_status": "machine_predicted",
+      "reviewer_id": "",
+      "source_evidence": "https://huggingface.co/datasets/AiresPucrs/adult-census-income | Profit from the sale of an asset.",
       "mapping_tool": "codata/cdif-leppard",
       "mapping_date": "2026-12-26",
       "comment": "candidate_cross_domain_gnn_bridge"
@@ -1651,32 +1666,14 @@
       "predicate_id": "skos:relatedMatch",
       "object_id": "cdif:concept/income_composition_of_resources",
       "object_label": "income_composition_of_resources",
-      "mapping_justification": "cdif:GraphNeuralNetworkPredictionMatching",
+      "mapping_justification": "cdif:AIPredictionMatching",
       "similarity_score": 0.6198,
       "similarity_measure": "cdif-leppard:appnp_gnn_bridge",
       "confidence": "",
       "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
       "review_status": "machine_predicted",
       "reviewer_id": "",
-      "source_evidence": "https://huggingface.co/datasets/Deydeyi/life-expectancy | A measure of the composition of income resources relative to life expectancy.",
-      "mapping_tool": "codata/cdif-leppard",
-      "mapping_date": "2026-12-26",
-      "comment": "candidate_cross_domain_gnn_bridge"
-    },
-    {
-      "subject_id": "https://huggingface.co/datasets/jlh/uci-adult-income#capital_gain",
-      "subject_label": "capital-gain",
-      "predicate_id": "skos:relatedMatch",
-      "object_id": "cdif:concept/capital_gain",
-      "object_label": "capital_gain",
-      "mapping_justification": "cdif:GraphNeuralNetworkPredictionMatching",
-      "similarity_score": 0.6173,
-      "similarity_measure": "cdif-leppard:appnp_gnn_bridge",
-      "confidence": "",
-      "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
-      "review_status": "machine_predicted",
-      "reviewer_id": "",
-      "source_evidence": "https://huggingface.co/datasets/jlh/uci-adult-income | Profits from the sale of assets.",
+      "source_evidence": "https://huggingface.co/datasets/Deydeyi/life-expectancy | A measure of the income composition of resources available.",
       "mapping_tool": "codata/cdif-leppard",
       "mapping_date": "2026-12-26",
       "comment": "candidate_cross_domain_gnn_bridge"
@@ -1687,14 +1684,14 @@
       "predicate_id": "skos:relatedMatch",
       "object_id": "cdif:concept/gross_domestic_product",
       "object_label": "gross_domestic_product",
-      "mapping_justification": "cdif:GraphNeuralNetworkPredictionMatching",
+      "mapping_justification": "cdif:AIPredictionMatching",
       "similarity_score": 0.813,
       "similarity_measure": "cdif-leppard:appnp_gnn_cosine",
       "confidence": "",
       "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
       "review_status": "machine_predicted",
       "reviewer_id": "",
-      "source_evidence": "https://huggingface.co/datasets/Deydeyi/life-expectancy | The gross domestic product, serving as a measure of income at the country level. | gnn_sameAs=https://ai.now.museum/export?ds=https%3A%2F%2Fdoi.org%2F10.17026%2FDANS-Z5Y-CKEZ&file=https%3A%2F%2Fssh.datastations.nl%2Fapi%2Faccess%2Fdatafile%2F211886%3Fformat%3Doriginal",
+      "source_evidence": "https://huggingface.co/datasets/Deydeyi/life-expectancy | Gross Domestic Product per capita. | gnn_sameAs=https://ai.now.museum/export?ds=https%3A%2F%2Fdoi.org%2F10.17026%2FDANS-Z5Y-CKEZ&file=https%3A%2F%2Fssh.datastations.nl%2Fapi%2Faccess%2Fdatafile%2F211886%3Fformat%3Doriginal",
       "mapping_tool": "codata/cdif-leppard",
       "mapping_date": "2026-12-26",
       "comment": "automated_gnn_neighbor_mapping"
@@ -1705,14 +1702,14 @@
       "predicate_id": "skos:relatedMatch",
       "object_id": "cdif:concept/life_expectancy",
       "object_label": "life_expectancy",
-      "mapping_justification": "cdif:GraphNeuralNetworkPredictionMatching",
+      "mapping_justification": "cdif:AIPredictionMatching",
       "similarity_score": 0.815,
       "similarity_measure": "cdif-leppard:appnp_gnn_cosine",
       "confidence": "",
       "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
       "review_status": "machine_predicted",
       "reviewer_id": "",
-      "source_evidence": "https://huggingface.co/datasets/Deydeyi/life-expectancy | The life expectancy measurement for the entity in the life-expectancy dataset. | gnn_sameAs=https://doi.org/10.7910/DVN/XRNMXK",
+      "source_evidence": "https://huggingface.co/datasets/Deydeyi/life-expectancy | The life expectancy of the population. | gnn_sameAs=https://doi.org/10.7910/DVN/XRNMXK",
       "mapping_tool": "codata/cdif-leppard",
       "mapping_date": "2026-12-26",
       "comment": "automated_gnn_neighbor_mapping"
@@ -1723,14 +1720,14 @@
       "predicate_id": "skos:relatedMatch",
       "object_id": "cdif:concept/median_income",
       "object_label": "median_income",
-      "mapping_justification": "cdif:GraphNeuralNetworkPredictionMatching",
+      "mapping_justification": "cdif:AIPredictionMatching",
       "similarity_score": 0.5546,
       "similarity_measure": "cdif-leppard:appnp_gnn_bridge",
       "confidence": "",
       "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
       "review_status": "machine_predicted",
       "reviewer_id": "",
-      "source_evidence": "https://huggingface.co/datasets/cestwc/communities-and-crime-unnormalized | The median income of the community in the communities-and-crime dataset.",
+      "source_evidence": "https://huggingface.co/datasets/cestwc/communities-and-crime-unnormalized | The median income of the community.",
       "mapping_tool": "codata/cdif-leppard",
       "mapping_date": "2026-12-26",
       "comment": "candidate_cross_domain_gnn_bridge"
@@ -1741,14 +1738,14 @@
       "predicate_id": "skos:relatedMatch",
       "object_id": "cdif:concept/violent_crimes_per_capita",
       "object_label": "violent_crimes_per_capita",
-      "mapping_justification": "cdif:GraphNeuralNetworkPredictionMatching",
+      "mapping_justification": "cdif:AIPredictionMatching",
       "similarity_score": 0.5449,
       "similarity_measure": "cdif-leppard:appnp_gnn_bridge",
       "confidence": "",
       "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
       "review_status": "machine_predicted",
       "reviewer_id": "",
-      "source_evidence": "https://huggingface.co/datasets/cestwc/communities-and-crime-unnormalized | The number of violent crimes per population unit in the communities-and-crime dataset.",
+      "source_evidence": "https://huggingface.co/datasets/cestwc/communities-and-crime-unnormalized | Number of violent crimes per person in the population.",
       "mapping_tool": "codata/cdif-leppard",
       "mapping_date": "2026-12-26",
       "comment": "candidate_cross_domain_gnn_bridge"
@@ -1899,12 +1896,12 @@
     },
     {
       "subject_id": "local:native_country",
-      "subject_label": "native-country",
+      "subject_label": "native.country",
       "predicate_id": "skos:relatedMatch",
       "object_id": "local:Country",
       "object_label": "Country",
       "mapping_justification": "semapv:SemanticSimilarityThresholdMatching",
-      "similarity_score": 0.9095,
+      "similarity_score": 0.9171,
       "similarity_measure": "nomic-embed-text:cosine",
       "confidence": "",
       "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
@@ -1920,9 +1917,9 @@
       "subject_label": "Country",
       "predicate_id": "skos:relatedMatch",
       "object_id": "local:native_country",
-      "object_label": "native-country",
+      "object_label": "native.country",
       "mapping_justification": "semapv:SemanticSimilarityThresholdMatching",
-      "similarity_score": 0.9095,
+      "similarity_score": 0.9171,
       "similarity_measure": "nomic-embed-text:cosine",
       "confidence": "",
       "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
@@ -2088,7 +2085,7 @@
         "boundary_vintage": "unspecified"
       },
       {
-        "variable": "native-country",
+        "variable": "native.country",
         "geo_level": "country",
         "geo_role": "origin_or_prior_residence",
         "hierarchy_rank": 0,
@@ -2109,15 +2106,6 @@
         "variable": "Country",
         "geo_level": "country",
         "geo_role": "observation_location",
-        "hierarchy_rank": 0,
-        "standard_scheme": "ISO 3166-1 (alpha-2 / alpha-3 / numeric)",
-        "representation": "name_or_label",
-        "boundary_vintage": "unspecified"
-      },
-      {
-        "variable": "native-country",
-        "geo_level": "country",
-        "geo_role": "origin_or_prior_residence",
         "hierarchy_rank": 0,
         "standard_scheme": "ISO 3166-1 (alpha-2 / alpha-3 / numeric)",
         "representation": "name_or_label",
@@ -2166,9 +2154,9 @@
         "required_action": "Compatible level (state_province); verify identical US State FIPS (2-digit) / ISO 3166-2 coding and temporal validity."
       },
       {
-        "left": "native-country",
+        "left": "native.country",
         "right": "Country",
-        "gnn_similarity": 0.909,
+        "gnn_similarity": 0.917,
         "left_level": "country",
         "right_level": "country",
         "verdict": "FAIL_GEOGRAPHIC_ROLE_MISMATCH",
@@ -2276,6 +2264,26 @@
         "required_action": "Semantically related (state_province vs country) but NOT interchangeable 1-to-1 keys. Link only via explicit geographic hierarchy roll-up/aggregation (Country > State > County > Census Tract)."
       },
       {
+        "left": "country_of_birth_self",
+        "right": "native.country",
+        "gnn_similarity": 0.847,
+        "left_level": "country",
+        "right_level": "country",
+        "verdict": "FAIL_GEOGRAPHIC_ROLE_MISMATCH",
+        "is_valid_direct_integration_key": false,
+        "required_action": "Geographic-role incompatibility (origin_or_prior_residence vs origin_or_prior_residence): birthplace, native-country, previous residence, or tract-level contextual questions are analytical attributes, NOT valid direct observation-location join keys."
+      },
+      {
+        "left": "country_of_birth_mother",
+        "right": "native.country",
+        "gnn_similarity": 0.843,
+        "left_level": "country",
+        "right_level": "country",
+        "verdict": "FAIL_GEOGRAPHIC_ROLE_MISMATCH",
+        "is_valid_direct_integration_key": false,
+        "required_action": "Geographic-role incompatibility (origin_or_prior_residence vs origin_or_prior_residence): birthplace, native-country, previous residence, or tract-level contextual questions are analytical attributes, NOT valid direct observation-location join keys."
+      },
+      {
         "left": "County Name",
         "right": "state",
         "gnn_similarity": 0.835,
@@ -2297,33 +2305,13 @@
       },
       {
         "left": "State/Territory",
-        "right": "native-country",
-        "gnn_similarity": 0.834,
+        "right": "native.country",
+        "gnn_similarity": 0.833,
         "left_level": "state_province",
         "right_level": "country",
         "verdict": "FAIL_GEOGRAPHIC_ROLE_MISMATCH",
         "is_valid_direct_integration_key": false,
         "required_action": "Geographic-role incompatibility (observation_location vs origin_or_prior_residence): birthplace, native-country, previous residence, or tract-level contextual questions are analytical attributes, NOT valid direct observation-location join keys."
-      },
-      {
-        "left": "country_of_birth_self",
-        "right": "native-country",
-        "gnn_similarity": 0.833,
-        "left_level": "country",
-        "right_level": "country",
-        "verdict": "FAIL_GEOGRAPHIC_ROLE_MISMATCH",
-        "is_valid_direct_integration_key": false,
-        "required_action": "Geographic-role incompatibility (origin_or_prior_residence vs origin_or_prior_residence): birthplace, native-country, previous residence, or tract-level contextual questions are analytical attributes, NOT valid direct observation-location join keys."
-      },
-      {
-        "left": "country_of_birth_mother",
-        "right": "native-country",
-        "gnn_similarity": 0.831,
-        "left_level": "country",
-        "right_level": "country",
-        "verdict": "FAIL_GEOGRAPHIC_ROLE_MISMATCH",
-        "is_valid_direct_integration_key": false,
-        "required_action": "Geographic-role incompatibility (origin_or_prior_residence vs origin_or_prior_residence): birthplace, native-country, previous residence, or tract-level contextual questions are analytical attributes, NOT valid direct observation-location join keys."
       },
       {
         "left": "State/Territory",
@@ -2336,6 +2324,16 @@
         "required_action": "Geographic-role incompatibility (observation_location vs origin_or_prior_residence): birthplace, native-country, previous residence, or tract-level contextual questions are analytical attributes, NOT valid direct observation-location join keys."
       },
       {
+        "left": "country_of_birth_father",
+        "right": "native.country",
+        "gnn_similarity": 0.821,
+        "left_level": "country",
+        "right_level": "country",
+        "verdict": "FAIL_GEOGRAPHIC_ROLE_MISMATCH",
+        "is_valid_direct_integration_key": false,
+        "required_action": "Geographic-role incompatibility (origin_or_prior_residence vs origin_or_prior_residence): birthplace, native-country, previous residence, or tract-level contextual questions are analytical attributes, NOT valid direct observation-location join keys."
+      },
+      {
         "left": "region_of_previous_residence",
         "right": "Country",
         "gnn_similarity": 0.819,
@@ -2346,30 +2344,10 @@
         "required_action": "Geographic-role incompatibility (origin_or_prior_residence vs observation_location): birthplace, native-country, previous residence, or tract-level contextual questions are analytical attributes, NOT valid direct observation-location join keys."
       },
       {
-        "left": "country_of_birth_father",
-        "right": "native-country",
-        "gnn_similarity": 0.814,
-        "left_level": "country",
-        "right_level": "country",
-        "verdict": "FAIL_GEOGRAPHIC_ROLE_MISMATCH",
-        "is_valid_direct_integration_key": false,
-        "required_action": "Geographic-role incompatibility (origin_or_prior_residence vs origin_or_prior_residence): birthplace, native-country, previous residence, or tract-level contextual questions are analytical attributes, NOT valid direct observation-location join keys."
-      },
-      {
         "left": "State/Territory",
         "right": "country_of_birth_self",
         "gnn_similarity": 0.813,
         "left_level": "state_province",
-        "right_level": "country",
-        "verdict": "FAIL_GEOGRAPHIC_ROLE_MISMATCH",
-        "is_valid_direct_integration_key": false,
-        "required_action": "Geographic-role incompatibility (observation_location vs origin_or_prior_residence): birthplace, native-country, previous residence, or tract-level contextual questions are analytical attributes, NOT valid direct observation-location join keys."
-      },
-      {
-        "left": "County Name",
-        "right": "native-country",
-        "gnn_similarity": 0.805,
-        "left_level": "county_municipality",
         "right_level": "country",
         "verdict": "FAIL_GEOGRAPHIC_ROLE_MISMATCH",
         "is_valid_direct_integration_key": false,
@@ -2384,6 +2362,16 @@
         "verdict": "FAIL_GEOGRAPHIC_ROLE_MISMATCH",
         "is_valid_direct_integration_key": false,
         "required_action": "Geographic-role incompatibility (origin_or_prior_residence vs observation_location): birthplace, native-country, previous residence, or tract-level contextual questions are analytical attributes, NOT valid direct observation-location join keys."
+      },
+      {
+        "left": "County Name",
+        "right": "native.country",
+        "gnn_similarity": 0.803,
+        "left_level": "county_municipality",
+        "right_level": "country",
+        "verdict": "FAIL_GEOGRAPHIC_ROLE_MISMATCH",
+        "is_valid_direct_integration_key": false,
+        "required_action": "Geographic-role incompatibility (observation_location vs origin_or_prior_residence): birthplace, native-country, previous residence, or tract-level contextual questions are analytical attributes, NOT valid direct observation-location join keys."
       },
       {
         "left": "County Name",
@@ -2457,7 +2445,7 @@
       },
       {
         "left": "state",
-        "right": "native-country",
+        "right": "native.country",
         "gnn_similarity": 0.787,
         "left_level": "state_province",
         "right_level": "country",
@@ -2466,7 +2454,7 @@
         "required_action": "Geographic-role incompatibility (observation_location vs origin_or_prior_residence): birthplace, native-country, previous residence, or tract-level contextual questions are analytical attributes, NOT valid direct observation-location join keys."
       },
       {
-        "left": "native-country",
+        "left": "native.country",
         "right": "State",
         "gnn_similarity": 0.787,
         "left_level": "country",
