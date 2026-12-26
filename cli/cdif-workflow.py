@@ -198,7 +198,16 @@ def harvest_dataset(
             result["error"] = str(exc)
             return result
 
-    # 3. Direct CSV/TSV/Parquet URL
+    # 3. Kaggle dataset URL -> tag provider for cached cdif-hf-restore.py (downloads require Kaggle API auth)
+    kg_m = re.match(r"https?://(?:www\.)?kaggle\.com/datasets/([^/?#]+/[^/?#]+)", source_url)
+    if kg_m:
+        result["provider"] = "kaggle"
+        result["download_url"] = f"https://www.kaggle.com/datasets/{kg_m.group(1)}/croissant/download"
+        result["status"] = "metadata_only_kaggle_auth_required"
+        result["error"] = "Kaggle raw CSV download requires Kaggle API credentials; Croissant metadata restored via --restore-hf"
+        return result
+
+    # 4. Direct CSV/TSV/Parquet URL
     low_u = source_url.lower()
     if low_u.startswith(("http://", "https://")) and any(low_u.endswith(ext) for ext in (".csv", ".tsv", ".tab", ".parquet")):
         result["provider"] = "direct_url"
@@ -303,11 +312,15 @@ def restore_hf_dataset_cached(
     model: str = "gemma4:31b-cloud",
     ollama_url: str = "",
 ) -> Dict[str, Any]:
-    """Check persistent cache for cdif-hf-restore.py output for a Hugging Face dataset; run & cache on miss."""
+    """Check persistent cache for cdif-hf-restore.py output for a Hugging Face or Kaggle dataset; run & cache on miss."""
     hf_m = re.match(r"https?://huggingface\.co/datasets/([^/?#]+/[^/?#]+)", source_url)
-    if not hf_m:
-        return {"status": "skipped_non_hf"}
-    repo_id = hf_m.group(1)
+    kg_m = re.match(r"https?://(?:www\.)?kaggle\.com/datasets/([^/?#]+/[^/?#]+)", source_url)
+    if hf_m:
+        repo_id = f"hf__{hf_m.group(1)}"
+    elif kg_m:
+        repo_id = f"kaggle__{kg_m.group(1)}"
+    else:
+        return {"status": "skipped_unsupported_provider"}
     slug = _safe_fname(repo_id.replace("/", "__"))
     cache_dir.mkdir(parents=True, exist_ok=True)
     cdif_cache = cache_dir / f"{slug}.cdif.jsonld"
@@ -805,7 +818,7 @@ def main() -> None:
     for ds_url, exp_cols in ds_to_cols.items():
         hres = harvest_dataset(session, ds_url, raw_dir, dry_run=args.dry_run)
         hres["expected_columns"] = exp_cols
-        if args.restore_hf and hres.get("provider") == "huggingface":
+        if args.restore_hf and hres.get("provider") in ("huggingface", "kaggle"):
             hres["hf_restore"] = restore_hf_dataset_cached(
                 ds_url, Path(args.cache_dir), hf_repo=args.hf_repo, model=args.model, ollama_url=args.ollama_url
             )
