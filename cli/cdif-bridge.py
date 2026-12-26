@@ -2162,10 +2162,16 @@ def score_es_variables_with_gnn(
             "description": str(hb.get("description") or ""),
         })
 
-    # 2. Gather extracted variables from ALL Elasticsearch indexes (huggingface, croissant, dataverse, openml, ...)
-    for idx_name, idx_data in (es_results.get("by_index") or {}).items():
-        if idx_data.get("error"):
-            continue
+    # 2. Gather extracted variables from ALL Elasticsearch indexes with a fair per-index quota
+    # so the first index (e.g. huggingface) never starves later indexes (e.g. croissant, kaggle).
+    active_indexes = [
+        (idx_name, idx_data)
+        for idx_name, idx_data in (es_results.get("by_index") or {}).items()
+        if not idx_data.get("error") and (idx_data.get("hits") or [])
+    ]
+    per_idx_cap = max(40, max_es_vars // max(1, len(active_indexes)))
+    for idx_name, idx_data in active_indexes:
+        idx_added = 0
         for h in (idx_data.get("hits") or [])[:25]:
             ds_id = str(h.get("url") or h.get("id") or "").strip()
             ds_title = str(h.get("title") or ds_id).strip()
@@ -2192,12 +2198,11 @@ def score_es_variables_with_gnn(
                     "unit": "",
                     "description": "",
                 })
-                if len(candidates) >= max_es_vars:
+                idx_added += 1
+                if idx_added >= per_idx_cap:
                     break
-            if len(candidates) >= max_es_vars:
+            if idx_added >= per_idx_cap:
                 break
-        if len(candidates) >= max_es_vars:
-            break
 
     if not candidates or H_ref_gnn.size == 0 or H_ref_raw.size == 0:
         return [], []
