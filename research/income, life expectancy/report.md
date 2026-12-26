@@ -21,95 +21,98 @@
 - **Datasets checked in Dataverse network:** 1
 - **Datasets from Hugging Face:** 97
 - **Total datasets in scope:** 1,355 (11,585 variables)
-- **Suitable cross-domain datasets** (bridge score >= 0.55): **7**
+- **Suitable cross-domain datasets** (bridge score >= 0.55): **8**
 - **Per-domain dataset coverage:**
   - **income**: 536 datasets
   - **life expectancy**: 1,196 datasets
-- **All suitable datasets (7):**
+- **All suitable datasets (8):**
   - [Climate and Economic Justice Screening Tool (CEJST)](https://doi.org/10.7910/DVN/B6ULET)
   - [Extracted Data From: Climate and Economic Justice Screening Tool 1.0](https://doi.org/10.7910/DVN/TPZ0OA)
   - [life-expectancy (huggingface)](https://huggingface.co/datasets/Deydeyi/life-expectancy)
   - [uci-census-income-94 (huggingface)](https://huggingface.co/datasets/jlh/uci-census-income-94)
   - [us-state-life-expectancy-by-sex-2020 (huggingface)](https://huggingface.co/datasets/HHS-Official/us-state-life-expectancy-by-sex-2020)
   - [uci-adult-income (huggingface)](https://huggingface.co/datasets/jlh/uci-adult-income)
+  - [Adult-census-income (huggingface)](https://huggingface.co/datasets/Snap997/Adult-census-income)
   - [WorldHappinessIndex_InflationDataset (huggingface)](https://huggingface.co/datasets/AgraResearchLab/WorldHappinessIndex_InflationDataset)
 
 ---
 
-# Interdisciplinary Research Report: Income $\rightarrow$ Life Expectancy
-**Analysis of GNN-identified Bridging Variables (codata/cdif-leppard)**
+# Interdisciplinary Analysis Report: Income $\rightarrow$ Life Expectancy
 
-## 1. Multi-Hop Pathways (Income $\rightarrow$ Life Expectancy)
-The Graph Neural Network identifies three distinct mechanical pathways through which income translates into life expectancy. These pathways move from raw financial capacity to structural environment and finally to biological outcomes.
+## 1. Multi-Hop Pathways (income $\rightarrow$ life expectancy)
+The GNN identified several distinct mechanical pathways that translate financial resources into longevity. These can be categorized into three primary "hops":
 
-*   **Pathway A: The Resource Accumulation & Wealth Stability Loop**
-    *   *Income* $\rightarrow$ *Capital Gains/Dividends/Housing Value* $\rightarrow$ *Life Expectancy*.
-    *   **Mechanism:** This pathway highlights that "income" is not merely a monthly salary but includes asset accumulation. High bridge scores for `capital_gains` and `Median value of owner-occupied housing units` suggest that wealth stability provides a buffer against health shocks, allowing for better long-term healthcare access and lower chronic stress.
+*   **The Asset & Stability Pathway (Wealth $\rightarrow$ Environment $\rightarrow$ Health):**
+    $\text{Income} \rightarrow \text{Capital Gains/Dividends/Housing Value} \rightarrow \text{Neighborhood Quality} \rightarrow \text{Life Expectancy}$.
+    High-bridge variables like *Median value of owner-occupied housing* and *Capital gains* suggest that wealth is not just about current flow (income) but accumulated assets. These assets facilitate access to safer environments and higher-quality housing, which reduce chronic stress and environmental toxin exposure.
 
-*   **Pathway B: The Poverty Threshold & Structural Deprivation Loop**
-    *   *Income* $\rightarrow$ *% below 200% Federal Poverty Line (FPL)* $\rightarrow$ *Low Life Expectancy (Percentile)*.
-    *   **Mechanism:** This is a "floor" effect pathway. The strong bridge scores for `Adjusted percent of individuals below 200% FPL` suggest a non-linear relationship where falling below specific income thresholds triggers a cascade of deprivation (nutritional deficits, poor housing), which directly correlates with `Adult Mortality` and `Infant Deaths`.
+*   **The Human Capital Pathway (Education $\rightarrow$ Earning Power $\rightarrow$ Health Literacy):**
+    $\text{Income} \rightarrow \text{Education (10th-12th grade/Schooling)} \rightarrow \text{Employment Stability} \rightarrow \text{Life Expectancy}$.
+    The presence of specific education levels (e.g., *cat__education_12th*) as bridges indicates a bidirectional link: education increases income, and higher income allows for further schooling, both of which correlate with better health-seeking behaviors and lower risk-taking.
 
-*   **Pathway C: The Expenditure & Health Investment Loop**
-    *   *Income* $\rightarrow$ *Total Expenditure/GDP* $\rightarrow$ *Healthy Life Expectancy at Birth*.
-    *   **Mechanism:** This pathway represents the conversion of income into health-promoting behaviors. `Total_expenditure` and `percentage_expenditure` act as proxies for the ability to purchase healthcare, high-quality nutrition, and wellness services, bridging the gap to `Healthy_life_expectancy_at_birth`.
+*   **The Resource Deprivation Pathway (Poverty $\rightarrow$ Basic Needs $\rightarrow$ Mortality):**
+    $\text{Income} \rightarrow \text{Federal Poverty Line \%} \rightarrow \text{Total Expenditure/GDP} \rightarrow \text{Infant/Adult Mortality} \rightarrow \text{Life Expectancy}$.
+    This "bottom-up" pathway is highlighted by high bridge scores for *individuals below 200% Federal Poverty Line*. It suggests a critical threshold effect where falling below a specific income level triggers a cascade of failures: poor nutrition (BMI), lack of healthcare access (Infant deaths), and increased vulnerability to infectious diseases (HIV/AIDS).
 
 ---
 
 ## 2. Testable Cross-Domain Hypotheses
-Based on the bridging variables, the following hypotheses are proposed:
 
-*   **H1 (The Asset Buffer Hypothesis):** Controlling for annual income, individuals with higher `capital_gains` and `dividends_from_stocks` will exhibit higher life expectancy than those with equivalent income derived solely from wages, due to decreased psychological stress and increased health-reserve capacity.
-*   **H2 (The Poverty Threshold Nonlinearity):** The correlation between income and life expectancy is significantly steeper for populations below the `200% Federal Poverty Line` than for populations above it, suggesting a "critical threshold" for survival.
-*   **H3 (The Housing Equity Link):** The `Median value of owner-occupied housing units` serves as a stronger predictor of life expectancy than current annual income, as housing represents both a stable environment and a liquidatable asset for emergency health expenditures.
+*   **Hypothesis 1 (The Asset Buffer Effect):** Controlling for annual income, individuals with higher *capital gains* and *housing equity* will exhibit longer life expectancies than those with equivalent income but no assets, due to reduced psychological stress and better access to private healthcare.
+*   **Hypothesis 2 (The Education Threshold):** There is a non-linear "step-function" relationship between education and life expectancy, where the transition from *10th grade* to *12th grade* completion provides a disproportionately larger increase in life expectancy than transitions at higher educational tiers.
+*   **Hypothesis 3 (The Poverty Floor):** In regions where the *percentage of individuals below 200% of the Federal Poverty Line* exceeds a specific critical threshold, the correlation between national GDP and average life expectancy weakens, suggesting that income inequality overrides aggregate wealth in determining public health.
 
 ---
 
 ## 3. Likely Confounders & Missing Covariates
-To avoid collider bias and spurious correlations, the following must be controlled:
 
-*   **Education Level:** A primary confounder; education increases both income and the likelihood of adopting health-preserving behaviors independently of wealth.
-*   **Geography/Zip Code:** The appearance of `Median value of housing` suggests that "place" is a major factor. Environmental pollutants, local food deserts, and regional healthcare infrastructure are hidden covariates.
-*   **Genetic Predisposition:** While income influences health, baseline biological resilience can influence the ability to maintain employment and earn income (reverse causality).
-*   **Healthcare Policy/Insurance Status:** The bridge from `GDP` to `Life Expectancy` suggests that national health systems (Universal Healthcare vs. Private) moderate the relationship between individual income and longevity.
+To ensure the validity of the pathways above, the following must be controlled for:
+
+*   **Healthcare Infrastructure (Systemic Bias):** The data includes *Adult Mortality* and *Infant Deaths*, but lacks variables for "beds per capita" or "physician density." A high-income area with poor healthcare infrastructure may show a decoupled link between income and life expectancy.
+*   **Genetic Predisposition (Biological Confounder):** Life expectancy is partially heritable. Without genomic data or family history, the model may over-attribute longevity to income when it is partially biological.
+*   **Lifestyle Behavioral Factors (Mediators/Colliders):** While *Alcohol* and *BMI* are present, "Smoking Status" and "Physical Activity Levels" are missing. These often act as mediators between low income (stress-induced habits) and lower life expectancy.
+*   **Geographic/Climatic Variance:** Life expectancy varies by region due to climate and endemic diseases; this could confound the *GDP $\rightarrow$ Life Expectancy* link.
 
 ---
 
 ## 4. Reusable Datasets
-The following data sources are critical for validating the identified links:
 
-| Domain Link | Source/DOI/URL |
-| :--- | :--- |
-| **Socio-Economic/Poverty** | [https://doi.org/10.7910/DVN/B6ULET](https://doi.org/10.7910/DVN/B6ULET) |
-| **Housing/Area Median Income** | [https://doi.org/10.7910/DVN/TPZ0OA](https://doi.org/10.7910/DVN/TPZ0OA) |
-| **Census Income/Capital Gains** | [https://huggingface.co/datasets/jlh/uci-census-income-94](https://huggingface.co/datasets/jlh/uci-census-income-94) |
-| **Global Health/Expenditure** | [https://huggingface.co/datasets/Deydeyi/life-expectancy](https://huggingface.co/datasets/Deydeyi/life-expectancy) |
-| **US State Life Expectancy** | [https://huggingface.co/datasets/HHS-Official/us-state-life-expectancy-by-sex-2020](https://huggingface.co/datasets/HHS-Official/us-state-life-expectancy-by-sex-2020) |
-| **World Happiness/Health** | [https://huggingface.co/datasets/AgraResearchLab/WorldHappinessIndex_InflationDataset](https://huggingface.co/datasets/AgraResearchLab/WorldHappinessIndex_InflationDataset) |
+The following datasets provided the bridging variables for this analysis:
+
+| Data Source | Variable Focus | DOI/URL |
+| :--- | :--- | :--- |
+| **Harvard Dataverse** | Poverty, Housing, LE Percentiles | [https://doi.org/10.7910/DVN/B6ULET](https://doi.org/10.7910/DVN/B6ULET) |
+| **Harvard Dataverse** | Median Household Income | [https://doi.org/10.7910/DVN/TPZ0OA](https://doi.org/10.7910/DVN/TPZ0OA) |
+| **HuggingFace** | Life Expectancy & GDP | [huggingface.co/datasets/Deydeyi/life-expectancy](https://huggingface.co/datasets/Deydeyi/life-expectancy) |
+| **HuggingFace** | UCI Census/Adult Income | [huggingface.co/datasets/jlh/uci-census-income-94](https://huggingface.co/datasets/jlh/uci-census-income-94) |
+| **HuggingFace** | UCI Adult (Alternative) | [huggingface.co/datasets/jlh/uci-adult-income](https://huggingface.co/datasets/jlh/uci-adult-income) |
+| **HuggingFace** | Adult Census (Categorical) | [huggingface.co/datasets/Snap997/Adult-census-income](https://huggingface.co/datasets/Snap997/Adult-census-income) |
+| **HuggingFace** | US State LE by Sex | [huggingface.co/datasets/HHS-Official/us-state-life-expectancy-by-sex-2020](https://huggingface.co/datasets/HHS-Official/us-state-life-expectancy-by-sex-2020) |
+| **HuggingFace** | World Happiness/Inflation | [huggingface.co/datasets/AgraResearchLab/WorldHappinessIndex_InflationDataset](https://huggingface.co/datasets/AgraResearchLab/WorldHappinessIndex_InflationDataset) |
 ---
 
 ## GNN Prediction Validation (Gold-Standard Benchmark: `es-metadata-gold-standard`)
 
 - **Gold-Standard Source:** `Elasticsearch (http://10.147.18.186:9201)` (`derived_from_es_metadata (28 curated datasets)`)
 - **Gold-Standard Denominator (`N = 30`):** Unique non-structural scientific variables selected into the benchmark (capped at 30). `Recall@k = (unique gold variables in top-k) / 30`.
-- **Gold Variables Matched:** **6 / 30** across all 24 ranked predictions (**6 / 30** within top-20 (Recall@20 = 6/30 = 0.200))
+- **Gold Variables Matched:** **6 / 30** across all 33 ranked predictions (**5 / 30** within top-20; 1 matched below rank 20 (hence Recall@20 = 5/30 = 0.167))
 - **Cross-Domain Coverage:** **100.0%** (cross-domain, income, life expectancy of cross-domain, income, life expectancy)
 - **Negative-Control Rejection Rate:** **8 / 8 (100.0%)** *(0 false-positive controls out of 8 tested)*
 
 | Metric | @5 | @10 | @20 |
 |---|---:|---:|---:|
-| **Precision@k** | 0.400 (2/5) | 0.300 (3/10) | 0.300 (6/20) |
-| **Recall@k** | 0.067 (2/30) | 0.100 (3/30) | 0.200 (6/30) |
-| **NDCG@k (Ranking Quality)** | — | 0.394 | 0.365 |
+| **Precision@k** | 0.400 (2/5) | 0.300 (3/10) | 0.250 (5/20) |
+| **Recall@k** | 0.067 (2/30) | 0.100 (3/30) | 0.167 (5/30) |
+| **NDCG@k (Ranking Quality)** | — | 0.394 | 0.332 |
 
-- **MRR (Mean Reciprocal Rank):** `1.000` | **MAP (Mean Average Precision):** `0.102`
+- **MRR (Mean Reciprocal Rank):** `1.000` | **MAP (Mean Average Precision):** `0.100`
 
 **Benchmark Scope, Selection & Independence Note:**
 - *Selection:* Top 30 unique non-structural variables from published Elasticsearch metadata (`relevant_variables` matching query phrases/terms, ranked by graded relevance and multi-dataset support).
 - *Relevance Judgment:* Automated proxy grading (`grade 3` for multi-dataset support `>= 2` or direct domain-term match; `grade 2` for single-dataset curated match). Independent human expert adjudication is recommended for formal evaluation.
 - *Training Independence:* `codata/cdif-leppard` is trained on Dataverse/RDF graphs (Hugging Face/Croissant ES records are out-of-index); however, because ES variables are also projected into the candidate pool during `[2/4]`, these metrics measure **in-pipeline retrieval & ranking quality** rather than a strictly held-out blind test set.
 
-**Matched Gold-Standard Variables:** `Life expectancy (years)` → *Life_expectancy_* (rank #1, role=`life expectancy`), `Median household income as a percent of area median income` → *income* (rank #3, role=`income`), `capital_losses` → *capital-loss* (rank #10, role=`cross-domain`), `capital_gains` → *capital-gain* (rank #11, role=`cross-domain`), `LE` → *disposable_income* (rank #12, role=`income`), `GDP` → *GDP_per_Capita* (rank #19, role=`cross-domain`)
+**Matched Gold-Standard Variables:** `Life expectancy (years)` → *Life_expectancy_* (rank #1, role=`life expectancy`), `Median household income as a percent of area median income` → *income* (rank #3, role=`income`), `capital_losses` → *capital-loss* (rank #10, role=`cross-domain`), `capital_gains` → *capital-gain* (rank #11, role=`cross-domain`), `LE` → *disposable_income* (rank #12, role=`income`), `GDP` → *GDP_per_Capita* (rank #24, role=`cross-domain`)
 
 **Missed Gold-Standard Variables (Coverage Gaps):** `monthly_income`, `Income_composition_of_resources`, `expense_to_income`, `savings_to_income`, `Healthy_life_expectancy_at_birth`, `local_income_growth_rate`, `incomecorr_M`, `incomecorr_F`, `czN_le_IncomeControl`, `rho_M_le_IncomeControl`, `rho_F_le_IncomeControl`, `National mean income at p5 pooling ages and years: M`, `Income at p10, averaging men and women`, `Corr of state Gini coefficient with LE pooling all income quartiles: coef`, `HarmonizedIncomeDatasetversion1.0`, `t_income_personal`, `t_income_personal_rank_100`, `t_income_personal_prop_100`, `t_income_personal_distrib`, `c_income_personal_scale_length`, `t_income_hh`, `t_income_hh_rank_100`, `t_income_hh_prop_100`, `t_income_hh_distrib`
 
@@ -336,7 +339,7 @@ The following data sources are critical for validating the identified links:
 
 ## Join Keys & Cross-File Linkage Status (Space & Time)
 
-- **Source Datasets Referenced (7):** `B6ULET`, `TPZ0OA`, `WorldHappinessIndex_InflationDataset`, `life-expectancy`, `us-state-life-expectancy-by-sex-2020`, `uci-adult-income`, `uci-census-income-94`
+- **Source Datasets Referenced (8):** `B6ULET`, `TPZ0OA`, `WorldHappinessIndex_InflationDataset`, `life-expectancy`, `us-state-life-expectancy-by-sex-2020`, `Adult-census-income`, `uci-adult-income`, `uci-census-income-94`
 - **Exact Shared Spatial Join Keys:** `Census tract 2010 ID` (in 2 dataset(s)), `County Name` (in 2 dataset(s)), `Does the tract have at least 35 acres in it?` (in 2 dataset(s)), `Is there at least one abandoned mine in this census tract?` (in 2 dataset(s)), `Names of Tribal areas within Census tract` (in 2 dataset(s)), `Percentage of tract that is disadvantaged by area` (in 2 dataset(s)), `State/Territory` (in 2 dataset(s)), `Tract experienced historic underinvestment` (in 2 dataset(s))
 - **Exact Shared Temporal Join Keys:** **None detected** — verify that observation years/survey waves align before joining.
 - **Per-Dataset Available Space/Time Keys (all join possibilities):**
@@ -345,6 +348,7 @@ The following data sources are critical for validating the identified links:
   - `WorldHappinessIndex_InflationDataset`: `Country` (spatial), `Year` (temporal), `Continent_Region` (spatial)
   - `life-expectancy`: `Country` (spatial), `Year` (temporal), `Year` (temporal), `Country` (spatial)
   - `us-state-life-expectancy-by-sex-2020`: `State` (spatial), `State` (spatial)
+  - `Adult-census-income`: `cat__workclass_State-gov` (spatial), `cat__native.country__` (spatial), `cat__native.country_Cambodia` (spatial), `cat__native.country_Canada` (spatial), `cat__native.country_China` (spatial), `cat__native.country_Columbia` (spatial), `cat__native.country_Cuba` (spatial), `cat__native.country_Dominican-Republic` (spatial), `cat__native.country_Ecuador` (spatial), `cat__native.country_El-Salvador` (spatial)
   - `uci-adult-income`: `native-country` (spatial), `native-country` (spatial)
   - `uci-census-income-94`: `full_or_part_time_employment_stat` (temporal), `region_of_previous_residence` (spatial), `state_of_previous_residence` (spatial), `live_in_this_house_1_year_ago` (temporal), `country_of_birth_father` (spatial), `country_of_birth_mother` (spatial), `country_of_birth_self` (spatial), `weeks_worked_in_year` (temporal), `year` (temporal), `full_or_part_time_employment_stat` (temporal)
 - **Semantic / Cross-Name Join Key Candidates (GNN):** `Country` ↔ `Country` (spatial, sim=1.00); `Country` ↔ `Country` (spatial, sim=1.00); `year` ↔ `Year` (temporal, sim=1.00); `year` ↔ `Year` (temporal, sim=1.00); `Year` ↔ `year` (temporal, sim=1.00); `Year` ↔ `Year` (temporal, sim=1.00); `Year` ↔ `Year` (temporal, sim=1.00); `State/Territory` ↔ `State` (spatial, sim=0.92)
@@ -364,9 +368,9 @@ The following data sources are critical for validating the identified links:
 
 | Integration Gate | Status | Assessment & Required Action |
 |---|---|---|
-| **1. Strict Identifier Validation** | `CONDITIONAL_PASS` | 8 exact shared spatial key(s); 94 cross-name pair(s) evaluated below. |
-| **2. Temporal Alignment** | `FAIL_NO_SHARED_TEMPORAL_KEY` | No exact shared temporal key across 7 datasets (query window: 2000–2026); align observation years/vintages before joining. |
-| **3. Unit Compatibility** | `FAIL_UNIT_HARMONIZATION_REQUIRED` | Multiple incompatible units detected within the same domain (life expectancy: %, USD, per 1,000, years; income: %, USD) — normalize via QUDT/Pint before statistical modeling. |
+| **1. Strict Identifier Validation** | `CONDITIONAL_PASS` | 8 exact shared spatial key(s); 452 cross-name pair(s) evaluated below. |
+| **2. Temporal Alignment** | `FAIL_NO_SHARED_TEMPORAL_KEY` | No exact shared temporal key across 8 datasets (query window: 2000–2026); align observation years/vintages before joining. |
+| **3. Unit Compatibility** | `FAIL_UNIT_HARMONIZATION_REQUIRED` | Multiple incompatible units detected within the same domain (life expectancy: %, L/person, USD, kg/m2, years; income: %, USD) — normalize via QUDT/Pint before statistical modeling. |
 
 ### Semantic Similarity vs. Technical Join Compatibility
 
@@ -381,7 +385,7 @@ The following data sources are critical for validating the identified links:
 | `Year <-> Year` | `temporal` | 1.00 | `CONDITIONAL_PASS` | Temporal fields; verify identical granularity (year/quarter/month) and survey wave alignment. |
 | `State/Territory <-> State` | `spatial` | 0.92 | `FAIL_NORMALIZATION_REQUIRED` | Same level (state_province) but representation/vintage mismatch (name_or_label/unspecified vs name_or_label/unspecified). |
 | `State/Territory <-> State` | `spatial` | 0.92 | `FAIL_NORMALIZATION_REQUIRED` | Same level (state_province) but representation/vintage mismatch (name_or_label/unspecified vs name_or_label/unspecified). |
-| `native-country <-> Country` | `spatial` | 0.91 | `FAIL_NORMALIZATION_REQUIRED` | Same level (country) but representation/vintage mismatch (name_or_label/unspecified vs name_or_label/unspecified). |
+| `native-country <-> cat__native.country__` | `spatial` | 0.92 | `FAIL_NORMALIZATION_REQUIRED` | Same level (country) but representation/vintage mismatch (name_or_label/unspecified vs name_or_label/unspecified). |
 
 ---
 
@@ -392,7 +396,7 @@ To prevent false cross-file linkage, initial join-key detection separates candid
 | Category | Join-Key Suitability | Detected Variables | Recommended Handling |
 |---|---|---|---|
 | **1. Entity identifiers** | Primary join-key candidate | `Census tract 2010 ID`, `Year`, `full_or_part_time_employment_stat`, `live_in_this_house_1_year_ago`, `weeks_worked_in_year` | Verify identical coding standard, vintage, and 1-to-1 cardinality. |
-| **2. Geographic attributes** | Requires normalization | `County Name`, `Does the tract have at least 35 acres in it?`, `Is there at least one abandoned mine in this census tract?`, `Percentage of tract that is disadvantaged by area`, `State/Territory`, `Tract experienced historic underinvestment`, `State`, `Country` *(+5 more)* | Standardize labels to ISO 3166 / FIPS codes before joining. |
+| **2. Geographic attributes** | Requires normalization | `County Name`, `Does the tract have at least 35 acres in it?`, `Is there at least one abandoned mine in this census tract?`, `Percentage of tract that is disadvantaged by area`, `State/Territory`, `Tract experienced historic underinvestment`, `State`, `Country` *(+48 more)* | Standardize labels to ISO 3166 / FIPS codes before joining. |
 | **3. Geographic classifications** | **Not a 1-to-1 join key** | `Names of Tribal areas within Census tract`, `region_of_previous_residence`, `Continent_Region` | Use only for stratification, filtering, or many-to-many grouping. |
 | **4. Survey questions** | **Not a join key** | *(none detected)* | Analytical/measurement item — never use as a cross-file linkage key. |
 | **5. Spatial coordinates** | Spatial join only | *(none detected)* | Requires point-in-polygon or distance join (WGS84 / EPSG:4326), not string equality. |
@@ -436,21 +440,45 @@ To prevent false cross-file linkage, initial join-key detection separates candid
 |---|---:|---|---|---|---|
 | `Country` ↔ `Country` | 1.00 | `country` ↔ `country` | `CANDIDATE_DIRECT_KEY_PENDING_VINTAGE_CHECK` | Yes (verify vintage) | Compatible level (country); verify identical ISO 3166-1 (alpha-2 / alpha-3 / numeric) coding and temporal validity. |
 | `State/Territory` ↔ `State` | 0.92 | `state_province` ↔ `state_province` | `CANDIDATE_DIRECT_KEY_PENDING_VINTAGE_CHECK` | Yes (verify vintage) | Compatible level (state_province); verify identical US State FIPS (2-digit) / ISO 3166-2 coding and temporal validity. |
+| `native-country` ↔ `cat__native.country__` | 0.92 | `country` ↔ `country` | `CANDIDATE_DIRECT_KEY_PENDING_VINTAGE_CHECK` | Yes (verify vintage) | Compatible level (country); verify identical ISO 3166-1 (alpha-2 / alpha-3 / numeric) coding and temporal validity. |
 | `native-country` ↔ `Country` | 0.91 | `country` ↔ `country` | `CANDIDATE_DIRECT_KEY_PENDING_VINTAGE_CHECK` | Yes (verify vintage) | Compatible level (country); verify identical ISO 3166-1 (alpha-2 / alpha-3 / numeric) coding and temporal validity. |
 | `country_of_birth_self` ↔ `Country` | 0.91 | `country` ↔ `country` | `CANDIDATE_DIRECT_KEY_PENDING_VINTAGE_CHECK` | Yes (verify vintage) | Compatible level (country); verify identical ISO 3166-1 (alpha-2 / alpha-3 / numeric) coding and temporal validity. |
+| `native-country` ↔ `cat__native.country_South` | 0.89 | `country` ↔ `country` | `CANDIDATE_DIRECT_KEY_PENDING_VINTAGE_CHECK` | Yes (verify vintage) | Compatible level (country); verify identical ISO 3166-1 (alpha-2 / alpha-3 / numeric) coding and temporal validity. |
 | `country_of_birth_mother` ↔ `Country` | 0.89 | `country` ↔ `country` | `CANDIDATE_DIRECT_KEY_PENDING_VINTAGE_CHECK` | Yes (verify vintage) | Compatible level (country); verify identical ISO 3166-1 (alpha-2 / alpha-3 / numeric) coding and temporal validity. |
+| `native-country` ↔ `cat__native.country_Canada` | 0.89 | `country` ↔ `country` | `CANDIDATE_DIRECT_KEY_PENDING_VINTAGE_CHECK` | Yes (verify vintage) | Compatible level (country); verify identical ISO 3166-1 (alpha-2 / alpha-3 / numeric) coding and temporal validity. |
 | `State/Territory` ↔ `Country` | 0.89 | `state_province` ↔ `country` | `NOT_INTERCHANGEABLE_HIERARCHY_MISMATCH` | **No** | Semantically related (state_province vs country) but NOT interchangeable 1-to-1 keys. Link only via explicit geographic hierarchy roll-up/aggregation (Country > State > County > Census Tract). |
+| `cat__native.country__` ↔ `Country` | 0.88 | `country` ↔ `country` | `CANDIDATE_DIRECT_KEY_PENDING_VINTAGE_CHECK` | Yes (verify vintage) | Compatible level (country); verify identical ISO 3166-1 (alpha-2 / alpha-3 / numeric) coding and temporal validity. |
+| `native-country` ↔ `cat__native.country_United-States` | 0.88 | `country` ↔ `country` | `CANDIDATE_DIRECT_KEY_PENDING_VINTAGE_CHECK` | Yes (verify vintage) | Compatible level (country); verify identical ISO 3166-1 (alpha-2 / alpha-3 / numeric) coding and temporal validity. |
 | `Country` ↔ `Continent_Region` | 0.88 | `country` ↔ `state_province` | `NOT_INTERCHANGEABLE_HIERARCHY_MISMATCH` | **No** | Semantically related (country vs state_province) but NOT interchangeable 1-to-1 keys. Link only via explicit geographic hierarchy roll-up/aggregation (Country > State > County > Census Tract). |
-| `country_of_birth_father` ↔ `Country` | 0.88 | `country` ↔ `country` | `CANDIDATE_DIRECT_KEY_PENDING_VINTAGE_CHECK` | Yes (verify vintage) | Compatible level (country); verify identical ISO 3166-1 (alpha-2 / alpha-3 / numeric) coding and temporal validity. |
-| `state_of_previous_residence` ↔ `State` | 0.87 | `state_province` ↔ `state_province` | `CANDIDATE_DIRECT_KEY_PENDING_VINTAGE_CHECK` | Yes (verify vintage) | Compatible level (state_province); verify identical US State FIPS (2-digit) / ISO 3166-2 coding and temporal validity. |
-| `County Name` ↔ `Country` | 0.87 | `county_municipality` ↔ `country` | `NOT_INTERCHANGEABLE_HIERARCHY_MISMATCH` | **No** | Semantically related (county_municipality vs country) but NOT interchangeable 1-to-1 keys. Link only via explicit geographic hierarchy roll-up/aggregation (Country > State > County > Census Tract). |
-| `State/Territory` ↔ `state_of_previous_residence` | 0.85 | `state_province` ↔ `state_province` | `CANDIDATE_DIRECT_KEY_PENDING_VINTAGE_CHECK` | Yes (verify vintage) | Compatible level (state_province); verify identical US State FIPS (2-digit) / ISO 3166-2 coding and temporal validity. |
-| `State` ↔ `Country` | 0.85 | `state_province` ↔ `country` | `NOT_INTERCHANGEABLE_HIERARCHY_MISMATCH` | **No** | Semantically related (state_province vs country) but NOT interchangeable 1-to-1 keys. Link only via explicit geographic hierarchy roll-up/aggregation (Country > State > County > Census Tract). |
 
 ### Temporal Validity Warnings for Geographical Entities
 - Query window (2000–2026) crosses census boundary revision year(s) 2010, 2020: Census tract GEOIDs and county/state boundaries may split, merge, or change codes across vintages.
 - Country-level entities require temporal validity checks against ISO 3166-1/3166-3 historical changes (e.g., country splits, mergers, or name changes across the observation period).
 
+
+---
+
+## SSSOM (Simple Standard for Sharing Ontological Mappings)
+
+Exported **41** candidate mappings in [SSSOM](https://mapping-commons.github.io/sssom/) format (`skos:exactMatch` >= 0.90, `skos:closeMatch` >= 0.80, `skos:relatedMatch` < 0.80; `semapv:SemanticSimilarityThresholdMatching`).
+
+| Subject Label | Predicate | Object Label / Target | Similarity | Justification | Status |
+|---|---|---|---:|---|---|
+| `Life expectancy (years)` | `skos:relatedMatch` | `life_expectancy` | 0.733 | `semapv:LexicalMatching` | `automated_unreviewed_draft; candidate_cross_domain_bridge` |
+| `Low life expectancy (percentile)` | `skos:relatedMatch` | `low_life_expectancy_percentile` | 0.730 | `semapv:LexicalMatching` | `automated_unreviewed_draft; candidate_cross_domain_bridge` |
+| `Median household income as a percent of area median income` | `skos:relatedMatch` | `median_household_income_ratio` | 0.718 | `semapv:LexicalMatching` | `automated_unreviewed_draft; candidate_cross_domain_bridge` |
+| `Adjusted percent of individuals below 200% Federal Poverty Line` | `skos:relatedMatch` | `percent_below_200_poverty_line_adjusted` | 0.704 | `semapv:LexicalMatching` | `automated_unreviewed_draft; candidate_cross_domain_bridge` |
+| `Percent of individuals below 200% Federal Poverty Line` | `skos:relatedMatch` | `percent_below_200_poverty_line` | 0.693 | `semapv:LexicalMatching` | `automated_unreviewed_draft; candidate_cross_domain_bridge` |
+| `Median value ($) of owner-occupied housing units (percentile)` | `skos:relatedMatch` | `median_housing_value_percentile` | 0.692 | `semapv:LexicalMatching` | `automated_unreviewed_draft; candidate_cross_domain_bridge` |
+| `Median value ($) of owner-occupied housing units` | `skos:relatedMatch` | `median_housing_value` | 0.691 | `semapv:LexicalMatching` | `automated_unreviewed_draft; candidate_cross_domain_bridge` |
+| `Percent of individuals < 100% Federal Poverty Line (percentile)` | `skos:relatedMatch` | `percent_below_100_poverty_line_percentile` | 0.691 | `semapv:LexicalMatching` | `automated_unreviewed_draft; candidate_cross_domain_bridge` |
+| `Income_composition_of_resources` | `skos:relatedMatch` | `income_composition_of_resources` | 0.705 | `semapv:LexicalMatching` | `automated_unreviewed_draft; candidate_cross_domain_bridge` |
+| `LE` | `skos:relatedMatch` | `life_expectancy` | 0.672 | `semapv:LexicalMatching` | `automated_unreviewed_draft; candidate_cross_domain_bridge` |
+| `education` | `skos:relatedMatch` | `education_level` | 0.670 | `semapv:LexicalMatching` | `automated_unreviewed_draft; candidate_cross_domain_bridge` |
+| `income` | `skos:relatedMatch` | `annual_income` | 0.668 | `semapv:LexicalMatching` | `automated_unreviewed_draft; candidate_cross_domain_bridge` |
+| `capital-loss` | `skos:relatedMatch` | `capital_losses` | 0.662 | `semapv:LexicalMatching` | `automated_unreviewed_draft; candidate_cross_domain_bridge` |
+| `cat__education_10th` | `skos:relatedMatch` | `education_10th_grade` | 0.655 | `semapv:LexicalMatching` | `automated_unreviewed_draft; candidate_cross_domain_bridge` |
+| `Total_expenditure` | `skos:relatedMatch` | `total_expenditure` | 0.654 | `semapv:LexicalMatching` | `automated_unreviewed_draft; candidate_cross_domain_bridge` |
 
 
 ---
