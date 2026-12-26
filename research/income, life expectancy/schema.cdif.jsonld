@@ -17,7 +17,7 @@
   "dct:conformsTo": "https://w3id.org/cdif/core/1.1",
   "schema:name": "Automated Candidate Variable Discovery (Unreviewed Draft): income -> life expectancy",
   "schema:description": "GNN-clustered and LLM-curated CDIF 1.1 variable schema for 'Cross-Domain Bridges: income -> life expectancy' (29 variables).",
-  "schema:dateModified": "2026-12-26T00:44:03.783559+00:00",
+  "schema:dateModified": "2026-12-26T00:48:50.168712+00:00",
   "schema:keywords": [
     "Cross-Domain Bridges: income -> life expectancy",
     "CDIF",
@@ -33,7 +33,7 @@
       ],
       "schema:name": "life_expectancy",
       "schema:alternateName": "Life expectancy (years)",
-      "schema:description": "Average number of years a person is expected to live.",
+      "schema:description": "The average number of years a person is expected to live.",
       "cdif:physicalDataType": "xsd:double",
       "schema:unitText": "yr",
       "schema:isPartOf": "Outcome (life expectancy) — B6ULET",
@@ -42,6 +42,7 @@
         "column": "Life expectancy (years)",
         "transformation": "None"
       },
+      "cdif:canonicalConcept": "cdif:concept/life_expectancy",
       "cdif:gnnPrediction": {
         "cdif:bridgeScore": 0.7332,
         "cdif:domainScores": {
@@ -50,7 +51,7 @@
         },
         "cdif:modelIdentifier": "codata/cdif-leppard",
         "cdif:modelVersion": "appnp-2layer-768d-v1",
-        "cdif:evaluationTimestamp": "2026-12-26T00:44:03Z",
+        "cdif:evaluationTimestamp": "2026-12-26T00:48:49Z",
         "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
       }
     },
@@ -62,7 +63,7 @@
       ],
       "schema:name": "low_life_expectancy_percentile",
       "schema:alternateName": "Low life expectancy (percentile)",
-      "schema:description": "The percentile rank of a location based on low life expectancy levels.",
+      "schema:description": "The percentile ranking of areas with low life expectancy.",
       "cdif:physicalDataType": "xsd:double",
       "schema:unitText": "percentile",
       "schema:isPartOf": "Outcome (life expectancy) — B6ULET",
@@ -71,6 +72,7 @@
         "column": "Low life expectancy (percentile)",
         "transformation": "None"
       },
+      "cdif:canonicalConcept": "cdif:concept/low_life_expectancy_percentile",
       "cdif:gnnPrediction": {
         "cdif:bridgeScore": 0.7303,
         "cdif:domainScores": {
@@ -79,7 +81,7 @@
         },
         "cdif:modelIdentifier": "codata/cdif-leppard",
         "cdif:modelVersion": "appnp-2layer-768d-v1",
-        "cdif:evaluationTimestamp": "2026-12-26T00:44:03Z",
+        "cdif:evaluationTimestamp": "2026-12-26T00:48:49Z",
         "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
       }
     },
@@ -89,9 +91,9 @@
         "cdi:InstanceVariable",
         "schema:PropertyValue"
       ],
-      "schema:name": "median_household_income_percent_ami",
+      "schema:name": "median_household_income_pct_ami",
       "schema:alternateName": "Median household income as a percent of area median income",
-      "schema:description": "The median household income expressed as a percentage of the area median income.",
+      "schema:description": "Median household income expressed as a percentage of the area median income.",
       "cdif:physicalDataType": "xsd:double",
       "schema:unitText": "%",
       "schema:unitCode": "http://qudt.org/vocab/unit/PERCENT",
@@ -101,6 +103,7 @@
         "column": "Median household income as a percent of area median income",
         "transformation": "None"
       },
+      "cdif:canonicalConcept": "cdif:concept/median_household_income_pct_ami",
       "cdif:gnnPrediction": {
         "cdif:bridgeScore": 0.7176,
         "cdif:domainScores": {
@@ -109,7 +112,7 @@
         },
         "cdif:modelIdentifier": "codata/cdif-leppard",
         "cdif:modelVersion": "appnp-2layer-768d-v1",
-        "cdif:evaluationTimestamp": "2026-12-26T00:44:03Z",
+        "cdif:evaluationTimestamp": "2026-12-26T00:48:49Z",
         "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
       }
     },
@@ -119,7 +122,7 @@
         "cdi:InstanceVariable",
         "schema:PropertyValue"
       ],
-      "schema:name": "adjusted_percent_below_200_fpl",
+      "schema:name": "pct_below_200pct_fpl_adjusted",
       "schema:alternateName": "Adjusted percent of individuals below 200% Federal Poverty Line",
       "schema:description": "The adjusted percentage of the population living below 200% of the Federal Poverty Line.",
       "cdif:physicalDataType": "xsd:double",
@@ -131,6 +134,7 @@
         "column": "Adjusted percent of individuals below 200% Federal Poverty Line",
         "transformation": "None"
       },
+      "cdif:canonicalConcept": "cdif:concept/pct_below_200pct_fpl_adjusted",
       "cdif:gnnPrediction": {
         "cdif:bridgeScore": 0.7039,
         "cdif:domainScores": {
@@ -139,7 +143,7 @@
         },
         "cdif:modelIdentifier": "codata/cdif-leppard",
         "cdif:modelVersion": "appnp-2layer-768d-v1",
-        "cdif:evaluationTimestamp": "2026-12-26T00:44:03Z",
+        "cdif:evaluationTimestamp": "2026-12-26T00:48:49Z",
         "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
       }
     },
@@ -149,9 +153,9 @@
         "cdi:InstanceVariable",
         "schema:PropertyValue"
       ],
-      "schema:name": "percent_below_200_fpl",
+      "schema:name": "pct_below_200pct_fpl",
       "schema:alternateName": "Percent of individuals below 200% Federal Poverty Line",
-      "schema:description": "Percentage of the population living below 200% of the Federal Poverty Line.",
+      "schema:description": "The percentage of the population living below 200% of the Federal Poverty Line.",
       "cdif:physicalDataType": "xsd:double",
       "schema:unitText": "%",
       "schema:unitCode": "http://qudt.org/vocab/unit/PERCENT",
@@ -161,6 +165,7 @@
         "column": "Percent of individuals below 200% Federal Poverty Line",
         "transformation": "None"
       },
+      "cdif:canonicalConcept": "cdif:concept/pct_below_200pct_fpl",
       "cdif:gnnPrediction": {
         "cdif:bridgeScore": 0.693,
         "cdif:domainScores": {
@@ -169,7 +174,7 @@
         },
         "cdif:modelIdentifier": "codata/cdif-leppard",
         "cdif:modelVersion": "appnp-2layer-768d-v1",
-        "cdif:evaluationTimestamp": "2026-12-26T00:44:03Z",
+        "cdif:evaluationTimestamp": "2026-12-26T00:48:49Z",
         "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
       }
     },
@@ -181,7 +186,7 @@
       ],
       "schema:name": "median_housing_value_percentile",
       "schema:alternateName": "Median value ($) of owner-occupied housing units (percentile)",
-      "schema:description": "The percentile rank of the median value of owner-occupied housing units.",
+      "schema:description": "The percentile ranking of the median value of owner-occupied housing units.",
       "cdif:physicalDataType": "xsd:double",
       "schema:unitText": "percentile",
       "schema:isPartOf": "Predictor (income) — B6ULET",
@@ -190,6 +195,7 @@
         "column": "Median value ($) of owner-occupied housing units (percentile)",
         "transformation": "None"
       },
+      "cdif:canonicalConcept": "cdif:concept/median_housing_value_percentile",
       "cdif:gnnPrediction": {
         "cdif:bridgeScore": 0.6923,
         "cdif:domainScores": {
@@ -198,7 +204,7 @@
         },
         "cdif:modelIdentifier": "codata/cdif-leppard",
         "cdif:modelVersion": "appnp-2layer-768d-v1",
-        "cdif:evaluationTimestamp": "2026-12-26T00:44:03Z",
+        "cdif:evaluationTimestamp": "2026-12-26T00:48:49Z",
         "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
       }
     },
@@ -219,6 +225,7 @@
         "column": "Median value ($) of owner-occupied housing units",
         "transformation": "None"
       },
+      "cdif:canonicalConcept": "cdif:concept/median_housing_value",
       "cdif:gnnPrediction": {
         "cdif:bridgeScore": 0.6913,
         "cdif:domainScores": {
@@ -227,7 +234,7 @@
         },
         "cdif:modelIdentifier": "codata/cdif-leppard",
         "cdif:modelVersion": "appnp-2layer-768d-v1",
-        "cdif:evaluationTimestamp": "2026-12-26T00:44:03Z",
+        "cdif:evaluationTimestamp": "2026-12-26T00:48:49Z",
         "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
       }
     },
@@ -237,9 +244,9 @@
         "cdi:InstanceVariable",
         "schema:PropertyValue"
       ],
-      "schema:name": "percent_below_100_fpl_percentile",
+      "schema:name": "pct_below_100pct_fpl_percentile",
       "schema:alternateName": "Percent of individuals < 100% Federal Poverty Line (percentile)",
-      "schema:description": "The percentile rank of the percentage of individuals living below 100% of the Federal Poverty Line.",
+      "schema:description": "The percentile ranking of the percentage of individuals living below the Federal Poverty Line.",
       "cdif:physicalDataType": "xsd:double",
       "schema:unitText": "percentile",
       "schema:isPartOf": "Predictor (income) — B6ULET",
@@ -248,6 +255,7 @@
         "column": "Percent of individuals < 100% Federal Poverty Line (percentile)",
         "transformation": "None"
       },
+      "cdif:canonicalConcept": "cdif:concept/pct_below_100pct_fpl_percentile",
       "cdif:gnnPrediction": {
         "cdif:bridgeScore": 0.691,
         "cdif:domainScores": {
@@ -256,7 +264,7 @@
         },
         "cdif:modelIdentifier": "codata/cdif-leppard",
         "cdif:modelVersion": "appnp-2layer-768d-v1",
-        "cdif:evaluationTimestamp": "2026-12-26T00:44:03Z",
+        "cdif:evaluationTimestamp": "2026-12-26T00:48:49Z",
         "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
       }
     },
@@ -268,7 +276,7 @@
       ],
       "schema:name": "income_composition_of_resources",
       "schema:alternateName": "Income_composition_of_resources",
-      "schema:description": "A measure of the composition of income resources available to a population.",
+      "schema:description": "An indicator of the composition of resources available as income.",
       "cdif:physicalDataType": "xsd:double",
       "schema:isPartOf": "Outcome (life expectancy) — life-expectancy",
       "prov:wasDerivedFrom": {
@@ -276,6 +284,7 @@
         "column": "Income_composition_of_resources",
         "transformation": "None"
       },
+      "cdif:canonicalConcept": "cdif:concept/income_composition_of_resources",
       "cdif:gnnPrediction": {
         "cdif:bridgeScore": 0.7047,
         "cdif:domainScores": {
@@ -284,7 +293,7 @@
         },
         "cdif:modelIdentifier": "codata/cdif-leppard",
         "cdif:modelVersion": "appnp-2layer-768d-v1",
-        "cdif:evaluationTimestamp": "2026-12-26T00:44:03Z",
+        "cdif:evaluationTimestamp": "2026-12-26T00:48:49Z",
         "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
       }
     },
@@ -296,7 +305,7 @@
       ],
       "schema:name": "capital_losses",
       "schema:alternateName": "capital_losses",
-      "schema:description": "Total financial losses from the sale of capital assets.",
+      "schema:description": "Financial losses incurred from the sale of capital assets.",
       "cdif:physicalDataType": "xsd:double",
       "schema:unitText": "USD",
       "schema:isPartOf": "Predictor (income) — uci-census-income-94",
@@ -305,6 +314,7 @@
         "column": "capital_losses",
         "transformation": "None"
       },
+      "cdif:canonicalConcept": "cdif:concept/capital_losses",
       "cdif:gnnPrediction": {
         "cdif:bridgeScore": 0.6766,
         "cdif:domainScores": {
@@ -313,7 +323,7 @@
         },
         "cdif:modelIdentifier": "codata/cdif-leppard",
         "cdif:modelVersion": "appnp-2layer-768d-v1",
-        "cdif:evaluationTimestamp": "2026-12-26T00:44:03Z",
+        "cdif:evaluationTimestamp": "2026-12-26T00:48:49Z",
         "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
       }
     },
@@ -325,7 +335,7 @@
       ],
       "schema:name": "capital_gains",
       "schema:alternateName": "capital_gains",
-      "schema:description": "Total financial gains from the sale of capital assets.",
+      "schema:description": "Financial gains incurred from the sale of capital assets.",
       "cdif:physicalDataType": "xsd:double",
       "schema:unitText": "USD",
       "schema:isPartOf": "Predictor (income) — uci-census-income-94",
@@ -334,6 +344,7 @@
         "column": "capital_gains",
         "transformation": "None"
       },
+      "cdif:canonicalConcept": "cdif:concept/capital_gains",
       "cdif:gnnPrediction": {
         "cdif:bridgeScore": 0.6751,
         "cdif:domainScores": {
@@ -342,7 +353,7 @@
         },
         "cdif:modelIdentifier": "codata/cdif-leppard",
         "cdif:modelVersion": "appnp-2layer-768d-v1",
-        "cdif:evaluationTimestamp": "2026-12-26T00:44:03Z",
+        "cdif:evaluationTimestamp": "2026-12-26T00:48:49Z",
         "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
       }
     },
@@ -363,6 +374,7 @@
         "column": "LE",
         "transformation": "None"
       },
+      "cdif:canonicalConcept": "cdif:concept/life_expectancy",
       "cdif:gnnPrediction": {
         "cdif:bridgeScore": 0.6716,
         "cdif:domainScores": {
@@ -371,7 +383,7 @@
         },
         "cdif:modelIdentifier": "codata/cdif-leppard",
         "cdif:modelVersion": "appnp-2layer-768d-v1",
-        "cdif:evaluationTimestamp": "2026-12-26T00:44:03Z",
+        "cdif:evaluationTimestamp": "2026-12-26T00:48:49Z",
         "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
       }
     },
@@ -381,7 +393,7 @@
         "cdi:InstanceVariable",
         "schema:PropertyValue"
       ],
-      "schema:name": "annual_income",
+      "schema:name": "income",
       "schema:alternateName": "income",
       "schema:description": "The annual income of the individual.",
       "cdif:physicalDataType": "xsd:string",
@@ -391,6 +403,7 @@
         "column": "income",
         "transformation": "None"
       },
+      "cdif:canonicalConcept": "cdif:concept/income",
       "cdif:gnnPrediction": {
         "cdif:bridgeScore": 0.6685,
         "cdif:domainScores": {
@@ -399,7 +412,7 @@
         },
         "cdif:modelIdentifier": "codata/cdif-leppard",
         "cdif:modelVersion": "appnp-2layer-768d-v1",
-        "cdif:evaluationTimestamp": "2026-12-26T00:44:03Z",
+        "cdif:evaluationTimestamp": "2026-12-26T00:48:49Z",
         "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
       }
     },
@@ -409,9 +422,9 @@
         "cdi:InstanceVariable",
         "schema:PropertyValue"
       ],
-      "schema:name": "capital_losses",
+      "schema:name": "capital_loss",
       "schema:alternateName": "capital-loss",
-      "schema:description": "Total financial losses from the sale of capital assets.",
+      "schema:description": "Financial losses incurred from the sale of capital assets.",
       "cdif:physicalDataType": "xsd:double",
       "schema:unitText": "USD",
       "schema:isPartOf": "Predictor (income) — uci-adult-income",
@@ -420,6 +433,7 @@
         "column": "capital-loss",
         "transformation": "None"
       },
+      "cdif:canonicalConcept": "cdif:concept/capital_loss",
       "cdif:gnnPrediction": {
         "cdif:bridgeScore": 0.6621,
         "cdif:domainScores": {
@@ -428,7 +442,7 @@
         },
         "cdif:modelIdentifier": "codata/cdif-leppard",
         "cdif:modelVersion": "appnp-2layer-768d-v1",
-        "cdif:evaluationTimestamp": "2026-12-26T00:44:03Z",
+        "cdif:evaluationTimestamp": "2026-12-26T00:48:49Z",
         "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
       }
     },
@@ -440,14 +454,16 @@
       ],
       "schema:name": "total_expenditure",
       "schema:alternateName": "Total_expenditure",
-      "schema:description": "Total amount of expenditure, often used as a proxy for economic status.",
+      "schema:description": "Total amount of money spent on goods and services.",
       "cdif:physicalDataType": "xsd:double",
+      "schema:unitText": "USD",
       "schema:isPartOf": "Outcome (life expectancy) — life-expectancy",
       "prov:wasDerivedFrom": {
         "@id": "https://huggingface.co/datasets/Deydeyi/life-expectancy",
         "column": "Total_expenditure",
         "transformation": "None"
       },
+      "cdif:canonicalConcept": "cdif:concept/total_expenditure",
       "cdif:gnnPrediction": {
         "cdif:bridgeScore": 0.6544,
         "cdif:domainScores": {
@@ -456,7 +472,7 @@
         },
         "cdif:modelIdentifier": "codata/cdif-leppard",
         "cdif:modelVersion": "appnp-2layer-768d-v1",
-        "cdif:evaluationTimestamp": "2026-12-26T00:44:03Z",
+        "cdif:evaluationTimestamp": "2026-12-26T00:48:49Z",
         "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
       }
     },
@@ -466,9 +482,9 @@
         "cdi:InstanceVariable",
         "schema:PropertyValue"
       ],
-      "schema:name": "dividends_from_stocks",
+      "schema:name": "stock_dividends",
       "schema:alternateName": "dividends_from_stocks",
-      "schema:description": "Income received from stock dividends.",
+      "schema:description": "Income received from dividends on stock holdings.",
       "cdif:physicalDataType": "xsd:double",
       "schema:unitText": "USD",
       "schema:isPartOf": "Predictor (income) — uci-census-income-94",
@@ -477,6 +493,7 @@
         "column": "dividends_from_stocks",
         "transformation": "None"
       },
+      "cdif:canonicalConcept": "cdif:concept/stock_dividends",
       "cdif:gnnPrediction": {
         "cdif:bridgeScore": 0.6542,
         "cdif:domainScores": {
@@ -485,7 +502,7 @@
         },
         "cdif:modelIdentifier": "codata/cdif-leppard",
         "cdif:modelVersion": "appnp-2layer-768d-v1",
-        "cdif:evaluationTimestamp": "2026-12-26T00:44:03Z",
+        "cdif:evaluationTimestamp": "2026-12-26T00:48:49Z",
         "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
       }
     },
@@ -497,7 +514,7 @@
       ],
       "schema:name": "healthy_life_expectancy_at_birth",
       "schema:alternateName": "Healthy_life_expectancy_at_birth",
-      "schema:description": "Number of years a newborn is expected to live in good health.",
+      "schema:description": "The number of years a newborn is expected to live in good health.",
       "cdif:physicalDataType": "xsd:double",
       "schema:unitText": "yr",
       "schema:isPartOf": "Outcome (life expectancy) — WorldHappinessIndex_InflationDataset",
@@ -506,6 +523,7 @@
         "column": "Healthy_life_expectancy_at_birth",
         "transformation": "None"
       },
+      "cdif:canonicalConcept": "cdif:concept/healthy_life_expectancy_at_birth",
       "cdif:gnnPrediction": {
         "cdif:bridgeScore": 0.6457,
         "cdif:domainScores": {
@@ -514,7 +532,7 @@
         },
         "cdif:modelIdentifier": "codata/cdif-leppard",
         "cdif:modelVersion": "appnp-2layer-768d-v1",
-        "cdif:evaluationTimestamp": "2026-12-26T00:44:03Z",
+        "cdif:evaluationTimestamp": "2026-12-26T00:48:49Z",
         "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
       }
     },
@@ -524,9 +542,9 @@
         "cdi:InstanceVariable",
         "schema:PropertyValue"
       ],
-      "schema:name": "expenditure_percentage",
+      "schema:name": "percentage_expenditure",
       "schema:alternateName": "percentage_expenditure",
-      "schema:description": "The percentage of resources or income spent on a specific category.",
+      "schema:description": "Expenditure expressed as a percentage of total income or GDP.",
       "cdif:physicalDataType": "xsd:double",
       "schema:unitText": "%",
       "schema:unitCode": "http://qudt.org/vocab/unit/PERCENT",
@@ -536,6 +554,7 @@
         "column": "percentage_expenditure",
         "transformation": "None"
       },
+      "cdif:canonicalConcept": "cdif:concept/percentage_expenditure",
       "cdif:gnnPrediction": {
         "cdif:bridgeScore": 0.6431,
         "cdif:domainScores": {
@@ -544,7 +563,7 @@
         },
         "cdif:modelIdentifier": "codata/cdif-leppard",
         "cdif:modelVersion": "appnp-2layer-768d-v1",
-        "cdif:evaluationTimestamp": "2026-12-26T00:44:03Z",
+        "cdif:evaluationTimestamp": "2026-12-26T00:48:49Z",
         "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
       }
     },
@@ -556,7 +575,7 @@
       ],
       "schema:name": "gross_domestic_product",
       "schema:alternateName": "GDP",
-      "schema:description": "The total value of goods produced and services provided in a country during one year.",
+      "schema:description": "The total market value of all final goods and services produced within a country.",
       "cdif:physicalDataType": "xsd:double",
       "schema:unitText": "USD",
       "schema:isPartOf": "Outcome (life expectancy) — life-expectancy",
@@ -565,6 +584,7 @@
         "column": "GDP",
         "transformation": "None"
       },
+      "cdif:canonicalConcept": "cdif:concept/gross_domestic_product",
       "cdif:gnnPrediction": {
         "cdif:bridgeScore": 0.6386,
         "cdif:domainScores": {
@@ -573,7 +593,7 @@
         },
         "cdif:modelIdentifier": "codata/cdif-leppard",
         "cdif:modelVersion": "appnp-2layer-768d-v1",
-        "cdif:evaluationTimestamp": "2026-12-26T00:44:03Z",
+        "cdif:evaluationTimestamp": "2026-12-26T00:48:49Z",
         "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
       }
     },
@@ -583,9 +603,9 @@
         "cdi:InstanceVariable",
         "schema:PropertyValue"
       ],
-      "schema:name": "capital_gains",
+      "schema:name": "capital_gain",
       "schema:alternateName": "capital-gain",
-      "schema:description": "Total financial gains from the sale of capital assets.",
+      "schema:description": "Financial gains incurred from the sale of capital assets.",
       "cdif:physicalDataType": "xsd:double",
       "schema:unitText": "USD",
       "schema:isPartOf": "Predictor (income) — uci-adult-income",
@@ -594,6 +614,7 @@
         "column": "capital-gain",
         "transformation": "None"
       },
+      "cdif:canonicalConcept": "cdif:concept/capital_gain",
       "cdif:gnnPrediction": {
         "cdif:bridgeScore": 0.6379,
         "cdif:domainScores": {
@@ -602,7 +623,7 @@
         },
         "cdif:modelIdentifier": "codata/cdif-leppard",
         "cdif:modelVersion": "appnp-2layer-768d-v1",
-        "cdif:evaluationTimestamp": "2026-12-26T00:44:03Z",
+        "cdif:evaluationTimestamp": "2026-12-26T00:48:49Z",
         "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
       }
     },
@@ -614,15 +635,15 @@
       ],
       "schema:name": "adult_mortality_rate",
       "schema:alternateName": "Adult_Mortality",
-      "schema:description": "The death rate among adults per 1000 population.",
+      "schema:description": "The death rate among adults.",
       "cdif:physicalDataType": "xsd:double",
-      "schema:unitText": "per 1000",
       "schema:isPartOf": "Outcome (life expectancy) — life-expectancy",
       "prov:wasDerivedFrom": {
         "@id": "https://huggingface.co/datasets/Deydeyi/life-expectancy",
         "column": "Adult_Mortality",
         "transformation": "None"
       },
+      "cdif:canonicalConcept": "cdif:concept/adult_mortality_rate",
       "cdif:gnnPrediction": {
         "cdif:bridgeScore": 0.6378,
         "cdif:domainScores": {
@@ -631,7 +652,7 @@
         },
         "cdif:modelIdentifier": "codata/cdif-leppard",
         "cdif:modelVersion": "appnp-2layer-768d-v1",
-        "cdif:evaluationTimestamp": "2026-12-26T00:44:03Z",
+        "cdif:evaluationTimestamp": "2026-12-26T00:48:49Z",
         "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
       }
     },
@@ -641,17 +662,17 @@
         "cdi:InstanceVariable",
         "schema:PropertyValue"
       ],
-      "schema:name": "infant_mortality_rate",
+      "schema:name": "infant_deaths_rate",
       "schema:alternateName": "infant_deaths",
-      "schema:description": "Number of infant deaths per 1000 live births.",
+      "schema:description": "The number of infant deaths per 1,000 live births.",
       "cdif:physicalDataType": "xsd:double",
-      "schema:unitText": "per 1000",
       "schema:isPartOf": "Outcome (life expectancy) — life-expectancy",
       "prov:wasDerivedFrom": {
         "@id": "https://huggingface.co/datasets/Deydeyi/life-expectancy",
         "column": "infant_deaths",
         "transformation": "None"
       },
+      "cdif:canonicalConcept": "cdif:concept/infant_deaths_rate",
       "cdif:gnnPrediction": {
         "cdif:bridgeScore": 0.629,
         "cdif:domainScores": {
@@ -660,7 +681,7 @@
         },
         "cdif:modelIdentifier": "codata/cdif-leppard",
         "cdif:modelVersion": "appnp-2layer-768d-v1",
-        "cdif:evaluationTimestamp": "2026-12-26T00:44:03Z",
+        "cdif:evaluationTimestamp": "2026-12-26T00:48:49Z",
         "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
       }
     },
@@ -670,17 +691,17 @@
         "cdi:InstanceVariable",
         "schema:PropertyValue"
       ],
-      "schema:name": "under_five_mortality_rate",
+      "schema:name": "under_five_deaths_rate",
       "schema:alternateName": "under-five_deaths_",
-      "schema:description": "Number of deaths of children under five per 1000 live births.",
+      "schema:description": "The number of deaths of children under five per 1,000 live births.",
       "cdif:physicalDataType": "xsd:double",
-      "schema:unitText": "per 1000",
       "schema:isPartOf": "Outcome (life expectancy) — life-expectancy",
       "prov:wasDerivedFrom": {
         "@id": "https://huggingface.co/datasets/Deydeyi/life-expectancy",
         "column": "under-five_deaths_",
         "transformation": "None"
       },
+      "cdif:canonicalConcept": "cdif:concept/under_five_deaths_rate",
       "cdif:gnnPrediction": {
         "cdif:bridgeScore": 0.6215,
         "cdif:domainScores": {
@@ -689,7 +710,7 @@
         },
         "cdif:modelIdentifier": "codata/cdif-leppard",
         "cdif:modelVersion": "appnp-2layer-768d-v1",
-        "cdif:evaluationTimestamp": "2026-12-26T00:44:03Z",
+        "cdif:evaluationTimestamp": "2026-12-26T00:48:49Z",
         "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
       }
     },
@@ -701,7 +722,7 @@
       ],
       "schema:name": "life_expectancy",
       "schema:alternateName": "Life_expectancy_",
-      "schema:description": "The average life expectancy of the population.",
+      "schema:description": "The average number of years a person is expected to live.",
       "cdif:physicalDataType": "xsd:double",
       "schema:unitText": "yr",
       "schema:isPartOf": "Outcome (life expectancy) — life-expectancy",
@@ -710,6 +731,7 @@
         "column": "Life_expectancy_",
         "transformation": "None"
       },
+      "cdif:canonicalConcept": "cdif:concept/life_expectancy",
       "cdif:gnnPrediction": {
         "cdif:bridgeScore": 0.6185,
         "cdif:domainScores": {
@@ -718,7 +740,7 @@
         },
         "cdif:modelIdentifier": "codata/cdif-leppard",
         "cdif:modelVersion": "appnp-2layer-768d-v1",
-        "cdif:evaluationTimestamp": "2026-12-26T00:44:03Z",
+        "cdif:evaluationTimestamp": "2026-12-26T00:48:49Z",
         "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
       }
     },
@@ -739,6 +761,7 @@
         "column": "Census tract 2010 ID",
         "transformation": "None"
       },
+      "cdif:canonicalConcept": "cdif:concept/census_tract_2010_id",
       "cdif:variableRole": "join_key"
     },
     {
@@ -758,6 +781,7 @@
         "column": "County Name",
         "transformation": "None"
       },
+      "cdif:canonicalConcept": "cdif:concept/county_name",
       "cdif:variableRole": "join_key"
     },
     {
@@ -777,6 +801,7 @@
         "column": "Names of Tribal areas within Census tract",
         "transformation": "None"
       },
+      "cdif:canonicalConcept": "cdif:concept/names_of_tribal_areas_within_census_tract",
       "cdif:variableRole": "join_key"
     },
     {
@@ -790,6 +815,7 @@
       "schema:description": "[STUDY EXPOSURE] User-specified exposure/predictor variable 'healthcare expenditure' for income -> life expectancy.",
       "cdif:physicalDataType": "xsd:double",
       "schema:isPartOf": "Exposure Variable",
+      "cdif:canonicalConcept": "cdif:concept/healthcare_expenditure",
       "cdif:variableStatus": "required_exposure"
     },
     {
@@ -803,6 +829,7 @@
       "schema:description": "[STUDY EXPOSURE] User-specified exposure/predictor variable 'schooling' for income -> life expectancy.",
       "cdif:physicalDataType": "xsd:double",
       "schema:isPartOf": "Exposure Variable",
+      "cdif:canonicalConcept": "cdif:concept/schooling",
       "cdif:variableStatus": "required_exposure"
     }
   ],
@@ -1637,12 +1664,11 @@
     },
     "unit_compatibility": {
       "status": "FAIL_UNIT_HARMONIZATION_REQUIRED",
-      "detail": "Multiple incompatible units detected within the same domain (life expectancy: %, USD, per 1000, years; income: %, USD) — normalize via QUDT/Pint before statistical modeling.",
+      "detail": "Multiple incompatible units detected within the same domain (life expectancy: %, USD, years; income: %, USD) — normalize via QUDT/Pint before statistical modeling.",
       "conflicts": {
         "life expectancy": [
           "%",
           "USD",
-          "per 1000",
           "years"
         ],
         "income": [
@@ -1650,7 +1676,7 @@
           "USD"
         ]
       },
-      "missing_units": 2
+      "missing_units": 4
     }
   },
   "cdif:joinKeyTaxonomy": {
@@ -1782,7 +1808,7 @@
       "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
       "review_status": "unreviewed",
       "reviewer_id": "",
-      "source_evidence": "https://doi.org/10.7910/DVN/B6ULET | Average number of years a person is expected to live.",
+      "source_evidence": "https://doi.org/10.7910/DVN/B6ULET | The average number of years a person is expected to live.",
       "mapping_tool": "codata/cdif-leppard",
       "mapping_date": "2026-12-26",
       "comment": "candidate_cross_domain_gnn_bridge"
@@ -1800,7 +1826,7 @@
       "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
       "review_status": "unreviewed",
       "reviewer_id": "",
-      "source_evidence": "https://doi.org/10.7910/DVN/B6ULET | The percentile rank of a location based on low life expectancy levels.",
+      "source_evidence": "https://doi.org/10.7910/DVN/B6ULET | The percentile ranking of areas with low life expectancy.",
       "mapping_tool": "codata/cdif-leppard",
       "mapping_date": "2026-12-26",
       "comment": "candidate_cross_domain_gnn_bridge"
@@ -1809,8 +1835,8 @@
       "subject_id": "https://doi.org/10.7910/DVN/TPZ0OA#Median_household_income_as_a_percent_of_area_median_income",
       "subject_label": "Median household income as a percent of area median income",
       "predicate_id": "skos:relatedMatch",
-      "object_id": "cdif:concept/median_household_income_percent_ami",
-      "object_label": "median_household_income_percent_ami",
+      "object_id": "cdif:concept/median_household_income_pct_ami",
+      "object_label": "median_household_income_pct_ami",
       "mapping_justification": "cdif:GraphNeuralNetworkPredictionMatching",
       "similarity_score": 0.7176,
       "similarity_measure": "cdif-leppard:appnp_gnn_bridge",
@@ -1818,7 +1844,7 @@
       "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
       "review_status": "unreviewed",
       "reviewer_id": "",
-      "source_evidence": "https://doi.org/10.7910/DVN/TPZ0OA | The median household income expressed as a percentage of the area median income.",
+      "source_evidence": "https://doi.org/10.7910/DVN/TPZ0OA | Median household income expressed as a percentage of the area median income.",
       "mapping_tool": "codata/cdif-leppard",
       "mapping_date": "2026-12-26",
       "comment": "candidate_cross_domain_gnn_bridge"
@@ -1827,8 +1853,8 @@
       "subject_id": "https://doi.org/10.7910/DVN/B6ULET#Adjusted_percent_of_individuals_below_200_Federal_Poverty_Line",
       "subject_label": "Adjusted percent of individuals below 200% Federal Poverty Line",
       "predicate_id": "skos:relatedMatch",
-      "object_id": "cdif:concept/adjusted_percent_below_200_fpl",
-      "object_label": "adjusted_percent_below_200_fpl",
+      "object_id": "cdif:concept/pct_below_200pct_fpl_adjusted",
+      "object_label": "pct_below_200pct_fpl_adjusted",
       "mapping_justification": "cdif:GraphNeuralNetworkPredictionMatching",
       "similarity_score": 0.7039,
       "similarity_measure": "cdif-leppard:appnp_gnn_bridge",
@@ -1845,8 +1871,8 @@
       "subject_id": "https://doi.org/10.7910/DVN/B6ULET#Percent_of_individuals_below_200_Federal_Poverty_Line",
       "subject_label": "Percent of individuals below 200% Federal Poverty Line",
       "predicate_id": "skos:relatedMatch",
-      "object_id": "cdif:concept/percent_below_200_fpl",
-      "object_label": "percent_below_200_fpl",
+      "object_id": "cdif:concept/pct_below_200pct_fpl",
+      "object_label": "pct_below_200pct_fpl",
       "mapping_justification": "cdif:GraphNeuralNetworkPredictionMatching",
       "similarity_score": 0.693,
       "similarity_measure": "cdif-leppard:appnp_gnn_bridge",
@@ -1854,7 +1880,7 @@
       "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
       "review_status": "unreviewed",
       "reviewer_id": "",
-      "source_evidence": "https://doi.org/10.7910/DVN/B6ULET | Percentage of the population living below 200% of the Federal Poverty Line.",
+      "source_evidence": "https://doi.org/10.7910/DVN/B6ULET | The percentage of the population living below 200% of the Federal Poverty Line.",
       "mapping_tool": "codata/cdif-leppard",
       "mapping_date": "2026-12-26",
       "comment": "candidate_cross_domain_gnn_bridge"
@@ -1872,7 +1898,7 @@
       "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
       "review_status": "unreviewed",
       "reviewer_id": "",
-      "source_evidence": "https://doi.org/10.7910/DVN/B6ULET | The percentile rank of the median value of owner-occupied housing units.",
+      "source_evidence": "https://doi.org/10.7910/DVN/B6ULET | The percentile ranking of the median value of owner-occupied housing units.",
       "mapping_tool": "codata/cdif-leppard",
       "mapping_date": "2026-12-26",
       "comment": "candidate_cross_domain_gnn_bridge"
@@ -1899,8 +1925,8 @@
       "subject_id": "https://doi.org/10.7910/DVN/B6ULET#Percent_of_individuals_100_Federal_Poverty_Line_percentile",
       "subject_label": "Percent of individuals < 100% Federal Poverty Line (percentile)",
       "predicate_id": "skos:relatedMatch",
-      "object_id": "cdif:concept/percent_below_100_fpl_percentile",
-      "object_label": "percent_below_100_fpl_percentile",
+      "object_id": "cdif:concept/pct_below_100pct_fpl_percentile",
+      "object_label": "pct_below_100pct_fpl_percentile",
       "mapping_justification": "cdif:GraphNeuralNetworkPredictionMatching",
       "similarity_score": 0.691,
       "similarity_measure": "cdif-leppard:appnp_gnn_bridge",
@@ -1908,7 +1934,7 @@
       "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
       "review_status": "unreviewed",
       "reviewer_id": "",
-      "source_evidence": "https://doi.org/10.7910/DVN/B6ULET | The percentile rank of the percentage of individuals living below 100% of the Federal Poverty Line.",
+      "source_evidence": "https://doi.org/10.7910/DVN/B6ULET | The percentile ranking of the percentage of individuals living below the Federal Poverty Line.",
       "mapping_tool": "codata/cdif-leppard",
       "mapping_date": "2026-12-26",
       "comment": "candidate_cross_domain_gnn_bridge"
@@ -1926,7 +1952,43 @@
       "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
       "review_status": "unreviewed",
       "reviewer_id": "",
-      "source_evidence": "https://huggingface.co/datasets/Deydeyi/life-expectancy | A measure of the composition of income resources available to a population.",
+      "source_evidence": "https://huggingface.co/datasets/Deydeyi/life-expectancy | An indicator of the composition of resources available as income.",
+      "mapping_tool": "codata/cdif-leppard",
+      "mapping_date": "2026-12-26",
+      "comment": "candidate_cross_domain_gnn_bridge"
+    },
+    {
+      "subject_id": "https://huggingface.co/datasets/jlh/uci-census-income-94#capital_losses",
+      "subject_label": "capital_losses",
+      "predicate_id": "skos:relatedMatch",
+      "object_id": "cdif:concept/capital_losses",
+      "object_label": "capital_losses",
+      "mapping_justification": "cdif:GraphNeuralNetworkPredictionMatching",
+      "similarity_score": 0.6766,
+      "similarity_measure": "cdif-leppard:appnp_gnn_bridge",
+      "confidence": "",
+      "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
+      "review_status": "unreviewed",
+      "reviewer_id": "",
+      "source_evidence": "https://huggingface.co/datasets/jlh/uci-census-income-94 | Financial losses incurred from the sale of capital assets.",
+      "mapping_tool": "codata/cdif-leppard",
+      "mapping_date": "2026-12-26",
+      "comment": "candidate_cross_domain_gnn_bridge"
+    },
+    {
+      "subject_id": "https://huggingface.co/datasets/jlh/uci-census-income-94#capital_gains",
+      "subject_label": "capital_gains",
+      "predicate_id": "skos:relatedMatch",
+      "object_id": "cdif:concept/capital_gains",
+      "object_label": "capital_gains",
+      "mapping_justification": "cdif:GraphNeuralNetworkPredictionMatching",
+      "similarity_score": 0.6751,
+      "similarity_measure": "cdif-leppard:appnp_gnn_bridge",
+      "confidence": "",
+      "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
+      "review_status": "unreviewed",
+      "reviewer_id": "",
+      "source_evidence": "https://huggingface.co/datasets/jlh/uci-census-income-94 | Financial gains incurred from the sale of capital assets.",
       "mapping_tool": "codata/cdif-leppard",
       "mapping_date": "2026-12-26",
       "comment": "candidate_cross_domain_gnn_bridge"
@@ -1953,8 +2015,8 @@
       "subject_id": "https://huggingface.co/datasets/jlh/uci-census-income-94#income",
       "subject_label": "income",
       "predicate_id": "skos:relatedMatch",
-      "object_id": "cdif:concept/annual_income",
-      "object_label": "annual_income",
+      "object_id": "cdif:concept/income",
+      "object_label": "income",
       "mapping_justification": "cdif:GraphNeuralNetworkPredictionMatching",
       "similarity_score": 0.6685,
       "similarity_measure": "cdif-leppard:appnp_gnn_bridge",
@@ -1971,8 +2033,8 @@
       "subject_id": "https://huggingface.co/datasets/jlh/uci-adult-income#capital_loss",
       "subject_label": "capital-loss",
       "predicate_id": "skos:relatedMatch",
-      "object_id": "cdif:concept/capital_losses",
-      "object_label": "capital_losses",
+      "object_id": "cdif:concept/capital_loss",
+      "object_label": "capital_loss",
       "mapping_justification": "cdif:GraphNeuralNetworkPredictionMatching",
       "similarity_score": 0.6621,
       "similarity_measure": "cdif-leppard:appnp_gnn_bridge",
@@ -1980,7 +2042,7 @@
       "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
       "review_status": "unreviewed",
       "reviewer_id": "",
-      "source_evidence": "https://huggingface.co/datasets/jlh/uci-adult-income | Total financial losses from the sale of capital assets.",
+      "source_evidence": "https://huggingface.co/datasets/jlh/uci-adult-income | Financial losses incurred from the sale of capital assets.",
       "mapping_tool": "codata/cdif-leppard",
       "mapping_date": "2026-12-26",
       "comment": "candidate_cross_domain_gnn_bridge"
@@ -1998,7 +2060,25 @@
       "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
       "review_status": "unreviewed",
       "reviewer_id": "",
-      "source_evidence": "https://huggingface.co/datasets/Deydeyi/life-expectancy | Total amount of expenditure, often used as a proxy for economic status.",
+      "source_evidence": "https://huggingface.co/datasets/Deydeyi/life-expectancy | Total amount of money spent on goods and services.",
+      "mapping_tool": "codata/cdif-leppard",
+      "mapping_date": "2026-12-26",
+      "comment": "candidate_cross_domain_gnn_bridge"
+    },
+    {
+      "subject_id": "https://huggingface.co/datasets/jlh/uci-census-income-94#dividends_from_stocks",
+      "subject_label": "dividends_from_stocks",
+      "predicate_id": "skos:relatedMatch",
+      "object_id": "cdif:concept/stock_dividends",
+      "object_label": "stock_dividends",
+      "mapping_justification": "cdif:GraphNeuralNetworkPredictionMatching",
+      "similarity_score": 0.6542,
+      "similarity_measure": "cdif-leppard:appnp_gnn_bridge",
+      "confidence": "",
+      "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
+      "review_status": "unreviewed",
+      "reviewer_id": "",
+      "source_evidence": "https://huggingface.co/datasets/jlh/uci-census-income-94 | Income received from dividends on stock holdings.",
       "mapping_tool": "codata/cdif-leppard",
       "mapping_date": "2026-12-26",
       "comment": "candidate_cross_domain_gnn_bridge"
@@ -2016,7 +2096,7 @@
       "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
       "review_status": "unreviewed",
       "reviewer_id": "",
-      "source_evidence": "https://huggingface.co/datasets/AgraResearchLab/WorldHappinessIndex_InflationDataset | Number of years a newborn is expected to live in good health.",
+      "source_evidence": "https://huggingface.co/datasets/AgraResearchLab/WorldHappinessIndex_InflationDataset | The number of years a newborn is expected to live in good health.",
       "mapping_tool": "codata/cdif-leppard",
       "mapping_date": "2026-12-26",
       "comment": "candidate_cross_domain_gnn_bridge"
@@ -2025,8 +2105,8 @@
       "subject_id": "https://huggingface.co/datasets/Deydeyi/life-expectancy#percentage_expenditure",
       "subject_label": "percentage_expenditure",
       "predicate_id": "skos:relatedMatch",
-      "object_id": "cdif:concept/expenditure_percentage",
-      "object_label": "expenditure_percentage",
+      "object_id": "cdif:concept/percentage_expenditure",
+      "object_label": "percentage_expenditure",
       "mapping_justification": "cdif:GraphNeuralNetworkPredictionMatching",
       "similarity_score": 0.6431,
       "similarity_measure": "cdif-leppard:appnp_gnn_bridge",
@@ -2034,7 +2114,7 @@
       "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
       "review_status": "unreviewed",
       "reviewer_id": "",
-      "source_evidence": "https://huggingface.co/datasets/Deydeyi/life-expectancy | The percentage of resources or income spent on a specific category.",
+      "source_evidence": "https://huggingface.co/datasets/Deydeyi/life-expectancy | Expenditure expressed as a percentage of total income or GDP.",
       "mapping_tool": "codata/cdif-leppard",
       "mapping_date": "2026-12-26",
       "comment": "candidate_cross_domain_gnn_bridge"
@@ -2043,7 +2123,7 @@
       "subject_id": "https://huggingface.co/datasets/Deydeyi/life-expectancy#GDP",
       "subject_label": "GDP",
       "predicate_id": "skos:closeMatch",
-      "object_id": "https://ai.now.museum/export?ds=https%3A%2F%2Fdoi.org%2F10.17026%2FDANS-Z5Y-CKEZ&file=https%3A%2F%2Fssh.datastations.nl%2Fapi%2Faccess%2Fdatafile%2F211886%3Fformat%3Doriginal",
+      "object_id": "cdif:concept/gross_domestic_product",
       "object_label": "gross_domestic_product",
       "mapping_justification": "cdif:GraphNeuralNetworkPredictionMatching",
       "similarity_score": 0.813,
@@ -2052,7 +2132,7 @@
       "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
       "review_status": "unreviewed",
       "reviewer_id": "",
-      "source_evidence": "https://huggingface.co/datasets/Deydeyi/life-expectancy | The total value of goods produced and services provided in a country during one year.",
+      "source_evidence": "https://huggingface.co/datasets/Deydeyi/life-expectancy | The total market value of all final goods and services produced within a country. | gnn_sameAs=https://ai.now.museum/export?ds=https%3A%2F%2Fdoi.org%2F10.17026%2FDANS-Z5Y-CKEZ&file=https%3A%2F%2Fssh.datastations.nl%2Fapi%2Faccess%2Fdatafile%2F211886%3Fformat%3Doriginal",
       "mapping_tool": "codata/cdif-leppard",
       "mapping_date": "2026-12-26",
       "comment": "automated_gnn_neighbor_mapping"
@@ -2061,8 +2141,8 @@
       "subject_id": "https://huggingface.co/datasets/jlh/uci-adult-income#capital_gain",
       "subject_label": "capital-gain",
       "predicate_id": "skos:relatedMatch",
-      "object_id": "cdif:concept/capital_gains",
-      "object_label": "capital_gains",
+      "object_id": "cdif:concept/capital_gain",
+      "object_label": "capital_gain",
       "mapping_justification": "cdif:GraphNeuralNetworkPredictionMatching",
       "similarity_score": 0.6379,
       "similarity_measure": "cdif-leppard:appnp_gnn_bridge",
@@ -2070,7 +2150,7 @@
       "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
       "review_status": "unreviewed",
       "reviewer_id": "",
-      "source_evidence": "https://huggingface.co/datasets/jlh/uci-adult-income | Total financial gains from the sale of capital assets.",
+      "source_evidence": "https://huggingface.co/datasets/jlh/uci-adult-income | Financial gains incurred from the sale of capital assets.",
       "mapping_tool": "codata/cdif-leppard",
       "mapping_date": "2026-12-26",
       "comment": "candidate_cross_domain_gnn_bridge"
@@ -2088,7 +2168,7 @@
       "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
       "review_status": "unreviewed",
       "reviewer_id": "",
-      "source_evidence": "https://huggingface.co/datasets/Deydeyi/life-expectancy | The death rate among adults per 1000 population.",
+      "source_evidence": "https://huggingface.co/datasets/Deydeyi/life-expectancy | The death rate among adults.",
       "mapping_tool": "codata/cdif-leppard",
       "mapping_date": "2026-12-26",
       "comment": "candidate_cross_domain_gnn_bridge"
@@ -2097,8 +2177,8 @@
       "subject_id": "https://huggingface.co/datasets/Deydeyi/life-expectancy#infant_deaths",
       "subject_label": "infant_deaths",
       "predicate_id": "skos:relatedMatch",
-      "object_id": "cdif:concept/infant_mortality_rate",
-      "object_label": "infant_mortality_rate",
+      "object_id": "cdif:concept/infant_deaths_rate",
+      "object_label": "infant_deaths_rate",
       "mapping_justification": "cdif:GraphNeuralNetworkPredictionMatching",
       "similarity_score": 0.629,
       "similarity_measure": "cdif-leppard:appnp_gnn_bridge",
@@ -2106,7 +2186,7 @@
       "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
       "review_status": "unreviewed",
       "reviewer_id": "",
-      "source_evidence": "https://huggingface.co/datasets/Deydeyi/life-expectancy | Number of infant deaths per 1000 live births.",
+      "source_evidence": "https://huggingface.co/datasets/Deydeyi/life-expectancy | The number of infant deaths per 1,000 live births.",
       "mapping_tool": "codata/cdif-leppard",
       "mapping_date": "2026-12-26",
       "comment": "candidate_cross_domain_gnn_bridge"
@@ -2115,8 +2195,8 @@
       "subject_id": "https://huggingface.co/datasets/Deydeyi/life-expectancy#under_five_deaths",
       "subject_label": "under-five_deaths_",
       "predicate_id": "skos:relatedMatch",
-      "object_id": "cdif:concept/under_five_mortality_rate",
-      "object_label": "under_five_mortality_rate",
+      "object_id": "cdif:concept/under_five_deaths_rate",
+      "object_label": "under_five_deaths_rate",
       "mapping_justification": "cdif:GraphNeuralNetworkPredictionMatching",
       "similarity_score": 0.6215,
       "similarity_measure": "cdif-leppard:appnp_gnn_bridge",
@@ -2124,7 +2204,7 @@
       "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
       "review_status": "unreviewed",
       "reviewer_id": "",
-      "source_evidence": "https://huggingface.co/datasets/Deydeyi/life-expectancy | Number of deaths of children under five per 1000 live births.",
+      "source_evidence": "https://huggingface.co/datasets/Deydeyi/life-expectancy | The number of deaths of children under five per 1,000 live births.",
       "mapping_tool": "codata/cdif-leppard",
       "mapping_date": "2026-12-26",
       "comment": "candidate_cross_domain_gnn_bridge"
@@ -2133,7 +2213,7 @@
       "subject_id": "https://huggingface.co/datasets/Deydeyi/life-expectancy#Life_expectancy",
       "subject_label": "Life_expectancy_",
       "predicate_id": "skos:closeMatch",
-      "object_id": "https://doi.org/10.7910/DVN/XRNMXK",
+      "object_id": "cdif:concept/life_expectancy",
       "object_label": "life_expectancy",
       "mapping_justification": "cdif:GraphNeuralNetworkPredictionMatching",
       "similarity_score": 0.815,
@@ -2142,7 +2222,7 @@
       "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
       "review_status": "unreviewed",
       "reviewer_id": "",
-      "source_evidence": "https://huggingface.co/datasets/Deydeyi/life-expectancy | The average life expectancy of the population.",
+      "source_evidence": "https://huggingface.co/datasets/Deydeyi/life-expectancy | The average number of years a person is expected to live. | gnn_sameAs=https://doi.org/10.7910/DVN/XRNMXK",
       "mapping_tool": "codata/cdif-leppard",
       "mapping_date": "2026-12-26",
       "comment": "automated_gnn_neighbor_mapping"

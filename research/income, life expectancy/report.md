@@ -36,68 +36,64 @@
 
 ---
 
-# Interdisciplinary Research Analysis: Income $\rightarrow$ Life Expectancy
+# Interdisciplinary Analysis Report: Income $\rightarrow$ Life Expectancy
 
-This report analyzes the bridging variables identified by the `codata/cdif-leppard` Graph Neural Network to map the mechanistic pathways between economic status and longevity.
+This analysis utilizes Graph Neural Network (GNN) bridging variables to map the mechanistic links between economic status (income) and biological outcomes (life expectancy).
 
 ---
 
-### 1. Multi-Hop Pathways (income $\rightarrow$ life expectancy)
-The GNN identifies three primary "hops" or mechanistic channels through which income translates into life expectancy:
+### 1. Multi-Hop Pathways (Income $\rightarrow$ Life Expectancy)
 
-*   **The Material Wealth & Asset Path (Wealth Accumulation):**
-    $\text{Income} \rightarrow \text{Capital Gains/Dividends} \rightarrow \text{Housing Value (Owner-Occupied)} \rightarrow \text{Life Expectancy}$
-    This path suggests that it is not merely annual flow (income) but the conversion of income into stable assets (housing and capital) that provides the long-term stability and environmental quality necessary to extend life.
+The GNN identifies three primary "hops" or mechanisms through which income translates into longevity:
 
-*   **The Poverty Threshold Path (Survival Minimums):**
-    $\text{Income} \rightarrow \text{Federal Poverty Line \%} \rightarrow \text{Infant/Under-Five Mortality} \rightarrow \text{Life Expectancy}$
-    This pathway represents the "floor" effect. The high bridge scores for poverty percentiles link income directly to early-childhood mortality (Adult/Infant deaths), suggesting that income's impact on life expectancy is most acute at the lowest deciles where basic survival needs are unmet.
+**Pathway A: The Wealth-Asset Accumulation Route (Stability)**
+*   **Income $\rightarrow$ Housing Value/Capital Gains $\rightarrow$ Life Expectancy**
+*   *Mechanism:* Higher income allows for the acquisition of owner-occupied housing and capital investments (dividends, gains). These act as "wealth buffers" that provide psychological stability, better living environments (reduced pollution, safer neighborhoods), and the ability to afford high-quality healthcare regardless of immediate cash flow.
 
-*   **The Resource Allocation Path (Consumption):**
-    $\text{Income} \rightarrow \text{Total/Percentage Expenditure} \rightarrow \text{Healthy Life Expectancy} \rightarrow \text{Life Expectancy}$
-    This path links income to the *utility* of money. The presence of "Total Expenditure" and "Income Composition of Resources" as bridges indicates that how income is spent (e.g., healthcare, nutrition, sanitation) is the mechanical trigger for "Healthy Life Expectancy."
+**Pathway B: The Poverty Threshold & Resource Deprivation Route (Survival)**
+*   **Income $\rightarrow$ % Below Federal Poverty Line $\rightarrow$ Life Expectancy**
+*   *Mechanism:* This is a negative-pressure pathway. Falling below the 200% Federal Poverty Line triggers a cascade of deprivation: food insecurity, lack of preventive care, and increased exposure to environmental hazards. The GNN highlights the "Adjusted percent below 200% FPL" as a high-bridge variable, suggesting that relative poverty is a stronger predictor of mortality than absolute income.
+
+**Pathway C: The Expenditure & Public Health Infrastructure Route (Maintenance)**
+*   **Income $\rightarrow$ Total Expenditure/GDP $\rightarrow$ Adult/Infant Mortality $\rightarrow$ Life Expectancy**
+*   *Mechanism:* On a macro level (GDP) and micro level (Total Expenditure), income enables the purchase of health-maintaining services. This manifests as a reduction in "leaks" in life expectancy, specifically by lowering infant and under-five mortality rates through better prenatal care and sanitation.
 
 ---
 
 ### 2. Testable Cross-Domain Hypotheses
 
-*   **H1: The Asset-Stability Hypothesis.**
-    *   *Statement:* At a constant annual income level, individuals with higher "Median value of owner-occupied housing" will exhibit significantly higher life expectancy than renters, due to the mitigation of housing instability stress.
-    *   *Falsification:* No significant difference in life expectancy between homeowners and renters when income is controlled.
+Based on the bridge scores, the following hypotheses are proposed:
 
-*   **H2: The Poverty Threshold Nonlinearity Hypothesis.**
-    *   *Statement:* The correlation between income and life expectancy is non-linear; the bridge effect is strongest (highest slope) for individuals moving from <100% to 200% of the Federal Poverty Line, and plateaus thereafter.
-    *   *Falsification:* The relationship between income and life expectancy remains linear across all income quartiles.
-
-*   **H3: The Expenditure Efficiency Hypothesis.**
-    *   *Statement:* The "Income Composition of Resources" is a stronger predictor of "Healthy Life Expectancy" than gross "GDP" or "Income [USD]" alone.
-    *   *Falsification:* Gross income is a sufficient predictor of longevity regardless of how those resources are composed or expended.
+*   **H1: Asset-Based Resilience Hypothesis:** Individuals with high capital gains and housing equity will exhibit higher life expectancy than individuals with equivalent annual income but no assets, due to the reduction in chronic cortisol-driven stress associated with financial volatility.
+*   **H2: The "Poverty Floor" Nonlinearity:** There is a non-linear "step-function" relationship where life expectancy gains accelerate significantly only once a household crosses the 200% Federal Poverty Line threshold, rather than a linear increase across all income brackets.
+*   **H3: Expenditure Efficiency Hypothesis:** In regions with high GDP, the correlation between individual "Total Expenditure" and "Life Expectancy" will be weaker than in low-GDP regions, suggesting that public infrastructure (socialized health) mediates the necessity of private spending for longevity.
 
 ---
 
 ### 3. Likely Confounders & Missing Covariates
 
-To prevent collider bias or spurious correlations, the following variables must be controlled:
+To prevent collider bias or spurious correlations, the following must be controlled:
 
-*   **Education Level:** A major confounder; education increases both income and health literacy (life expectancy).
-*   **Geographic Infrastructure:** "Median value of housing" may be a proxy for living in a zip code with better hospitals, cleaner air, and lower crime (Environmental Determinants of Health).
-*   **Genetic Predisposition/Chronic Condition Burden:** Pre-existing health status can limit income-earning potential and simultaneously reduce life expectancy (Reverse Causality).
-*   **Public Health Policy:** National health insurance or social safety nets can decouple the link between "Federal Poverty Line" and "Infant Mortality."
+*   **Education Level:** A primary confounder; education increases both income and health literacy (leading to higher LE), potentially inflating the bridge score between the two.
+*   **Geographic Location/Urbanicity:** "Median value of owner-occupied housing" is highly dependent on zip code. Urban areas may have higher housing values but higher pollution/stress, while rural areas may have lower values but better air quality.
+*   **Genetics/Epigenetics:** Baseline biological predisposition to longevity can influence a person's ability to remain productive and earn higher income over a lifetime (reverse causality).
+*   **Healthcare Access (Insurance Status):** Income provides the *means* to pay, but insurance provides the *access*. Without controlling for insurance, the "Total Expenditure" variable may be biased.
 
 ---
 
 ### 4. Reusable Datasets
 
-The following datasets provided the bridging variables for this analysis:
+The following sources provide the empirical basis for these links:
 
-| Variable Category | DOI / URL |
+| Domain/Variable Focus | DOI / Source URL |
 | :--- | :--- |
-| **Socio-Economic/Poverty (US)** | [https://doi.org/10.7910/DVN/B6ULET](https://doi.org/10.7910/DVN/B6ULET) |
+| **Socioeconomic/Housing/Poverty** | [https://doi.org/10.7910/DVN/B6ULET](https://doi.org/10.7910/DVN/B6ULET) |
 | **Area Median Income** | [https://doi.org/10.7910/DVN/TPZ0OA](https://doi.org/10.7910/DVN/TPZ0OA) |
-| **Global Life Expectancy/Expenditure** | [https://huggingface.co/datasets/Deydeyi/life-expectancy](https://huggingface.co/datasets/Deydeyi/life-expectancy) |
-| **Census Income/Capital Gains** | [https://huggingface.co/datasets/jlh/uci-census-income-94](https://huggingface.co/datasets/jlh/uci-census-income-94) & [https://huggingface.co/datasets/jlh/uci-adult-income](https://huggingface.co/datasets/jlh/uci-adult-income) |
-| **US State Life Expectancy (2020)** | [https://huggingface.co/datasets/HHS-Official/us-state-life-expectancy-by-sex-2020](https://huggingface.co/datasets/HHS-Official/us-state-life-expectancy-by-sex-2020) |
-| **World Happiness/Inflation** | [https://huggingface.co/datasets/AgraResearchLab/WorldHappinessIndex_InflationDataset](https://huggingface.co/datasets/AgraResearchLab/WorldHappinessIndex_InflationDataset) |
+| **Census Income/Capital Gains** | [https://huggingface.co/datasets/jlh/uci-census-income-94](https://huggingface.co/datasets/jlh/uci-census-income-94) |
+| **Census Adult Income** | [https://huggingface.co/datasets/jlh/uci-adult-income](https://huggingface.co/datasets/jlh/uci-adult-income) |
+| **Life Expectancy/GDP/Mortality** | [https://huggingface.co/datasets/Deydeyi/life-expectancy](https://huggingface.co/datasets/Deydeyi/life-expectancy) |
+| **US State Life Expectancy** | [https://huggingface.co/datasets/HHS-Official/us-state-life-expectancy-by-sex-2020](https://huggingface.co/datasets/HHS-Official/us-state-life-expectancy-by-sex-2020) |
+| **World Happiness/Healthy LE** | [https://huggingface.co/datasets/AgraResearchLab/WorldHappinessIndex_InflationDataset](https://huggingface.co/datasets/AgraResearchLab/WorldHappinessIndex_InflationDataset) |
 ---
 
 ## GNN Prediction Validation (Gold-Standard Benchmark: `es-metadata-gold-standard`)
@@ -378,7 +374,7 @@ The following datasets provided the bridging variables for this analysis:
 |---|---|---|
 | **1. Strict Identifier Validation** | `CONDITIONAL_PASS` | 8 exact shared spatial key(s); 94 cross-name pair(s) evaluated below. |
 | **2. Temporal Alignment** | `FAIL_NO_SHARED_TEMPORAL_KEY` | No exact shared temporal key across 7 datasets (query window: 2000–2026); align observation years/vintages before joining. |
-| **3. Unit Compatibility** | `FAIL_UNIT_HARMONIZATION_REQUIRED` | Multiple incompatible units detected within the same domain (life expectancy: %, USD, per 1000, years; income: %, USD) — normalize via QUDT/Pint before statistical modeling. |
+| **3. Unit Compatibility** | `FAIL_UNIT_HARMONIZATION_REQUIRED` | Multiple incompatible units detected within the same domain (life expectancy: %, USD, years; income: %, USD) — normalize via QUDT/Pint before statistical modeling. |
 
 ### Semantic Similarity vs. Technical Join Compatibility
 
@@ -468,7 +464,7 @@ To prevent false cross-file linkage, initial join-key detection separates candid
 
 ## SSSOM (Simple Standard for Sharing Ontological Mappings)
 
-Exported **31** candidate mappings in [SSSOM](https://mapping-commons.github.io/sssom/) format (`skos:exactMatch` >= 0.90, `skos:closeMatch` >= 0.80, `skos:relatedMatch` < 0.80; GNN predictions use dedicated `cdif:GraphNeuralNetworkPredictionMatching`, reserving `semapv:LexicalMatching` strictly for lexical algorithms).
+Exported **34** candidate mappings in [SSSOM](https://mapping-commons.github.io/sssom/) format (`skos:exactMatch` >= 0.90, `skos:closeMatch` >= 0.80, `skos:relatedMatch` < 0.80; GNN predictions use dedicated `cdif:GraphNeuralNetworkPredictionMatching`, reserving `semapv:LexicalMatching` strictly for lexical algorithms).
 
 - **Review Status Convention:** Structured `review_status` (`unreviewed` | `accepted` | `rejected`) + `reviewer_id` (ORCID upon expert curation).
 - **Confidence Calibration:** Raw `similarity_score` is preserved; `confidence` remains blank (`uncalibrated_pending_independent_expert_evaluation`) until calibrated against an independent expert-annotated benchmark.
@@ -476,21 +472,21 @@ Exported **31** candidate mappings in [SSSOM](https://mapping-commons.github.io/
 
 | Subject Label | Predicate | Object Label / Target | Raw Sim | Review Status | Justification | Evidence Reference |
 |---|---|---|---:|---|---|---|
-| `Life expectancy (years)` | `skos:relatedMatch` | `life_expectancy` | 0.733 | `unreviewed` | `cdif:GraphNeuralNetworkPredictionMatching` | https://doi.org/10.7910/DVN/B6ULET \| Average number of years a person is expected to live |
-| `Low life expectancy (percentile)` | `skos:relatedMatch` | `low_life_expectancy_percentile` | 0.730 | `unreviewed` | `cdif:GraphNeuralNetworkPredictionMatching` | https://doi.org/10.7910/DVN/B6ULET \| The percentile rank of a location based on low life  |
-| `Median household income as a percent of area median income` | `skos:relatedMatch` | `median_household_income_percent_ami` | 0.718 | `unreviewed` | `cdif:GraphNeuralNetworkPredictionMatching` | https://doi.org/10.7910/DVN/TPZ0OA \| The median household income expressed as a percentag |
-| `Adjusted percent of individuals below 200% Federal Poverty Line` | `skos:relatedMatch` | `adjusted_percent_below_200_fpl` | 0.704 | `unreviewed` | `cdif:GraphNeuralNetworkPredictionMatching` | https://doi.org/10.7910/DVN/B6ULET \| The adjusted percentage of the population living bel |
-| `Percent of individuals below 200% Federal Poverty Line` | `skos:relatedMatch` | `percent_below_200_fpl` | 0.693 | `unreviewed` | `cdif:GraphNeuralNetworkPredictionMatching` | https://doi.org/10.7910/DVN/B6ULET \| Percentage of the population living below 200% of th |
-| `Median value ($) of owner-occupied housing units (percentile)` | `skos:relatedMatch` | `median_housing_value_percentile` | 0.692 | `unreviewed` | `cdif:GraphNeuralNetworkPredictionMatching` | https://doi.org/10.7910/DVN/B6ULET \| The percentile rank of the median value of owner-occ |
+| `Life expectancy (years)` | `skos:relatedMatch` | `life_expectancy` | 0.733 | `unreviewed` | `cdif:GraphNeuralNetworkPredictionMatching` | https://doi.org/10.7910/DVN/B6ULET \| The average number of years a person is expected to  |
+| `Low life expectancy (percentile)` | `skos:relatedMatch` | `low_life_expectancy_percentile` | 0.730 | `unreviewed` | `cdif:GraphNeuralNetworkPredictionMatching` | https://doi.org/10.7910/DVN/B6ULET \| The percentile ranking of areas with low life expect |
+| `Median household income as a percent of area median income` | `skos:relatedMatch` | `median_household_income_pct_ami` | 0.718 | `unreviewed` | `cdif:GraphNeuralNetworkPredictionMatching` | https://doi.org/10.7910/DVN/TPZ0OA \| Median household income expressed as a percentage of |
+| `Adjusted percent of individuals below 200% Federal Poverty Line` | `skos:relatedMatch` | `pct_below_200pct_fpl_adjusted` | 0.704 | `unreviewed` | `cdif:GraphNeuralNetworkPredictionMatching` | https://doi.org/10.7910/DVN/B6ULET \| The adjusted percentage of the population living bel |
+| `Percent of individuals below 200% Federal Poverty Line` | `skos:relatedMatch` | `pct_below_200pct_fpl` | 0.693 | `unreviewed` | `cdif:GraphNeuralNetworkPredictionMatching` | https://doi.org/10.7910/DVN/B6ULET \| The percentage of the population living below 200% o |
+| `Median value ($) of owner-occupied housing units (percentile)` | `skos:relatedMatch` | `median_housing_value_percentile` | 0.692 | `unreviewed` | `cdif:GraphNeuralNetworkPredictionMatching` | https://doi.org/10.7910/DVN/B6ULET \| The percentile ranking of the median value of owner- |
 | `Median value ($) of owner-occupied housing units` | `skos:relatedMatch` | `median_housing_value` | 0.691 | `unreviewed` | `cdif:GraphNeuralNetworkPredictionMatching` | https://doi.org/10.7910/DVN/B6ULET \| The median market value of owner-occupied housing un |
-| `Percent of individuals < 100% Federal Poverty Line (percentile)` | `skos:relatedMatch` | `percent_below_100_fpl_percentile` | 0.691 | `unreviewed` | `cdif:GraphNeuralNetworkPredictionMatching` | https://doi.org/10.7910/DVN/B6ULET \| The percentile rank of the percentage of individuals |
-| `Income_composition_of_resources` | `skos:relatedMatch` | `income_composition_of_resources` | 0.705 | `unreviewed` | `cdif:GraphNeuralNetworkPredictionMatching` | https://huggingface.co/datasets/Deydeyi/life-expectancy \| A measure of the composition of |
+| `Percent of individuals < 100% Federal Poverty Line (percentile)` | `skos:relatedMatch` | `pct_below_100pct_fpl_percentile` | 0.691 | `unreviewed` | `cdif:GraphNeuralNetworkPredictionMatching` | https://doi.org/10.7910/DVN/B6ULET \| The percentile ranking of the percentage of individu |
+| `Income_composition_of_resources` | `skos:relatedMatch` | `income_composition_of_resources` | 0.705 | `unreviewed` | `cdif:GraphNeuralNetworkPredictionMatching` | https://huggingface.co/datasets/Deydeyi/life-expectancy \| An indicator of the composition |
+| `capital_losses` | `skos:relatedMatch` | `capital_losses` | 0.677 | `unreviewed` | `cdif:GraphNeuralNetworkPredictionMatching` | https://huggingface.co/datasets/jlh/uci-census-income-94 \| Financial losses incurred from |
+| `capital_gains` | `skos:relatedMatch` | `capital_gains` | 0.675 | `unreviewed` | `cdif:GraphNeuralNetworkPredictionMatching` | https://huggingface.co/datasets/jlh/uci-census-income-94 \| Financial gains incurred from  |
 | `LE` | `skos:relatedMatch` | `life_expectancy` | 0.672 | `unreviewed` | `cdif:GraphNeuralNetworkPredictionMatching` | https://huggingface.co/datasets/HHS-Official/us-state-life-expectancy-by-sex-2020 \| Life  |
-| `income` | `skos:relatedMatch` | `annual_income` | 0.668 | `unreviewed` | `cdif:GraphNeuralNetworkPredictionMatching` | https://huggingface.co/datasets/jlh/uci-census-income-94 \| The annual income of the indiv |
-| `capital-loss` | `skos:relatedMatch` | `capital_losses` | 0.662 | `unreviewed` | `cdif:GraphNeuralNetworkPredictionMatching` | https://huggingface.co/datasets/jlh/uci-adult-income \| Total financial losses from the sa |
-| `Total_expenditure` | `skos:relatedMatch` | `total_expenditure` | 0.654 | `unreviewed` | `cdif:GraphNeuralNetworkPredictionMatching` | https://huggingface.co/datasets/Deydeyi/life-expectancy \| Total amount of expenditure, of |
-| `Healthy_life_expectancy_at_birth` | `skos:relatedMatch` | `healthy_life_expectancy_at_birth` | 0.646 | `unreviewed` | `cdif:GraphNeuralNetworkPredictionMatching` | https://huggingface.co/datasets/AgraResearchLab/WorldHappinessIndex_InflationDataset \| Nu |
-| `percentage_expenditure` | `skos:relatedMatch` | `expenditure_percentage` | 0.643 | `unreviewed` | `cdif:GraphNeuralNetworkPredictionMatching` | https://huggingface.co/datasets/Deydeyi/life-expectancy \| The percentage of resources or  |
+| `income` | `skos:relatedMatch` | `income` | 0.668 | `unreviewed` | `cdif:GraphNeuralNetworkPredictionMatching` | https://huggingface.co/datasets/jlh/uci-census-income-94 \| The annual income of the indiv |
+| `capital-loss` | `skos:relatedMatch` | `capital_loss` | 0.662 | `unreviewed` | `cdif:GraphNeuralNetworkPredictionMatching` | https://huggingface.co/datasets/jlh/uci-adult-income \| Financial losses incurred from the |
+| `Total_expenditure` | `skos:relatedMatch` | `total_expenditure` | 0.654 | `unreviewed` | `cdif:GraphNeuralNetworkPredictionMatching` | https://huggingface.co/datasets/Deydeyi/life-expectancy \| Total amount of money spent on  |
 
 
 ---
