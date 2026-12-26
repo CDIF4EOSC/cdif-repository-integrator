@@ -23,6 +23,7 @@ import re
 import subprocess
 import sys
 import time
+import zipfile
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
@@ -198,14 +199,73 @@ def harvest_dataset(
             result["error"] = str(exc)
             return result
 
-    # 3. Kaggle dataset URL -> tag provider for cached cdif-hf-restore.py (downloads require Kaggle API auth)
+    # 3. Kaggle dataset URL -> download & unzip primary CSV/TSV/Parquet using KAGGLE_USERNAME/KAGGLE_KEY or ~/.kaggle/kaggle.json
     kg_m = re.match(r"https?://(?:www\.)?kaggle\.com/datasets/([^/?#]+/[^/?#]+)", source_url)
     if kg_m:
+        slug = kg_m.group(1)
         result["provider"] = "kaggle"
-        result["download_url"] = f"https://www.kaggle.com/datasets/{kg_m.group(1)}/croissant/download"
-        result["status"] = "metadata_only_kaggle_auth_required"
-        result["error"] = "Kaggle raw CSV download requires Kaggle API credentials; Croissant metadata restored via --restore-hf"
-        return result
+        dl_url = f"https://www.kaggle.com/api/v1/datasets/download/{slug}"
+        result["download_url"] = dl_url
+
+        kg_user = os.environ.get("KAGGLE_USERNAME", "").strip()
+        kg_key = os.environ.get("KAGGLE_KEY", "").strip()
+        if not (kg_user and kg_key):
+            kj = Path.home() / ".kaggle" / "kaggle.json"
+            if kj.exists():
+                try:
+                    kobj = json.loads(kj.read_text(encoding="utf-8"))
+                    kg_user = str(kobj.get("username") or "").strip()
+                    kg_key = str(kobj.get("key") or "").strip()
+                except Exception:
+                    pass
+
+        if not (kg_user and kg_key):
+            result["status"] = "metadata_only_kaggle_auth_required"
+            result["error"] = "Set KAGGLE_USERNAME & KAGGLE_KEY (or ~/.kaggle/kaggle.json) to download raw Kaggle files"
+            return result
+
+        if dry_run:
+            result["status"] = "dry_run_resolved"
+            return result
+
+        try:
+            extract_dir = raw_dir / f"kaggle_{_safe_fname(slug)}"
+            extract_dir.mkdir(parents=True, exist_ok=True)
+            zip_path = raw_dir / f"kaggle_{_safe_fname(slug)}.zip"
+            if not zip_path.exists():
+                dr = session.get(dl_url, auth=(kg_user, kg_key), timeout=timeout, stream=True)
+                dr.raise_for_status()
+                with zip_path.open("wb") as f:
+                    for chunk in dr.iter_content(chunk_size=65536):
+                        if chunk:
+                            f.write(chunk)
+            # Extract tabular files from the downloaded zip archive
+            tabular_files: List[Path] = []
+            with zipfile.ZipFile(zip_path, "r") as zf:
+                for member in zf.namelist():
+                    low_m = member.lower()
+                    if low_m.endswith((".csv", ".tsv", ".tab", ".parquet")) and not member.startswith("__MACOSX"):
+                        target = extract_dir / Path(member).name
+                        if not target.exists():
+                            with zf.open(member) as src, target.open("wb") as dst:
+                                dst.write(src.read())
+                        tabular_files.append(target)
+            if not tabular_files:
+                result["status"] = "no_tabular_files"
+                result["error"] = "Downloaded Kaggle zip contains no CSV/TSV/Parquet files"
+                return result
+            # Pick the largest tabular file as primary table
+            primary = max(tabular_files, key=lambda p: p.stat().st_size)
+            ext = primary.suffix.lower().lstrip(".")
+            result["format"] = "tsv" if ext in ("tsv", "tab") else ext
+            result["local_path"] = str(primary)
+            result["sha256"] = sha256_file(primary)
+            result["status"] = "harvested"
+            return result
+        except Exception as exc:
+            result["status"] = "harvest_failed"
+            result["error"] = str(exc)
+            return result
 
     # 4. Direct CSV/TSV/Parquet URL
     low_u = source_url.lower()
