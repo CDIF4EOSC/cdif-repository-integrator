@@ -2060,6 +2060,48 @@ def score_es_variables_with_gnn(
     return gnn_es_bridges, es_struct
 
 
+def filter_bridges_by_region(
+    bridges: List[Dict[str, Any]],
+    region: str,
+) -> Tuple[List[Dict[str, Any]], int]:
+    """Filter out variables/datasets that explicitly belong to a conflicting geographic region
+    when --region is specified (e.g. --region 'US,United States' excludes Africa, China, Europe, etc.)."""
+    if not region or not bridges:
+        return bridges, 0
+    reg_tokens = {t.strip().lower() for t in re.split(r"[,;/]+", region) if t.strip()}
+    # Known non-overlapping major regions/countries; any term NOT matching --region is treated as conflicting
+    _other_regions = [
+        "africa", "african", "china", "chinese", "india", "indian", "europe", "european",
+        "united kingdom", "britain", "british", "netherlands", "dutch", "norway", "norwegian",
+        "germany", "german", "france", "french", "spain", "spanish", "italy", "italian",
+        "brazil", "brazilian", "japan", "japanese", "australia", "australian", "canada", "canadian",
+        "nigeria", "kenya", "ghana", "ethiopia", "egypt", "chad", "sudan", "congo", "uganda",
+        "tanzania", "zimbabwe", "mozambique", "cameroon", "senegal", "mali", "niger", "benin",
+        "burkina", "malawi", "zambia", "angola", "namibia", "botswana", "rwanda", "burundi",
+        "somalia", "eritrea", "gambia", "guinea", "liberia", "sierra leone", "togo", "gabon",
+        "lesotho", "eswatini", "madagascar", "mauritius", "comoros", "djibouti", "algeria",
+        "morocco", "tunisia", "libya", "south africa", "ivory coast", "cote d ivoire", "c te d ivoire",
+        "asia", "asian", "latin america", "south america", "middle east", "russia", "russian",
+        "mexico", "mexican", "indonesia", "pakistan", "bangladesh", "vietnam", "thailand", "korea",
+    ]
+    conflict_terms = [r for r in _other_regions if not any(rt in r or r in rt for rt in reg_tokens)]
+    conflict_re = re.compile(r"\b(" + "|".join(re.escape(c) for c in conflict_terms) + r")\b", re.I) if conflict_terms else None
+    if not conflict_re:
+        return bridges, 0
+
+    kept: List[Dict[str, Any]] = []
+    removed = 0
+    for b in bridges:
+        blob = re.sub(r"[_\-/]+", " ", f"{b.get('dataset_name', '')} {b.get('dataset_id', '')} {b.get('variable', '')} {b.get('description', '')}")
+        if conflict_re.search(blob):
+            removed += 1
+            continue
+        kept.append(b)
+    for idx, b in enumerate(kept, 1):
+        b["rank"] = idx
+    return kept, removed
+
+
 def main() -> None:
     p = argparse.ArgumentParser(
         description="Discover multi-hop bridging variables across scientific domains using GNN (codata/cdif-leppard) and synthesize hypotheses & confounders."
@@ -2234,6 +2276,16 @@ def main() -> None:
         cov_stats["suitable_datasets_count"] = len(cov_stats.get("suitable_datasets", []))
         cov_stats.setdefault("structural_variables", []).extend(hf_struct)
         cov_stats.setdefault("structural_variables", []).extend(gnn_es_struct)
+
+    if args.region and bridges:
+        before_reg = len(bridges)
+        bridges, reg_removed = filter_bridges_by_region(bridges, args.region)
+        if reg_removed > 0:
+            print(
+                f"  Region filter (--region '{args.region}'): kept {len(bridges)}/{before_reg} variables "
+                f"(filtered out {reg_removed} out-of-region variables/datasets)",
+                flush=True,
+            )
 
     print(
         f"  GNN + ES Coverage: {cov_stats['suitable_datasets_count']:,} / {cov_stats['total_datasets_in_scope']:,} datasets "
