@@ -1658,6 +1658,8 @@ def build_sssom_mappings(
         subj_id = f"{ds_id}#{re.sub(r'[^A-Za-z0-9_]+', '_', vname).strip('_')}" if ds_id else f"#{re.sub(r'[^A-Za-z0-9_]+', '_', vname).strip('_')}"
         same_as = str(b.get("same_as") or "").strip()
         sim = float(b.get("gnn_neighbor_sim") or b.get("bridge_score") or 0.0)
+        desc_snip = re.sub(r"\s+", " ", str(b.get("description") or "")).strip()[:140]
+        evidence_ref = f"{ds_id} | {desc_snip}" if (ds_id and desc_snip) else (ds_id or desc_snip or "source_metadata_pending")
         if same_as:
             pred = "skos:exactMatch" if sim >= 0.90 else ("skos:closeMatch" if sim >= 0.80 else "skos:relatedMatch")
             rows.append({
@@ -1669,9 +1671,14 @@ def build_sssom_mappings(
                 "mapping_justification": "cdif:GraphNeuralNetworkPredictionMatching",
                 "similarity_score": round(sim, 4),
                 "similarity_measure": "cdif-leppard:appnp_gnn_cosine",
+                "confidence": "",
+                "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
+                "review_status": "unreviewed",
+                "reviewer_id": "",
+                "source_evidence": evidence_ref,
                 "mapping_tool": model_id,
                 "mapping_date": today,
-                "comment": "automated_unreviewed_draft; uncalibrated_gnn_cosine_similarity",
+                "comment": "automated_gnn_neighbor_mapping",
             })
         elif b.get("canonical_variable") and b["canonical_variable"] != vname:
             rows.append({
@@ -1683,9 +1690,14 @@ def build_sssom_mappings(
                 "mapping_justification": "cdif:GraphNeuralNetworkPredictionMatching",
                 "similarity_score": round(float(b.get("bridge_score") or 0.0), 4),
                 "similarity_measure": "cdif-leppard:appnp_gnn_bridge",
+                "confidence": "",
+                "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
+                "review_status": "unreviewed",
+                "reviewer_id": "",
+                "source_evidence": evidence_ref,
                 "mapping_tool": model_id,
                 "mapping_date": today,
-                "comment": "automated_unreviewed_draft; candidate_cross_domain_gnn_bridge",
+                "comment": "candidate_cross_domain_gnn_bridge",
             })
 
     for sc, a, b_name, role in (sem_pairs or [])[:10]:
@@ -1698,14 +1710,21 @@ def build_sssom_mappings(
             "mapping_justification": "semapv:SemanticSimilarityThresholdMatching",
             "similarity_score": round(float(sc), 4),
             "similarity_measure": "nomic-embed-text:cosine",
+            "confidence": "",
+            "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
+            "review_status": "unreviewed",
+            "reviewer_id": "",
+            "source_evidence": f"structural_{role}_header_pair; verify_data_dictionary_before_joining",
             "mapping_tool": model_id,
             "mapping_date": today,
-            "comment": f"structural_{role}_candidate; verify_join_compatibility_before_use",
+            "comment": f"structural_{role}_candidate",
         })
 
     cols = [
         "subject_id", "subject_label", "predicate_id", "object_id", "object_label",
         "mapping_justification", "similarity_score", "similarity_measure",
+        "confidence", "confidence_calibration_status",
+        "review_status", "reviewer_id", "source_evidence",
         "mapping_tool", "mapping_date", "comment",
     ]
     tsv_lines = [
@@ -1727,14 +1746,18 @@ def build_sssom_mappings(
         f"Exported **{len(rows)}** candidate mappings in [SSSOM](https://mapping-commons.github.io/sssom/) format "
         f"(`skos:exactMatch` >= 0.90, `skos:closeMatch` >= 0.80, `skos:relatedMatch` < 0.80; "
         f"GNN predictions use dedicated `cdif:GraphNeuralNetworkPredictionMatching`, reserving `semapv:LexicalMatching` strictly for lexical algorithms).\n",
+        "- **Review Status Convention:** Structured `review_status` (`unreviewed` | `accepted` | `rejected`) + `reviewer_id` (ORCID upon expert curation).",
+        "- **Confidence Calibration:** Raw `similarity_score` is preserved; `confidence` remains blank (`uncalibrated_pending_independent_expert_evaluation`) until calibrated against an independent expert-annotated benchmark.",
+        "- **Evidence References:** Each mapping records `source_evidence` (source DOI/URL and variable definition) to disambiguate terms such as `GDP`, `income`, and `mortality`.\n",
     ]
     if rows:
-        md_lines.append("| Subject Label | Predicate | Object Label / Target | Similarity | Justification | Status |")
-        md_lines.append("|---|---|---|---:|---|---|")
+        md_lines.append("| Subject Label | Predicate | Object Label / Target | Raw Sim | Review Status | Justification | Evidence Reference |")
+        md_lines.append("|---|---|---|---:|---|---|---|")
         for r in rows[:15]:
+            ev = str(r.get("source_evidence") or "").replace("|", "\\|")[:90]
             md_lines.append(
                 f"| `{r['subject_label']}` | `{r['predicate_id']}` | `{r['object_label']}` | "
-                f"{r['similarity_score']:.3f} | `{r['mapping_justification']}` | `{r['comment']}` |"
+                f"{r['similarity_score']:.3f} | `{r['review_status']}` | `{r['mapping_justification']}` | {ev} |"
             )
     else:
         md_lines.append("*(No ontological mappings generated for this run.)*")
