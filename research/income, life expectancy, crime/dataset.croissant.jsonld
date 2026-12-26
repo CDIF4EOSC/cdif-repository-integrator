@@ -19,8 +19,8 @@
   "@type": "sc:Dataset",
   "conformsTo": "http://mlcommons.org/croissant/1.0",
   "name": "Automated Candidate Variable Discovery (Unreviewed Draft): income -> life expectancy -> crime",
-  "description": "GNN-clustered and LLM-curated Croissant 1.0 variable schema for 'Cross-Domain Bridges: income -> life expectancy -> crime' (20 variables across 9 groups).",
-  "datePublished": "2026-12-26T10:11:12.363748+00:00",
+  "description": "GNN-clustered and LLM-curated Croissant 1.0 variable schema for 'Cross-Domain Bridges: income -> life expectancy -> crime' (21 variables across 9 groups).",
+  "datePublished": "2026-12-26T10:16:20.155728+00:00",
   "keywords": [
     "Cross-Domain Bridges: income -> life expectancy -> crime",
     "GNN",
@@ -54,9 +54,9 @@
     },
     {
       "@type": "cr:FileObject",
-      "@id": "https://huggingface.co/datasets/jlh/uci-adult-income",
-      "name": "uci-adult-income",
-      "contentUrl": "https://huggingface.co/datasets/jlh/uci-adult-income",
+      "@id": "https://huggingface.co/datasets/AiresPucrs/adult-census-income",
+      "name": "adult-census-income",
+      "contentUrl": "https://huggingface.co/datasets/AiresPucrs/adult-census-income",
       "encodingFormat": "text/html",
       "description": "Dataset DOI landing page — resolve downloadable tabular file before loading"
     },
@@ -83,17 +83,17 @@
       "description": "TRIZ & GNN Cross-Domain Hypothesis Report (income -> life expectancy -> crime)",
       "contentUrl": "https://raw.githubusercontent.com/CDIF4EOSC/cdif-repository-integrator/refs/heads/develop/research/income%2C%20life%20expectancy%2C%20crime/report.md",
       "encodingFormat": "text/markdown",
-      "sha256": "23ad22807e222221a72fac7e0a7db27b59f82a700ffc2f1e1f07337f2e2ec209"
+      "sha256": "8f4ccfc49f676d19054b14b0f7c969524cba880807dca5894a7d00cbc5db4aa0"
     },
     {
       "@type": "cr:FileObject",
       "@id": "cdif-bridge-schema-jsonld",
       "name": "schema.cdif.jsonld",
-      "description": "CDIF 1.1 JSON-LD Variable Schema (20 variables)",
+      "description": "CDIF 1.1 JSON-LD Variable Schema (21 variables)",
       "contentUrl": "https://raw.githubusercontent.com/CDIF4EOSC/cdif-repository-integrator/refs/heads/develop/research/income%2C%20life%20expectancy%2C%20crime/schema.cdif.jsonld",
       "encodingFormat": "application/ld+json",
       "conformsTo": "https://w3id.org/cdif/core/1.1",
-      "sha256": "2314bd97add228440e4439c352b2cb8056442abebb42eb91d40c62c3eb0d2d07"
+      "sha256": "c65e10aff0e9b2c88933cb1d457c2054bec0a078f2fa39317d745089409ee6fd"
     }
   ],
   "recordSet": [
@@ -125,7 +125,7 @@
           "@id": "group_1/Low_life_expectancy_percentile_",
           "name": "low_life_expectancy_percentile",
           "alternateName": "Low life expectancy (percentile)",
-          "description": "The percentile rank of an area's life expectancy relative to other areas, where higher values indicate lower life expectancy.",
+          "description": "The percentile rank of a region's low life expectancy relative to others.",
           "dataType": "sc:Float",
           "unitText": "percentile",
           "source": {
@@ -148,9 +148,9 @@
         {
           "@type": "cr:Field",
           "@id": "group_2/Median_household_income_as_a_percent_of_area_median_income",
-          "name": "median_household_income_percentage",
+          "name": "median_household_income_pct_ami",
           "alternateName": "Median household income as a percent of area median income",
-          "description": "The median household income of a specific area expressed as a percentage of the overall area median income.",
+          "description": "The median household income expressed as a percentage of the area median income.",
           "dataType": "sc:Float",
           "unitText": "%",
           "source": {
@@ -165,9 +165,9 @@
         {
           "@type": "cr:Field",
           "@id": "group_2/Adjusted_percent_of_individuals_below_200_Federal_Poverty_Line",
-          "name": "poverty_rate_200_fpl",
+          "name": "pct_below_200_fpl",
           "alternateName": "Adjusted percent of individuals below 200% Federal Poverty Line",
-          "description": "The adjusted percentage of the population living below twice the federal poverty threshold.",
+          "description": "The adjusted percentage of the population living below twice the federal poverty line.",
           "dataType": "sc:Float",
           "unitText": "%",
           "source": {
@@ -192,7 +192,7 @@
           "@id": "group_3/capital_gains",
           "name": "capital_gains",
           "alternateName": "capital_gains",
-          "description": "Profit earned from the sale of assets.",
+          "description": "Profit from the sale of assets, contributing to total income.",
           "dataType": "sc:Float",
           "source": {
             "fileObject": {
@@ -208,7 +208,7 @@
           "@id": "group_3/capital_losses",
           "name": "capital_losses",
           "alternateName": "capital_losses",
-          "description": "Losses incurred from the sale of assets.",
+          "description": "Losses incurred from the sale of assets, impacting net income.",
           "dataType": "sc:Float",
           "source": {
             "fileObject": {
@@ -224,7 +224,7 @@
           "@id": "group_3/dividends_from_stocks",
           "name": "stock_dividends",
           "alternateName": "dividends_from_stocks",
-          "description": "Income received from dividends on stock holdings.",
+          "description": "Income received from stock dividends.",
           "dataType": "sc:Float",
           "source": {
             "fileObject": {
@@ -241,7 +241,7 @@
           "name": "annual_income",
           "alternateName": "income",
           "description": "The total annual income of the individual.",
-          "dataType": "sc:Float",
+          "dataType": "sc:Text",
           "source": {
             "fileObject": {
               "@id": "https://huggingface.co/datasets/jlh/uci-census-income-94"
@@ -264,7 +264,7 @@
           "@id": "group_4/LE",
           "name": "life_expectancy",
           "alternateName": "LE",
-          "description": "The estimated life expectancy value.",
+          "description": "The calculated life expectancy for the given group.",
           "dataType": "sc:Float",
           "unitText": "years",
           "source": {
@@ -281,38 +281,38 @@
     {
       "@type": "cr:RecordSet",
       "@id": "group_5",
-      "name": "Predictor (income) — uci-adult-income",
-      "description": "Curated variable group for 'Cross-Domain Bridges: income -> life expectancy -> crime': Predictor (income) — uci-adult-income",
+      "name": "Predictor (income) — adult-census-income",
+      "description": "Curated variable group for 'Cross-Domain Bridges: income -> life expectancy -> crime': Predictor (income) — adult-census-income",
       "field": [
         {
           "@type": "cr:Field",
-          "@id": "group_5/capital-loss",
+          "@id": "group_5/capital.loss",
           "name": "capital_losses",
-          "alternateName": "capital-loss",
-          "description": "Losses incurred from the sale of assets.",
+          "alternateName": "capital.loss",
+          "description": "Losses incurred from the sale of capital assets.",
           "dataType": "sc:Float",
           "source": {
             "fileObject": {
-              "@id": "https://huggingface.co/datasets/jlh/uci-adult-income"
+              "@id": "https://huggingface.co/datasets/AiresPucrs/adult-census-income"
             },
             "extract": {
-              "column": "capital-loss"
+              "column": "capital.loss"
             }
           }
         },
         {
           "@type": "cr:Field",
-          "@id": "group_5/capital-gain",
+          "@id": "group_5/capital.gain",
           "name": "capital_gains",
-          "alternateName": "capital-gain",
-          "description": "Profit earned from the sale of assets.",
+          "alternateName": "capital.gain",
+          "description": "Gains realized from the sale of capital assets.",
           "dataType": "sc:Float",
           "source": {
             "fileObject": {
-              "@id": "https://huggingface.co/datasets/jlh/uci-adult-income"
+              "@id": "https://huggingface.co/datasets/AiresPucrs/adult-census-income"
             },
             "extract": {
-              "column": "capital-gain"
+              "column": "capital.gain"
             }
           }
         }
@@ -329,7 +329,7 @@
           "@id": "group_6/Income_composition_of_resources",
           "name": "income_composition_of_resources",
           "alternateName": "Income_composition_of_resources",
-          "description": "An index representing the composition of resources and income in a country.",
+          "description": "A measure of the economic resources available to a population.",
           "dataType": "sc:Float",
           "source": {
             "fileObject": {
@@ -345,7 +345,7 @@
           "@id": "group_6/GDP",
           "name": "gross_domestic_product",
           "alternateName": "GDP",
-          "description": "The total monetary value of all finished goods and services produced within a country's borders.",
+          "description": "The total market value of all final goods and services produced within a country.",
           "dataType": "sc:Float",
           "source": {
             "fileObject": {
@@ -361,7 +361,7 @@
           "@id": "group_6/Life_expectancy_",
           "name": "life_expectancy",
           "alternateName": "Life_expectancy_",
-          "description": "Average number of years a person is expected to live.",
+          "description": "Average life expectancy at birth for the population.",
           "dataType": "sc:Float",
           "unitText": "years",
           "source": {
@@ -383,10 +383,26 @@
       "field": [
         {
           "@type": "cr:Field",
+          "@id": "group_7/RentMedian",
+          "name": "median_rent",
+          "alternateName": "RentMedian",
+          "description": "Median gross rent in the community, acting as a proxy for income/cost of living.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "https://huggingface.co/datasets/cestwc/communities-and-crime-unnormalized"
+            },
+            "extract": {
+              "column": "RentMedian"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
           "@id": "group_7/medIncome",
           "name": "median_income",
           "alternateName": "medIncome",
-          "description": "The median income for the community.",
+          "description": "Median income of the community.",
           "dataType": "sc:Float",
           "source": {
             "fileObject": {
@@ -402,7 +418,7 @@
           "@id": "group_7/ViolentCrimesPerPop",
           "name": "violent_crimes_per_capita",
           "alternateName": "ViolentCrimesPerPop",
-          "description": "The number of violent crimes committed per population unit in the community.",
+          "description": "The number of violent crimes per capita in the community.",
           "dataType": "sc:Float",
           "source": {
             "fileObject": {
