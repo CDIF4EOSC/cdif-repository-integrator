@@ -1666,12 +1666,12 @@ def build_sssom_mappings(
                 "predicate_id": pred,
                 "object_id": same_as,
                 "object_label": b.get("canonical_variable") or vname,
-                "mapping_justification": "semapv:SemanticSimilarityThresholdMatching",
+                "mapping_justification": "cdif:GraphNeuralNetworkPredictionMatching",
                 "similarity_score": round(sim, 4),
                 "similarity_measure": "cdif-leppard:appnp_gnn_cosine",
                 "mapping_tool": model_id,
                 "mapping_date": today,
-                "comment": "automated_unreviewed_draft; uncalibrated_cosine_similarity",
+                "comment": "automated_unreviewed_draft; uncalibrated_gnn_cosine_similarity",
             })
         elif b.get("canonical_variable") and b["canonical_variable"] != vname:
             rows.append({
@@ -1680,12 +1680,12 @@ def build_sssom_mappings(
                 "predicate_id": "skos:relatedMatch",
                 "object_id": f"cdif:concept/{re.sub(r'[^A-Za-z0-9_]+', '_', b['canonical_variable']).strip('_')}",
                 "object_label": b["canonical_variable"],
-                "mapping_justification": "semapv:LexicalMatching",
+                "mapping_justification": "cdif:GraphNeuralNetworkPredictionMatching",
                 "similarity_score": round(float(b.get("bridge_score") or 0.0), 4),
                 "similarity_measure": "cdif-leppard:appnp_gnn_bridge",
                 "mapping_tool": model_id,
                 "mapping_date": today,
-                "comment": "automated_unreviewed_draft; candidate_cross_domain_bridge",
+                "comment": "automated_unreviewed_draft; candidate_cross_domain_gnn_bridge",
             })
 
     for sc, a, b_name, role in (sem_pairs or [])[:10]:
@@ -1713,6 +1713,7 @@ def build_sssom_mappings(
         f"#  skos: http://www.w3.org/2004/02/skos/core#",
         f"#  semapv: https://w3id.org/semapv/vocab/",
         f"#  cdif: https://w3id.org/cdif/core#",
+        f"#  cdif-leppard: https://huggingface.co/codata/cdif-leppard#",
         f"#mapping_set_id: https://w3id.org/cdif/mappings/automated-draft",
         f"#mapping_date: {today}",
         f"#license: https://creativecommons.org/licenses/by/4.0/",
@@ -1724,7 +1725,8 @@ def build_sssom_mappings(
     md_lines = [
         "\n---\n\n## SSSOM (Simple Standard for Sharing Ontological Mappings)\n",
         f"Exported **{len(rows)}** candidate mappings in [SSSOM](https://mapping-commons.github.io/sssom/) format "
-        f"(`skos:exactMatch` >= 0.90, `skos:closeMatch` >= 0.80, `skos:relatedMatch` < 0.80; `semapv:SemanticSimilarityThresholdMatching`).\n",
+        f"(`skos:exactMatch` >= 0.90, `skos:closeMatch` >= 0.80, `skos:relatedMatch` < 0.80; "
+        f"GNN predictions use dedicated `cdif:GraphNeuralNetworkPredictionMatching`, reserving `semapv:LexicalMatching` strictly for lexical algorithms).\n",
     ]
     if rows:
         md_lines.append("| Subject Label | Predicate | Object Label / Target | Similarity | Justification | Status |")
