@@ -2260,13 +2260,14 @@ def main() -> None:
         bridges = [b for b in bridges if b.get("is_relevant", True)]
         print(f"  Kept {len(bridges)}/{before_n} on-topic variables in {time.perf_counter()-t_v:.2f}s", flush=True)
 
-        # Restrict structural_variables & suitable_datasets to datasets that actually have on-topic variables
+        # Keep true GNN network suitable_datasets_count intact; track selected-variable datasets separately
+        cov_stats["gnn_network_suitable_count"] = cov_stats.get("suitable_datasets_count", 0)
         ontopic_ds = {b["dataset_id"] for b in bridges}
         if ontopic_ds:
-            cov_stats["suitable_datasets"] = [
+            cov_stats["selected_datasets"] = [
                 sd for sd in cov_stats.get("suitable_datasets", []) if sd["dataset_id"] in ontopic_ds
             ]
-            cov_stats["suitable_datasets_count"] = len(cov_stats["suitable_datasets"])
+            cov_stats["selected_datasets_count"] = len(cov_stats["selected_datasets"])
             filtered_struct = []
             for sv in cov_stats.get("structural_variables", []):
                 kept_src = [u for u in (sv.get("prov:wasDerivedFrom") or []) if u in ontopic_ds]
@@ -2320,12 +2321,13 @@ def main() -> None:
             chain = " -> ".join(domains)
             per_dom_md = "\n".join(f"  - **{d}**: {cnt:,} datasets" for d, cnt in cov_stats["per_domain_datasets"].items())
             suit_list_md = ""
-            if cov_stats.get("suitable_datasets"):
+            sel_list = cov_stats.get("selected_datasets") or cov_stats.get("suitable_datasets") or []
+            if sel_list:
                 items_md = "\n".join(
                     f"  - [{d['dataset_name']}]({d['dataset_id']})"
-                    for d in cov_stats["suitable_datasets"][:50]
+                    for d in sel_list[:50]
                 )
-                suit_list_md = f"\n- **All suitable datasets ({len(cov_stats['suitable_datasets'])}):**\n{items_md}\n"
+                suit_list_md = f"\n- **Datasets contributing selected top-{len(bridges)} bridging variables ({len(sel_list)}):**\n{items_md}\n"
             triz_verify_md = ""
             if triz_vars:
                 t_lines = ["\n---\n\n## TRIZ Invent -> GNN Real-Data Verification\n"]
