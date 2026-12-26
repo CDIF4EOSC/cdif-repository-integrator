@@ -1,0 +1,912 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "cr": "http://mlcommons.org/croissant/",
+    "dct": "http://purl.org/dc/terms/",
+    "sc": "https://schema.org/",
+    "conformsTo": "dct:conformsTo",
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileObject": "cr:fileObject",
+    "recordSet": "cr:recordSet",
+    "source": "cr:source"
+  },
+  "@type": "sc:Dataset",
+  "conformsTo": "http://mlcommons.org/croissant/1.0",
+  "name": "Automated Candidate Variable Discovery (Unreviewed Draft): income -> life expectancy -> crime",
+  "description": "GNN-clustered and LLM-curated Croissant 1.0 variable schema for 'Cross-Domain Bridges: income -> life expectancy -> crime' (42 variables across 11 groups).",
+  "datePublished": "2026-12-26T09:34:15.457017+00:00",
+  "keywords": [
+    "Cross-Domain Bridges: income -> life expectancy -> crime",
+    "GNN",
+    "Croissant",
+    "study-design"
+  ],
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "https://doi.org/10.7910/DVN/XRNMXK",
+      "name": "XRNMXK",
+      "contentUrl": "https://doi.org/10.7910/DVN/XRNMXK",
+      "encodingFormat": "text/html",
+      "description": "Dataset DOI landing page — resolve downloadable tabular file before loading"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "https://doi.org/10.7910/DVN/TNAQB0",
+      "name": "TNAQB0",
+      "contentUrl": "https://doi.org/10.7910/DVN/TNAQB0",
+      "encodingFormat": "text/html",
+      "description": "Dataset DOI landing page — resolve downloadable tabular file before loading"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "https://huggingface.co/datasets/jlh/uci-census-income-94",
+      "name": "uci-census-income-94",
+      "contentUrl": "https://huggingface.co/datasets/jlh/uci-census-income-94",
+      "encodingFormat": "text/html",
+      "description": "Dataset DOI landing page — resolve downloadable tabular file before loading"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "https://huggingface.co/datasets/HHS-Official/us-state-life-expectancy-by-sex-2020",
+      "name": "us-state-life-expectancy-by-sex-2020",
+      "contentUrl": "https://huggingface.co/datasets/HHS-Official/us-state-life-expectancy-by-sex-2020",
+      "encodingFormat": "text/html",
+      "description": "Dataset DOI landing page — resolve downloadable tabular file before loading"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "https://huggingface.co/datasets/electricsheepafrica/Healthy-Life-Expectancy-At-Birth-Years-for-African-Countries",
+      "name": "Healthy-Life-Expectancy-At-Birth-Years-for-African-Countries",
+      "contentUrl": "https://huggingface.co/datasets/electricsheepafrica/Healthy-Life-Expectancy-At-Birth-Years-for-African-Countries",
+      "encodingFormat": "text/html",
+      "description": "Dataset DOI landing page — resolve downloadable tabular file before loading"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "https://huggingface.co/datasets/jlh/uci-adult-income",
+      "name": "uci-adult-income",
+      "contentUrl": "https://huggingface.co/datasets/jlh/uci-adult-income",
+      "encodingFormat": "text/html",
+      "description": "Dataset DOI landing page — resolve downloadable tabular file before loading"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "https://huggingface.co/datasets/Deydeyi/life-expectancy",
+      "name": "life-expectancy",
+      "contentUrl": "https://huggingface.co/datasets/Deydeyi/life-expectancy",
+      "encodingFormat": "text/html",
+      "description": "Dataset DOI landing page — resolve downloadable tabular file before loading"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "https://huggingface.co/datasets/cestwc/communities-and-crime-unnormalized",
+      "name": "communities-and-crime-unnormalized",
+      "contentUrl": "https://huggingface.co/datasets/cestwc/communities-and-crime-unnormalized",
+      "encodingFormat": "text/html",
+      "description": "Dataset DOI landing page — resolve downloadable tabular file before loading"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "triz-hypotheses-report-md",
+      "name": "report.md",
+      "description": "TRIZ & GNN Cross-Domain Hypothesis Report (income -> life expectancy -> crime)",
+      "contentUrl": "https://raw.githubusercontent.com/CDIF4EOSC/cdif-repository-integrator/refs/heads/develop/research/income%2C%20life%20expectancy%2C%20crime/report.md",
+      "encodingFormat": "text/markdown",
+      "sha256": "d230cd364380c5fcb911aca86e47048f1a3b8a18286dc5de316117a1232ab520"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "cdif-bridge-schema-jsonld",
+      "name": "schema.cdif.jsonld",
+      "description": "CDIF 1.1 JSON-LD Variable Schema (42 variables)",
+      "contentUrl": "https://raw.githubusercontent.com/CDIF4EOSC/cdif-repository-integrator/refs/heads/develop/research/income%2C%20life%20expectancy%2C%20crime/schema.cdif.jsonld",
+      "encodingFormat": "application/ld+json",
+      "conformsTo": "https://w3id.org/cdif/core/1.1",
+      "sha256": "056d2879b340620fa13173f0c1ae3778c1b1353e89ce5047a97035e791c15dc4"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "@id": "group_1",
+      "name": "Predictor (life expectancy) — XRNMXK",
+      "description": "Curated variable group for 'Cross-Domain Bridges: income -> life expectancy -> crime': Predictor (life expectancy) — XRNMXK",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "group_1/Life_expectancy_years_",
+          "name": "life_expectancy",
+          "alternateName": "Life expectancy (years)",
+          "description": "The average number of years a person is expected to live.",
+          "dataType": "sc:Float",
+          "unitText": "years",
+          "source": {
+            "fileObject": {
+              "@id": "https://doi.org/10.7910/DVN/XRNMXK"
+            },
+            "extract": {
+              "column": "Life expectancy (years)"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "group_1/Low_life_expectancy_percentile_",
+          "name": "low_life_expectancy_percentile",
+          "alternateName": "Low life expectancy (percentile)",
+          "description": "The percentile ranking of areas with low life expectancy relative to others.",
+          "dataType": "sc:Float",
+          "unitText": "percentile",
+          "source": {
+            "fileObject": {
+              "@id": "https://doi.org/10.7910/DVN/XRNMXK"
+            },
+            "extract": {
+              "column": "Low life expectancy (percentile)"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "group_2",
+      "name": "Predictor (income) — XRNMXK",
+      "description": "Curated variable group for 'Cross-Domain Bridges: income -> life expectancy -> crime': Predictor (income) — XRNMXK",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "group_2/Median_household_income_as_a_percent_of_area_median_income",
+          "name": "median_household_income_pct_ami",
+          "alternateName": "Median household income as a percent of area median income",
+          "description": "The median household income expressed as a percentage of the area median income.",
+          "dataType": "sc:Float",
+          "unitText": "%",
+          "source": {
+            "fileObject": {
+              "@id": "https://doi.org/10.7910/DVN/XRNMXK"
+            },
+            "extract": {
+              "column": "Median household income as a percent of area median income"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "group_2/Adjusted_percent_of_individuals_below_200_Federal_Poverty_Line",
+          "name": "pct_below_200pct_fpl",
+          "alternateName": "Adjusted percent of individuals below 200% Federal Poverty Line",
+          "description": "The adjusted percentage of the population living below twice the Federal Poverty Line.",
+          "dataType": "sc:Float",
+          "unitText": "%",
+          "source": {
+            "fileObject": {
+              "@id": "https://doi.org/10.7910/DVN/XRNMXK"
+            },
+            "extract": {
+              "column": "Adjusted percent of individuals below 200% Federal Poverty Line"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "group_3",
+      "name": "Predictor (life expectancy) — TNAQB0",
+      "description": "Curated variable group for 'Cross-Domain Bridges: income -> life expectancy -> crime': Predictor (life expectancy) — TNAQB0",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "group_3/deathrate",
+          "name": "death_rate",
+          "alternateName": "deathrate",
+          "description": "The rate of death within the population studied in the context of industrialization and pollution.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "https://doi.org/10.7910/DVN/TNAQB0"
+            },
+            "extract": {
+              "column": "deathrate"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "group_4",
+      "name": "Predictor (income) — uci-census-income-94",
+      "description": "Curated variable group for 'Cross-Domain Bridges: income -> life expectancy -> crime': Predictor (income) — uci-census-income-94",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "group_4/capital_gains",
+          "name": "capital_gains",
+          "alternateName": "capital_gains",
+          "description": "Profit from the sale of assets, contributing to overall income.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "https://huggingface.co/datasets/jlh/uci-census-income-94"
+            },
+            "extract": {
+              "column": "capital_gains"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "group_4/capital_losses",
+          "name": "capital_losses",
+          "alternateName": "capital_losses",
+          "description": "Losses from the sale of assets, reducing overall income.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "https://huggingface.co/datasets/jlh/uci-census-income-94"
+            },
+            "extract": {
+              "column": "capital_losses"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "group_4/dividends_from_stocks",
+          "name": "dividends_from_stocks",
+          "alternateName": "dividends_from_stocks",
+          "description": "Income received from stock dividends.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "https://huggingface.co/datasets/jlh/uci-census-income-94"
+            },
+            "extract": {
+              "column": "dividends_from_stocks"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "group_4/income",
+          "name": "annual_income",
+          "alternateName": "income",
+          "description": "The total annual income of the individual.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "https://huggingface.co/datasets/jlh/uci-census-income-94"
+            },
+            "extract": {
+              "column": "income"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "group_5",
+      "name": "Predictor (life expectancy) — us-state-life-expectancy-by-sex-2020",
+      "description": "Curated variable group for 'Cross-Domain Bridges: income -> life expectancy -> crime': Predictor (life expectancy) — us-state-life-expectancy-by-sex-2020",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "group_5/LE",
+          "name": "life_expectancy",
+          "alternateName": "LE",
+          "description": "Life expectancy measure for US states by sex.",
+          "dataType": "sc:Float",
+          "unitText": "years",
+          "source": {
+            "fileObject": {
+              "@id": "https://huggingface.co/datasets/HHS-Official/us-state-life-expectancy-by-sex-2020"
+            },
+            "extract": {
+              "column": "LE"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "group_6",
+      "name": "Predictor (life expectancy) — Healthy-Life-Expectancy-At-Birth-Years-for-African-Countries",
+      "description": "Curated variable group for 'Cross-Domain Bridges: income -> life expectancy -> crime': Predictor (life expectancy) — Healthy-Life-Expectancy-At-Birth-Years-for-African-Countries",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "group_6/C_te_d_Ivoire",
+          "name": "life_expectancy_cote_divoire",
+          "alternateName": "C_te_d_Ivoire",
+          "description": "Healthy life expectancy at birth for Côte d'Ivoire.",
+          "dataType": "sc:Float",
+          "unitText": "years",
+          "source": {
+            "fileObject": {
+              "@id": "https://huggingface.co/datasets/electricsheepafrica/Healthy-Life-Expectancy-At-Birth-Years-for-African-Countries"
+            },
+            "extract": {
+              "column": "C_te_d_Ivoire"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "group_6/Egypt",
+          "name": "life_expectancy_egypt",
+          "alternateName": "Egypt",
+          "description": "Healthy life expectancy at birth for Egypt.",
+          "dataType": "sc:Float",
+          "unitText": "years",
+          "source": {
+            "fileObject": {
+              "@id": "https://huggingface.co/datasets/electricsheepafrica/Healthy-Life-Expectancy-At-Birth-Years-for-African-Countries"
+            },
+            "extract": {
+              "column": "Egypt"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "group_6/Chad",
+          "name": "life_expectancy_chad",
+          "alternateName": "Chad",
+          "description": "Healthy life expectancy at birth for Chad.",
+          "dataType": "sc:Float",
+          "unitText": "years",
+          "source": {
+            "fileObject": {
+              "@id": "https://huggingface.co/datasets/electricsheepafrica/Healthy-Life-Expectancy-At-Birth-Years-for-African-Countries"
+            },
+            "extract": {
+              "column": "Chad"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "group_6/Democratic_Republic_of_the_Congo",
+          "name": "life_expectancy_drc",
+          "alternateName": "Democratic_Republic_of_the_Congo",
+          "description": "Healthy life expectancy at birth for the Democratic Republic of the Congo.",
+          "dataType": "sc:Float",
+          "unitText": "years",
+          "source": {
+            "fileObject": {
+              "@id": "https://huggingface.co/datasets/electricsheepafrica/Healthy-Life-Expectancy-At-Birth-Years-for-African-Countries"
+            },
+            "extract": {
+              "column": "Democratic_Republic_of_the_Congo"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "group_6/Comoros",
+          "name": "life_expectancy_comoros",
+          "alternateName": "Comoros",
+          "description": "Healthy life expectancy at birth for Comoros.",
+          "dataType": "sc:Float",
+          "unitText": "years",
+          "source": {
+            "fileObject": {
+              "@id": "https://huggingface.co/datasets/electricsheepafrica/Healthy-Life-Expectancy-At-Birth-Years-for-African-Countries"
+            },
+            "extract": {
+              "column": "Comoros"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "group_6/Djibouti",
+          "name": "life_expectancy_djibouti",
+          "alternateName": "Djibouti",
+          "description": "Healthy life expectancy at birth for Djibouti.",
+          "dataType": "sc:Float",
+          "unitText": "years",
+          "source": {
+            "fileObject": {
+              "@id": "https://huggingface.co/datasets/electricsheepafrica/Healthy-Life-Expectancy-At-Birth-Years-for-African-Countries"
+            },
+            "extract": {
+              "column": "Djibouti"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "group_6/Algeria",
+          "name": "life_expectancy_algeria",
+          "alternateName": "Algeria",
+          "description": "Healthy life expectancy at birth for Algeria.",
+          "dataType": "sc:Float",
+          "unitText": "years",
+          "source": {
+            "fileObject": {
+              "@id": "https://huggingface.co/datasets/electricsheepafrica/Healthy-Life-Expectancy-At-Birth-Years-for-African-Countries"
+            },
+            "extract": {
+              "column": "Algeria"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "group_6/Eritrea",
+          "name": "life_expectancy_eritrea",
+          "alternateName": "Eritrea",
+          "description": "Healthy life expectancy at birth for Eritrea.",
+          "dataType": "sc:Float",
+          "unitText": "years",
+          "source": {
+            "fileObject": {
+              "@id": "https://huggingface.co/datasets/electricsheepafrica/Healthy-Life-Expectancy-At-Birth-Years-for-African-Countries"
+            },
+            "extract": {
+              "column": "Eritrea"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "group_6/Congo",
+          "name": "life_expectancy_congo",
+          "alternateName": "Congo",
+          "description": "Healthy life expectancy at birth for Congo.",
+          "dataType": "sc:Float",
+          "unitText": "years",
+          "source": {
+            "fileObject": {
+              "@id": "https://huggingface.co/datasets/electricsheepafrica/Healthy-Life-Expectancy-At-Birth-Years-for-African-Countries"
+            },
+            "extract": {
+              "column": "Congo"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "group_6/Central_African_Republic",
+          "name": "life_expectancy_car",
+          "alternateName": "Central_African_Republic",
+          "description": "Healthy life expectancy at birth for the Central African Republic.",
+          "dataType": "sc:Float",
+          "unitText": "years",
+          "source": {
+            "fileObject": {
+              "@id": "https://huggingface.co/datasets/electricsheepafrica/Healthy-Life-Expectancy-At-Birth-Years-for-African-Countries"
+            },
+            "extract": {
+              "column": "Central_African_Republic"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "group_6/Burkina_Faso",
+          "name": "life_expectancy_burkina_faso",
+          "alternateName": "Burkina_Faso",
+          "description": "Healthy life expectancy at birth for Burkina Faso.",
+          "dataType": "sc:Float",
+          "unitText": "years",
+          "source": {
+            "fileObject": {
+              "@id": "https://huggingface.co/datasets/electricsheepafrica/Healthy-Life-Expectancy-At-Birth-Years-for-African-Countries"
+            },
+            "extract": {
+              "column": "Burkina_Faso"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "group_6/Cabo_Verde",
+          "name": "life_expectancy_cabo_verde",
+          "alternateName": "Cabo_Verde",
+          "description": "Healthy life expectancy at birth for Cabo Verde.",
+          "dataType": "sc:Float",
+          "unitText": "years",
+          "source": {
+            "fileObject": {
+              "@id": "https://huggingface.co/datasets/electricsheepafrica/Healthy-Life-Expectancy-At-Birth-Years-for-African-Countries"
+            },
+            "extract": {
+              "column": "Cabo_Verde"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "group_6/Equatorial_Guinea",
+          "name": "life_expectancy_equatorial_guinea",
+          "alternateName": "Equatorial_Guinea",
+          "description": "Healthy life expectancy at birth for Equatorial Guinea.",
+          "dataType": "sc:Float",
+          "unitText": "years",
+          "source": {
+            "fileObject": {
+              "@id": "https://huggingface.co/datasets/electricsheepafrica/Healthy-Life-Expectancy-At-Birth-Years-for-African-Countries"
+            },
+            "extract": {
+              "column": "Equatorial_Guinea"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "group_6/Benin",
+          "name": "life_expectancy_benin",
+          "alternateName": "Benin",
+          "description": "Healthy life expectancy at birth for Benin.",
+          "dataType": "sc:Float",
+          "unitText": "years",
+          "source": {
+            "fileObject": {
+              "@id": "https://huggingface.co/datasets/electricsheepafrica/Healthy-Life-Expectancy-At-Birth-Years-for-African-Countries"
+            },
+            "extract": {
+              "column": "Benin"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "group_6/Cameroon",
+          "name": "life_expectancy_cameroon",
+          "alternateName": "Cameroon",
+          "description": "Healthy life expectancy at birth for Cameroon.",
+          "dataType": "sc:Float",
+          "unitText": "years",
+          "source": {
+            "fileObject": {
+              "@id": "https://huggingface.co/datasets/electricsheepafrica/Healthy-Life-Expectancy-At-Birth-Years-for-African-Countries"
+            },
+            "extract": {
+              "column": "Cameroon"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "group_6/Angola",
+          "name": "life_expectancy_angola",
+          "alternateName": "Angola",
+          "description": "Healthy life expectancy at birth for Angola.",
+          "dataType": "sc:Float",
+          "unitText": "years",
+          "source": {
+            "fileObject": {
+              "@id": "https://huggingface.co/datasets/electricsheepafrica/Healthy-Life-Expectancy-At-Birth-Years-for-African-Countries"
+            },
+            "extract": {
+              "column": "Angola"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "group_6/Botswana",
+          "name": "life_expectancy_botswana",
+          "alternateName": "Botswana",
+          "description": "Healthy life expectancy at birth for Botswana.",
+          "dataType": "sc:Float",
+          "unitText": "years",
+          "source": {
+            "fileObject": {
+              "@id": "https://huggingface.co/datasets/electricsheepafrica/Healthy-Life-Expectancy-At-Birth-Years-for-African-Countries"
+            },
+            "extract": {
+              "column": "Botswana"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "group_6/Burundi",
+          "name": "life_expectancy_burundi",
+          "alternateName": "Burundi",
+          "description": "Healthy life expectancy at birth for Burundi.",
+          "dataType": "sc:Float",
+          "unitText": "years",
+          "source": {
+            "fileObject": {
+              "@id": "https://huggingface.co/datasets/electricsheepafrica/Healthy-Life-Expectancy-At-Birth-Years-for-African-Countries"
+            },
+            "extract": {
+              "column": "Burundi"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "group_7",
+      "name": "Predictor (income) — uci-adult-income",
+      "description": "Curated variable group for 'Cross-Domain Bridges: income -> life expectancy -> crime': Predictor (income) — uci-adult-income",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "group_7/capital-loss",
+          "name": "capital_losses",
+          "alternateName": "capital-loss",
+          "description": "Losses from the sale of assets.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "https://huggingface.co/datasets/jlh/uci-adult-income"
+            },
+            "extract": {
+              "column": "capital-loss"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "group_7/capital-gain",
+          "name": "capital_gains",
+          "alternateName": "capital-gain",
+          "description": "Profit from the sale of assets.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "https://huggingface.co/datasets/jlh/uci-adult-income"
+            },
+            "extract": {
+              "column": "capital-gain"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "group_8",
+      "name": "Predictor (life expectancy) — life-expectancy",
+      "description": "Curated variable group for 'Cross-Domain Bridges: income -> life expectancy -> crime': Predictor (life expectancy) — life-expectancy",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "group_8/Income_composition_of_resources",
+          "name": "income_composition_of_resources",
+          "alternateName": "Income_composition_of_resources",
+          "description": "A composite index of the income composition of resources.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "https://huggingface.co/datasets/Deydeyi/life-expectancy"
+            },
+            "extract": {
+              "column": "Income_composition_of_resources"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "group_8/under-five_deaths_",
+          "name": "under_five_death_rate",
+          "alternateName": "under-five_deaths_",
+          "description": "Probability of dying before age 5 per 1000 live births.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "https://huggingface.co/datasets/Deydeyi/life-expectancy"
+            },
+            "extract": {
+              "column": "under-five_deaths_"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "group_8/Adult_Mortality",
+          "name": "adult_mortality_rate",
+          "alternateName": "Adult_Mortality",
+          "description": "Death rate among adults per 1000 population.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "https://huggingface.co/datasets/Deydeyi/life-expectancy"
+            },
+            "extract": {
+              "column": "Adult_Mortality"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "group_8/GDP",
+          "name": "gross_domestic_product",
+          "alternateName": "GDP",
+          "description": "Gross Domestic Product, measuring the economic output of a country.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "https://huggingface.co/datasets/Deydeyi/life-expectancy"
+            },
+            "extract": {
+              "column": "GDP"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "group_8/infant_deaths",
+          "name": "infant_death_rate",
+          "alternateName": "infant_deaths",
+          "description": "Probability of dying before age 1 per 1000 live births.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "https://huggingface.co/datasets/Deydeyi/life-expectancy"
+            },
+            "extract": {
+              "column": "infant_deaths"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "group_8/_HIV_AIDS",
+          "name": "hiv_aids_prevalence",
+          "alternateName": "_HIV_AIDS",
+          "description": "Prevalence of HIV/AIDS in the population.",
+          "dataType": "sc:Float",
+          "unitText": "%",
+          "source": {
+            "fileObject": {
+              "@id": "https://huggingface.co/datasets/Deydeyi/life-expectancy"
+            },
+            "extract": {
+              "column": "_HIV_AIDS"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "group_8/Life_expectancy_",
+          "name": "life_expectancy",
+          "alternateName": "Life_expectancy_",
+          "description": "The average life expectancy of the population.",
+          "dataType": "sc:Float",
+          "unitText": "years",
+          "source": {
+            "fileObject": {
+              "@id": "https://huggingface.co/datasets/Deydeyi/life-expectancy"
+            },
+            "extract": {
+              "column": "Life_expectancy_"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "group_9",
+      "name": "Outcome (crime) — communities-and-crime-unnormalized",
+      "description": "Curated variable group for 'Cross-Domain Bridges: income -> life expectancy -> crime': Outcome (crime) — communities-and-crime-unnormalized",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "group_9/medIncome",
+          "name": "median_income",
+          "alternateName": "medIncome",
+          "description": "The median income of the community.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "https://huggingface.co/datasets/cestwc/communities-and-crime-unnormalized"
+            },
+            "extract": {
+              "column": "medIncome"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "group_9/ViolentCrimesPerPop",
+          "name": "violent_crimes_per_capita",
+          "alternateName": "ViolentCrimesPerPop",
+          "description": "The rate of violent crimes per population unit.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "https://huggingface.co/datasets/cestwc/communities-and-crime-unnormalized"
+            },
+            "extract": {
+              "column": "ViolentCrimesPerPop"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "group_10",
+      "name": "Join Key (Identifier)",
+      "description": "Curated variable group for 'Cross-Domain Bridges: income -> life expectancy -> crime': Join Key (Identifier)",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "group_10/State",
+          "name": "State",
+          "alternateName": "State",
+          "description": "[JOIN KEY] Shared geographic/entity identifier linking 2 dataset(s).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "https://huggingface.co/datasets/HHS-Official/us-state-life-expectancy-by-sex-2020"
+            },
+            "extract": {
+              "column": "State"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "group_11",
+      "name": "Exposure Variable",
+      "description": "Curated variable group for 'Cross-Domain Bridges: income -> life expectancy -> crime': Exposure Variable",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "group_11/healthcare_expenditure",
+          "name": "healthcare expenditure",
+          "alternateName": "healthcare expenditure",
+          "description": "[STUDY EXPOSURE] User-specified exposure/predictor variable 'healthcare expenditure' for income -> life expectancy -> crime.",
+          "dataType": "sc:Float",
+          "transform": [
+            {
+              "description": "External / harmonized exposure variable"
+            }
+          ]
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "group_11/schooling",
+          "name": "schooling",
+          "alternateName": "schooling",
+          "description": "[STUDY EXPOSURE] User-specified exposure/predictor variable 'schooling' for income -> life expectancy -> crime.",
+          "dataType": "sc:Float",
+          "transform": [
+            {
+              "description": "External / harmonized exposure variable"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "creativeWorkStatus": "Draft",
+  "cdif:curationStatus": "automated_draft_unreviewed",
+  "cdif:manualReviewRequired": true,
+  "cdif:reviewStatus": "pending_human_review",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "url": "https://github.com/CDIF4EOSC/cdif-repository-integrator",
+  "creator": {
+    "@type": "Organization",
+    "name": "CDIF4EOSC / CODATA",
+    "url": "https://github.com/CDIF4EOSC/cdif-repository-integrator"
+  },
+  "spatialCoverage": {
+    "@type": "Place",
+    "name": "US,United States"
+  },
+  "cdif:queryTemporalFilter": "1950/2026"
+}
