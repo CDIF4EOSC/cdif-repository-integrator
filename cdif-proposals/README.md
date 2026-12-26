@@ -3,7 +3,8 @@
 This folder contains proposed **CDIF (Cross-Domain Interoperability Framework)** vocabulary extensions for trustworthy, AI-assisted scientific data integration, provenance, curation status, join-compatibility gating, and SSSOM mapping justification.
 
 - **Namespace:** `cdif:` → `https://w3id.org/cdif/core#`
-- **Machine-Readable Vocabulary:** [cdif-ai-vocabulary.jsonld](cdif-ai-vocabulary.jsonld)
+- **Machine-Readable CDIF Vocabulary (RDFS/SKOS JSON-LD):** [cdif-ai-vocabulary.jsonld](cdif-ai-vocabulary.jsonld)
+- **Semantic Croissant 1.0+ AI Integration Profile (JSON-LD):** [semantic-croissant-ai-proposal.jsonld](semantic-croissant-ai-proposal.jsonld) — demonstrates how all proposed `cdif:*` properties attach cleanly at **Dataset** (`sc:Dataset`), **RecordSet** (`cr:RecordSet` — including `cdif:unitOfAnalysis`, `cdif:joinKeyTaxonomy`, `cdif:joinCompatibilityChecks`, `cdif:harmonizationValidation`), and **Field** (`cr:Field` — including `cdif:aiPrediction`, `cdif:canonicalConcept`, `cdif:descriptionStatus`, `cdif:mappingStatus`, `cdif:variableRole`, and QUDT units) levels alongside `mappings.sssom.tsv` and SHA-256 checksums.
 
 ---
 

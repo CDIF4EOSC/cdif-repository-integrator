@@ -1,0 +1,166 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "cr": "http://mlcommons.org/croissant/",
+    "sc": "https://schema.org/",
+    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+    "cdif": "https://w3id.org/cdif/core#",
+    "qudt": "http://qudt.org/schema/qudt/",
+    "unit": "http://qudt.org/vocab/unit/",
+    "skos": "http://www.w3.org/2004/02/skos/core#",
+    "semapv": "https://w3id.org/semapv/vocab/",
+    "prov": "http://www.w3.org/ns/prov#",
+    "column": "cdif:sourceColumn",
+    "transformation": "cdif:transformation"
+  },
+  "@type": "sc:Dataset",
+  "@id": "https://w3id.org/cdif/proposals/semantic-croissant-ai-profile",
+  "conformsTo": [
+    "http://mlcommons.org/croissant/1.0",
+    "https://w3id.org/cdif/core#ai-integration-profile-0.1"
+  ],
+  "name": "Semantic Croissant AI & Trustworthy Integration Profile (Proposal)",
+  "description": "Proposed Semantic Croissant 1.0+ extension adding AI prediction provenance, 5-state curation status vocabulary, SSSOM canonical concept linking, join-compatibility gates, and geography-aware harmonization metadata at Dataset, RecordSet, and Field levels.",
+  "creativeWorkStatus": "Draft",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "url": "https://github.com/CDIF4EOSC/cdif-repository-integrator/tree/main/cdif-proposals",
+  "creator": {
+    "@type": "sc:Organization",
+    "name": "CDIF4EOSC / CODATA",
+    "url": "https://github.com/CDIF4EOSC/cdif-repository-integrator"
+  },
+  "cdif:curationStatus": "machine_predicted",
+  "cdif:manualReviewRequired": true,
+  "cdif:curationStatusVocabulary": {
+    "machine_predicted": "Suggested by GNN or LLM",
+    "source_verified": "Confirmed against the original dataset documentation",
+    "expert_reviewed": "Reviewed by a domain expert",
+    "accepted": "Approved for use in the curated mapping",
+    "rejected": "Found to be incorrect"
+  },
+  "cdif:queryTemporalFilter": "2000/2026",
+  "cdif:aiExpandedQueryKeywords": {
+    "gnn": {
+      "life expectancy": ["deathrate", "white.infant.mortality"]
+    },
+    "llm": {
+      "income": ["median household income", "per capita income", "poverty rate"],
+      "life expectancy": ["average life expectancy", "infant mortality rate", "healthy life expectancy"]
+    }
+  },
+  "cdif:aiValidationMetrics": {
+    "benchmark_id": "es-metadata-gold-standard",
+    "gold_total": 30,
+    "precision_at_10": 0.30,
+    "recall_at_10": 0.10,
+    "ndcg_at_10": 0.394,
+    "mrr": 1.0,
+    "map": 0.102,
+    "negative_controls_tested": 8,
+    "negative_control_rejection": 1.0
+  },
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "example-cdif-schema",
+      "name": "schema.cdif.jsonld",
+      "contentUrl": "schema.cdif.jsonld",
+      "encodingFormat": "application/ld+json",
+      "sha256": "<sha256-checksum>"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "example-sssom-mappings",
+      "name": "mappings.sssom.tsv",
+      "contentUrl": "mappings.sssom.tsv",
+      "encodingFormat": "text/tab-separated-values",
+      "sha256": "<sha256-checksum>"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "@id": "example-recordset",
+      "name": "Example Study RecordSet (Single Unit of Analysis)",
+      "cdif:unitOfAnalysis": "US Census Tract (2010 TIGER/Line vintage)",
+      "cdif:joinKeyTaxonomy": {
+        "1. Entity / Geographic identifiers": ["Census tract 2010 ID"],
+        "2. Temporal dimensions": ["Year"],
+        "3. Geographic attributes (observation location)": ["County Name", "State"],
+        "4. Geographic classifications": ["Urban/Rural"],
+        "5. Survey questions & analytical attributes": ["Does the tract have at least 35 acres in it?"],
+        "6. Spatial coordinates": ["Latitude", "Longitude"]
+      },
+      "cdif:joinCompatibilityChecks": {
+        "identifier_validation": "CONDITIONAL_PASS",
+        "temporal_alignment": "CONDITIONAL_PASS",
+        "unit_compatibility": "PASS"
+      },
+      "cdif:harmonizationValidation": {
+        "standards": [
+          "ISO 3166-1 / 3166-3",
+          "US State FIPS (2-digit) / ISO 3166-2",
+          "Census Tract GEOIDs (11-digit) & TIGER/Line boundary vintages",
+          "Explicit geographic hierarchy (Country > State > County > Census Tract > Point)",
+          "Geographic role validation (FAIL_GEOGRAPHIC_ROLE_MISMATCH for birthplace/origin vs observation location)",
+          "Temporal validity of geographical entities"
+        ]
+      },
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "example-recordset/census_tract_2010_id",
+          "name": "Census tract 2010 ID",
+          "description": "11-digit US Census Tract GEOID (2010 boundary vintage).",
+          "dataType": "sc:Text",
+          "cdif:variableRole": "join_key",
+          "cdif:canonicalConcept": "cdif:concept/census_tract_2010_id",
+          "cdif:descriptionStatus": "source_verified",
+          "cdif:mappingStatus": "source_verified"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "example-recordset/life_expectancy",
+          "name": "Life expectancy (years)",
+          "description": "Average number of years a person is expected to live at birth.",
+          "dataType": "sc:Float",
+          "sc:unitText": "yr",
+          "sc:unitCode": "http://qudt.org/vocab/unit/YR",
+          "cdif:variableRole": "outcome",
+          "cdif:canonicalConcept": "cdif:concept/life_expectancy",
+          "cdif:descriptionStatus": "machine_predicted",
+          "cdif:mappingStatus": "machine_predicted",
+          "cdif:aiPrediction": {
+            "cdif:bridgeScore": 0.7332,
+            "cdif:domainScores": {
+              "income": 0.611,
+              "life expectancy": 0.743
+            },
+            "cdif:modelIdentifier": "codata/cdif-leppard",
+            "cdif:modelVersion": "appnp-2layer-768d-v1",
+            "cdif:evaluationTimestamp": "2026-12-26T00:00:00Z",
+            "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
+          }
+        }
+      ]
+    }
+  ],
+  "cdif:sssomMappings": [
+    {
+      "subject_id": "https://doi.org/10.7910/DVN/B6ULET#Life_expectancy_years",
+      "subject_label": "Life expectancy (years)",
+      "predicate_id": "skos:relatedMatch",
+      "object_id": "cdif:concept/life_expectancy",
+      "object_label": "life_expectancy",
+      "mapping_justification": "cdif:AIPredictionMatching",
+      "similarity_score": 0.7332,
+      "similarity_measure": "cdif-leppard:appnp_gnn_bridge",
+      "confidence": "",
+      "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
+      "review_status": "machine_predicted",
+      "reviewer_id": "",
+      "source_evidence": "https://doi.org/10.7910/DVN/B6ULET | Average number of years a person is expected to live at birth."
+    }
+  ]
+}
