@@ -16,8 +16,8 @@
     "terms_count": 31
   },
   "package": "research/income, life expectancy, crime",
-  "executed_at": "2026-12-26T22:21:21Z",
-  "duration_seconds": 9.05,
+  "executed_at": "2026-12-26T22:48:50Z",
+  "duration_seconds": 8.82,
   "dry_run": false,
   "harvested_datasets": [
     {
@@ -54,169 +54,169 @@
       ],
       "hf_restore": {
         "status": "cache_hit",
-        "cdif_path": "/home/slava/.cache/sci-cdif/hf-restore/jlh__uci-census-income-94.cdif.jsonld",
-        "md_path": "/home/slava/.cache/sci-cdif/hf-restore/jlh__uci-census-income-94.md",
+        "cdif_path": "/home/slava/.cache/sci-cdif/hf-restore/hf__jlh__uci-census-income-94.cdif.jsonld",
+        "md_path": "/home/slava/.cache/sci-cdif/hf-restore/hf__jlh__uci-census-income-94.md",
         "variables_count": 43,
         "restored_variables": [
           {
             "name": "split name",
             "unit": "",
-            "description": "The name of the dataset split, such as train."
+            "description": "The name of the dataset split, such as 'train'."
           },
           {
             "name": "split",
             "unit": "",
-            "description": "The specific data partition identifier."
+            "description": "The specific split identifier for the data record."
           },
           {
             "name": "age",
             "unit": "yr",
-            "description": "The age of the individual."
+            "description": "The age of the individual respondent."
           },
           {
             "name": "class of worker",
             "unit": "",
-            "description": "Classification of the individual's worker status."
+            "description": "Categorical classification of the respondent's employment class."
           },
           {
             "name": "detailed industry recode",
             "unit": "",
-            "description": "A detailed recoding of the industry in which the individual works."
+            "description": "Recoded identification of the specific industry of employment."
           },
           {
             "name": "detailed occupation recode",
             "unit": "",
-            "description": "A detailed recoding of the individual's occupation."
+            "description": "Recoded identification of the specific occupation of the respondent."
           },
           {
             "name": "education level",
             "unit": "",
-            "description": "The level of education attained by the individual."
+            "description": "Categorical representation of the highest level of education attained."
           },
           {
             "name": "wage per hour",
             "unit": "",
-            "description": "The hourly wage earned by the individual."
+            "description": "The hourly wage earned by the respondent."
           },
           {
             "name": "enrollment in educational institution",
             "unit": "",
-            "description": "Whether the individual was enrolled in an educational institution during the last week."
+            "description": "Indicates if the respondent was enrolled in an educational institution during the last week."
           },
           {
             "name": "marital status",
             "unit": "",
-            "description": "The marital status of the individual."
+            "description": "The marital status of the respondent."
           },
           {
             "name": "major industry code",
             "unit": "",
-            "description": "The broad classification code for the individual's industry."
+            "description": "General code representing the major industry of the respondent's employment."
           },
           {
             "name": "major occupation code",
             "unit": "",
-            "description": "The broad classification code for the individual's occupation."
+            "description": "General code representing the major occupation of the respondent."
           },
           {
             "name": "race",
             "unit": "",
-            "description": "The racial identity of the individual."
+            "description": "The racial identity of the respondent."
           },
           {
             "name": "hispanic origin",
             "unit": "",
-            "description": "Whether the individual is of Hispanic or Latino origin."
+            "description": "Indication of whether the respondent is of Hispanic origin."
           },
           {
             "name": "sex",
             "unit": "",
-            "description": "The biological sex of the individual."
+            "description": "The biological sex of the respondent."
           },
           {
             "name": "labor union membership",
             "unit": "",
-            "description": "Whether the individual is a member of a labor union."
+            "description": "Indication of whether the respondent is a member of a labor union."
           },
           {
             "name": "reason for unemployment",
             "unit": "",
-            "description": "The primary reason the individual is currently unemployed."
+            "description": "The stated reason why the respondent is currently unemployed."
           },
           {
             "name": "employment status",
             "unit": "",
-            "description": "Indication of whether the individual is employed full-time or part-time."
+            "description": "Indication of whether the respondent is employed full-time or part-time."
           },
           {
             "name": "capital gains",
             "unit": "",
-            "description": "The amount of capital gains realized by the individual."
+            "description": "The amount of capital gains reported by the respondent."
           },
           {
             "name": "capital losses",
             "unit": "",
-            "description": "The amount of capital losses realized by the individual."
+            "description": "The amount of capital losses reported by the respondent."
           },
           {
             "name": "dividends from stocks",
             "unit": "",
-            "description": "Income received from stock dividends."
+            "description": "Indication of whether the respondent received dividends from stocks."
           },
           {
             "name": "tax filer status",
             "unit": "",
-            "description": "The individual's status for tax filing purposes."
+            "description": "The tax filing status of the respondent."
           },
           {
-            "name": "previous residence region",
+            "name": "region of previous residence",
             "unit": "",
-            "description": "The geographic region where the individual previously resided."
+            "description": "The region where the respondent previously resided."
           },
           {
-            "name": "previous residence state",
+            "name": "state of previous residence",
             "unit": "",
-            "description": "The specific state where the individual previously resided."
+            "description": "The state where the respondent previously resided."
           },
           {
             "name": "detailed household and family status",
             "unit": "",
-            "description": "Detailed information regarding the individual's household and family structure."
+            "description": "Detailed classification of the respondent's household and family composition."
           },
           {
             "name": "detailed household summary",
             "unit": "",
-            "description": "A numerical summary value describing the household composition."
+            "description": "A numeric summary value regarding the respondent's household composition."
           },
           {
-            "name": "migration change in MSA",
+            "name": "migration code: change in MSA",
             "unit": "",
-            "description": "Migration code indicating a change in the Metropolitan Statistical Area (MSA)."
+            "description": "Migration code indicating a change in Metropolitan Statistical Area (MSA)."
           },
           {
-            "name": "migration change in region",
+            "name": "migration code: change in region",
             "unit": "",
-            "description": "Migration code indicating a change in the census region."
+            "description": "Migration code indicating a change in geographical region."
           },
           {
-            "name": "migration move within region",
+            "name": "migration code: move within region",
             "unit": "",
-            "description": "Migration code indicating a move within the same census region."
+            "description": "Migration code indicating a move within the same geographical region."
           },
           {
-            "name": "residence stability",
+            "name": "residence history",
             "unit": "",
-            "description": "Whether the individual lived in the same house one year ago."
+            "description": "Indication of whether the respondent lived in the current house one year ago."
           },
           {
             "name": "previous residence in sunbelt",
             "unit": "",
-            "description": "Whether the individual's previous residence was in the Sunbelt region."
+            "description": "Indication of whether the respondent's previous residence was in the Sunbelt region."
           },
           {
-            "name": "employer size",
+            "name": "number of employees at employer",
             "unit": "count",
-            "description": "The number of people who work for the individual's employer."
+            "description": "The number of persons employed by the respondent's employer."
           },
           {
             "name": "family members under 18",
@@ -224,54 +224,54 @@
             "description": "The number of family members under the age of 18 in the household."
           },
           {
-            "name": "father's country of birth",
+            "name": "country of birth: father",
             "unit": "",
-            "description": "The country where the individual's father was born."
+            "description": "The country of birth of the respondent's father."
           },
           {
-            "name": "mother's country of birth",
+            "name": "country of birth: mother",
             "unit": "",
-            "description": "The country where the individual's mother was born."
+            "description": "The country of birth of the respondent's mother."
           },
           {
-            "name": "individual's country of birth",
+            "name": "country of birth: self",
             "unit": "",
-            "description": "The country where the individual was born."
+            "description": "The country of birth of the respondent."
           },
           {
             "name": "citizenship status",
             "unit": "",
-            "description": "The citizenship status of the individual."
+            "description": "The citizenship status of the respondent."
           },
           {
             "name": "self employment status",
             "unit": "",
-            "description": "Whether the individual owns a business or is self-employed."
+            "description": "Indication of whether the respondent owns a business or is self-employed."
           },
           {
-            "name": "veterans administration questionnaire",
+            "name": "veterans admin questionnaire status",
             "unit": "",
-            "description": "Whether the income questionnaire was filled for the Veterans Administration."
+            "description": "Indication of whether the income questionnaire was filled for the Veterans Administration."
           },
           {
             "name": "veterans benefits",
             "unit": "",
-            "description": "Whether the individual receives veterans benefits."
+            "description": "Indication of whether the respondent receives veterans benefits."
           },
           {
-            "name": "weeks worked per year",
+            "name": "weeks worked in year",
             "unit": "weeks",
-            "description": "The total number of weeks the individual worked in the year."
+            "description": "The total number of weeks the respondent worked during the year."
           },
           {
-            "name": "survey year",
-            "unit": "yr",
+            "name": "year",
+            "unit": "",
             "description": "The calendar year the data was collected."
           },
           {
             "name": "income bracket",
             "unit": "",
-            "description": "The income bracket of the individual, categorized as less than or greater than 50,000."
+            "description": "Binary classification of income: 0 for <= 50,000 and 1 for > 50,000."
           }
         ]
       },
@@ -356,8 +356,8 @@
       ],
       "hf_restore": {
         "status": "cache_hit",
-        "cdif_path": "/home/slava/.cache/sci-cdif/hf-restore/HHS-Official__us-state-life-expectancy-by-sex-2020.cdif.jsonld",
-        "md_path": "/home/slava/.cache/sci-cdif/hf-restore/HHS-Official__us-state-life-expectancy-by-sex-2020.md",
+        "cdif_path": "/home/slava/.cache/sci-cdif/hf-restore/hf__HHS-Official__us-state-life-expectancy-by-sex-2020.cdif.jsonld",
+        "md_path": "/home/slava/.cache/sci-cdif/hf-restore/hf__HHS-Official__us-state-life-expectancy-by-sex-2020.md",
         "variables_count": 7,
         "restored_variables": [
           {
@@ -368,17 +368,17 @@
           {
             "name": "split",
             "unit": "",
-            "description": "The specific subset or split of the dataset."
+            "description": "The specific data split identifier."
           },
           {
             "name": "state",
             "unit": "",
-            "description": "The U.S. state or the District of Columbia for which the life expectancy estimate is provided."
+            "description": "The U.S. state or District of Columbia for which the life expectancy estimate is provided."
           },
           {
             "name": "sex",
             "unit": "",
-            "description": "The biological sex of the population (Total, Male, or Female)."
+            "description": "The sex of the population group (Total, Male, or Female)."
           },
           {
             "name": "life expectancy",
@@ -391,9 +391,9 @@
             "description": "The standard error associated with the life expectancy estimate."
           },
           {
-            "name": "life expectancy quartile",
+            "name": "quartile",
             "unit": "",
-            "description": "The quartile ranking of the state's life expectancy relative to other states."
+            "description": "The quartile ranking of the life expectancy estimate relative to other states."
           }
         ]
       },
@@ -445,24 +445,24 @@
       ],
       "hf_restore": {
         "status": "cache_hit",
-        "cdif_path": "/home/slava/.cache/sci-cdif/hf-restore/jlh__uci-adult-income.cdif.jsonld",
-        "md_path": "/home/slava/.cache/sci-cdif/hf-restore/jlh__uci-adult-income.md",
+        "cdif_path": "/home/slava/.cache/sci-cdif/hf-restore/hf__jlh__uci-adult-income.cdif.jsonld",
+        "md_path": "/home/slava/.cache/sci-cdif/hf-restore/hf__jlh__uci-adult-income.md",
         "variables_count": 17,
         "restored_variables": [
           {
             "name": "split name",
             "unit": "",
-            "description": "The name of the dataset split."
+            "description": "The name of the dataset split (e.g., train)."
           },
           {
             "name": "split",
             "unit": "",
-            "description": "The specific split to which the data example belongs."
+            "description": "The specific split to which the individual example belongs."
           },
           {
             "name": "age",
             "unit": "yr",
-            "description": "The age of the individual."
+            "description": "The age of the individual in years."
           },
           {
             "name": "work class",
@@ -472,7 +472,7 @@
           {
             "name": "final weight",
             "unit": "",
-            "description": "The final weight assigned to the individual for statistical purposes."
+            "description": "Final weight assigned to the individual for statistical sampling purposes."
           },
           {
             "name": "education level",
@@ -487,22 +487,22 @@
           {
             "name": "marital status",
             "unit": "",
-            "description": "The marital status of the individual."
+            "description": "The current marital status of the individual."
           },
           {
             "name": "occupation",
             "unit": "",
-            "description": "The job or occupation of the individual."
+            "description": "The primary occupation or job role of the individual."
           },
           {
             "name": "relationship",
             "unit": "",
-            "description": "The relationship status of the individual relative to the head of the household."
+            "description": "The familial relationship status of the individual."
           },
           {
             "name": "race",
             "unit": "",
-            "description": "The racial identity of the individual."
+            "description": "The reported racial identity of the individual."
           },
           {
             "name": "sex",
@@ -512,12 +512,12 @@
           {
             "name": "capital gain",
             "unit": "",
-            "description": "The amount of capital gains reported by the individual."
+            "description": "The amount of capital gains earned by the individual."
           },
           {
             "name": "capital loss",
             "unit": "",
-            "description": "The amount of capital losses reported by the individual."
+            "description": "The amount of capital losses incurred by the individual."
           },
           {
             "name": "hours per week",
@@ -527,12 +527,12 @@
           {
             "name": "native country",
             "unit": "",
-            "description": "The country of origin of the individual."
+            "description": "The country of origin or nationality of the individual."
           },
           {
-            "name": "income bracket",
+            "name": "income level",
             "unit": "",
-            "description": "The income category of the individual, where 0 indicates <=50K and 1 indicates >50K."
+            "description": "The income bracket of the individual, categorized as either <=50K (0) or >50K (1)."
           }
         ]
       },
@@ -595,8 +595,8 @@
       ],
       "hf_restore": {
         "status": "cache_hit",
-        "cdif_path": "/home/slava/.cache/sci-cdif/hf-restore/Deydeyi__life-expectancy.cdif.jsonld",
-        "md_path": "/home/slava/.cache/sci-cdif/hf-restore/Deydeyi__life-expectancy.md",
+        "cdif_path": "/home/slava/.cache/sci-cdif/hf-restore/hf__Deydeyi__life-expectancy.cdif.jsonld",
+        "md_path": "/home/slava/.cache/sci-cdif/hf-restore/hf__Deydeyi__life-expectancy.md",
         "variables_count": 24,
         "restored_variables": [
           {
@@ -607,22 +607,22 @@
           {
             "name": "Split",
             "unit": "",
-            "description": "The specific split identifier for the data record."
+            "description": "The designation of the dataset partition."
           },
           {
             "name": "Country",
             "unit": "",
-            "description": "The name of the country or territory the data pertains to."
+            "description": "The name of the country or territory where the data was recorded."
           },
           {
             "name": "Year",
             "unit": "",
-            "description": "The calendar year for which the health and economic indicators were recorded."
+            "description": "The calendar year of the observation."
           },
           {
             "name": "Development Status",
             "unit": "",
-            "description": "The development status of the country, typically categorized as Developed or Developing."
+            "description": "The development status of the country (e.g., Developed or Developing)."
           },
           {
             "name": "Life Expectancy",
@@ -631,56 +631,56 @@
           },
           {
             "name": "Adult Mortality Rate",
-            "unit": "",
+            "unit": "per 1000 population",
             "description": "The probability of dying between 15 and 60 years of age per 1000 population."
           },
           {
             "name": "Infant Deaths",
             "unit": "count",
-            "description": "The number of deaths of infants under one year of age."
+            "description": "The absolute number of deaths of children under one year of age."
           },
           {
             "name": "Alcohol Consumption",
-            "unit": "",
+            "unit": "L",
             "description": "Alcohol consumption per person per year."
           },
           {
             "name": "Percentage Expenditure",
             "unit": "%",
-            "description": "Government expenditure on health as a percentage of the total GDP."
+            "description": "The percentage of government expenditure spent on health."
           },
           {
-            "name": "Hepatitis B Vaccination Rate",
+            "name": "Hepatitis B Immunization",
             "unit": "%",
-            "description": "The proportion of infants who received the Hepatitis B vaccine at birth."
+            "description": "The proportion of infants who received the Hepatitis B vaccine."
           },
           {
-            "name": "Measles Vaccination Rate",
+            "name": "Measles Vaccination",
             "unit": "%",
             "description": "The proportion of children who received the measles vaccine."
           },
           {
             "name": "Body Mass Index",
             "unit": "kg/m²",
-            "description": "The average Body Mass Index (BMI) of the population."
+            "description": "The average Body Mass Index of the population."
           },
           {
-            "name": "Under-Five Mortality Rate",
-            "unit": "",
-            "description": "The probability of dying between birth and exactly five years of age per 1000 live births."
+            "name": "Under-Five Deaths",
+            "unit": "count",
+            "description": "The absolute number of deaths of children under five years of age."
           },
           {
-            "name": "Polio Vaccination Rate",
+            "name": "Polio Vaccination",
             "unit": "%",
             "description": "The proportion of children who received the polio vaccine."
           },
           {
             "name": "Total Health Expenditure",
-            "unit": "",
+            "unit": "USD",
             "description": "The total amount spent on health services."
           },
           {
-            "name": "Diphtheria Vaccination Rate",
+            "name": "Diphtheria Vaccination",
             "unit": "%",
             "description": "The proportion of children who received the diphtheria vaccine."
           },
@@ -691,31 +691,31 @@
           },
           {
             "name": "Gross Domestic Product",
-            "unit": "",
-            "description": "The total monetary value of all finished goods and services produced within a country's borders."
+            "unit": "USD",
+            "description": "The total value of goods produced and services provided by a country."
           },
           {
-            "name": "Population",
+            "name": "Total Population",
             "unit": "count",
-            "description": "The total number of people residing in the country."
+            "description": "The total number of inhabitants in the country."
           },
           {
-            "name": "Thinness (1-19 Years)",
+            "name": "Thinness (1-19 years)",
             "unit": "%",
-            "description": "The proportion of the population aged 1-19 years with a low BMI."
+            "description": "The proportion of children and adolescents aged 1-19 who are underweight."
           },
           {
-            "name": "Thinness (5-9 Years)",
+            "name": "Thinness (5-9 years)",
             "unit": "%",
-            "description": "The proportion of the population aged 5-9 years with a low BMI."
+            "description": "The proportion of children aged 5-9 who are underweight."
           },
           {
             "name": "Income Composition of Resources",
-            "unit": "",
-            "description": "A measure of the economic resources available to the population."
+            "unit": "index",
+            "description": "An index measuring the combination of income and other resources available to the population."
           },
           {
-            "name": "Average Schooling Years",
+            "name": "Average Schooling",
             "unit": "yr",
             "description": "The average number of years of education received by the population."
           }
@@ -794,754 +794,754 @@
       ],
       "hf_restore": {
         "status": "cache_hit",
-        "cdif_path": "/home/slava/.cache/sci-cdif/hf-restore/cestwc__communities-and-crime-unnormalized.cdif.jsonld",
-        "md_path": "/home/slava/.cache/sci-cdif/hf-restore/cestwc__communities-and-crime-unnormalized.md",
+        "cdif_path": "/home/slava/.cache/sci-cdif/hf-restore/hf__cestwc__communities-and-crime-unnormalized.cdif.jsonld",
+        "md_path": "/home/slava/.cache/sci-cdif/hf-restore/hf__cestwc__communities-and-crime-unnormalized.md",
         "variables_count": 149,
         "restored_variables": [
           {
-            "name": "Split Name",
+            "name": "split name",
             "unit": "",
             "description": "The name of the dataset split (e.g., train, test)."
           },
           {
-            "name": "Split Index",
+            "name": "split",
             "unit": "",
-            "description": "The index or identifier of the dataset split."
+            "description": "The specific split identifier for the data record."
           },
           {
-            "name": "Community Name",
+            "name": "community name",
             "unit": "",
             "description": "The name of the community or municipality."
           },
           {
-            "name": "State",
+            "name": "state",
             "unit": "",
-            "description": "The US state where the community is located, represented as a class label index."
+            "description": "The US state where the community is located, represented by a class label."
           },
           {
-            "name": "County Code",
+            "name": "county code",
             "unit": "",
             "description": "The unique identification code for the county."
           },
           {
-            "name": "Community Code",
+            "name": "community code",
             "unit": "",
             "description": "The unique identification code for the community."
           },
           {
-            "name": "Cross-Validation Fold",
+            "name": "fold",
             "unit": "",
-            "description": "The fold assignment for cross-validation purposes."
+            "description": "The cross-validation fold assignment for the record."
           },
           {
-            "name": "Population",
+            "name": "population",
+            "unit": "count",
+            "description": "The total number of residents in the community."
+          },
+          {
+            "name": "household size",
             "unit": "people",
-            "description": "The total number of people residing in the community."
+            "description": "The average number of people per household."
           },
           {
-            "name": "Average Household Size",
-            "unit": "people",
-            "description": "The average number of people living in a single household."
-          },
-          {
-            "name": "Percentage Black",
+            "name": "percentage black",
             "unit": "%",
-            "description": "The percentage of the population that identifies as Black."
+            "description": "Percentage of the community population that is Black."
           },
           {
-            "name": "Percentage White",
+            "name": "percentage white",
             "unit": "%",
-            "description": "The percentage of the population that identifies as White."
+            "description": "Percentage of the community population that is White."
           },
           {
-            "name": "Percentage Asian",
+            "name": "percentage asian",
             "unit": "%",
-            "description": "The percentage of the population that identifies as Asian."
+            "description": "Percentage of the community population that is Asian."
           },
           {
-            "name": "Percentage Hispanic",
+            "name": "percentage hispanic",
             "unit": "%",
-            "description": "The percentage of the population that identifies as Hispanic."
+            "description": "Percentage of the community population that is Hispanic."
           },
           {
-            "name": "Percentage Age 12 to 21",
+            "name": "percentage age 12 to 21",
             "unit": "%",
-            "description": "The percentage of the population aged between 12 and 21 years."
+            "description": "Percentage of the population between 12 and 21 years of age."
           },
           {
-            "name": "Percentage Age 12 to 29",
+            "name": "percentage age 12 to 29",
             "unit": "%",
-            "description": "The percentage of the population aged between 12 and 29 years."
+            "description": "Percentage of the population between 12 and 29 years of age."
           },
           {
-            "name": "Percentage Age 16 to 24",
+            "name": "percentage age 16 to 24",
             "unit": "%",
-            "description": "The percentage of the population aged between 16 and 24 years."
+            "description": "Percentage of the population between 16 and 24 years of age."
           },
           {
-            "name": "Percentage Age 65 and Over",
+            "name": "percentage age 65 and over",
             "unit": "%",
-            "description": "The percentage of the population aged 65 years and older."
+            "description": "Percentage of the population 65 years of age or older."
           },
           {
-            "name": "Urban Population",
-            "unit": "people",
-            "description": "The total number of people living in urban areas of the community."
+            "name": "number urban",
+            "unit": "count",
+            "description": "The total number of residents living in urban areas."
           },
           {
-            "name": "Percentage Urban",
+            "name": "percentage urban",
             "unit": "%",
-            "description": "The percentage of the community population living in urban areas."
+            "description": "Percentage of the population living in urban areas."
           },
           {
-            "name": "Median Income",
-            "unit": "currency",
-            "description": "The median income of the community residents."
+            "name": "median income",
+            "unit": "USD",
+            "description": "The median income of the community."
           },
           {
-            "name": "Percentage Wage Earners",
+            "name": "percentage wage income",
             "unit": "%",
-            "description": "The percentage of income derived from wages."
+            "description": "Percentage of residents whose income is derived from wages."
           },
           {
-            "name": "Percentage Farm Self-Employed",
+            "name": "percentage farm self-employment income",
             "unit": "%",
-            "description": "The percentage of income derived from self-employment in farming."
+            "description": "Percentage of residents whose income is derived from self-employment in farming."
           },
           {
-            "name": "Percentage Investment Income",
+            "name": "percentage investment income",
             "unit": "%",
-            "description": "The percentage of income derived from investments."
+            "description": "Percentage of residents whose income is derived from investments."
           },
           {
-            "name": "Percentage Social Security Income",
+            "name": "percentage social security income",
             "unit": "%",
-            "description": "The percentage of income derived from Social Security."
+            "description": "Percentage of residents whose income is derived from Social Security."
           },
           {
-            "name": "Percentage Public Assistance",
+            "name": "percentage public assistance income",
             "unit": "%",
-            "description": "The percentage of income derived from public assistance."
+            "description": "Percentage of residents whose income is derived from public assistance."
           },
           {
-            "name": "Percentage Retirement Income",
+            "name": "percentage retirement income",
             "unit": "%",
-            "description": "The percentage of income derived from retirement pensions."
+            "description": "Percentage of residents whose income is derived from retirement."
           },
           {
-            "name": "Median Family Income",
-            "unit": "currency",
+            "name": "median family income",
+            "unit": "USD",
             "description": "The median income of families in the community."
           },
           {
-            "name": "Per Capita Income",
-            "unit": "currency",
+            "name": "per capita income",
+            "unit": "USD",
             "description": "The average income per person in the community."
           },
           {
-            "name": "White Per Capita Income",
-            "unit": "currency",
-            "description": "The average per capita income for the White population."
+            "name": "white per capita income",
+            "unit": "USD",
+            "description": "The average income per capita for White residents."
           },
           {
-            "name": "Black Per Capita Income",
-            "unit": "currency",
-            "description": "The average per capita income for the Black population."
+            "name": "black per capita income",
+            "unit": "USD",
+            "description": "The average income per capita for Black residents."
           },
           {
-            "name": "Indian Per Capita Income",
-            "unit": "currency",
-            "description": "The average per capita income for the Native American population."
+            "name": "indian per capita income",
+            "unit": "USD",
+            "description": "The average income per capita for Native American residents."
           },
           {
-            "name": "Asian Per Capita Income",
-            "unit": "currency",
-            "description": "The average per capita income for the Asian population."
+            "name": "asian per capita income",
+            "unit": "USD",
+            "description": "The average income per capita for Asian residents."
           },
           {
-            "name": "Other Per Capita Income",
-            "unit": "currency",
-            "description": "The average per capita income for other racial groups."
+            "name": "other per capita income",
+            "unit": "USD",
+            "description": "The average income per capita for residents of other races."
           },
           {
-            "name": "Hispanic Per Capita Income",
-            "unit": "currency",
-            "description": "The average per capita income for the Hispanic population."
+            "name": "hispanic per capita income",
+            "unit": "USD",
+            "description": "The average income per capita for Hispanic residents."
           },
           {
-            "name": "Number Under Poverty Level",
+            "name": "number under poverty",
+            "unit": "count",
+            "description": "Total number of people living below the poverty line."
+          },
+          {
+            "name": "percentage population under poverty",
+            "unit": "%",
+            "description": "Percentage of the population living below the poverty line."
+          },
+          {
+            "name": "percentage less than 9th grade",
+            "unit": "%",
+            "description": "Percentage of adults with less than a 9th grade education."
+          },
+          {
+            "name": "percentage not high school graduates",
+            "unit": "%",
+            "description": "Percentage of adults who have not graduated from high school."
+          },
+          {
+            "name": "percentage bachelor's degree or more",
+            "unit": "%",
+            "description": "Percentage of adults with a bachelor's degree or higher."
+          },
+          {
+            "name": "percentage unemployed",
+            "unit": "%",
+            "description": "Percentage of the workforce that is unemployed."
+          },
+          {
+            "name": "percentage employed",
+            "unit": "%",
+            "description": "Percentage of the population that is employed."
+          },
+          {
+            "name": "percentage employed in manufacturing",
+            "unit": "%",
+            "description": "Percentage of the workforce employed in manufacturing."
+          },
+          {
+            "name": "percentage employed in professional services",
+            "unit": "%",
+            "description": "Percentage of the workforce employed in professional services."
+          },
+          {
+            "name": "percentage occupation manufacturing",
+            "unit": "%",
+            "description": "Percentage of occupations in the manufacturing sector."
+          },
+          {
+            "name": "percentage occupation management professional",
+            "unit": "%",
+            "description": "Percentage of occupations in management or professional roles."
+          },
+          {
+            "name": "male percentage divorce",
+            "unit": "%",
+            "description": "Percentage of males who are divorced."
+          },
+          {
+            "name": "male percentage never married",
+            "unit": "%",
+            "description": "Percentage of males who have never been married."
+          },
+          {
+            "name": "female percentage divorce",
+            "unit": "%",
+            "description": "Percentage of females who are divorced."
+          },
+          {
+            "name": "total percentage divorce",
+            "unit": "%",
+            "description": "Total percentage of the population that is divorced."
+          },
+          {
+            "name": "persons per family",
             "unit": "people",
-            "description": "The total number of people living below the poverty line."
+            "description": "Average number of persons per family."
           },
           {
-            "name": "Percentage Population Under Poverty",
+            "name": "percentage family two parent",
             "unit": "%",
-            "description": "The percentage of the population living below the poverty line."
+            "description": "Percentage of families with two parents."
           },
           {
-            "name": "Percentage Less Than 9th Grade",
+            "name": "percentage kids two parent",
             "unit": "%",
-            "description": "The percentage of the population with less than a 9th-grade education."
+            "description": "Percentage of children living with two parents."
           },
           {
-            "name": "Percentage Not High School Graduates",
+            "name": "percentage young kids two parent",
             "unit": "%",
-            "description": "The percentage of the population that has not graduated from high school."
+            "description": "Percentage of young children living with two parents."
           },
           {
-            "name": "Percentage Bachelor's Degree or More",
+            "name": "percentage teens two parent",
             "unit": "%",
-            "description": "The percentage of the population with a bachelor's degree or higher."
+            "description": "Percentage of teenagers living with two parents."
           },
           {
-            "name": "Percentage Unemployed",
+            "name": "percentage working mom young kids",
             "unit": "%",
-            "description": "The percentage of the labor force that is unemployed."
+            "description": "Percentage of mothers with young children who are employed."
           },
           {
-            "name": "Percentage Employed",
+            "name": "percentage working mom",
             "unit": "%",
-            "description": "The percentage of the labor force that is employed."
+            "description": "Percentage of mothers who are employed."
           },
           {
-            "name": "Percentage Employed in Manufacturing",
+            "name": "number kids born never married",
+            "unit": "count",
+            "description": "Total number of children born to mothers who have never been married."
+          },
+          {
+            "name": "percentage kids born never married",
             "unit": "%",
-            "description": "The percentage of the employed population working in manufacturing."
+            "description": "Percentage of children born to mothers who have never been married."
           },
           {
-            "name": "Percentage Employed in Professional Services",
+            "name": "number immigrants",
+            "unit": "count",
+            "description": "Total number of immigrants in the community."
+          },
+          {
+            "name": "percentage immigrant recent",
             "unit": "%",
-            "description": "The percentage of the employed population working in professional services."
+            "description": "Percentage of the population that are recent immigrants."
           },
           {
-            "name": "Percentage Occupations in Manufacturing",
+            "name": "percentage immigrant recent 5 years",
             "unit": "%",
-            "description": "The percentage of occupations based in manufacturing."
+            "description": "Percentage of the population that immigrated in the last 5 years."
           },
           {
-            "name": "Percentage Occupations in Management/Professional",
+            "name": "percentage immigrant recent 8 years",
             "unit": "%",
-            "description": "The percentage of occupations in management or professional roles."
+            "description": "Percentage of the population that immigrated in the last 8 years."
           },
           {
-            "name": "Percentage Males Divorced",
+            "name": "percentage immigrant recent 10 years",
             "unit": "%",
-            "description": "The percentage of males who are divorced."
+            "description": "Percentage of the population that immigrated in the last 10 years."
           },
           {
-            "name": "Percentage Males Never Married",
+            "name": "percentage recent immigrant",
             "unit": "%",
-            "description": "The percentage of males who have never been married."
+            "description": "Percentage of immigrants who are recent arrivals."
           },
           {
-            "name": "Percentage Females Divorced",
+            "name": "percentage recent immigrant 5 years",
             "unit": "%",
-            "description": "The percentage of females who are divorced."
+            "description": "Percentage of immigrants who arrived in the last 5 years."
           },
           {
-            "name": "Total Percentage Divorced",
+            "name": "percentage recent immigrant 8 years",
             "unit": "%",
-            "description": "The overall percentage of the population that is divorced."
+            "description": "Percentage of immigrants who arrived in the last 8 years."
           },
           {
-            "name": "Persons Per Family",
+            "name": "percentage recent immigrant 10 years",
+            "unit": "%",
+            "description": "Percentage of immigrants who arrived in the last 10 years."
+          },
+          {
+            "name": "percentage speak English only",
+            "unit": "%",
+            "description": "Percentage of the population that speaks only English."
+          },
+          {
+            "name": "percentage not speak English well",
+            "unit": "%",
+            "description": "Percentage of the population that does not speak English well."
+          },
+          {
+            "name": "percentage large house family",
+            "unit": "%",
+            "description": "Percentage of families living in large houses."
+          },
+          {
+            "name": "percentage large house occupied",
+            "unit": "%",
+            "description": "Percentage of occupied houses that are large."
+          },
+          {
+            "name": "persons per occupied house",
             "unit": "people",
-            "description": "The average number of persons per family."
+            "description": "Average number of persons per occupied household."
           },
           {
-            "name": "Percentage Families with Two Parents",
-            "unit": "%",
-            "description": "The percentage of families with two parents present."
-          },
-          {
-            "name": "Percentage Kids with Two Parents",
-            "unit": "%",
-            "description": "The percentage of children living with two parents."
-          },
-          {
-            "name": "Percentage Young Kids with Two Parents",
-            "unit": "%",
-            "description": "The percentage of young children living with two parents."
-          },
-          {
-            "name": "Percentage Teens with Two Parents",
-            "unit": "%",
-            "description": "The percentage of teenagers living with two parents."
-          },
-          {
-            "name": "Percentage Working Mothers with Young Kids",
-            "unit": "%",
-            "description": "The percentage of mothers with young children who are employed."
-          },
-          {
-            "name": "Percentage Working Mothers",
-            "unit": "%",
-            "description": "The percentage of mothers who are employed."
-          },
-          {
-            "name": "Number of Kids Born to Never-Married Parents",
+            "name": "persons per owner occupied house",
             "unit": "people",
-            "description": "The total number of children born to parents who have never been married."
+            "description": "Average number of persons per owner-occupied household."
           },
           {
-            "name": "Percentage of Kids Born to Never-Married Parents",
-            "unit": "%",
-            "description": "The percentage of children born to parents who have never been married."
-          },
-          {
-            "name": "Number of Immigrants",
+            "name": "persons per renter occupied house",
             "unit": "people",
-            "description": "The total number of immigrants in the community."
+            "description": "Average number of persons per renter-occupied household."
           },
           {
-            "name": "Percentage Recent Immigrants",
+            "name": "percentage persons owner occupied",
             "unit": "%",
-            "description": "The percentage of the population consisting of recent immigrants."
+            "description": "Percentage of persons living in owner-occupied housing."
           },
           {
-            "name": "Percentage Immigrants Recent 5 Years",
+            "name": "percentage persons dense house",
             "unit": "%",
-            "description": "The percentage of immigrants who arrived in the last 5 years."
+            "description": "Percentage of persons living in densely populated housing."
           },
           {
-            "name": "Percentage Immigrants Recent 8 Years",
+            "name": "percentage houses less 3 bedrooms",
             "unit": "%",
-            "description": "The percentage of immigrants who arrived in the last 8 years."
+            "description": "Percentage of houses with fewer than 3 bedrooms."
           },
           {
-            "name": "Percentage Immigrants Recent 10 Years",
+            "name": "median number of bedrooms",
+            "unit": "count",
+            "description": "The median number of bedrooms in houses in the community."
+          },
+          {
+            "name": "houses vacant",
+            "unit": "count",
+            "description": "Total number of vacant houses."
+          },
+          {
+            "name": "percentage houses occupied",
             "unit": "%",
-            "description": "The percentage of immigrants who arrived in the last 10 years."
+            "description": "Percentage of houses that are occupied."
           },
           {
-            "name": "Percentage Recent Immigrants (Alt)",
+            "name": "percentage houses owner occupied",
             "unit": "%",
-            "description": "Alternative measure of the percentage of recent immigrants."
+            "description": "Percentage of houses that are owner-occupied."
           },
           {
-            "name": "Percentage Recent Immigrants 5 Years (Alt)",
+            "name": "percentage vacant boarded",
             "unit": "%",
-            "description": "Alternative measure of immigrants arriving in the last 5 years."
+            "description": "Percentage of vacant houses that are boarded up."
           },
           {
-            "name": "Percentage Recent Immigrants 8 Years (Alt)",
+            "name": "percentage vacant more 6 months",
             "unit": "%",
-            "description": "Alternative measure of immigrants arriving in the last 8 years."
+            "description": "Percentage of houses vacant for more than 6 months."
           },
           {
-            "name": "Percentage Recent Immigrants 10 Years (Alt)",
-            "unit": "%",
-            "description": "Alternative measure of immigrants arriving in the last 10 years."
-          },
-          {
-            "name": "Percentage Speaking English Only",
-            "unit": "%",
-            "description": "The percentage of the population that speaks only English."
-          },
-          {
-            "name": "Percentage Not Speaking English Well",
-            "unit": "%",
-            "description": "The percentage of the population that does not speak English well."
-          },
-          {
-            "name": "Percentage Large Household Families",
-            "unit": "%",
-            "description": "The percentage of families living in large households."
-          },
-          {
-            "name": "Percentage Large Household Occupants",
-            "unit": "%",
-            "description": "The percentage of households that are considered large based on occupancy."
-          },
-          {
-            "name": "Persons Per Occupied House",
-            "unit": "people",
-            "description": "The average number of persons per occupied housing unit."
-          },
-          {
-            "name": "Persons Per Owner-Occupied House",
-            "unit": "people",
-            "description": "The average number of persons per owner-occupied housing unit."
-          },
-          {
-            "name": "Persons Per Renter-Occupied House",
-            "unit": "people",
-            "description": "The average number of persons per renter-occupied housing unit."
-          },
-          {
-            "name": "Percentage Persons in Owner-Occupied Housing",
-            "unit": "%",
-            "description": "The percentage of the population living in owner-occupied housing."
-          },
-          {
-            "name": "Percentage Persons in Dense Housing",
-            "unit": "%",
-            "description": "The percentage of the population living in crowded or dense housing."
-          },
-          {
-            "name": "Percentage Houses with Less than 3 Bedrooms",
-            "unit": "%",
-            "description": "The percentage of housing units with fewer than three bedrooms."
-          },
-          {
-            "name": "Median Number of Bedrooms",
-            "unit": "bedrooms",
-            "description": "The median number of bedrooms in housing units."
-          },
-          {
-            "name": "Vacant Houses",
-            "unit": "units",
-            "description": "The total number of vacant housing units."
-          },
-          {
-            "name": "Percentage Housing Occupied",
-            "unit": "%",
-            "description": "The percentage of housing units that are occupied."
-          },
-          {
-            "name": "Percentage Housing Owner-Occupied",
-            "unit": "%",
-            "description": "The percentage of housing units that are owner-occupied."
-          },
-          {
-            "name": "Percentage Vacant Boarded Up",
-            "unit": "%",
-            "description": "The percentage of vacant houses that are boarded up."
-          },
-          {
-            "name": "Percentage Vacant More than 6 Months",
-            "unit": "%",
-            "description": "The percentage of housing units that have been vacant for more than 6 months."
-          },
-          {
-            "name": "Median Year House Built",
+            "name": "median year house built",
             "unit": "yr",
-            "description": "The median year in which housing units were constructed."
+            "description": "The median year in which houses in the community were built."
           },
           {
-            "name": "Percentage Houses with No Phone",
+            "name": "percentage houses no phone",
             "unit": "%",
-            "description": "The percentage of housing units without a telephone."
+            "description": "Percentage of houses without a telephone."
           },
           {
-            "name": "Percentage Without Full Plumbing",
+            "name": "percentage without full plumbing",
             "unit": "%",
-            "description": "The percentage of housing units lacking full plumbing facilities."
+            "description": "Percentage of houses without full plumbing."
           },
           {
-            "name": "Owner-Occupied Lower Quartile Value",
-            "unit": "currency",
-            "description": "The 25th percentile value of owner-occupied housing."
+            "name": "owner occupied low quartile value",
+            "unit": "USD",
+            "description": "Lower quartile of the value of owner-occupied housing."
           },
           {
-            "name": "Owner-Occupied Median Value",
-            "unit": "currency",
-            "description": "The median value of owner-occupied housing units."
+            "name": "owner occupied median value",
+            "unit": "USD",
+            "description": "Median value of owner-occupied housing."
           },
           {
-            "name": "Owner-Occupied Upper Quartile Value",
-            "unit": "currency",
-            "description": "The 75th percentile value of owner-occupied housing."
+            "name": "owner occupied high quartile value",
+            "unit": "USD",
+            "description": "Upper quartile of the value of owner-occupied housing."
           },
           {
-            "name": "Owner-Occupied Quartile Range",
-            "unit": "currency",
-            "description": "The range between the upper and lower quartiles of owner-occupied housing values."
+            "name": "owner occupied quartile range",
+            "unit": "USD",
+            "description": "The interquartile range of the value of owner-occupied housing."
           },
           {
-            "name": "Rent Lower Quartile",
-            "unit": "currency",
-            "description": "The 25th percentile value of monthly rent."
+            "name": "rent low quartile",
+            "unit": "USD",
+            "description": "Lower quartile of rental prices."
           },
           {
-            "name": "Rent Median",
-            "unit": "currency",
-            "description": "The median value of monthly rent."
+            "name": "rent median",
+            "unit": "USD",
+            "description": "Median rental price."
           },
           {
-            "name": "Rent Upper Quartile",
-            "unit": "currency",
-            "description": "The 75th percentile value of monthly rent."
+            "name": "rent high quartile",
+            "unit": "USD",
+            "description": "Upper quartile of rental prices."
           },
           {
-            "name": "Rent Quartile Range",
-            "unit": "currency",
-            "description": "The range between the upper and lower quartiles of monthly rent."
+            "name": "rent quartile range",
+            "unit": "USD",
+            "description": "The interquartile range of rental prices."
           },
           {
-            "name": "Median Rent",
-            "unit": "currency",
-            "description": "The median rental cost in the community."
+            "name": "median rent",
+            "unit": "USD",
+            "description": "The median rent in the community."
           },
           {
-            "name": "Median Rent as Percentage of Household Income",
+            "name": "median rent percentage household income",
             "unit": "%",
-            "description": "The median rent expressed as a percentage of total household income."
+            "description": "Median rent as a percentage of household income."
           },
           {
-            "name": "Median Owner Cost as Percentage of Income",
+            "name": "median ownership cost percentage income",
             "unit": "%",
-            "description": "The median cost of owning a home expressed as a percentage of total income."
+            "description": "Median home ownership cost as a percentage of income."
           },
           {
-            "name": "Median Owner Cost (No Mortgage) as Percentage of Income",
+            "name": "median ownership cost percentage income no mortgage",
             "unit": "%",
-            "description": "The median cost of owning a home without a mortgage expressed as a percentage of total income."
+            "description": "Median home ownership cost (excluding mortgage) as a percentage of income."
           },
           {
-            "name": "Number of People in Shelters",
-            "unit": "people",
-            "description": "The total number of homeless individuals living in shelters."
+            "name": "number in shelters",
+            "unit": "count",
+            "description": "Number of people living in shelters."
           },
           {
-            "name": "Number of People on Streets",
-            "unit": "people",
-            "description": "The total number of homeless individuals living on the street."
+            "name": "number street homeless",
+            "unit": "count",
+            "description": "Number of people experiencing homelessness on the street."
           },
           {
-            "name": "Percentage Foreign Born",
+            "name": "percentage foreign born",
             "unit": "%",
-            "description": "The percentage of the population born outside the United States."
+            "description": "Percentage of the population born in a foreign country."
           },
           {
-            "name": "Percentage Born in Same State",
+            "name": "percentage born same state",
             "unit": "%",
-            "description": "The percentage of the population born in the state where they currently reside."
+            "description": "Percentage of the population born in the same state where they live."
           },
           {
-            "name": "Percentage in Same House (1985)",
+            "name": "percentage same house 1985",
             "unit": "%",
-            "description": "The percentage of the population living in the same house in 1985."
+            "description": "Percentage of people living in the same house as in 1985."
           },
           {
-            "name": "Percentage in Same City (1985)",
+            "name": "percentage same city 1985",
             "unit": "%",
-            "description": "The percentage of the population living in the same city in 1985."
+            "description": "Percentage of people living in the same city as in 1985."
           },
           {
-            "name": "Percentage in Same State (1985)",
+            "name": "percentage same state 1985",
             "unit": "%",
-            "description": "The percentage of the population living in the same state in 1985."
+            "description": "Percentage of people living in the same state as in 1985."
           },
           {
-            "name": "LEMAS Sworn Full-Time Officers",
-            "unit": "officers",
-            "description": "The number of sworn full-time law enforcement officers (LEMAS data)."
+            "name": "LEMAS sworn full-time officers",
+            "unit": "count",
+            "description": "Number of full-time sworn officers according to LEMAS."
           },
           {
-            "name": "LEMAS Sworn Full-Time Officers per Population",
-            "unit": "officers/person",
-            "description": "The number of sworn full-time officers relative to the total population."
+            "name": "LEMAS sworn full-time per population",
+            "unit": "ratio",
+            "description": "Number of full-time sworn officers per population."
           },
           {
-            "name": "LEMAS Sworn Full-Time Field Officers",
-            "unit": "officers",
-            "description": "The number of sworn full-time officers working in field operations."
+            "name": "LEMAS sworn full-time field operations",
+            "unit": "count",
+            "description": "Number of full-time sworn officers assigned to field operations."
           },
           {
-            "name": "LEMAS Sworn Field Officers per Population",
-            "unit": "officers/person",
-            "description": "The number of sworn field officers relative to the total population."
+            "name": "LEMAS sworn full-time field per population",
+            "unit": "ratio",
+            "description": "Number of full-time field operations officers per population."
           },
           {
-            "name": "LEMAS Total Requests",
-            "unit": "requests",
-            "description": "The total number of law enforcement requests for service."
+            "name": "LEMAS total requests",
+            "unit": "count",
+            "description": "Total number of requests handled according to LEMAS."
           },
           {
-            "name": "LEMAS Total Requests per Population",
-            "unit": "requests/person",
-            "description": "The number of law enforcement requests relative to the total population."
+            "name": "LEMAS total requests per population",
+            "unit": "ratio",
+            "description": "Total requests handled per population."
           },
           {
-            "name": "Police Requests per Officer",
-            "unit": "requests/officer",
-            "description": "The average number of service requests per police officer."
+            "name": "police requests per officer",
+            "unit": "ratio",
+            "description": "Average number of requests handled per police officer."
           },
           {
-            "name": "Police per Population",
-            "unit": "officers/person",
-            "description": "The number of police officers relative to the total population."
+            "name": "police per population",
+            "unit": "ratio",
+            "description": "Number of police officers per population."
           },
           {
-            "name": "Racial Match Community-Police",
-            "unit": "",
-            "description": "Measure of the racial demographic alignment between the community and its police force."
+            "name": "racial match community police",
+            "unit": "index",
+            "description": "Degree of racial match between the community and the police force."
           },
           {
-            "name": "Percentage Police White",
+            "name": "percentage police white",
             "unit": "%",
-            "description": "The percentage of the police force that is White."
+            "description": "Percentage of the police force that is White."
           },
           {
-            "name": "Percentage Police Black",
+            "name": "percentage police black",
             "unit": "%",
-            "description": "The percentage of the police force that is Black."
+            "description": "Percentage of the police force that is Black."
           },
           {
-            "name": "Percentage Police Hispanic",
+            "name": "percentage police hispanic",
             "unit": "%",
-            "description": "The percentage of the police force that is Hispanic."
+            "description": "Percentage of the police force that is Hispanic."
           },
           {
-            "name": "Percentage Police Asian",
+            "name": "percentage police asian",
             "unit": "%",
-            "description": "The percentage of the police force that is Asian."
+            "description": "Percentage of the police force that is Asian."
           },
           {
-            "name": "Percentage Police Minorities",
+            "name": "percentage police minority",
             "unit": "%",
-            "description": "The percentage of the police force identifying as a minority group."
+            "description": "Percentage of the police force that are minorities."
           },
           {
-            "name": "Officers Assigned to Drug Units",
-            "unit": "officers",
-            "description": "The number of police officers assigned to specialized narcotics/drug units."
+            "name": "officers assigned drug units",
+            "unit": "count",
+            "description": "Number of officers assigned to drug units."
           },
           {
-            "name": "Number of Drug Types Seized",
-            "unit": "types",
-            "description": "The variety of different types of drugs seized by police."
+            "name": "number kinds drugs seized",
+            "unit": "count",
+            "description": "Number of different types of drugs seized."
           },
           {
-            "name": "Police Average Overtime Worked",
+            "name": "police average overtime worked",
             "unit": "h",
-            "description": "The average amount of overtime hours worked by police officers."
+            "description": "Average amount of overtime worked by police officers."
           },
           {
-            "name": "Land Area",
+            "name": "land area",
             "unit": "square miles",
-            "description": "The total land area of the community."
+            "description": "Total land area of the community."
           },
           {
-            "name": "Population Density",
+            "name": "population density",
             "unit": "people/sq mile",
-            "description": "The number of people per unit of land area."
+            "description": "Number of people per unit of land area."
           },
           {
-            "name": "Percentage Using Public Transit",
+            "name": "percentage use public transport",
             "unit": "%",
-            "description": "The percentage of the population using public transportation."
+            "description": "Percentage of the population using public transportation."
           },
           {
-            "name": "Police Cars",
-            "unit": "cars",
-            "description": "The total number of police vehicles in operation."
+            "name": "police cars",
+            "unit": "count",
+            "description": "Total number of police cars."
           },
           {
-            "name": "Police Operating Budget",
-            "unit": "currency",
-            "description": "The annual operating budget for the police department."
+            "name": "police operating budget",
+            "unit": "USD",
+            "description": "The annual operating budget of the police department."
           },
           {
-            "name": "LEMAS Percentage Police on Patrol",
+            "name": "LEMAS percentage police on patrol",
             "unit": "%",
-            "description": "The percentage of the police force actively engaged in patrol duties."
+            "description": "Percentage of police officers on patrol according to LEMAS."
           },
           {
-            "name": "LEMAS Gang Unit Deployment",
-            "unit": "",
-            "description": "The number or presence of deployed gang units."
+            "name": "LEMAS gang unit deployment",
+            "unit": "count",
+            "description": "Deployment status or count of gang units according to LEMAS."
           },
           {
-            "name": "LEMAS Percentage Officers in Drug Units",
+            "name": "LEMAS percentage officers drug unit",
             "unit": "%",
-            "description": "The percentage of the police force assigned to drug units."
+            "description": "Percentage of officers assigned to drug units according to LEMAS."
           },
           {
-            "name": "Police Budget per Population",
-            "unit": "currency/person",
-            "description": "The police operating budget relative to the total population."
+            "name": "police budget per population",
+            "unit": "USD/person",
+            "description": "Police budget relative to the total population."
           },
           {
-            "name": "Total Murders",
+            "name": "murders",
             "unit": "count",
-            "description": "The total number of murders recorded in the community."
+            "description": "Total number of murders recorded."
           },
           {
-            "name": "Murders per Population",
-            "unit": "murders/person",
-            "description": "The murder rate relative to the total population."
+            "name": "murders per population",
+            "unit": "ratio",
+            "description": "Number of murders per unit of population."
           },
           {
-            "name": "Total Rapes",
+            "name": "rapes",
             "unit": "count",
-            "description": "The total number of rapes recorded in the community."
+            "description": "Total number of rapes recorded."
           },
           {
-            "name": "Rapes per Population",
-            "unit": "rapes/person",
-            "description": "The rape rate relative to the total population."
+            "name": "rapes per population",
+            "unit": "ratio",
+            "description": "Number of rapes per unit of population."
           },
           {
-            "name": "Total Robberies",
+            "name": "robberies",
             "unit": "count",
-            "description": "The total number of robberies recorded in the community."
+            "description": "Total number of robberies recorded."
           },
           {
-            "name": "Robberies per Population",
-            "unit": "robberies/person",
-            "description": "The robbery rate relative to the total population."
+            "name": "robberies per population",
+            "unit": "ratio",
+            "description": "Number of robberies per unit of population."
           },
           {
-            "name": "Total Assaults",
+            "name": "assaults",
             "unit": "count",
-            "description": "The total number of assaults recorded in the community."
+            "description": "Total number of assaults recorded."
           },
           {
-            "name": "Assaults per Population",
-            "unit": "assaults/person",
-            "description": "The assault rate relative to the total population."
+            "name": "assaults per population",
+            "unit": "ratio",
+            "description": "Number of assaults per unit of population."
           },
           {
-            "name": "Total Burglaries",
+            "name": "burglaries",
             "unit": "count",
-            "description": "The total number of burglaries recorded in the community."
+            "description": "Total number of burglaries recorded."
           },
           {
-            "name": "Burglaries per Population",
-            "unit": "burglaries/person",
-            "description": "The burglary rate relative to the total population."
+            "name": "burglaries per population",
+            "unit": "ratio",
+            "description": "Number of burglaries per unit of population."
           },
           {
-            "name": "Total Larcenies",
+            "name": "larcenies",
             "unit": "count",
-            "description": "The total number of larcenies recorded in the community."
+            "description": "Total number of larcenies recorded."
           },
           {
-            "name": "Larcenies per Population",
-            "unit": "larcenies/person",
-            "description": "The larceny rate relative to the total population."
+            "name": "larcenies per population",
+            "unit": "ratio",
+            "description": "Number of larcenies per unit of population."
           },
           {
-            "name": "Total Auto Thefts",
+            "name": "auto thefts",
             "unit": "count",
-            "description": "The total number of auto thefts recorded in the community."
+            "description": "Total number of auto thefts recorded."
           },
           {
-            "name": "Auto Thefts per Population",
-            "unit": "thefts/person",
-            "description": "The auto theft rate relative to the total population."
+            "name": "auto thefts per population",
+            "unit": "ratio",
+            "description": "Number of auto thefts per unit of population."
           },
           {
-            "name": "Total Arsons",
+            "name": "arsons",
             "unit": "count",
-            "description": "The total number of arsons recorded in the community."
+            "description": "Total number of arsons recorded."
           },
           {
-            "name": "Arsons per Population",
-            "unit": "arsons/person",
-            "description": "The arson rate relative to the total population."
+            "name": "arsons per population",
+            "unit": "ratio",
+            "description": "Number of arsons per unit of population."
           },
           {
-            "name": "Violent Crimes per Population",
-            "unit": "crimes/person",
-            "description": "The combined rate of violent crimes relative to the total population."
+            "name": "violent crimes per population",
+            "unit": "ratio",
+            "description": "Total number of violent crimes per unit of population."
           },
           {
-            "name": "Non-Violent Crimes per Population",
-            "unit": "crimes/person",
-            "description": "The combined rate of non-violent crimes relative to the total population."
+            "name": "non-violent crimes per population",
+            "unit": "ratio",
+            "description": "Total number of non-violent crimes per unit of population."
           }
         ]
       },

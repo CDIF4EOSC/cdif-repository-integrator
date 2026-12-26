@@ -1,7 +1,7 @@
 # CDIF Data Integration & Join Validation Report
 
 - **Package:** `research/income, life expectancy, crime`
-- **Executed At:** `2026-12-26T22:21:21Z` (9.05s)
+- **Executed At:** `2026-12-26T22:48:50Z` (8.82s)
 - **Mode:** `live harvest + join validation`
 
 ## 1. Harvested Data Files & Column Verification
@@ -38,246 +38,246 @@
 
 | Source Dataset | Restored Variable | Unit | Description |
 |---|---|---|---|
-| `uci-census-income-94` | `split name` | `—` | The name of the dataset split, such as train. |
-| `uci-census-income-94` | `split` | `—` | The specific data partition identifier. |
-| `uci-census-income-94` | `age` | `yr` | The age of the individual. |
-| `uci-census-income-94` | `class of worker` | `—` | Classification of the individual's worker status. |
-| `uci-census-income-94` | `detailed industry recode` | `—` | A detailed recoding of the industry in which the individual works. |
-| `uci-census-income-94` | `detailed occupation recode` | `—` | A detailed recoding of the individual's occupation. |
-| `uci-census-income-94` | `education level` | `—` | The level of education attained by the individual. |
-| `uci-census-income-94` | `wage per hour` | `—` | The hourly wage earned by the individual. |
-| `uci-census-income-94` | `enrollment in educational institution` | `—` | Whether the individual was enrolled in an educational institution during the last week. |
-| `uci-census-income-94` | `marital status` | `—` | The marital status of the individual. |
-| `uci-census-income-94` | `major industry code` | `—` | The broad classification code for the individual's industry. |
-| `uci-census-income-94` | `major occupation code` | `—` | The broad classification code for the individual's occupation. |
-| `uci-census-income-94` | `race` | `—` | The racial identity of the individual. |
-| `uci-census-income-94` | `hispanic origin` | `—` | Whether the individual is of Hispanic or Latino origin. |
-| `uci-census-income-94` | `sex` | `—` | The biological sex of the individual. |
-| `uci-census-income-94` | `labor union membership` | `—` | Whether the individual is a member of a labor union. |
-| `uci-census-income-94` | `reason for unemployment` | `—` | The primary reason the individual is currently unemployed. |
-| `uci-census-income-94` | `employment status` | `—` | Indication of whether the individual is employed full-time or part-time. |
-| `uci-census-income-94` | `capital gains` | `—` | The amount of capital gains realized by the individual. |
-| `uci-census-income-94` | `capital losses` | `—` | The amount of capital losses realized by the individual. |
-| `uci-census-income-94` | `dividends from stocks` | `—` | Income received from stock dividends. |
-| `uci-census-income-94` | `tax filer status` | `—` | The individual's status for tax filing purposes. |
-| `uci-census-income-94` | `previous residence region` | `—` | The geographic region where the individual previously resided. |
-| `uci-census-income-94` | `previous residence state` | `—` | The specific state where the individual previously resided. |
-| `uci-census-income-94` | `detailed household and family status` | `—` | Detailed information regarding the individual's household and family structure. |
-| `uci-census-income-94` | `detailed household summary` | `—` | A numerical summary value describing the household composition. |
-| `uci-census-income-94` | `migration change in MSA` | `—` | Migration code indicating a change in the Metropolitan Statistical Area (MSA). |
-| `uci-census-income-94` | `migration change in region` | `—` | Migration code indicating a change in the census region. |
-| `uci-census-income-94` | `migration move within region` | `—` | Migration code indicating a move within the same census region. |
-| `uci-census-income-94` | `residence stability` | `—` | Whether the individual lived in the same house one year ago. |
-| `uci-census-income-94` | `previous residence in sunbelt` | `—` | Whether the individual's previous residence was in the Sunbelt region. |
-| `uci-census-income-94` | `employer size` | `count` | The number of people who work for the individual's employer. |
+| `uci-census-income-94` | `split name` | `—` | The name of the dataset split, such as 'train'. |
+| `uci-census-income-94` | `split` | `—` | The specific split identifier for the data record. |
+| `uci-census-income-94` | `age` | `yr` | The age of the individual respondent. |
+| `uci-census-income-94` | `class of worker` | `—` | Categorical classification of the respondent's employment class. |
+| `uci-census-income-94` | `detailed industry recode` | `—` | Recoded identification of the specific industry of employment. |
+| `uci-census-income-94` | `detailed occupation recode` | `—` | Recoded identification of the specific occupation of the respondent. |
+| `uci-census-income-94` | `education level` | `—` | Categorical representation of the highest level of education attained. |
+| `uci-census-income-94` | `wage per hour` | `—` | The hourly wage earned by the respondent. |
+| `uci-census-income-94` | `enrollment in educational institution` | `—` | Indicates if the respondent was enrolled in an educational institution during the last week. |
+| `uci-census-income-94` | `marital status` | `—` | The marital status of the respondent. |
+| `uci-census-income-94` | `major industry code` | `—` | General code representing the major industry of the respondent's employment. |
+| `uci-census-income-94` | `major occupation code` | `—` | General code representing the major occupation of the respondent. |
+| `uci-census-income-94` | `race` | `—` | The racial identity of the respondent. |
+| `uci-census-income-94` | `hispanic origin` | `—` | Indication of whether the respondent is of Hispanic origin. |
+| `uci-census-income-94` | `sex` | `—` | The biological sex of the respondent. |
+| `uci-census-income-94` | `labor union membership` | `—` | Indication of whether the respondent is a member of a labor union. |
+| `uci-census-income-94` | `reason for unemployment` | `—` | The stated reason why the respondent is currently unemployed. |
+| `uci-census-income-94` | `employment status` | `—` | Indication of whether the respondent is employed full-time or part-time. |
+| `uci-census-income-94` | `capital gains` | `—` | The amount of capital gains reported by the respondent. |
+| `uci-census-income-94` | `capital losses` | `—` | The amount of capital losses reported by the respondent. |
+| `uci-census-income-94` | `dividends from stocks` | `—` | Indication of whether the respondent received dividends from stocks. |
+| `uci-census-income-94` | `tax filer status` | `—` | The tax filing status of the respondent. |
+| `uci-census-income-94` | `region of previous residence` | `—` | The region where the respondent previously resided. |
+| `uci-census-income-94` | `state of previous residence` | `—` | The state where the respondent previously resided. |
+| `uci-census-income-94` | `detailed household and family status` | `—` | Detailed classification of the respondent's household and family composition. |
+| `uci-census-income-94` | `detailed household summary` | `—` | A numeric summary value regarding the respondent's household composition. |
+| `uci-census-income-94` | `migration code: change in MSA` | `—` | Migration code indicating a change in Metropolitan Statistical Area (MSA). |
+| `uci-census-income-94` | `migration code: change in region` | `—` | Migration code indicating a change in geographical region. |
+| `uci-census-income-94` | `migration code: move within region` | `—` | Migration code indicating a move within the same geographical region. |
+| `uci-census-income-94` | `residence history` | `—` | Indication of whether the respondent lived in the current house one year ago. |
+| `uci-census-income-94` | `previous residence in sunbelt` | `—` | Indication of whether the respondent's previous residence was in the Sunbelt region. |
+| `uci-census-income-94` | `number of employees at employer` | `count` | The number of persons employed by the respondent's employer. |
 | `uci-census-income-94` | `family members under 18` | `count` | The number of family members under the age of 18 in the household. |
-| `uci-census-income-94` | `father's country of birth` | `—` | The country where the individual's father was born. |
-| `uci-census-income-94` | `mother's country of birth` | `—` | The country where the individual's mother was born. |
-| `uci-census-income-94` | `individual's country of birth` | `—` | The country where the individual was born. |
-| `uci-census-income-94` | `citizenship status` | `—` | The citizenship status of the individual. |
-| `uci-census-income-94` | `self employment status` | `—` | Whether the individual owns a business or is self-employed. |
-| `uci-census-income-94` | `veterans administration questionnaire` | `—` | Whether the income questionnaire was filled for the Veterans Administration. |
-| `uci-census-income-94` | `veterans benefits` | `—` | Whether the individual receives veterans benefits. |
-| `uci-census-income-94` | `weeks worked per year` | `weeks` | The total number of weeks the individual worked in the year. |
-| `uci-census-income-94` | `survey year` | `yr` | The calendar year the data was collected. |
-| `uci-census-income-94` | `income bracket` | `—` | The income bracket of the individual, categorized as less than or greater than 50,000. |
+| `uci-census-income-94` | `country of birth: father` | `—` | The country of birth of the respondent's father. |
+| `uci-census-income-94` | `country of birth: mother` | `—` | The country of birth of the respondent's mother. |
+| `uci-census-income-94` | `country of birth: self` | `—` | The country of birth of the respondent. |
+| `uci-census-income-94` | `citizenship status` | `—` | The citizenship status of the respondent. |
+| `uci-census-income-94` | `self employment status` | `—` | Indication of whether the respondent owns a business or is self-employed. |
+| `uci-census-income-94` | `veterans admin questionnaire status` | `—` | Indication of whether the income questionnaire was filled for the Veterans Administration. |
+| `uci-census-income-94` | `veterans benefits` | `—` | Indication of whether the respondent receives veterans benefits. |
+| `uci-census-income-94` | `weeks worked in year` | `weeks` | The total number of weeks the respondent worked during the year. |
+| `uci-census-income-94` | `year` | `—` | The calendar year the data was collected. |
+| `uci-census-income-94` | `income bracket` | `—` | Binary classification of income: 0 for <= 50,000 and 1 for > 50,000. |
 | `us-state-life-expectancy-by-sex-2020` | `split name` | `—` | The name of the dataset split containing the record. |
-| `us-state-life-expectancy-by-sex-2020` | `split` | `—` | The specific subset or split of the dataset. |
-| `us-state-life-expectancy-by-sex-2020` | `state` | `—` | The U.S. state or the District of Columbia for which the life expectancy estimate is provided. |
-| `us-state-life-expectancy-by-sex-2020` | `sex` | `—` | The biological sex of the population (Total, Male, or Female). |
+| `us-state-life-expectancy-by-sex-2020` | `split` | `—` | The specific data split identifier. |
+| `us-state-life-expectancy-by-sex-2020` | `state` | `—` | The U.S. state or District of Columbia for which the life expectancy estimate is provided. |
+| `us-state-life-expectancy-by-sex-2020` | `sex` | `—` | The sex of the population group (Total, Male, or Female). |
 | `us-state-life-expectancy-by-sex-2020` | `life expectancy` | `yr` | The estimated life expectancy at birth based on annual complete period life tables for 2020. |
 | `us-state-life-expectancy-by-sex-2020` | `standard error` | `yr` | The standard error associated with the life expectancy estimate. |
-| `us-state-life-expectancy-by-sex-2020` | `life expectancy quartile` | `—` | The quartile ranking of the state's life expectancy relative to other states. |
-| `uci-adult-income` | `split name` | `—` | The name of the dataset split. |
-| `uci-adult-income` | `split` | `—` | The specific split to which the data example belongs. |
-| `uci-adult-income` | `age` | `yr` | The age of the individual. |
+| `us-state-life-expectancy-by-sex-2020` | `quartile` | `—` | The quartile ranking of the life expectancy estimate relative to other states. |
+| `uci-adult-income` | `split name` | `—` | The name of the dataset split (e.g., train). |
+| `uci-adult-income` | `split` | `—` | The specific split to which the individual example belongs. |
+| `uci-adult-income` | `age` | `yr` | The age of the individual in years. |
 | `uci-adult-income` | `work class` | `—` | The employment category or work class of the individual. |
-| `uci-adult-income` | `final weight` | `—` | The final weight assigned to the individual for statistical purposes. |
+| `uci-adult-income` | `final weight` | `—` | Final weight assigned to the individual for statistical sampling purposes. |
 | `uci-adult-income` | `education level` | `—` | The highest level of education attained by the individual. |
 | `uci-adult-income` | `education number` | `—` | The numerical representation of the individual's education level. |
-| `uci-adult-income` | `marital status` | `—` | The marital status of the individual. |
-| `uci-adult-income` | `occupation` | `—` | The job or occupation of the individual. |
-| `uci-adult-income` | `relationship` | `—` | The relationship status of the individual relative to the head of the household. |
-| `uci-adult-income` | `race` | `—` | The racial identity of the individual. |
+| `uci-adult-income` | `marital status` | `—` | The current marital status of the individual. |
+| `uci-adult-income` | `occupation` | `—` | The primary occupation or job role of the individual. |
+| `uci-adult-income` | `relationship` | `—` | The familial relationship status of the individual. |
+| `uci-adult-income` | `race` | `—` | The reported racial identity of the individual. |
 | `uci-adult-income` | `sex` | `—` | The biological sex of the individual. |
-| `uci-adult-income` | `capital gain` | `—` | The amount of capital gains reported by the individual. |
-| `uci-adult-income` | `capital loss` | `—` | The amount of capital losses reported by the individual. |
+| `uci-adult-income` | `capital gain` | `—` | The amount of capital gains earned by the individual. |
+| `uci-adult-income` | `capital loss` | `—` | The amount of capital losses incurred by the individual. |
 | `uci-adult-income` | `hours per week` | `h` | The number of hours worked by the individual per week. |
-| `uci-adult-income` | `native country` | `—` | The country of origin of the individual. |
-| `uci-adult-income` | `income bracket` | `—` | The income category of the individual, where 0 indicates <=50K and 1 indicates >50K. |
+| `uci-adult-income` | `native country` | `—` | The country of origin or nationality of the individual. |
+| `uci-adult-income` | `income level` | `—` | The income bracket of the individual, categorized as either <=50K (0) or >50K (1). |
 | `life-expectancy` | `Split Name` | `—` | The name of the dataset split (e.g., train, test, validation). |
-| `life-expectancy` | `Split` | `—` | The specific split identifier for the data record. |
-| `life-expectancy` | `Country` | `—` | The name of the country or territory the data pertains to. |
-| `life-expectancy` | `Year` | `—` | The calendar year for which the health and economic indicators were recorded. |
-| `life-expectancy` | `Development Status` | `—` | The development status of the country, typically categorized as Developed or Developing. |
+| `life-expectancy` | `Split` | `—` | The designation of the dataset partition. |
+| `life-expectancy` | `Country` | `—` | The name of the country or territory where the data was recorded. |
+| `life-expectancy` | `Year` | `—` | The calendar year of the observation. |
+| `life-expectancy` | `Development Status` | `—` | The development status of the country (e.g., Developed or Developing). |
 | `life-expectancy` | `Life Expectancy` | `yr` | The average number of years a newborn is expected to live. |
-| `life-expectancy` | `Adult Mortality Rate` | `—` | The probability of dying between 15 and 60 years of age per 1000 population. |
-| `life-expectancy` | `Infant Deaths` | `count` | The number of deaths of infants under one year of age. |
-| `life-expectancy` | `Alcohol Consumption` | `—` | Alcohol consumption per person per year. |
-| `life-expectancy` | `Percentage Expenditure` | `%` | Government expenditure on health as a percentage of the total GDP. |
-| `life-expectancy` | `Hepatitis B Vaccination Rate` | `%` | The proportion of infants who received the Hepatitis B vaccine at birth. |
-| `life-expectancy` | `Measles Vaccination Rate` | `%` | The proportion of children who received the measles vaccine. |
-| `life-expectancy` | `Body Mass Index` | `kg/m²` | The average Body Mass Index (BMI) of the population. |
-| `life-expectancy` | `Under-Five Mortality Rate` | `—` | The probability of dying between birth and exactly five years of age per 1000 live births. |
-| `life-expectancy` | `Polio Vaccination Rate` | `%` | The proportion of children who received the polio vaccine. |
-| `life-expectancy` | `Total Health Expenditure` | `—` | The total amount spent on health services. |
-| `life-expectancy` | `Diphtheria Vaccination Rate` | `%` | The proportion of children who received the diphtheria vaccine. |
+| `life-expectancy` | `Adult Mortality Rate` | `per 1000 population` | The probability of dying between 15 and 60 years of age per 1000 population. |
+| `life-expectancy` | `Infant Deaths` | `count` | The absolute number of deaths of children under one year of age. |
+| `life-expectancy` | `Alcohol Consumption` | `L` | Alcohol consumption per person per year. |
+| `life-expectancy` | `Percentage Expenditure` | `%` | The percentage of government expenditure spent on health. |
+| `life-expectancy` | `Hepatitis B Immunization` | `%` | The proportion of infants who received the Hepatitis B vaccine. |
+| `life-expectancy` | `Measles Vaccination` | `%` | The proportion of children who received the measles vaccine. |
+| `life-expectancy` | `Body Mass Index` | `kg/m²` | The average Body Mass Index of the population. |
+| `life-expectancy` | `Under-Five Deaths` | `count` | The absolute number of deaths of children under five years of age. |
+| `life-expectancy` | `Polio Vaccination` | `%` | The proportion of children who received the polio vaccine. |
+| `life-expectancy` | `Total Health Expenditure` | `USD` | The total amount spent on health services. |
+| `life-expectancy` | `Diphtheria Vaccination` | `%` | The proportion of children who received the diphtheria vaccine. |
 | `life-expectancy` | `HIV/AIDS Prevalence` | `%` | The percentage of the population living with HIV/AIDS. |
-| `life-expectancy` | `Gross Domestic Product` | `—` | The total monetary value of all finished goods and services produced within a country's borders. |
-| `life-expectancy` | `Population` | `count` | The total number of people residing in the country. |
-| `life-expectancy` | `Thinness (1-19 Years)` | `%` | The proportion of the population aged 1-19 years with a low BMI. |
-| `life-expectancy` | `Thinness (5-9 Years)` | `%` | The proportion of the population aged 5-9 years with a low BMI. |
-| `life-expectancy` | `Income Composition of Resources` | `—` | A measure of the economic resources available to the population. |
-| `life-expectancy` | `Average Schooling Years` | `yr` | The average number of years of education received by the population. |
-| `communities-and-crime-unnormalized` | `Split Name` | `—` | The name of the dataset split (e.g., train, test). |
-| `communities-and-crime-unnormalized` | `Split Index` | `—` | The index or identifier of the dataset split. |
-| `communities-and-crime-unnormalized` | `Community Name` | `—` | The name of the community or municipality. |
-| `communities-and-crime-unnormalized` | `State` | `—` | The US state where the community is located, represented as a class label index. |
-| `communities-and-crime-unnormalized` | `County Code` | `—` | The unique identification code for the county. |
-| `communities-and-crime-unnormalized` | `Community Code` | `—` | The unique identification code for the community. |
-| `communities-and-crime-unnormalized` | `Cross-Validation Fold` | `—` | The fold assignment for cross-validation purposes. |
-| `communities-and-crime-unnormalized` | `Population` | `people` | The total number of people residing in the community. |
-| `communities-and-crime-unnormalized` | `Average Household Size` | `people` | The average number of people living in a single household. |
-| `communities-and-crime-unnormalized` | `Percentage Black` | `%` | The percentage of the population that identifies as Black. |
-| `communities-and-crime-unnormalized` | `Percentage White` | `%` | The percentage of the population that identifies as White. |
-| `communities-and-crime-unnormalized` | `Percentage Asian` | `%` | The percentage of the population that identifies as Asian. |
-| `communities-and-crime-unnormalized` | `Percentage Hispanic` | `%` | The percentage of the population that identifies as Hispanic. |
-| `communities-and-crime-unnormalized` | `Percentage Age 12 to 21` | `%` | The percentage of the population aged between 12 and 21 years. |
-| `communities-and-crime-unnormalized` | `Percentage Age 12 to 29` | `%` | The percentage of the population aged between 12 and 29 years. |
-| `communities-and-crime-unnormalized` | `Percentage Age 16 to 24` | `%` | The percentage of the population aged between 16 and 24 years. |
-| `communities-and-crime-unnormalized` | `Percentage Age 65 and Over` | `%` | The percentage of the population aged 65 years and older. |
-| `communities-and-crime-unnormalized` | `Urban Population` | `people` | The total number of people living in urban areas of the community. |
-| `communities-and-crime-unnormalized` | `Percentage Urban` | `%` | The percentage of the community population living in urban areas. |
-| `communities-and-crime-unnormalized` | `Median Income` | `currency` | The median income of the community residents. |
-| `communities-and-crime-unnormalized` | `Percentage Wage Earners` | `%` | The percentage of income derived from wages. |
-| `communities-and-crime-unnormalized` | `Percentage Farm Self-Employed` | `%` | The percentage of income derived from self-employment in farming. |
-| `communities-and-crime-unnormalized` | `Percentage Investment Income` | `%` | The percentage of income derived from investments. |
-| `communities-and-crime-unnormalized` | `Percentage Social Security Income` | `%` | The percentage of income derived from Social Security. |
-| `communities-and-crime-unnormalized` | `Percentage Public Assistance` | `%` | The percentage of income derived from public assistance. |
-| `communities-and-crime-unnormalized` | `Percentage Retirement Income` | `%` | The percentage of income derived from retirement pensions. |
-| `communities-and-crime-unnormalized` | `Median Family Income` | `currency` | The median income of families in the community. |
-| `communities-and-crime-unnormalized` | `Per Capita Income` | `currency` | The average income per person in the community. |
-| `communities-and-crime-unnormalized` | `White Per Capita Income` | `currency` | The average per capita income for the White population. |
-| `communities-and-crime-unnormalized` | `Black Per Capita Income` | `currency` | The average per capita income for the Black population. |
-| `communities-and-crime-unnormalized` | `Indian Per Capita Income` | `currency` | The average per capita income for the Native American population. |
-| `communities-and-crime-unnormalized` | `Asian Per Capita Income` | `currency` | The average per capita income for the Asian population. |
-| `communities-and-crime-unnormalized` | `Other Per Capita Income` | `currency` | The average per capita income for other racial groups. |
-| `communities-and-crime-unnormalized` | `Hispanic Per Capita Income` | `currency` | The average per capita income for the Hispanic population. |
-| `communities-and-crime-unnormalized` | `Number Under Poverty Level` | `people` | The total number of people living below the poverty line. |
-| `communities-and-crime-unnormalized` | `Percentage Population Under Poverty` | `%` | The percentage of the population living below the poverty line. |
-| `communities-and-crime-unnormalized` | `Percentage Less Than 9th Grade` | `%` | The percentage of the population with less than a 9th-grade education. |
-| `communities-and-crime-unnormalized` | `Percentage Not High School Graduates` | `%` | The percentage of the population that has not graduated from high school. |
-| `communities-and-crime-unnormalized` | `Percentage Bachelor's Degree or More` | `%` | The percentage of the population with a bachelor's degree or higher. |
-| `communities-and-crime-unnormalized` | `Percentage Unemployed` | `%` | The percentage of the labor force that is unemployed. |
-| `communities-and-crime-unnormalized` | `Percentage Employed` | `%` | The percentage of the labor force that is employed. |
-| `communities-and-crime-unnormalized` | `Percentage Employed in Manufacturing` | `%` | The percentage of the employed population working in manufacturing. |
-| `communities-and-crime-unnormalized` | `Percentage Employed in Professional Services` | `%` | The percentage of the employed population working in professional services. |
-| `communities-and-crime-unnormalized` | `Percentage Occupations in Manufacturing` | `%` | The percentage of occupations based in manufacturing. |
-| `communities-and-crime-unnormalized` | `Percentage Occupations in Management/Professional` | `%` | The percentage of occupations in management or professional roles. |
-| `communities-and-crime-unnormalized` | `Percentage Males Divorced` | `%` | The percentage of males who are divorced. |
-| `communities-and-crime-unnormalized` | `Percentage Males Never Married` | `%` | The percentage of males who have never been married. |
-| `communities-and-crime-unnormalized` | `Percentage Females Divorced` | `%` | The percentage of females who are divorced. |
-| `communities-and-crime-unnormalized` | `Total Percentage Divorced` | `%` | The overall percentage of the population that is divorced. |
-| `communities-and-crime-unnormalized` | `Persons Per Family` | `people` | The average number of persons per family. |
-| `communities-and-crime-unnormalized` | `Percentage Families with Two Parents` | `%` | The percentage of families with two parents present. |
-| `communities-and-crime-unnormalized` | `Percentage Kids with Two Parents` | `%` | The percentage of children living with two parents. |
-| `communities-and-crime-unnormalized` | `Percentage Young Kids with Two Parents` | `%` | The percentage of young children living with two parents. |
-| `communities-and-crime-unnormalized` | `Percentage Teens with Two Parents` | `%` | The percentage of teenagers living with two parents. |
-| `communities-and-crime-unnormalized` | `Percentage Working Mothers with Young Kids` | `%` | The percentage of mothers with young children who are employed. |
-| `communities-and-crime-unnormalized` | `Percentage Working Mothers` | `%` | The percentage of mothers who are employed. |
-| `communities-and-crime-unnormalized` | `Number of Kids Born to Never-Married Parents` | `people` | The total number of children born to parents who have never been married. |
-| `communities-and-crime-unnormalized` | `Percentage of Kids Born to Never-Married Parents` | `%` | The percentage of children born to parents who have never been married. |
-| `communities-and-crime-unnormalized` | `Number of Immigrants` | `people` | The total number of immigrants in the community. |
-| `communities-and-crime-unnormalized` | `Percentage Recent Immigrants` | `%` | The percentage of the population consisting of recent immigrants. |
-| `communities-and-crime-unnormalized` | `Percentage Immigrants Recent 5 Years` | `%` | The percentage of immigrants who arrived in the last 5 years. |
-| `communities-and-crime-unnormalized` | `Percentage Immigrants Recent 8 Years` | `%` | The percentage of immigrants who arrived in the last 8 years. |
-| `communities-and-crime-unnormalized` | `Percentage Immigrants Recent 10 Years` | `%` | The percentage of immigrants who arrived in the last 10 years. |
-| `communities-and-crime-unnormalized` | `Percentage Recent Immigrants (Alt)` | `%` | Alternative measure of the percentage of recent immigrants. |
-| `communities-and-crime-unnormalized` | `Percentage Recent Immigrants 5 Years (Alt)` | `%` | Alternative measure of immigrants arriving in the last 5 years. |
-| `communities-and-crime-unnormalized` | `Percentage Recent Immigrants 8 Years (Alt)` | `%` | Alternative measure of immigrants arriving in the last 8 years. |
-| `communities-and-crime-unnormalized` | `Percentage Recent Immigrants 10 Years (Alt)` | `%` | Alternative measure of immigrants arriving in the last 10 years. |
-| `communities-and-crime-unnormalized` | `Percentage Speaking English Only` | `%` | The percentage of the population that speaks only English. |
-| `communities-and-crime-unnormalized` | `Percentage Not Speaking English Well` | `%` | The percentage of the population that does not speak English well. |
-| `communities-and-crime-unnormalized` | `Percentage Large Household Families` | `%` | The percentage of families living in large households. |
-| `communities-and-crime-unnormalized` | `Percentage Large Household Occupants` | `%` | The percentage of households that are considered large based on occupancy. |
-| `communities-and-crime-unnormalized` | `Persons Per Occupied House` | `people` | The average number of persons per occupied housing unit. |
-| `communities-and-crime-unnormalized` | `Persons Per Owner-Occupied House` | `people` | The average number of persons per owner-occupied housing unit. |
-| `communities-and-crime-unnormalized` | `Persons Per Renter-Occupied House` | `people` | The average number of persons per renter-occupied housing unit. |
-| `communities-and-crime-unnormalized` | `Percentage Persons in Owner-Occupied Housing` | `%` | The percentage of the population living in owner-occupied housing. |
-| `communities-and-crime-unnormalized` | `Percentage Persons in Dense Housing` | `%` | The percentage of the population living in crowded or dense housing. |
-| `communities-and-crime-unnormalized` | `Percentage Houses with Less than 3 Bedrooms` | `%` | The percentage of housing units with fewer than three bedrooms. |
-| `communities-and-crime-unnormalized` | `Median Number of Bedrooms` | `bedrooms` | The median number of bedrooms in housing units. |
-| `communities-and-crime-unnormalized` | `Vacant Houses` | `units` | The total number of vacant housing units. |
-| `communities-and-crime-unnormalized` | `Percentage Housing Occupied` | `%` | The percentage of housing units that are occupied. |
-| `communities-and-crime-unnormalized` | `Percentage Housing Owner-Occupied` | `%` | The percentage of housing units that are owner-occupied. |
-| `communities-and-crime-unnormalized` | `Percentage Vacant Boarded Up` | `%` | The percentage of vacant houses that are boarded up. |
-| `communities-and-crime-unnormalized` | `Percentage Vacant More than 6 Months` | `%` | The percentage of housing units that have been vacant for more than 6 months. |
-| `communities-and-crime-unnormalized` | `Median Year House Built` | `yr` | The median year in which housing units were constructed. |
-| `communities-and-crime-unnormalized` | `Percentage Houses with No Phone` | `%` | The percentage of housing units without a telephone. |
-| `communities-and-crime-unnormalized` | `Percentage Without Full Plumbing` | `%` | The percentage of housing units lacking full plumbing facilities. |
-| `communities-and-crime-unnormalized` | `Owner-Occupied Lower Quartile Value` | `currency` | The 25th percentile value of owner-occupied housing. |
-| `communities-and-crime-unnormalized` | `Owner-Occupied Median Value` | `currency` | The median value of owner-occupied housing units. |
-| `communities-and-crime-unnormalized` | `Owner-Occupied Upper Quartile Value` | `currency` | The 75th percentile value of owner-occupied housing. |
-| `communities-and-crime-unnormalized` | `Owner-Occupied Quartile Range` | `currency` | The range between the upper and lower quartiles of owner-occupied housing values. |
-| `communities-and-crime-unnormalized` | `Rent Lower Quartile` | `currency` | The 25th percentile value of monthly rent. |
-| `communities-and-crime-unnormalized` | `Rent Median` | `currency` | The median value of monthly rent. |
-| `communities-and-crime-unnormalized` | `Rent Upper Quartile` | `currency` | The 75th percentile value of monthly rent. |
-| `communities-and-crime-unnormalized` | `Rent Quartile Range` | `currency` | The range between the upper and lower quartiles of monthly rent. |
-| `communities-and-crime-unnormalized` | `Median Rent` | `currency` | The median rental cost in the community. |
-| `communities-and-crime-unnormalized` | `Median Rent as Percentage of Household Income` | `%` | The median rent expressed as a percentage of total household income. |
-| `communities-and-crime-unnormalized` | `Median Owner Cost as Percentage of Income` | `%` | The median cost of owning a home expressed as a percentage of total income. |
-| `communities-and-crime-unnormalized` | `Median Owner Cost (No Mortgage) as Percentage of Income` | `%` | The median cost of owning a home without a mortgage expressed as a percentage of total income. |
-| `communities-and-crime-unnormalized` | `Number of People in Shelters` | `people` | The total number of homeless individuals living in shelters. |
-| `communities-and-crime-unnormalized` | `Number of People on Streets` | `people` | The total number of homeless individuals living on the street. |
-| `communities-and-crime-unnormalized` | `Percentage Foreign Born` | `%` | The percentage of the population born outside the United States. |
-| `communities-and-crime-unnormalized` | `Percentage Born in Same State` | `%` | The percentage of the population born in the state where they currently reside. |
-| `communities-and-crime-unnormalized` | `Percentage in Same House (1985)` | `%` | The percentage of the population living in the same house in 1985. |
-| `communities-and-crime-unnormalized` | `Percentage in Same City (1985)` | `%` | The percentage of the population living in the same city in 1985. |
-| `communities-and-crime-unnormalized` | `Percentage in Same State (1985)` | `%` | The percentage of the population living in the same state in 1985. |
-| `communities-and-crime-unnormalized` | `LEMAS Sworn Full-Time Officers` | `officers` | The number of sworn full-time law enforcement officers (LEMAS data). |
-| `communities-and-crime-unnormalized` | `LEMAS Sworn Full-Time Officers per Population` | `officers/person` | The number of sworn full-time officers relative to the total population. |
-| `communities-and-crime-unnormalized` | `LEMAS Sworn Full-Time Field Officers` | `officers` | The number of sworn full-time officers working in field operations. |
-| `communities-and-crime-unnormalized` | `LEMAS Sworn Field Officers per Population` | `officers/person` | The number of sworn field officers relative to the total population. |
-| `communities-and-crime-unnormalized` | `LEMAS Total Requests` | `requests` | The total number of law enforcement requests for service. |
-| `communities-and-crime-unnormalized` | `LEMAS Total Requests per Population` | `requests/person` | The number of law enforcement requests relative to the total population. |
-| `communities-and-crime-unnormalized` | `Police Requests per Officer` | `requests/officer` | The average number of service requests per police officer. |
-| `communities-and-crime-unnormalized` | `Police per Population` | `officers/person` | The number of police officers relative to the total population. |
-| `communities-and-crime-unnormalized` | `Racial Match Community-Police` | `—` | Measure of the racial demographic alignment between the community and its police force. |
-| `communities-and-crime-unnormalized` | `Percentage Police White` | `%` | The percentage of the police force that is White. |
-| `communities-and-crime-unnormalized` | `Percentage Police Black` | `%` | The percentage of the police force that is Black. |
-| `communities-and-crime-unnormalized` | `Percentage Police Hispanic` | `%` | The percentage of the police force that is Hispanic. |
-| `communities-and-crime-unnormalized` | `Percentage Police Asian` | `%` | The percentage of the police force that is Asian. |
-| `communities-and-crime-unnormalized` | `Percentage Police Minorities` | `%` | The percentage of the police force identifying as a minority group. |
-| `communities-and-crime-unnormalized` | `Officers Assigned to Drug Units` | `officers` | The number of police officers assigned to specialized narcotics/drug units. |
-| `communities-and-crime-unnormalized` | `Number of Drug Types Seized` | `types` | The variety of different types of drugs seized by police. |
-| `communities-and-crime-unnormalized` | `Police Average Overtime Worked` | `h` | The average amount of overtime hours worked by police officers. |
-| `communities-and-crime-unnormalized` | `Land Area` | `square miles` | The total land area of the community. |
-| `communities-and-crime-unnormalized` | `Population Density` | `people/sq mile` | The number of people per unit of land area. |
-| `communities-and-crime-unnormalized` | `Percentage Using Public Transit` | `%` | The percentage of the population using public transportation. |
-| `communities-and-crime-unnormalized` | `Police Cars` | `cars` | The total number of police vehicles in operation. |
-| `communities-and-crime-unnormalized` | `Police Operating Budget` | `currency` | The annual operating budget for the police department. |
-| `communities-and-crime-unnormalized` | `LEMAS Percentage Police on Patrol` | `%` | The percentage of the police force actively engaged in patrol duties. |
-| `communities-and-crime-unnormalized` | `LEMAS Gang Unit Deployment` | `—` | The number or presence of deployed gang units. |
-| `communities-and-crime-unnormalized` | `LEMAS Percentage Officers in Drug Units` | `%` | The percentage of the police force assigned to drug units. |
-| `communities-and-crime-unnormalized` | `Police Budget per Population` | `currency/person` | The police operating budget relative to the total population. |
-| `communities-and-crime-unnormalized` | `Total Murders` | `count` | The total number of murders recorded in the community. |
-| `communities-and-crime-unnormalized` | `Murders per Population` | `murders/person` | The murder rate relative to the total population. |
-| `communities-and-crime-unnormalized` | `Total Rapes` | `count` | The total number of rapes recorded in the community. |
-| `communities-and-crime-unnormalized` | `Rapes per Population` | `rapes/person` | The rape rate relative to the total population. |
-| `communities-and-crime-unnormalized` | `Total Robberies` | `count` | The total number of robberies recorded in the community. |
-| `communities-and-crime-unnormalized` | `Robberies per Population` | `robberies/person` | The robbery rate relative to the total population. |
-| `communities-and-crime-unnormalized` | `Total Assaults` | `count` | The total number of assaults recorded in the community. |
-| `communities-and-crime-unnormalized` | `Assaults per Population` | `assaults/person` | The assault rate relative to the total population. |
-| `communities-and-crime-unnormalized` | `Total Burglaries` | `count` | The total number of burglaries recorded in the community. |
-| `communities-and-crime-unnormalized` | `Burglaries per Population` | `burglaries/person` | The burglary rate relative to the total population. |
-| `communities-and-crime-unnormalized` | `Total Larcenies` | `count` | The total number of larcenies recorded in the community. |
-| `communities-and-crime-unnormalized` | `Larcenies per Population` | `larcenies/person` | The larceny rate relative to the total population. |
-| `communities-and-crime-unnormalized` | `Total Auto Thefts` | `count` | The total number of auto thefts recorded in the community. |
-| `communities-and-crime-unnormalized` | `Auto Thefts per Population` | `thefts/person` | The auto theft rate relative to the total population. |
-| `communities-and-crime-unnormalized` | `Total Arsons` | `count` | The total number of arsons recorded in the community. |
-| `communities-and-crime-unnormalized` | `Arsons per Population` | `arsons/person` | The arson rate relative to the total population. |
-| `communities-and-crime-unnormalized` | `Violent Crimes per Population` | `crimes/person` | The combined rate of violent crimes relative to the total population. |
-| `communities-and-crime-unnormalized` | `Non-Violent Crimes per Population` | `crimes/person` | The combined rate of non-violent crimes relative to the total population. |
+| `life-expectancy` | `Gross Domestic Product` | `USD` | The total value of goods produced and services provided by a country. |
+| `life-expectancy` | `Total Population` | `count` | The total number of inhabitants in the country. |
+| `life-expectancy` | `Thinness (1-19 years)` | `%` | The proportion of children and adolescents aged 1-19 who are underweight. |
+| `life-expectancy` | `Thinness (5-9 years)` | `%` | The proportion of children aged 5-9 who are underweight. |
+| `life-expectancy` | `Income Composition of Resources` | `index` | An index measuring the combination of income and other resources available to the population. |
+| `life-expectancy` | `Average Schooling` | `yr` | The average number of years of education received by the population. |
+| `communities-and-crime-unnormalized` | `split name` | `—` | The name of the dataset split (e.g., train, test). |
+| `communities-and-crime-unnormalized` | `split` | `—` | The specific split identifier for the data record. |
+| `communities-and-crime-unnormalized` | `community name` | `—` | The name of the community or municipality. |
+| `communities-and-crime-unnormalized` | `state` | `—` | The US state where the community is located, represented by a class label. |
+| `communities-and-crime-unnormalized` | `county code` | `—` | The unique identification code for the county. |
+| `communities-and-crime-unnormalized` | `community code` | `—` | The unique identification code for the community. |
+| `communities-and-crime-unnormalized` | `fold` | `—` | The cross-validation fold assignment for the record. |
+| `communities-and-crime-unnormalized` | `population` | `count` | The total number of residents in the community. |
+| `communities-and-crime-unnormalized` | `household size` | `people` | The average number of people per household. |
+| `communities-and-crime-unnormalized` | `percentage black` | `%` | Percentage of the community population that is Black. |
+| `communities-and-crime-unnormalized` | `percentage white` | `%` | Percentage of the community population that is White. |
+| `communities-and-crime-unnormalized` | `percentage asian` | `%` | Percentage of the community population that is Asian. |
+| `communities-and-crime-unnormalized` | `percentage hispanic` | `%` | Percentage of the community population that is Hispanic. |
+| `communities-and-crime-unnormalized` | `percentage age 12 to 21` | `%` | Percentage of the population between 12 and 21 years of age. |
+| `communities-and-crime-unnormalized` | `percentage age 12 to 29` | `%` | Percentage of the population between 12 and 29 years of age. |
+| `communities-and-crime-unnormalized` | `percentage age 16 to 24` | `%` | Percentage of the population between 16 and 24 years of age. |
+| `communities-and-crime-unnormalized` | `percentage age 65 and over` | `%` | Percentage of the population 65 years of age or older. |
+| `communities-and-crime-unnormalized` | `number urban` | `count` | The total number of residents living in urban areas. |
+| `communities-and-crime-unnormalized` | `percentage urban` | `%` | Percentage of the population living in urban areas. |
+| `communities-and-crime-unnormalized` | `median income` | `USD` | The median income of the community. |
+| `communities-and-crime-unnormalized` | `percentage wage income` | `%` | Percentage of residents whose income is derived from wages. |
+| `communities-and-crime-unnormalized` | `percentage farm self-employment income` | `%` | Percentage of residents whose income is derived from self-employment in farming. |
+| `communities-and-crime-unnormalized` | `percentage investment income` | `%` | Percentage of residents whose income is derived from investments. |
+| `communities-and-crime-unnormalized` | `percentage social security income` | `%` | Percentage of residents whose income is derived from Social Security. |
+| `communities-and-crime-unnormalized` | `percentage public assistance income` | `%` | Percentage of residents whose income is derived from public assistance. |
+| `communities-and-crime-unnormalized` | `percentage retirement income` | `%` | Percentage of residents whose income is derived from retirement. |
+| `communities-and-crime-unnormalized` | `median family income` | `USD` | The median income of families in the community. |
+| `communities-and-crime-unnormalized` | `per capita income` | `USD` | The average income per person in the community. |
+| `communities-and-crime-unnormalized` | `white per capita income` | `USD` | The average income per capita for White residents. |
+| `communities-and-crime-unnormalized` | `black per capita income` | `USD` | The average income per capita for Black residents. |
+| `communities-and-crime-unnormalized` | `indian per capita income` | `USD` | The average income per capita for Native American residents. |
+| `communities-and-crime-unnormalized` | `asian per capita income` | `USD` | The average income per capita for Asian residents. |
+| `communities-and-crime-unnormalized` | `other per capita income` | `USD` | The average income per capita for residents of other races. |
+| `communities-and-crime-unnormalized` | `hispanic per capita income` | `USD` | The average income per capita for Hispanic residents. |
+| `communities-and-crime-unnormalized` | `number under poverty` | `count` | Total number of people living below the poverty line. |
+| `communities-and-crime-unnormalized` | `percentage population under poverty` | `%` | Percentage of the population living below the poverty line. |
+| `communities-and-crime-unnormalized` | `percentage less than 9th grade` | `%` | Percentage of adults with less than a 9th grade education. |
+| `communities-and-crime-unnormalized` | `percentage not high school graduates` | `%` | Percentage of adults who have not graduated from high school. |
+| `communities-and-crime-unnormalized` | `percentage bachelor's degree or more` | `%` | Percentage of adults with a bachelor's degree or higher. |
+| `communities-and-crime-unnormalized` | `percentage unemployed` | `%` | Percentage of the workforce that is unemployed. |
+| `communities-and-crime-unnormalized` | `percentage employed` | `%` | Percentage of the population that is employed. |
+| `communities-and-crime-unnormalized` | `percentage employed in manufacturing` | `%` | Percentage of the workforce employed in manufacturing. |
+| `communities-and-crime-unnormalized` | `percentage employed in professional services` | `%` | Percentage of the workforce employed in professional services. |
+| `communities-and-crime-unnormalized` | `percentage occupation manufacturing` | `%` | Percentage of occupations in the manufacturing sector. |
+| `communities-and-crime-unnormalized` | `percentage occupation management professional` | `%` | Percentage of occupations in management or professional roles. |
+| `communities-and-crime-unnormalized` | `male percentage divorce` | `%` | Percentage of males who are divorced. |
+| `communities-and-crime-unnormalized` | `male percentage never married` | `%` | Percentage of males who have never been married. |
+| `communities-and-crime-unnormalized` | `female percentage divorce` | `%` | Percentage of females who are divorced. |
+| `communities-and-crime-unnormalized` | `total percentage divorce` | `%` | Total percentage of the population that is divorced. |
+| `communities-and-crime-unnormalized` | `persons per family` | `people` | Average number of persons per family. |
+| `communities-and-crime-unnormalized` | `percentage family two parent` | `%` | Percentage of families with two parents. |
+| `communities-and-crime-unnormalized` | `percentage kids two parent` | `%` | Percentage of children living with two parents. |
+| `communities-and-crime-unnormalized` | `percentage young kids two parent` | `%` | Percentage of young children living with two parents. |
+| `communities-and-crime-unnormalized` | `percentage teens two parent` | `%` | Percentage of teenagers living with two parents. |
+| `communities-and-crime-unnormalized` | `percentage working mom young kids` | `%` | Percentage of mothers with young children who are employed. |
+| `communities-and-crime-unnormalized` | `percentage working mom` | `%` | Percentage of mothers who are employed. |
+| `communities-and-crime-unnormalized` | `number kids born never married` | `count` | Total number of children born to mothers who have never been married. |
+| `communities-and-crime-unnormalized` | `percentage kids born never married` | `%` | Percentage of children born to mothers who have never been married. |
+| `communities-and-crime-unnormalized` | `number immigrants` | `count` | Total number of immigrants in the community. |
+| `communities-and-crime-unnormalized` | `percentage immigrant recent` | `%` | Percentage of the population that are recent immigrants. |
+| `communities-and-crime-unnormalized` | `percentage immigrant recent 5 years` | `%` | Percentage of the population that immigrated in the last 5 years. |
+| `communities-and-crime-unnormalized` | `percentage immigrant recent 8 years` | `%` | Percentage of the population that immigrated in the last 8 years. |
+| `communities-and-crime-unnormalized` | `percentage immigrant recent 10 years` | `%` | Percentage of the population that immigrated in the last 10 years. |
+| `communities-and-crime-unnormalized` | `percentage recent immigrant` | `%` | Percentage of immigrants who are recent arrivals. |
+| `communities-and-crime-unnormalized` | `percentage recent immigrant 5 years` | `%` | Percentage of immigrants who arrived in the last 5 years. |
+| `communities-and-crime-unnormalized` | `percentage recent immigrant 8 years` | `%` | Percentage of immigrants who arrived in the last 8 years. |
+| `communities-and-crime-unnormalized` | `percentage recent immigrant 10 years` | `%` | Percentage of immigrants who arrived in the last 10 years. |
+| `communities-and-crime-unnormalized` | `percentage speak English only` | `%` | Percentage of the population that speaks only English. |
+| `communities-and-crime-unnormalized` | `percentage not speak English well` | `%` | Percentage of the population that does not speak English well. |
+| `communities-and-crime-unnormalized` | `percentage large house family` | `%` | Percentage of families living in large houses. |
+| `communities-and-crime-unnormalized` | `percentage large house occupied` | `%` | Percentage of occupied houses that are large. |
+| `communities-and-crime-unnormalized` | `persons per occupied house` | `people` | Average number of persons per occupied household. |
+| `communities-and-crime-unnormalized` | `persons per owner occupied house` | `people` | Average number of persons per owner-occupied household. |
+| `communities-and-crime-unnormalized` | `persons per renter occupied house` | `people` | Average number of persons per renter-occupied household. |
+| `communities-and-crime-unnormalized` | `percentage persons owner occupied` | `%` | Percentage of persons living in owner-occupied housing. |
+| `communities-and-crime-unnormalized` | `percentage persons dense house` | `%` | Percentage of persons living in densely populated housing. |
+| `communities-and-crime-unnormalized` | `percentage houses less 3 bedrooms` | `%` | Percentage of houses with fewer than 3 bedrooms. |
+| `communities-and-crime-unnormalized` | `median number of bedrooms` | `count` | The median number of bedrooms in houses in the community. |
+| `communities-and-crime-unnormalized` | `houses vacant` | `count` | Total number of vacant houses. |
+| `communities-and-crime-unnormalized` | `percentage houses occupied` | `%` | Percentage of houses that are occupied. |
+| `communities-and-crime-unnormalized` | `percentage houses owner occupied` | `%` | Percentage of houses that are owner-occupied. |
+| `communities-and-crime-unnormalized` | `percentage vacant boarded` | `%` | Percentage of vacant houses that are boarded up. |
+| `communities-and-crime-unnormalized` | `percentage vacant more 6 months` | `%` | Percentage of houses vacant for more than 6 months. |
+| `communities-and-crime-unnormalized` | `median year house built` | `yr` | The median year in which houses in the community were built. |
+| `communities-and-crime-unnormalized` | `percentage houses no phone` | `%` | Percentage of houses without a telephone. |
+| `communities-and-crime-unnormalized` | `percentage without full plumbing` | `%` | Percentage of houses without full plumbing. |
+| `communities-and-crime-unnormalized` | `owner occupied low quartile value` | `USD` | Lower quartile of the value of owner-occupied housing. |
+| `communities-and-crime-unnormalized` | `owner occupied median value` | `USD` | Median value of owner-occupied housing. |
+| `communities-and-crime-unnormalized` | `owner occupied high quartile value` | `USD` | Upper quartile of the value of owner-occupied housing. |
+| `communities-and-crime-unnormalized` | `owner occupied quartile range` | `USD` | The interquartile range of the value of owner-occupied housing. |
+| `communities-and-crime-unnormalized` | `rent low quartile` | `USD` | Lower quartile of rental prices. |
+| `communities-and-crime-unnormalized` | `rent median` | `USD` | Median rental price. |
+| `communities-and-crime-unnormalized` | `rent high quartile` | `USD` | Upper quartile of rental prices. |
+| `communities-and-crime-unnormalized` | `rent quartile range` | `USD` | The interquartile range of rental prices. |
+| `communities-and-crime-unnormalized` | `median rent` | `USD` | The median rent in the community. |
+| `communities-and-crime-unnormalized` | `median rent percentage household income` | `%` | Median rent as a percentage of household income. |
+| `communities-and-crime-unnormalized` | `median ownership cost percentage income` | `%` | Median home ownership cost as a percentage of income. |
+| `communities-and-crime-unnormalized` | `median ownership cost percentage income no mortgage` | `%` | Median home ownership cost (excluding mortgage) as a percentage of income. |
+| `communities-and-crime-unnormalized` | `number in shelters` | `count` | Number of people living in shelters. |
+| `communities-and-crime-unnormalized` | `number street homeless` | `count` | Number of people experiencing homelessness on the street. |
+| `communities-and-crime-unnormalized` | `percentage foreign born` | `%` | Percentage of the population born in a foreign country. |
+| `communities-and-crime-unnormalized` | `percentage born same state` | `%` | Percentage of the population born in the same state where they live. |
+| `communities-and-crime-unnormalized` | `percentage same house 1985` | `%` | Percentage of people living in the same house as in 1985. |
+| `communities-and-crime-unnormalized` | `percentage same city 1985` | `%` | Percentage of people living in the same city as in 1985. |
+| `communities-and-crime-unnormalized` | `percentage same state 1985` | `%` | Percentage of people living in the same state as in 1985. |
+| `communities-and-crime-unnormalized` | `LEMAS sworn full-time officers` | `count` | Number of full-time sworn officers according to LEMAS. |
+| `communities-and-crime-unnormalized` | `LEMAS sworn full-time per population` | `ratio` | Number of full-time sworn officers per population. |
+| `communities-and-crime-unnormalized` | `LEMAS sworn full-time field operations` | `count` | Number of full-time sworn officers assigned to field operations. |
+| `communities-and-crime-unnormalized` | `LEMAS sworn full-time field per population` | `ratio` | Number of full-time field operations officers per population. |
+| `communities-and-crime-unnormalized` | `LEMAS total requests` | `count` | Total number of requests handled according to LEMAS. |
+| `communities-and-crime-unnormalized` | `LEMAS total requests per population` | `ratio` | Total requests handled per population. |
+| `communities-and-crime-unnormalized` | `police requests per officer` | `ratio` | Average number of requests handled per police officer. |
+| `communities-and-crime-unnormalized` | `police per population` | `ratio` | Number of police officers per population. |
+| `communities-and-crime-unnormalized` | `racial match community police` | `index` | Degree of racial match between the community and the police force. |
+| `communities-and-crime-unnormalized` | `percentage police white` | `%` | Percentage of the police force that is White. |
+| `communities-and-crime-unnormalized` | `percentage police black` | `%` | Percentage of the police force that is Black. |
+| `communities-and-crime-unnormalized` | `percentage police hispanic` | `%` | Percentage of the police force that is Hispanic. |
+| `communities-and-crime-unnormalized` | `percentage police asian` | `%` | Percentage of the police force that is Asian. |
+| `communities-and-crime-unnormalized` | `percentage police minority` | `%` | Percentage of the police force that are minorities. |
+| `communities-and-crime-unnormalized` | `officers assigned drug units` | `count` | Number of officers assigned to drug units. |
+| `communities-and-crime-unnormalized` | `number kinds drugs seized` | `count` | Number of different types of drugs seized. |
+| `communities-and-crime-unnormalized` | `police average overtime worked` | `h` | Average amount of overtime worked by police officers. |
+| `communities-and-crime-unnormalized` | `land area` | `square miles` | Total land area of the community. |
+| `communities-and-crime-unnormalized` | `population density` | `people/sq mile` | Number of people per unit of land area. |
+| `communities-and-crime-unnormalized` | `percentage use public transport` | `%` | Percentage of the population using public transportation. |
+| `communities-and-crime-unnormalized` | `police cars` | `count` | Total number of police cars. |
+| `communities-and-crime-unnormalized` | `police operating budget` | `USD` | The annual operating budget of the police department. |
+| `communities-and-crime-unnormalized` | `LEMAS percentage police on patrol` | `%` | Percentage of police officers on patrol according to LEMAS. |
+| `communities-and-crime-unnormalized` | `LEMAS gang unit deployment` | `count` | Deployment status or count of gang units according to LEMAS. |
+| `communities-and-crime-unnormalized` | `LEMAS percentage officers drug unit` | `%` | Percentage of officers assigned to drug units according to LEMAS. |
+| `communities-and-crime-unnormalized` | `police budget per population` | `USD/person` | Police budget relative to the total population. |
+| `communities-and-crime-unnormalized` | `murders` | `count` | Total number of murders recorded. |
+| `communities-and-crime-unnormalized` | `murders per population` | `ratio` | Number of murders per unit of population. |
+| `communities-and-crime-unnormalized` | `rapes` | `count` | Total number of rapes recorded. |
+| `communities-and-crime-unnormalized` | `rapes per population` | `ratio` | Number of rapes per unit of population. |
+| `communities-and-crime-unnormalized` | `robberies` | `count` | Total number of robberies recorded. |
+| `communities-and-crime-unnormalized` | `robberies per population` | `ratio` | Number of robberies per unit of population. |
+| `communities-and-crime-unnormalized` | `assaults` | `count` | Total number of assaults recorded. |
+| `communities-and-crime-unnormalized` | `assaults per population` | `ratio` | Number of assaults per unit of population. |
+| `communities-and-crime-unnormalized` | `burglaries` | `count` | Total number of burglaries recorded. |
+| `communities-and-crime-unnormalized` | `burglaries per population` | `ratio` | Number of burglaries per unit of population. |
+| `communities-and-crime-unnormalized` | `larcenies` | `count` | Total number of larcenies recorded. |
+| `communities-and-crime-unnormalized` | `larcenies per population` | `ratio` | Number of larcenies per unit of population. |
+| `communities-and-crime-unnormalized` | `auto thefts` | `count` | Total number of auto thefts recorded. |
+| `communities-and-crime-unnormalized` | `auto thefts per population` | `ratio` | Number of auto thefts per unit of population. |
+| `communities-and-crime-unnormalized` | `arsons` | `count` | Total number of arsons recorded. |
+| `communities-and-crime-unnormalized` | `arsons per population` | `ratio` | Number of arsons per unit of population. |
+| `communities-and-crime-unnormalized` | `violent crimes per population` | `ratio` | Total number of violent crimes per unit of population. |
+| `communities-and-crime-unnormalized` | `non-violent crimes per population` | `ratio` | Total number of non-violent crimes per unit of population. |
 
 ## 3. Cross-File Join Validation Results
 

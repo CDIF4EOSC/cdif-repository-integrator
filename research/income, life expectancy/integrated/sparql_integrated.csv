@@ -1,0 +1,101 @@
+geoEntity,location,ds1,ds2,ds1_obs,ds2_obs
+https://w3id.org/cdif/geo/afghanistan,Afghanistan,https://huggingface.co/datasets/Deydeyi/life-expectancy,https://www.kaggle.com/datasets/iamsouravbanerjee/human-development-index-dataset/versions/7,16,1
+https://w3id.org/cdif/geo/albania,Albania,https://huggingface.co/datasets/Deydeyi/life-expectancy,https://www.kaggle.com/datasets/iamsouravbanerjee/human-development-index-dataset/versions/7,16,1
+https://w3id.org/cdif/geo/algeria,Algeria,https://huggingface.co/datasets/Deydeyi/life-expectancy,https://www.kaggle.com/datasets/iamsouravbanerjee/human-development-index-dataset/versions/7,16,1
+https://w3id.org/cdif/geo/angola,Angola,https://huggingface.co/datasets/Deydeyi/life-expectancy,https://www.kaggle.com/datasets/iamsouravbanerjee/human-development-index-dataset/versions/7,16,1
+https://w3id.org/cdif/geo/antigua_and_barbuda,Antigua and Barbuda,https://huggingface.co/datasets/Deydeyi/life-expectancy,https://www.kaggle.com/datasets/iamsouravbanerjee/human-development-index-dataset/versions/7,16,1
+https://w3id.org/cdif/geo/argentina,Argentina,https://huggingface.co/datasets/Deydeyi/life-expectancy,https://www.kaggle.com/datasets/iamsouravbanerjee/human-development-index-dataset/versions/7,16,1
+https://w3id.org/cdif/geo/armenia,Armenia,https://huggingface.co/datasets/Deydeyi/life-expectancy,https://www.kaggle.com/datasets/iamsouravbanerjee/human-development-index-dataset/versions/7,16,1
+https://w3id.org/cdif/geo/australia,Australia,https://huggingface.co/datasets/Deydeyi/life-expectancy,https://www.kaggle.com/datasets/iamsouravbanerjee/human-development-index-dataset/versions/7,16,1
+https://w3id.org/cdif/geo/austria,Austria,https://huggingface.co/datasets/Deydeyi/life-expectancy,https://www.kaggle.com/datasets/iamsouravbanerjee/human-development-index-dataset/versions/7,16,1
+https://w3id.org/cdif/geo/azerbaijan,Azerbaijan,https://huggingface.co/datasets/Deydeyi/life-expectancy,https://www.kaggle.com/datasets/iamsouravbanerjee/human-development-index-dataset/versions/7,16,1
+https://w3id.org/cdif/geo/bahamas,Bahamas,https://huggingface.co/datasets/Deydeyi/life-expectancy,https://www.kaggle.com/datasets/iamsouravbanerjee/human-development-index-dataset/versions/7,16,1
+https://w3id.org/cdif/geo/bahrain,Bahrain,https://huggingface.co/datasets/Deydeyi/life-expectancy,https://www.kaggle.com/datasets/iamsouravbanerjee/human-development-index-dataset/versions/7,16,1
+https://w3id.org/cdif/geo/bangladesh,Bangladesh,https://huggingface.co/datasets/Deydeyi/life-expectancy,https://www.kaggle.com/datasets/iamsouravbanerjee/human-development-index-dataset/versions/7,16,1
+https://w3id.org/cdif/geo/barbados,Barbados,https://huggingface.co/datasets/Deydeyi/life-expectancy,https://www.kaggle.com/datasets/iamsouravbanerjee/human-development-index-dataset/versions/7,16,1
+https://w3id.org/cdif/geo/belarus,Belarus,https://huggingface.co/datasets/Deydeyi/life-expectancy,https://www.kaggle.com/datasets/iamsouravbanerjee/human-development-index-dataset/versions/7,16,1
+https://w3id.org/cdif/geo/belgium,Belgium,https://huggingface.co/datasets/Deydeyi/life-expectancy,https://www.kaggle.com/datasets/iamsouravbanerjee/human-development-index-dataset/versions/7,16,1
+https://w3id.org/cdif/geo/belize,Belize,https://huggingface.co/datasets/Deydeyi/life-expectancy,https://www.kaggle.com/datasets/iamsouravbanerjee/human-development-index-dataset/versions/7,16,1
+https://w3id.org/cdif/geo/benin,Benin,https://huggingface.co/datasets/Deydeyi/life-expectancy,https://www.kaggle.com/datasets/iamsouravbanerjee/human-development-index-dataset/versions/7,16,1
+https://w3id.org/cdif/geo/bhutan,Bhutan,https://huggingface.co/datasets/Deydeyi/life-expectancy,https://www.kaggle.com/datasets/iamsouravbanerjee/human-development-index-dataset/versions/7,16,1
+https://w3id.org/cdif/geo/bosnia_and_herzegovina,Bosnia and Herzegovina,https://huggingface.co/datasets/Deydeyi/life-expectancy,https://www.kaggle.com/datasets/iamsouravbanerjee/human-development-index-dataset/versions/7,16,1
+https://w3id.org/cdif/geo/botswana,Botswana,https://huggingface.co/datasets/Deydeyi/life-expectancy,https://www.kaggle.com/datasets/iamsouravbanerjee/human-development-index-dataset/versions/7,16,1
+https://w3id.org/cdif/geo/brazil,Brazil,https://huggingface.co/datasets/Deydeyi/life-expectancy,https://www.kaggle.com/datasets/iamsouravbanerjee/human-development-index-dataset/versions/7,16,1
+https://w3id.org/cdif/geo/bulgaria,Bulgaria,https://huggingface.co/datasets/Deydeyi/life-expectancy,https://www.kaggle.com/datasets/iamsouravbanerjee/human-development-index-dataset/versions/7,16,1
+https://w3id.org/cdif/geo/burkina_faso,Burkina Faso,https://huggingface.co/datasets/Deydeyi/life-expectancy,https://www.kaggle.com/datasets/iamsouravbanerjee/human-development-index-dataset/versions/7,16,1
+https://w3id.org/cdif/geo/burundi,Burundi,https://huggingface.co/datasets/Deydeyi/life-expectancy,https://www.kaggle.com/datasets/iamsouravbanerjee/human-development-index-dataset/versions/7,16,1
+https://w3id.org/cdif/geo/cabo_verde,Cabo Verde,https://huggingface.co/datasets/Deydeyi/life-expectancy,https://www.kaggle.com/datasets/iamsouravbanerjee/human-development-index-dataset/versions/7,16,1
+https://w3id.org/cdif/geo/cambodia,Cambodia,https://huggingface.co/datasets/Deydeyi/life-expectancy,https://www.kaggle.com/datasets/iamsouravbanerjee/human-development-index-dataset/versions/7,16,1
+https://w3id.org/cdif/geo/cameroon,Cameroon,https://huggingface.co/datasets/Deydeyi/life-expectancy,https://www.kaggle.com/datasets/iamsouravbanerjee/human-development-index-dataset/versions/7,16,1
+https://w3id.org/cdif/geo/canada,Canada,https://huggingface.co/datasets/Deydeyi/life-expectancy,https://www.kaggle.com/datasets/iamsouravbanerjee/human-development-index-dataset/versions/7,16,1
+https://w3id.org/cdif/geo/central_african_republic,Central African Republic,https://huggingface.co/datasets/Deydeyi/life-expectancy,https://www.kaggle.com/datasets/iamsouravbanerjee/human-development-index-dataset/versions/7,16,1
+https://w3id.org/cdif/geo/chad,Chad,https://huggingface.co/datasets/Deydeyi/life-expectancy,https://www.kaggle.com/datasets/iamsouravbanerjee/human-development-index-dataset/versions/7,16,1
+https://w3id.org/cdif/geo/chile,Chile,https://huggingface.co/datasets/Deydeyi/life-expectancy,https://www.kaggle.com/datasets/iamsouravbanerjee/human-development-index-dataset/versions/7,16,1
+https://w3id.org/cdif/geo/china,China,https://huggingface.co/datasets/Deydeyi/life-expectancy,https://www.kaggle.com/datasets/iamsouravbanerjee/human-development-index-dataset/versions/7,16,1
+https://w3id.org/cdif/geo/colombia,Colombia,https://huggingface.co/datasets/Deydeyi/life-expectancy,https://www.kaggle.com/datasets/iamsouravbanerjee/human-development-index-dataset/versions/7,16,1
+https://w3id.org/cdif/geo/comoros,Comoros,https://huggingface.co/datasets/Deydeyi/life-expectancy,https://www.kaggle.com/datasets/iamsouravbanerjee/human-development-index-dataset/versions/7,16,1
+https://w3id.org/cdif/geo/congo,Congo,https://huggingface.co/datasets/Deydeyi/life-expectancy,https://www.kaggle.com/datasets/iamsouravbanerjee/human-development-index-dataset/versions/7,16,1
+https://w3id.org/cdif/geo/costa_rica,Costa Rica,https://huggingface.co/datasets/Deydeyi/life-expectancy,https://www.kaggle.com/datasets/iamsouravbanerjee/human-development-index-dataset/versions/7,16,1
+https://w3id.org/cdif/geo/croatia,Croatia,https://huggingface.co/datasets/Deydeyi/life-expectancy,https://www.kaggle.com/datasets/iamsouravbanerjee/human-development-index-dataset/versions/7,16,1
+https://w3id.org/cdif/geo/cuba,Cuba,https://huggingface.co/datasets/Deydeyi/life-expectancy,https://www.kaggle.com/datasets/iamsouravbanerjee/human-development-index-dataset/versions/7,16,1
+https://w3id.org/cdif/geo/cyprus,Cyprus,https://huggingface.co/datasets/Deydeyi/life-expectancy,https://www.kaggle.com/datasets/iamsouravbanerjee/human-development-index-dataset/versions/7,16,1
+https://w3id.org/cdif/geo/czechia,Czechia,https://huggingface.co/datasets/Deydeyi/life-expectancy,https://www.kaggle.com/datasets/iamsouravbanerjee/human-development-index-dataset/versions/7,16,1
+https://w3id.org/cdif/geo/denmark,Denmark,https://huggingface.co/datasets/Deydeyi/life-expectancy,https://www.kaggle.com/datasets/iamsouravbanerjee/human-development-index-dataset/versions/7,16,1
+https://w3id.org/cdif/geo/djibouti,Djibouti,https://huggingface.co/datasets/Deydeyi/life-expectancy,https://www.kaggle.com/datasets/iamsouravbanerjee/human-development-index-dataset/versions/7,16,1
+https://w3id.org/cdif/geo/dominica,Dominica,https://huggingface.co/datasets/Deydeyi/life-expectancy,https://www.kaggle.com/datasets/iamsouravbanerjee/human-development-index-dataset/versions/7,1,1
+https://w3id.org/cdif/geo/dominican_republic,Dominican Republic,https://huggingface.co/datasets/Deydeyi/life-expectancy,https://www.kaggle.com/datasets/iamsouravbanerjee/human-development-index-dataset/versions/7,16,1
+https://w3id.org/cdif/geo/ecuador,Ecuador,https://huggingface.co/datasets/Deydeyi/life-expectancy,https://www.kaggle.com/datasets/iamsouravbanerjee/human-development-index-dataset/versions/7,16,1
+https://w3id.org/cdif/geo/egypt,Egypt,https://huggingface.co/datasets/Deydeyi/life-expectancy,https://www.kaggle.com/datasets/iamsouravbanerjee/human-development-index-dataset/versions/7,16,1
+https://w3id.org/cdif/geo/el_salvador,El Salvador,https://huggingface.co/datasets/Deydeyi/life-expectancy,https://www.kaggle.com/datasets/iamsouravbanerjee/human-development-index-dataset/versions/7,16,1
+https://w3id.org/cdif/geo/equatorial_guinea,Equatorial Guinea,https://huggingface.co/datasets/Deydeyi/life-expectancy,https://www.kaggle.com/datasets/iamsouravbanerjee/human-development-index-dataset/versions/7,16,1
+https://w3id.org/cdif/geo/eritrea,Eritrea,https://huggingface.co/datasets/Deydeyi/life-expectancy,https://www.kaggle.com/datasets/iamsouravbanerjee/human-development-index-dataset/versions/7,16,1
+https://w3id.org/cdif/geo/estonia,Estonia,https://huggingface.co/datasets/Deydeyi/life-expectancy,https://www.kaggle.com/datasets/iamsouravbanerjee/human-development-index-dataset/versions/7,16,1
+https://w3id.org/cdif/geo/ethiopia,Ethiopia,https://huggingface.co/datasets/Deydeyi/life-expectancy,https://www.kaggle.com/datasets/iamsouravbanerjee/human-development-index-dataset/versions/7,16,1
+https://w3id.org/cdif/geo/fiji,Fiji,https://huggingface.co/datasets/Deydeyi/life-expectancy,https://www.kaggle.com/datasets/iamsouravbanerjee/human-development-index-dataset/versions/7,16,1
+https://w3id.org/cdif/geo/finland,Finland,https://huggingface.co/datasets/Deydeyi/life-expectancy,https://www.kaggle.com/datasets/iamsouravbanerjee/human-development-index-dataset/versions/7,16,1
+https://w3id.org/cdif/geo/france,France,https://huggingface.co/datasets/Deydeyi/life-expectancy,https://www.kaggle.com/datasets/iamsouravbanerjee/human-development-index-dataset/versions/7,16,1
+https://w3id.org/cdif/geo/gabon,Gabon,https://huggingface.co/datasets/Deydeyi/life-expectancy,https://www.kaggle.com/datasets/iamsouravbanerjee/human-development-index-dataset/versions/7,16,1
+https://w3id.org/cdif/geo/gambia,Gambia,https://huggingface.co/datasets/Deydeyi/life-expectancy,https://www.kaggle.com/datasets/iamsouravbanerjee/human-development-index-dataset/versions/7,16,1
+https://w3id.org/cdif/geo/georgia,Georgia,https://huggingface.co/datasets/Deydeyi/life-expectancy,https://www.kaggle.com/datasets/iamsouravbanerjee/human-development-index-dataset/versions/7,16,1
+https://w3id.org/cdif/geo/germany,Germany,https://huggingface.co/datasets/Deydeyi/life-expectancy,https://www.kaggle.com/datasets/iamsouravbanerjee/human-development-index-dataset/versions/7,16,1
+https://w3id.org/cdif/geo/ghana,Ghana,https://huggingface.co/datasets/Deydeyi/life-expectancy,https://www.kaggle.com/datasets/iamsouravbanerjee/human-development-index-dataset/versions/7,16,1
+https://w3id.org/cdif/geo/greece,Greece,https://huggingface.co/datasets/Deydeyi/life-expectancy,https://www.kaggle.com/datasets/iamsouravbanerjee/human-development-index-dataset/versions/7,16,1
+https://w3id.org/cdif/geo/grenada,Grenada,https://huggingface.co/datasets/Deydeyi/life-expectancy,https://www.kaggle.com/datasets/iamsouravbanerjee/human-development-index-dataset/versions/7,16,1
+https://w3id.org/cdif/geo/guatemala,Guatemala,https://huggingface.co/datasets/Deydeyi/life-expectancy,https://www.kaggle.com/datasets/iamsouravbanerjee/human-development-index-dataset/versions/7,16,1
+https://w3id.org/cdif/geo/guinea,Guinea,https://huggingface.co/datasets/Deydeyi/life-expectancy,https://www.kaggle.com/datasets/iamsouravbanerjee/human-development-index-dataset/versions/7,16,1
+https://w3id.org/cdif/geo/guinea_bissau,Guinea-Bissau,https://huggingface.co/datasets/Deydeyi/life-expectancy,https://www.kaggle.com/datasets/iamsouravbanerjee/human-development-index-dataset/versions/7,16,1
+https://w3id.org/cdif/geo/guyana,Guyana,https://huggingface.co/datasets/Deydeyi/life-expectancy,https://www.kaggle.com/datasets/iamsouravbanerjee/human-development-index-dataset/versions/7,16,1
+https://w3id.org/cdif/geo/haiti,Haiti,https://huggingface.co/datasets/Deydeyi/life-expectancy,https://www.kaggle.com/datasets/iamsouravbanerjee/human-development-index-dataset/versions/7,16,1
+https://w3id.org/cdif/geo/honduras,Honduras,https://huggingface.co/datasets/Deydeyi/life-expectancy,https://www.kaggle.com/datasets/iamsouravbanerjee/human-development-index-dataset/versions/7,16,1
+https://w3id.org/cdif/geo/hungary,Hungary,https://huggingface.co/datasets/Deydeyi/life-expectancy,https://www.kaggle.com/datasets/iamsouravbanerjee/human-development-index-dataset/versions/7,16,1
+https://w3id.org/cdif/geo/iceland,Iceland,https://huggingface.co/datasets/Deydeyi/life-expectancy,https://www.kaggle.com/datasets/iamsouravbanerjee/human-development-index-dataset/versions/7,16,1
+https://w3id.org/cdif/geo/india,India,https://huggingface.co/datasets/Deydeyi/life-expectancy,https://www.kaggle.com/datasets/iamsouravbanerjee/human-development-index-dataset/versions/7,16,1
+https://w3id.org/cdif/geo/indonesia,Indonesia,https://huggingface.co/datasets/Deydeyi/life-expectancy,https://www.kaggle.com/datasets/iamsouravbanerjee/human-development-index-dataset/versions/7,16,1
+https://w3id.org/cdif/geo/iraq,Iraq,https://huggingface.co/datasets/Deydeyi/life-expectancy,https://www.kaggle.com/datasets/iamsouravbanerjee/human-development-index-dataset/versions/7,16,1
+https://w3id.org/cdif/geo/ireland,Ireland,https://huggingface.co/datasets/Deydeyi/life-expectancy,https://www.kaggle.com/datasets/iamsouravbanerjee/human-development-index-dataset/versions/7,16,1
+https://w3id.org/cdif/geo/israel,Israel,https://huggingface.co/datasets/Deydeyi/life-expectancy,https://www.kaggle.com/datasets/iamsouravbanerjee/human-development-index-dataset/versions/7,16,1
+https://w3id.org/cdif/geo/italy,Italy,https://huggingface.co/datasets/Deydeyi/life-expectancy,https://www.kaggle.com/datasets/iamsouravbanerjee/human-development-index-dataset/versions/7,16,1
+https://w3id.org/cdif/geo/jamaica,Jamaica,https://huggingface.co/datasets/Deydeyi/life-expectancy,https://www.kaggle.com/datasets/iamsouravbanerjee/human-development-index-dataset/versions/7,16,1
+https://w3id.org/cdif/geo/japan,Japan,https://huggingface.co/datasets/Deydeyi/life-expectancy,https://www.kaggle.com/datasets/iamsouravbanerjee/human-development-index-dataset/versions/7,16,1
+https://w3id.org/cdif/geo/jordan,Jordan,https://huggingface.co/datasets/Deydeyi/life-expectancy,https://www.kaggle.com/datasets/iamsouravbanerjee/human-development-index-dataset/versions/7,16,1
+https://w3id.org/cdif/geo/kazakhstan,Kazakhstan,https://huggingface.co/datasets/Deydeyi/life-expectancy,https://www.kaggle.com/datasets/iamsouravbanerjee/human-development-index-dataset/versions/7,16,1
+https://w3id.org/cdif/geo/kenya,Kenya,https://huggingface.co/datasets/Deydeyi/life-expectancy,https://www.kaggle.com/datasets/iamsouravbanerjee/human-development-index-dataset/versions/7,16,1
+https://w3id.org/cdif/geo/kiribati,Kiribati,https://huggingface.co/datasets/Deydeyi/life-expectancy,https://www.kaggle.com/datasets/iamsouravbanerjee/human-development-index-dataset/versions/7,16,1
+https://w3id.org/cdif/geo/kuwait,Kuwait,https://huggingface.co/datasets/Deydeyi/life-expectancy,https://www.kaggle.com/datasets/iamsouravbanerjee/human-development-index-dataset/versions/7,16,1
+https://w3id.org/cdif/geo/kyrgyzstan,Kyrgyzstan,https://huggingface.co/datasets/Deydeyi/life-expectancy,https://www.kaggle.com/datasets/iamsouravbanerjee/human-development-index-dataset/versions/7,16,1
+https://w3id.org/cdif/geo/latvia,Latvia,https://huggingface.co/datasets/Deydeyi/life-expectancy,https://www.kaggle.com/datasets/iamsouravbanerjee/human-development-index-dataset/versions/7,16,1
+https://w3id.org/cdif/geo/lebanon,Lebanon,https://huggingface.co/datasets/Deydeyi/life-expectancy,https://www.kaggle.com/datasets/iamsouravbanerjee/human-development-index-dataset/versions/7,16,1
+https://w3id.org/cdif/geo/lesotho,Lesotho,https://huggingface.co/datasets/Deydeyi/life-expectancy,https://www.kaggle.com/datasets/iamsouravbanerjee/human-development-index-dataset/versions/7,16,1
+https://w3id.org/cdif/geo/liberia,Liberia,https://huggingface.co/datasets/Deydeyi/life-expectancy,https://www.kaggle.com/datasets/iamsouravbanerjee/human-development-index-dataset/versions/7,16,1
+https://w3id.org/cdif/geo/libya,Libya,https://huggingface.co/datasets/Deydeyi/life-expectancy,https://www.kaggle.com/datasets/iamsouravbanerjee/human-development-index-dataset/versions/7,16,1
+https://w3id.org/cdif/geo/lithuania,Lithuania,https://huggingface.co/datasets/Deydeyi/life-expectancy,https://www.kaggle.com/datasets/iamsouravbanerjee/human-development-index-dataset/versions/7,16,1
+https://w3id.org/cdif/geo/luxembourg,Luxembourg,https://huggingface.co/datasets/Deydeyi/life-expectancy,https://www.kaggle.com/datasets/iamsouravbanerjee/human-development-index-dataset/versions/7,16,1
+https://w3id.org/cdif/geo/madagascar,Madagascar,https://huggingface.co/datasets/Deydeyi/life-expectancy,https://www.kaggle.com/datasets/iamsouravbanerjee/human-development-index-dataset/versions/7,16,1
+https://w3id.org/cdif/geo/malawi,Malawi,https://huggingface.co/datasets/Deydeyi/life-expectancy,https://www.kaggle.com/datasets/iamsouravbanerjee/human-development-index-dataset/versions/7,16,1
+https://w3id.org/cdif/geo/malaysia,Malaysia,https://huggingface.co/datasets/Deydeyi/life-expectancy,https://www.kaggle.com/datasets/iamsouravbanerjee/human-development-index-dataset/versions/7,16,1
+https://w3id.org/cdif/geo/maldives,Maldives,https://huggingface.co/datasets/Deydeyi/life-expectancy,https://www.kaggle.com/datasets/iamsouravbanerjee/human-development-index-dataset/versions/7,16,1
+https://w3id.org/cdif/geo/mali,Mali,https://huggingface.co/datasets/Deydeyi/life-expectancy,https://www.kaggle.com/datasets/iamsouravbanerjee/human-development-index-dataset/versions/7,16,1
+https://w3id.org/cdif/geo/malta,Malta,https://huggingface.co/datasets/Deydeyi/life-expectancy,https://www.kaggle.com/datasets/iamsouravbanerjee/human-development-index-dataset/versions/7,16,1
+https://w3id.org/cdif/geo/marshall_islands,Marshall Islands,https://huggingface.co/datasets/Deydeyi/life-expectancy,https://www.kaggle.com/datasets/iamsouravbanerjee/human-development-index-dataset/versions/7,1,1
+https://w3id.org/cdif/geo/mauritania,Mauritania,https://huggingface.co/datasets/Deydeyi/life-expectancy,https://www.kaggle.com/datasets/iamsouravbanerjee/human-development-index-dataset/versions/7,16,1
+https://w3id.org/cdif/geo/mauritius,Mauritius,https://huggingface.co/datasets/Deydeyi/life-expectancy,https://www.kaggle.com/datasets/iamsouravbanerjee/human-development-index-dataset/versions/7,16,1
