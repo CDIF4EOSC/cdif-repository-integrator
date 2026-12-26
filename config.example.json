@@ -5,7 +5,8 @@
       "dataverse",
       "huggingface",
       "openml",
-      "croissant"
+      "croissant",
+      "kaggle"
     ],
     "timeout": 15,
     "max_hits_per_index": 10

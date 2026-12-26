@@ -2677,6 +2677,7 @@ def main() -> None:
                     "huggingface": "Datasets from Hugging Face",
                     "croissant": "Datasets from Semantic Croissant index",
                     "openml": "Datasets from OpenML",
+                    "kaggle": "Datasets from Kaggle",
                 }
                 sum_lines = []
                 for idx_k, idx_v in es_results["by_index"].items():
