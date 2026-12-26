@@ -33,56 +33,58 @@ This folder is a self-contained, machine-actionable **CDIF Bridges** research pa
 
 ## GNN Network Dataset Availability (`codata/cdif-leppard`)
 
-- **Datasets from Hugging Face:** 48
+- **Datasets from Hugging Face:** 68
 - **Datasets from Semantic Croissant index:** 32
+- **Datasets from Kaggle:** 0
 - **Total datasets in scope:** 3,168 (54,833 variables)
-- **Suitable cross-domain datasets** (bridge score >= 0.55): **538**
+- **Suitable cross-domain datasets** (bridge score >= 0.55): **530**
 - **Per-domain dataset coverage:**
   - **quantum computing**: 2,227 datasets
   - **quantum hardware**: 1,205 datasets
   - **quantum error correction**: 548 datasets
-- **Datasets contributing selected top-33 bridging variables (5):**
-  - [quantum-circuits-8k (huggingface)](https://huggingface.co/datasets/merileijona/quantum-circuits-8k)
-  - [qiskit-calibration-drift (huggingface)](https://huggingface.co/datasets/phanerozoic/qiskit-calibration-drift)
+- **Datasets contributing selected top-57 bridging variables (11):**
+  - [Quantum Computing and Its Implications for Asian Innovation Ecosystems (croissant)](https://doi.org/10.7910/DVN/N6YEND)
   - [Erasure conversion for fault-tolerant quantum computing in alkaline earth Rydberg atom arrays (croissant)](https://doi.org/10.7910/DVN/H9LV4H)
+  - [OGA-KG Framework（Quantum-GNN Augmented Knowledge Graph）Tool Dataset (croissant)](https://doi.org/10.7910/DVN/ZZNOAA)
+  - [quantum-qa-test-dataset (huggingface)](https://huggingface.co/datasets/darkB/quantum-qa-test-dataset)
+  - [qiskit-calibration-drift (huggingface)](https://huggingface.co/datasets/nazimari/qiskit-calibration-drift)
   - [QuantumLLMInstruct (huggingface)](https://huggingface.co/datasets/BoltzmannEntropy/QuantumLLMInstruct)
-  - [sirius-14k (huggingface)](https://huggingface.co/datasets/SiriusQuantum/sirius-14k)
+  - [quantum-computing-instructions (huggingface)](https://huggingface.co/datasets/SadeqH/quantum-computing-instructions)
+  - [Qiskit-QuantumKatas (huggingface)](https://huggingface.co/datasets/Qiskit/Qiskit-QuantumKatas)
+  - [quantum-assistant (huggingface)](https://huggingface.co/datasets/samuellimabraz/quantum-assistant)
+  - [QSBench-Thermal-Demo-v1.0.0 (huggingface)](https://huggingface.co/datasets/QSBench/QSBench-Thermal-Demo-v1.0.0)
+  - [quantum-noise-transfer (huggingface)](https://huggingface.co/datasets/sahilfarib/quantum-noise-transfer)
 
 ---
 
-# Interdisciplinary Research Analysis: Quantum Domain Bridging
+# Interdisciplinary Research Analysis: Quantum Information Pipeline
 
-This report analyzes the cross-domain links between **Quantum Computing (QC)**, **Quantum Hardware (QH)**, and **Quantum Error Correction (QEC)** based on Graph Neural Network (GNN) bridging variables.
+This report analyzes the bridging variables identified by the Graph Neural Network to map the operational and economic flow from high-level **Quantum Computing (QC)** theory to the physical realization in **Quantum Hardware (QH)** and the stabilizing layer of **Quantum Error Correction (QEC)**.
 
 ---
 
 ### 1. Multi-Hop Pathways
-The bridging variables suggest a mechanical pipeline where abstract algorithms are translated into physical signals, which in turn generate the noise profiles that QEC must mitigate.
+The bridging variables suggest a three-stage mechanical link:
 
-**Pathway: $\text{QC} \xrightarrow{\text{Instruction}} \text{QH} \xrightarrow{\text{Noise}} \text{QEC}$**
+**Hop 1: Quantum Computing $\rightarrow$ Quantum Hardware (The Implementation Gap)**
+*   **Mechanism:** Theoretical algorithms and "problems" (bridge=0.654) are translated into "measurement_nodes" (bridge=0.676) and specific "circuit_types" (bridge=0.630).
+*   **Key Drivers:** This transition is fueled by "Quantum_Computing_Investment" (bridge=0.659) and "R&D_Expenditure," which transform abstract "canonical_solutions" into physical "qubits" (bridge=0.649).
 
-*   **Hop 1: QC $\rightarrow$ QH (The Execution Layer):** 
-    The variables `qasm`, `circuit_qasm`, and `qubits` act as the primary bridges. These represent the translation of quantum algorithms (QC) into hardware-specific instructions (QH). The `backend` variable ensures that the theoretical circuit is mapped to a specific physical topology.
-*   **Hop 2: QH $\rightarrow$ QEC (The Characterization Layer):**
-    The hardware layer manifests instabilities captured by `variation`, `is_new_measurement`, and `calibration_age_seconds`. The physical manifestation of these instabilities is quantified by `pth_error`, `de_error`, and `pL_error` (likely referring to phase/dephasing and leakage errors).
-*   **Hop 3: The QEC Feedback Loop:**
-    QEC consumes the error metrics (`pth_error`, `de_error`) to implement correction cycles. The "bridge" is completed when `mean_loss_improvement` and `grad_var_ratio` are used to optimize the QEC protocols back into the QC algorithmic layer to improve logical qubit fidelity.
+**Hop 2: Quantum Hardware $\rightarrow$ Quantum Error Correction (The Stability Gap)**
+*   **Mechanism:** Physical hardware introduces noise, manifested as "pth_error" (bridge=0.678), "de_error" (bridge=0.662), and "cx_error_mean" (bridge=0.632).
+*   **Key Drivers:** QEC is triggered by the "readout_error_mean" (bridge=0.637). The hardware's environmental sensitivity (linked to "temperature_c" and "humidity_pct") necessitates the architectural overhead of QEC to maintain logical qubit fidelity.
+
+**Hop 3: Closing the Loop (QEC $\rightarrow$ QC Performance)**
+*   **Mechanism:** Successful QEC reduces the "pth_error" and "pL_error," which directly feeds back into "Innovation_Performance" (bridge=0.678).
+*   **Outcome:** This creates a virtuous cycle where hardware stability allows for deeper "depth" (bridge=0.599) and higher "total_gates," enabling the execution of the complex "problems" originally defined in the QC domain.
 
 ---
 
 ### 2. Testable Cross-Domain Hypotheses
 
-**Hypothesis 1: Environmental Correlation of Logical Error Rates**
-*   *Statement:* There is a statistically significant positive correlation between `solar_zenith_deg` (and `neutron_flux`) and the `pth_error` rate, which directly increases the syndrome measurement failure rate in QEC codes.
-*   *Falsification:* If `pL_error` remains invariant across varying solar zenith angles while maintaining constant `calibration_age_seconds`.
-
-**Hypothesis 2: Calibration Decay as a Predictor of QEC Threshold Breach**
-*   *Statement:* The `calibration_age_seconds` predicts a linear increase in `variation`, which triggers a non-linear "cliff" where `is_failure_ceiling` is reached, causing QEC logical fidelity to drop below the physical error rate.
-*   *Falsification:* If logical fidelity remains stable despite an increase in `calibration_age_seconds` and `variation`.
-
-**Hypothesis 3: QASM Complexity vs. Hardware Drift**
-*   *Statement:* The depth and gate-count of the `circuit_qasm` accelerate the effective `calibration_age_seconds` by inducing thermal drift (`temperature_c`), thereby increasing `de_error`.
-*   *Falsification:* If `de_error` is independent of circuit depth/complexity for a fixed hardware `backend`.
+*   **H1 (Environmental-Error Correlation):** Fluctuations in `solar_zenith_deg` and `humidity_pct` exhibit a statistically significant positive correlation with `pth_error` and `de_error`, thereby increasing the required QEC overhead for a fixed `Innovation_Performance` score.
+*   **H2 (Investment-to-Fidelity Lag):** An increase in `Quantum_Computing_Investment` and `Government_Support_Level` leads to an immediate increase in `n_qubits` (hardware scale), but shows a time-lagged correlation with the reduction of `cx_error_mean` (hardware quality).
+*   **H3 (Circuit Complexity Threshold):** There exists a critical threshold of `gate_entropy` and `meyer_wallach` (entanglement) beyond which `readout_error_mean` increases exponentially, rendering standard QEC protocols insufficient without a corresponding increase in `measurement_nodes`.
 
 ---
 
@@ -90,24 +92,27 @@ The bridging variables suggest a mechanical pipeline where abstract algorithms a
 
 To avoid collider bias or spurious correlations, the following must be controlled:
 
-*   **The "Calibration Window" Confounder:** `calibration_age_seconds` may be a proxy for systematic maintenance schedules. A sudden drop in error might be due to a manual recalibration event rather than the environmental variables (`humidity_pct`, `temperature_c`).
-*   **Qubit Topology/Connectivity:** The variables `qubit_a` and `qubit_b` identify specific pairs, but the *global topology* (e.g., heavy-hex vs. square lattice) is a missing covariate that dictates how `pth_error` propagates during QEC.
-*   **Gate Fidelity Variance:** While `de_error` and `pth_error` are present, the specific *type* of gate (e.g., CNOT vs. CZ) being executed in the `qasm` is a critical covariate that influences error rates.
-*   **Crosstalk:** The interaction between `qubit_a` and `qubit_b` may be influenced by simultaneous operations on neighboring qubits, a hidden variable not explicitly captured in the bridging list.
+*   **Hardware Modality (The Primary Confounder):** The datasets mix various qubit types (e.g., superconducting vs. trapped ions). A "superconducting" label is a confounder because it simultaneously affects `temperature_c` (mK range) and `cx_error_mean` independently of the QEC method used.
+*   **Calibration Frequency:** The `value` and `property` variables from the calibration-drift dataset are likely affected by how often the system is calibrated. Calibration frequency is a covariate that influences both `pth_error` and `Innovation_Performance`.
+*   **Algorithmic Efficiency:** "Innovation Performance" may be driven by software optimization (better transpilation/`qasm_transpiled`) rather than actual hardware or QEC improvements.
 
 ---
 
 ### 4. Reusable Datasets
 
-The following datasets are identified as the core evidence bases for these cross-domain links:
+The following data sources are critical for validating the links identified:
 
-| Domain Focus | Dataset Source/DOI |
-| :--- | :--- |
-| **Circuit/QASM Logic** | [merileijona/quantum-circuits-8k](https://huggingface.co/datasets/merileijona/quantum-circuits-8k) |
-| **Hardware Drift/Calibration** | [phanerozoic/qiskit-calibration-drift](https://huggingface.co/datasets/phanerozoic/qiskit-calibration-drift) |
-| **Error Metrics (pth, de, pL)** | [doi.org/10.7910/DVN/H9LV4H](https://doi.org/10.7910/DVN/H9LV4H) |
-| **Optimization/Loss Rates** | [SiriusQuantum/sirius-14k](https://huggingface.co/datasets/SiriusQuantum/sirius-14k) |
-| **Quantum LLM/Domain Taxonomy**| [BoltzmannEntropy/QuantumLLMInstruct](https://huggingface.co/datasets/BoltzmannEntropy/QuantumLLMInstruct) |
+**Economic & Performance Metrics:**
+*   Innovation & Investment Data: [https://doi.org/10.7910/DVN/N6YEND](https://doi.org/10.7910/DVN/N6YEND)
+
+**Hardware Error & Calibration Profiles:**
+*   Error Rates (pth, de, pL): [https://doi.org/10.7910/DVN/H9LV4H](https://doi.org/10.7910/DVN/H9LV4H)
+*   Calibration Drift & Environmental Data: [https://huggingface.co/datasets/nazimari/qiskit-calibration-drift](https://huggingface.co/datasets/nazimari/qiskit-calibration-drift)
+*   Noise Transfer/Readout Errors: [https://huggingface.co/datasets/sahilfarib/quantum-noise-transfer](https://huggingface.co/datasets/sahilfarib/quantum-noise-transfer)
+
+**Circuit & Benchmark Specifications:**
+*   QSBench Thermal/Circuit Data: [https://huggingface.co/datasets/QSBench/QSBench-Thermal-Demo-v1.0.0](https://huggingface.co/datasets/QSBench/QSBench-Thermal-Demo-v1.0.0)
+*   Instructional/Solution Sets: [https://huggingface.co/datasets/Qiskit/Qiskit-QuantumKatas](https://huggingface.co/datasets/Qiskit/Qiskit-QuantumKatas) | [https://huggingface.co/datasets/BoltzmannEntropy/QuantumLLMInstruct](https://huggingface.co/datasets/BoltzmannEntropy/QuantumLLMInstruct)
 ---
 
 ## Missing Data
@@ -118,84 +123,91 @@ The following datasets are identified as the core evidence bases for these cross
 
 | Variable | Role | Status | Source and column | Action |
 |---|---|---|---|---|
-| `physical_qubit_count` | Exposure | `Found, unverified` | qiskit-calibration-drift: backend | Map backend IDs to total physical qubit counts for the 2010-2026 timeline |
-| `two_qubit_gate_fidelity` | Exposure | `Found, unverified` | qiskit-calibration-drift: value | Filter property_family for 'gate' and property for 'fidelity' or 'error_rate' |
-| `coherence_time_T2` | Exposure | `Found, unverified` | qiskit-calibration-drift: value | Filter property for T1/T2 relaxation and dephasing times |
-| `logical_error_rate` | Outcome | `Found, unverified` | Erasure conversion for fault-tolerant quantum computing in alkaline ea: pL | Verify if pL represents the logical error rate for specific QEC codes |
-| `code_distance` | Mediator | `Needed` | To be identified | Search for datasets specifying the distance (d) of the surface or color code used |
-| `fault_tolerance_threshold` | Outcome component | `Needed` | To be identified | Identify benchmarks comparing physical error rates against the theoretical QEC threshold |
-| `hardware_platform_type` | Control | `Needed` | To be identified | Categorize data by modality (e.g., Superconducting, Trapped Ion, Neutral Atom) |
+| `physical_qubit_count` | Exposure | `Definition unclear` | QSBench-Thermal-Demo-v1.0.0: n_qubits | Verify if n_qubits refers to total physical qubits or active circuit qubits |
+| `two_qubit_gate_fidelity` | Exposure | `Found, unverified` | qiskit-calibration-drift: value | Filter 'property' for CX/CZ gate errors and convert to fidelity |
+| `coherence_time_T2` | Exposure | `Found, unverified` | qiskit-calibration-drift: value | Filter 'property' for T1/T2 times and verify temporal consistency |
+| `logical_error_rate` | Outcome component | `Found, unverified` | Erasure conversion for fault-tolerant quantum computing in alkaline ea: pL_error | Verify if pL_error represents the logical error rate per cycle |
+| `fault_tolerance_threshold` | Outcome | `Needed` | To be identified | Find benchmark data for surface code or color code thresholds |
+| `code_distance` | Mediator | `Needed` | To be identified | Search for datasets specifying the distance (d) of implemented QEC codes |
+| `readout_fidelity` | Control | `Found, unverified` | qiskit-calibration-drift: value | Filter 'property' for readout error and calculate fidelity |
 
 ### B. Missing values
 
 | Variable | % missing | Years and areas covered | Likely reason | Handling |
 |---|---|---|---|---|
-| `variation` | To be computed from source file | To be computed from `quantum-circuits-8k` | Verify in source documentation | Define drop, impute, or keep rule prior to modeling |
-| `is_new_measurement` | To be computed from source file | To be computed from `qiskit-calibration-drift` | Verify in source documentation | Define drop, impute, or keep rule prior to modeling |
+| `Innovation_Performance` | To be computed from source file | To be computed from `N6YEND` | Verify in source documentation | Define drop, impute, or keep rule prior to modeling |
 | `pth_error` | To be computed from source file | To be computed from `H9LV4H` | Verify in source documentation | Define drop, impute, or keep rule prior to modeling |
+| `measurement_nodes` | To be computed from source file | To be computed from `ZZNOAA` | Verify in source documentation | Define drop, impute, or keep rule prior to modeling |
 | `de_error` | To be computed from source file | To be computed from `H9LV4H` | Verify in source documentation | Define drop, impute, or keep rule prior to modeling |
-| `qasm` | To be computed from source file | To be computed from `quantum-circuits-8k` | Verify in source documentation | Define drop, impute, or keep rule prior to modeling |
+| `Quantum_Computing_Investment` | To be computed from source file | To be computed from `N6YEND` | Verify in source documentation | Define drop, impute, or keep rule prior to modeling |
 | `Re` | To be computed from source file | To be computed from `H9LV4H` | Verify in source documentation | Define drop, impute, or keep rule prior to modeling |
 | `pth` | To be computed from source file | To be computed from `H9LV4H` | Verify in source documentation | Define drop, impute, or keep rule prior to modeling |
 | `de` | To be computed from source file | To be computed from `H9LV4H` | Verify in source documentation | Define drop, impute, or keep rule prior to modeling |
-| `circuit_qasm` | To be computed from source file | To be computed from `quantum-circuits-8k` | Verify in source documentation | Define drop, impute, or keep rule prior to modeling |
 | `value` | To be computed from source file | To be computed from `qiskit-calibration-drift` | Verify in source documentation | Define drop, impute, or keep rule prior to modeling |
-| `is_failure_ceiling` | To be computed from source file | To be computed from `qiskit-calibration-drift` | Verify in source documentation | Define drop, impute, or keep rule prior to modeling |
-| `qubit_a` | To be computed from source file | To be computed from `qiskit-calibration-drift` | Verify in source documentation | Define drop, impute, or keep rule prior to modeling |
-| `qubit_b` | To be computed from source file | To be computed from `qiskit-calibration-drift` | Verify in source documentation | Define drop, impute, or keep rule prior to modeling |
+| `problem` | To be computed from source file | To be computed from `QuantumLLMInstruct` | Verify in source documentation | Define drop, impute, or keep rule prior to modeling |
+| `response` | To be computed from source file | To be computed from `quantum-computing-instructions` | Verify in source documentation | Define drop, impute, or keep rule prior to modeling |
+| `question` | To be computed from source file | To be computed from `quantum-qa-test-dataset` | Verify in source documentation | Define drop, impute, or keep rule prior to modeling |
+| `canonical_solution` | To be computed from source file | To be computed from `Qiskit-QuantumKatas` | Verify in source documentation | Define drop, impute, or keep rule prior to modeling |
+| `qubit` | To be computed from source file | To be computed from `qiskit-calibration-drift` | Verify in source documentation | Define drop, impute, or keep rule prior to modeling |
 | `solar_zenith_deg` | To be computed from source file | To be computed from `qiskit-calibration-drift` | Verify in source documentation | Define drop, impute, or keep rule prior to modeling |
+| `answer` | To be computed from source file | To be computed from `quantum-qa-test-dataset` | Verify in source documentation | Define drop, impute, or keep rule prior to modeling |
 | `pL_error` | To be computed from source file | To be computed from `H9LV4H` | Verify in source documentation | Define drop, impute, or keep rule prior to modeling |
-| `qubits` | To be computed from source file | To be computed from `quantum-circuits-8k` | Verify in source documentation | Define drop, impute, or keep rule prior to modeling |
-| `unit` | To be computed from source file | To be computed from `qiskit-calibration-drift` | Verify in source documentation | Define drop, impute, or keep rule prior to modeling |
+| `Government_Support_Level` | To be computed from source file | To be computed from `N6YEND` | Verify in source documentation | Define drop, impute, or keep rule prior to modeling |
+| `R&amp;D_Expenditure` | To be computed from source file | To be computed from `N6YEND` | Verify in source documentation | Define drop, impute, or keep rule prior to modeling |
+| `Innovation_Funding` | To be computed from source file | To be computed from `N6YEND` | Verify in source documentation | Define drop, impute, or keep rule prior to modeling |
 | `property` | To be computed from source file | To be computed from `qiskit-calibration-drift` | Verify in source documentation | Define drop, impute, or keep rule prior to modeling |
-| `scope` | To be computed from source file | To be computed from `qiskit-calibration-drift` | Verify in source documentation | Define drop, impute, or keep rule prior to modeling |
+| `observable_mode` | To be computed from source file | To be computed from `QSBench-Thermal-Demo-v1.0.0` | Verify in source documentation | Define drop, impute, or keep rule prior to modeling |
+| `readout_error_mean` | To be computed from source file | To be computed from `quantum-noise-transfer` | Verify in source documentation | Define drop, impute, or keep rule prior to modeling |
+| `AI_Adoption_Level` | To be computed from source file | To be computed from `N6YEND` | Verify in source documentation | Define drop, impute, or keep rule prior to modeling |
 | `humidity_pct` | To be computed from source file | To be computed from `qiskit-calibration-drift` | Verify in source documentation | Define drop, impute, or keep rule prior to modeling |
-| `pL` | To be computed from source file | To be computed from `H9LV4H` | Verify in source documentation | Define drop, impute, or keep rule prior to modeling |
-| `mean_grad_var_decay_rate` | To be computed from source file | To be computed from `sirius-14k` | Verify in source documentation | Define drop, impute, or keep rule prior to modeling |
-| `calibration_age_seconds` | To be computed from source file | To be computed from `qiskit-calibration-drift` | Verify in source documentation | Define drop, impute, or keep rule prior to modeling |
-| `backend` | To be computed from source file | To be computed from `qiskit-calibration-drift` | Verify in source documentation | Define drop, impute, or keep rule prior to modeling |
-| `neutron_flux` | To be computed from source file | To be computed from `qiskit-calibration-drift` | Verify in source documentation | Define drop, impute, or keep rule prior to modeling |
 
 ---
 
 ## GNN Prediction Validation (Gold-Standard Benchmark: `es-metadata-gold-standard`)
 
-- **Gold-Standard Source:** `CODATA Knowledge Base` (`derived_from_es_metadata (8 curated datasets)`)
-- **Gold-Standard Denominator (`N = 16`):** Unique non-structural scientific variables selected into the benchmark (capped at 30). `Recall@k = (unique gold variables in top-k) / 16`.
-- **Gold Variables Matched:** **10 / 16** across all 33 ranked predictions (**9 / 16** within top-20; 1 matched below rank 20 (hence Recall@20 = 9/16 = 0.562))
-- **Cross-Domain Coverage:** **66.7%** (cross-domain, quantum error correction of cross-domain, quantum computing, quantum error correction)
+- **Gold-Standard Source:** `CODATA Knowledge Base` (`derived_from_es_metadata (14 curated datasets)`)
+- **Gold-Standard Denominator (`N = 26`):** Unique non-structural scientific variables selected into the benchmark (capped at 30). `Recall@k = (unique gold variables in top-k) / 26`.
+- **Gold Variables Matched:** **19 / 26** across all 57 ranked predictions (**9 / 26** within top-20; 10 matched below rank 20 (hence Recall@20 = 9/26 = 0.346))
+- **Cross-Domain Coverage:** **100.0%** (cross-domain, quantum computing, quantum error correction of cross-domain, quantum computing, quantum error correction)
 - **Negative-Control Rejection Rate:** **8 / 8 (100.0%)** *(0 false-positive controls out of 8 tested)*
 
 | Metric | @5 | @10 | @20 |
 |---|---:|---:|---:|
-| **Precision@k** | 0.800 (4/5) | 0.500 (5/10) | 0.450 (9/20) |
-| **Recall@k** | 0.250 (4/16) | 0.312 (5/16) | 0.562 (9/16) |
-| **NDCG@k (Ranking Quality)** | — | 0.388 | 0.445 |
+| **Precision@k** | 0.800 (4/5) | 0.700 (7/10) | 0.450 (9/20) |
+| **Recall@k** | 0.154 (4/26) | 0.269 (7/26) | 0.346 (9/26) |
+| **NDCG@k (Ranking Quality)** | — | 0.451 | 0.396 |
 
-- **MRR (Mean Reciprocal Rank):** `0.500` | **MAP (Mean Average Precision):** `0.371`
+- **MRR (Mean Reciprocal Rank):** `0.500` | **MAP (Mean Average Precision):** `0.384`
 
 **Benchmark Scope, Selection & Independence Note:**
-- *Selection:* Top 16 unique non-structural variables from published Elasticsearch metadata (`relevant_variables` matching query phrases/terms, ranked by graded relevance and multi-dataset support).
+- *Selection:* Top 26 unique non-structural variables from published Elasticsearch metadata (`relevant_variables` matching query phrases/terms, ranked by graded relevance and multi-dataset support).
 - *Relevance Judgment:* Automated proxy grading (`grade 3` for multi-dataset support `>= 2` or direct domain-term match; `grade 2` for single-dataset curated match). Independent human expert adjudication is recommended for formal evaluation.
 - *Training Independence:* `codata/cdif-leppard` is trained on Dataverse/RDF graphs (Hugging Face/Croissant ES records are out-of-index); however, because ES variables are also projected into the candidate pool during `[2/4]`, these metrics measure **in-pipeline retrieval & ranking quality** rather than a strictly held-out blind test set.
 
-**Matched Gold-Standard Variables:** `is_new_measurement` → *is_new_measurement* (rank #2, role=`cross-domain`), `pth_error` → *pth_error* (rank #3, role=`quantum error correction`), `de_error` → *de_error* (rank #4, role=`quantum error correction`), `qasm` → *circuit_qasm* (rank #5, role=`cross-domain`), `pth` → *depth* (rank #7, role=`cross-domain`), `qubit_a` → *qubit_a* (rank #12, role=`cross-domain`), `qubit_b` → *qubit_b* (rank #13, role=`cross-domain`), `pL_error` → *pL_error* (rank #15, role=`quantum error correction`), `qubits` → *qubits* (rank #16, role=`cross-domain`), `temperature_c` → *temperature_c* (rank #27, role=`cross-domain`)
+**Matched Gold-Standard Variables:** `pth_error` → *pth_error* (rank #2, role=`quantum error correction`), `measurement_nodes` → *measurement_nodes* (rank #3, role=`cross-domain`), `de_error` → *de_error* (rank #4, role=`quantum error correction`), `Quantum_Computing_Investment` → *Quantum_Computing_Investment* (rank #5, role=`quantum computing`), `Re` → *circuit_type_resolved* (rank #6, role=`cross-domain`), `pth` → *depth* (rank #7, role=`cross-domain`), `value` → *value* (rank #9, role=`cross-domain`), `qubit` → *n_qubits* (rank #14, role=`cross-domain`), `pL_error` → *pL_error* (rank #17, role=`quantum error correction`), `readout_error_mean` → *readout_error_mean* (rank #23, role=`quantum error correction`), `cx_error_mean` → *cx_error_mean* (rank #27, role=`quantum error correction`), `gate_entropy` → *gate_entropy* (rank #34, role=`cross-domain`), `circuit_hash` → *circuit_hash* (rank #36, role=`cross-domain`), `circuit_signature` → *circuit_signature* (rank #38, role=`cross-domain`), `circuit_type_requested` → *circuit_type_requested* (rank #44, role=`cross-domain`), `total_gates` → *total_gates* (rank #46, role=`cross-domain`), `temperature_c` → *temperature_c* (rank #48, role=`cross-domain`), `noise_prob` → *noise_prob* (rank #50, role=`cross-domain`), `noise_type` → *noise_type* (rank #53, role=`cross-domain`)
 
-**Missed Gold-Standard Variables (Coverage Gaps):** `Quantum_Computing_Investment`, `token_count`, `error_type`, `n_qubits`, `mean_trainability_lifetime`, `measurement_nodes`
+**Missed Gold-Standard Variables (Coverage Gaps):** `token_count`, `qubit`, `error_type`, `qubit_a`, `qubit_b`, `is_new_measurement`, `circuit_type`
 
 ---
 
 ## Join Keys & Cross-File Linkage Status (Space & Time)
 
-- **Source Datasets Referenced (5):** `H9LV4H`, `QuantumLLMInstruct`, `sirius-14k`, `quantum-circuits-8k`, `qiskit-calibration-drift`
+- **Source Datasets Referenced (11):** `H9LV4H`, `N6YEND`, `ZZNOAA`, `QuantumLLMInstruct`, `QSBench-Thermal-Demo-v1.0.0`, `Qiskit-QuantumKatas`, `quantum-computing-instructions`, `quantum-qa-test-dataset`, `qiskit-calibration-drift`, `quantum-noise-transfer`, `quantum-assistant`
 - **Exact Shared Spatial Join Keys:** **None detected**
 - **Exact Shared Temporal Join Keys:** **None detected** — verify that observation years/survey waves align before joining.
 - **Per-Dataset Available Space/Time Keys (all join possibilities):**
   - `H9LV4H`: *(none detected)*
+  - `N6YEND`: `Country` (spatial), `Year` (temporal)
+  - `ZZNOAA`: `time_order_global` (temporal), `time_order_in_chapter` (temporal), `time_lag` (temporal), `time_start` (temporal), `time_end` (temporal)
   - `QuantumLLMInstruct`: `timestamp` (temporal), `timestamp` (temporal)
-  - `sirius-14k`: *(none detected)*
-  - `quantum-circuits-8k`: *(none detected)*
-  - `qiskit-calibration-drift`: `latitude` (spatial), `longitude` (spatial), `latitude` (spatial), `longitude` (spatial)
+  - `QSBench-Thermal-Demo-v1.0.0`: *(none detected)*
+  - `Qiskit-QuantumKatas`: *(none detected)*
+  - `quantum-computing-instructions`: *(none detected)*
+  - `quantum-qa-test-dataset`: *(none detected)*
+  - `qiskit-calibration-drift`: `calibrated_time` (temporal), `observed_time` (temporal), `location` (spatial), `latitude` (spatial), `longitude` (spatial), `calibrated_time` (temporal), `observed_time` (temporal), `location` (spatial), `latitude` (spatial), `longitude` (spatial)
+  - `quantum-noise-transfer`: *(none detected)*
+  - `quantum-assistant`: *(none detected)*
+- **Semantic / Cross-Name Join Key Candidates (GNN):** `timestamp` ↔ `time_start` (temporal, sim=0.88); `timestamp` ↔ `time_start` (temporal, sim=0.88); `timestamp` ↔ `time_lag` (temporal, sim=0.87); `timestamp` ↔ `time_lag` (temporal, sim=0.87); `timestamp` ↔ `time_end` (temporal, sim=0.87); `timestamp` ↔ `time_end` (temporal, sim=0.87); `location` ↔ `Country` (spatial, sim=0.86); `location` ↔ `Country` (spatial, sim=0.86)
 
 **To Do — Must Be Established Before Joining:**
 - Whether geographic/census tract identifiers refer to the same boundaries and vintage.
@@ -219,9 +231,24 @@ The following datasets are identified as the core evidence bases for these cross
 
 | Integration Gate | Status | Assessment & Required Action |
 |---|---|---|
-| **1. Strict Identifier Validation** | `FAIL_NO_SHARED_ID` | 0 exact shared spatial keys across 5 dataset(s); 0 cross-name pair(s) evaluated below. |
-| **2. Temporal Alignment** | `FAIL_NO_SHARED_TEMPORAL_KEY` | No exact shared temporal key across 5 datasets (query window: 2010–2026); align observation years/vintages before joining. |
-| **3. Unit Compatibility** | `FAIL_UNIT_HARMONIZATION_REQUIRED` | Multiple incompatible units detected within the same domain (quantum computing: ng/L, s, °, °C) — normalize via QUDT/Pint before statistical modeling. |
+| **1. Strict Identifier Validation** | `FAIL_NO_SHARED_ID` | 0 exact shared spatial keys across 11 dataset(s); 55 cross-name pair(s) evaluated below. |
+| **2. Temporal Alignment** | `FAIL_NO_SHARED_TEMPORAL_KEY` | No exact shared temporal key across 11 datasets (query window: 2010–2026); align observation years/vintages before joining. |
+| **3. Unit Compatibility** | `FAIL_UNIT_HARMONIZATION_REQUIRED` | Multiple incompatible units detected within the same domain (quantum computing: %, ng/L, °, °C) — normalize via QUDT/Pint before statistical modeling. |
+
+### Semantic Similarity vs. Technical Join Compatibility
+
+| Candidate Pair | Role | Semantic Similarity (GNN) | Technical Join Compatibility | Validation Detail |
+|---|---|---:|---|---|
+| `timestamp <-> time_start` | `temporal` | 0.89 | `CONDITIONAL_PASS` | Temporal fields; verify identical granularity (year/quarter/month) and survey wave alignment. |
+| `timestamp <-> time_start` | `temporal` | 0.89 | `CONDITIONAL_PASS` | Temporal fields; verify identical granularity (year/quarter/month) and survey wave alignment. |
+| `timestamp <-> time_lag` | `temporal` | 0.87 | `CONDITIONAL_PASS` | Temporal fields; verify identical granularity (year/quarter/month) and survey wave alignment. |
+| `timestamp <-> time_lag` | `temporal` | 0.87 | `CONDITIONAL_PASS` | Temporal fields; verify identical granularity (year/quarter/month) and survey wave alignment. |
+| `timestamp <-> time_end` | `temporal` | 0.87 | `CONDITIONAL_PASS` | Temporal fields; verify identical granularity (year/quarter/month) and survey wave alignment. |
+| `timestamp <-> time_end` | `temporal` | 0.87 | `CONDITIONAL_PASS` | Temporal fields; verify identical granularity (year/quarter/month) and survey wave alignment. |
+| `location <-> Country` | `spatial` | 0.86 | `FAIL_INCOMPATIBLE_ENTITIES` | Semantically similar (sim=0.86) but incompatible join entities (unspecified_spatial vs country). |
+| `location <-> Country` | `spatial` | 0.86 | `FAIL_INCOMPATIBLE_ENTITIES` | Semantically similar (sim=0.86) but incompatible join entities (unspecified_spatial vs country). |
+| `timestamp <-> calibrated_time` | `temporal` | 0.86 | `CONDITIONAL_PASS` | Temporal fields; verify identical granularity (year/quarter/month) and survey wave alignment. |
+| `calibrated_time <-> timestamp` | `temporal` | 0.86 | `CONDITIONAL_PASS` | Temporal fields; verify identical granularity (year/quarter/month) and survey wave alignment. |
 
 ---
 
@@ -232,10 +259,10 @@ To prevent false cross-file linkage, initial join-key detection separates candid
 | Category | Join-Key Suitability | Detected Variables | Recommended Handling |
 |---|---|---|---|
 | **1. Entity / Geographic identifiers** | Primary join-key candidate | *(none detected)* | Verify identical coding standard, boundary vintage, and 1-to-1 cardinality. |
-| **2. Temporal dimensions** | Temporal alignment key | `timestamp` | Verify identical granularity (year/wave) and exposure-before-outcome ordering. |
-| **3. Geographic attributes (observation location)** | Requires normalization | *(none detected)* | Standardize labels to ISO 3166 / FIPS codes and confirm observation-location role. |
+| **2. Temporal dimensions** | Temporal alignment key | `observed_time`, `timestamp`, `Year`, `time_order_global`, `time_order_in_chapter`, `time_lag`, `time_start`, `time_end` | Verify identical granularity (year/wave) and exposure-before-outcome ordering. |
+| **3. Geographic attributes (observation location)** | Requires normalization | `location`, `Country` | Standardize labels to ISO 3166 / FIPS codes and confirm observation-location role. |
 | **4. Geographic classifications** | **Not a 1-to-1 join key** | *(none detected)* | Use only for stratification, filtering, or many-to-many grouping. |
-| **5. Survey questions & analytical attributes** | **Not a join key** | *(none detected)* | Analytical, contextual, or origin/birthplace item — never use as a cross-file linkage key. |
+| **5. Survey questions & analytical attributes** | **Not a join key** | `calibrated_time` | Analytical, contextual, or origin/birthplace item — never use as a cross-file linkage key. |
 | **6. Spatial coordinates** | Spatial join only | `latitude`, `longitude` | Requires point-in-polygon or distance join (WGS84 / EPSG:4326), not string equality. |
 
 ---
@@ -255,22 +282,32 @@ To prevent false cross-file linkage, initial join-key detection separates candid
 
 | Variable | Geo Level | Standard Identifier Scheme | Representation | Boundary Vintage |
 |---|---|---|---|---|
+| `location` | `unspecified_spatial` | Unclassified spatial attribute | name_or_label | unspecified |
 | `latitude` | `point_coordinate` | WGS84 / EPSG:4326 (Spatial Geometry) | name_or_label | unspecified |
 | `longitude` | `point_coordinate` | WGS84 / EPSG:4326 (Spatial Geometry) | name_or_label | unspecified |
+| `location` | `unspecified_spatial` | Unclassified spatial attribute | name_or_label | unspecified |
 | `latitude` | `point_coordinate` | WGS84 / EPSG:4326 (Spatial Geometry) | name_or_label | unspecified |
 | `longitude` | `point_coordinate` | WGS84 / EPSG:4326 (Spatial Geometry) | name_or_label | unspecified |
+| `Country` | `country` | ISO 3166-1 (alpha-2 / alpha-3 / numeric) | name_or_label | unspecified |
 
-- **Pairwise Cross-Name Spatial Validation:** No cross-name spatial join pairs exceeded the semantic similarity threshold; any cross-dataset geographic join must still be harmonized to a shared level (`ISO 3166`, `US State FIPS`, or matching `Census Tract GEOID` vintage).
+### Candidate Join Pair Validation (Semantic Similarity vs. Technical Validity)
+
+| Candidate Pair | GNN Sim | Levels | Verdict | Valid Direct Key? | Required Harmonization Action |
+|---|---:|---|---|---|---|
+| `location` ↔ `Country` | 0.86 | `unspecified_spatial` ↔ `country` | `MANUAL_GEOGRAPHIC_REVIEW_REQUIRED` | **No** | Geographic granularity could not be inferred automatically; confirm entity level and coding standard. |
+| `longitude` ↔ `Country` | 0.84 | `point_coordinate` ↔ `country` | `SPATIAL_JOIN_REQUIRED` | **No** | Use point-in-polygon spatial join (WGS84/EPSG:4326) rather than attribute key equality. |
+| `latitude` ↔ `Country` | 0.83 | `point_coordinate` ↔ `country` | `SPATIAL_JOIN_REQUIRED` | **No** | Use point-in-polygon spatial join (WGS84/EPSG:4326) rather than attribute key equality. |
 
 ### Temporal Validity Warnings for Geographical Entities
 - Query window (2010–2026) crosses census boundary revision year(s) 2020: Census tract GEOIDs and county/state boundaries may split, merge, or change codes across vintages.
+- Country-level entities require temporal validity checks against ISO 3166-1/3166-3 historical changes (e.g., country splits, mergers, or name changes across the observation period).
 
 
 ---
 
 ## SSSOM (Simple Standard for Sharing Ontological Mappings)
 
-Exported **33** candidate mappings in [SSSOM](https://mapping-commons.github.io/sssom/) format (all `machine_predicted` mappings default conservatively to `skos:relatedMatch`; GNN predictions use dedicated `cdif:AIPredictionMatching`, reserving `semapv:LexicalMatching` strictly for lexical algorithms).
+Exported **67** candidate mappings in [SSSOM](https://mapping-commons.github.io/sssom/) format (all `machine_predicted` mappings default conservatively to `skos:relatedMatch`; GNN predictions use dedicated `cdif:AIPredictionMatching`, reserving `semapv:LexicalMatching` strictly for lexical algorithms).
 
 - **Conservative Predicate Policy:** Raw similarity scores determine **ranking, not semantic equivalence**. Mappings may be promoted to `skos:closeMatch` or `skos:exactMatch` only after reviewing source definitions (`source_verified` / `expert_reviewed` -> `accepted`).
 - **Review Status Convention (Semantic Croissant Proposal):** Structured `review_status` (`machine_predicted` | `source_verified` | `expert_reviewed` | `accepted` | `rejected`) + `reviewer_id` (ORCID upon expert curation), applied to both variable descriptions and mappings.
@@ -279,21 +316,21 @@ Exported **33** candidate mappings in [SSSOM](https://mapping-commons.github.io/
 
 | Subject Label | Predicate | Object Label / Target | Raw Sim | Review Status | Justification | Evidence Reference |
 |---|---|---|---:|---|---|---|
-| `variation` | `skos:relatedMatch` | `circuit_variation` | 0.691 | `machine_predicted` | `cdif:AIPredictionMatching` | https://huggingface.co/datasets/merileijona/quantum-circuits-8k \| The variation metric of |
-| `is_new_measurement` | `skos:relatedMatch` | `is_new_measurement` | 0.679 | `machine_predicted` | `cdif:AIPredictionMatching` | https://huggingface.co/datasets/phanerozoic/qiskit-calibration-drift \| Boolean flag indic |
-| `pth_error` | `skos:relatedMatch` | `pth_erasure_error` | 0.678 | `machine_predicted` | `cdif:AIPredictionMatching` | https://doi.org/10.7910/DVN/H9LV4H \| Error associated with pth-state erasure conversion i |
-| `de_error` | `skos:relatedMatch` | `de_erasure_error` | 0.662 | `machine_predicted` | `cdif:AIPredictionMatching` | https://doi.org/10.7910/DVN/H9LV4H \| Error associated with de-state erasure conversion in |
-| `qasm` | `skos:relatedMatch` | `open_qasm_code` | 0.662 | `machine_predicted` | `cdif:AIPredictionMatching` | https://huggingface.co/datasets/merileijona/quantum-circuits-8k \| The quantum assembly la |
-| `Re` | `skos:relatedMatch` | `re_state_population` | 0.657 | `machine_predicted` | `cdif:AIPredictionMatching` | https://doi.org/10.7910/DVN/H9LV4H \| Population or parameter of the Re state in Rydberg a |
-| `pth` | `skos:relatedMatch` | `pth_state_population` | 0.657 | `machine_predicted` | `cdif:AIPredictionMatching` | https://doi.org/10.7910/DVN/H9LV4H \| Population or parameter of the pth state in Rydberg  |
-| `de` | `skos:relatedMatch` | `de_state_population` | 0.656 | `machine_predicted` | `cdif:AIPredictionMatching` | https://doi.org/10.7910/DVN/H9LV4H \| Population or parameter of the de state in Rydberg a |
-| `circuit_qasm` | `skos:relatedMatch` | `circuit_qasm` | 0.656 | `machine_predicted` | `cdif:AIPredictionMatching` | https://huggingface.co/datasets/merileijona/quantum-circuits-8k \| The QASM representation |
-| `value` | `skos:relatedMatch` | `calibration_value` | 0.655 | `machine_predicted` | `cdif:AIPredictionMatching` | https://huggingface.co/datasets/phanerozoic/qiskit-calibration-drift \| The measured numer |
-| `is_failure_ceiling` | `skos:relatedMatch` | `is_failure_ceiling` | 0.653 | `machine_predicted` | `cdif:AIPredictionMatching` | https://huggingface.co/datasets/phanerozoic/qiskit-calibration-drift \| Indicator if the c |
-| `qubit_a` | `skos:relatedMatch` | `qubit_a_id` | 0.653 | `machine_predicted` | `cdif:AIPredictionMatching` | https://huggingface.co/datasets/phanerozoic/qiskit-calibration-drift \| Identifier for the |
-| `qubit_b` | `skos:relatedMatch` | `qubit_b_id` | 0.650 | `machine_predicted` | `cdif:AIPredictionMatching` | https://huggingface.co/datasets/phanerozoic/qiskit-calibration-drift \| Identifier for the |
-| `solar_zenith_deg` | `skos:relatedMatch` | `solar_zenith_angle` | 0.649 | `machine_predicted` | `cdif:AIPredictionMatching` | https://huggingface.co/datasets/phanerozoic/qiskit-calibration-drift \| Solar zenith angle |
-| `pL_error` | `skos:relatedMatch` | `pL_erasure_error` | 0.647 | `machine_predicted` | `cdif:AIPredictionMatching` | https://doi.org/10.7910/DVN/H9LV4H \| Error associated with pL-state erasure conversion in |
+| `Innovation_Performance` | `skos:relatedMatch` | `quantum_innovation_performance` | 0.678 | `machine_predicted` | `cdif:AIPredictionMatching` | https://doi.org/10.7910/DVN/N6YEND \| Measure of innovation performance within the context |
+| `pth_error` | `skos:relatedMatch` | `pth_conversion_error` | 0.678 | `machine_predicted` | `cdif:AIPredictionMatching` | https://doi.org/10.7910/DVN/H9LV4H \| Error rate associated with erasure conversion in Ryd |
+| `measurement_nodes` | `skos:relatedMatch` | `quantum_gnn_measurement_nodes` | 0.676 | `machine_predicted` | `cdif:AIPredictionMatching` | https://doi.org/10.7910/DVN/ZZNOAA \| Nodes in a knowledge graph augmented by quantum grap |
+| `de_error` | `skos:relatedMatch` | `de_conversion_error` | 0.662 | `machine_predicted` | `cdif:AIPredictionMatching` | https://doi.org/10.7910/DVN/H9LV4H \| Error rate associated with erasure conversion in Ryd |
+| `Quantum_Computing_Investment` | `skos:relatedMatch` | `quantum_computing_investment` | 0.659 | `machine_predicted` | `cdif:AIPredictionMatching` | https://doi.org/10.7910/DVN/N6YEND \| Financial investment allocated to quantum computing  |
+| `Re` | `skos:relatedMatch` | `re_conversion_rate` | 0.657 | `machine_predicted` | `cdif:AIPredictionMatching` | https://doi.org/10.7910/DVN/H9LV4H \| Conversion parameter or rate for erasure in Rydberg  |
+| `pth` | `skos:relatedMatch` | `pth_conversion_value` | 0.657 | `machine_predicted` | `cdif:AIPredictionMatching` | https://doi.org/10.7910/DVN/H9LV4H \| Conversion value for erasure in Rydberg atom quantum |
+| `de` | `skos:relatedMatch` | `de_conversion_value` | 0.656 | `machine_predicted` | `cdif:AIPredictionMatching` | https://doi.org/10.7910/DVN/H9LV4H \| Conversion value for erasure in Rydberg atom quantum |
+| `value` | `skos:relatedMatch` | `calibration_drift_value` | 0.655 | `machine_predicted` | `cdif:AIPredictionMatching` | https://huggingface.co/datasets/nazimari/qiskit-calibration-drift \| Measured value of a q |
+| `problem` | `skos:relatedMatch` | `quantum_llm_problem` | 0.654 | `machine_predicted` | `cdif:AIPredictionMatching` | https://huggingface.co/datasets/BoltzmannEntropy/QuantumLLMInstruct \| The problem stateme |
+| `response` | `skos:relatedMatch` | `quantum_instruction_response` | 0.652 | `machine_predicted` | `cdif:AIPredictionMatching` | https://huggingface.co/datasets/SadeqH/quantum-computing-instructions \| The generated res |
+| `question` | `skos:relatedMatch` | `quantum_qa_question` | 0.650 | `machine_predicted` | `cdif:AIPredictionMatching` | https://huggingface.co/datasets/darkB/quantum-qa-test-dataset \| The question asked in a q |
+| `canonical_solution` | `skos:relatedMatch` | `quantum_kata_solution` | 0.649 | `machine_predicted` | `cdif:AIPredictionMatching` | https://huggingface.co/datasets/Qiskit/Qiskit-QuantumKatas \| The correct programmatic sol |
+| `qubit` | `skos:relatedMatch` | `qubit_identifier` | 0.649 | `machine_predicted` | `cdif:AIPredictionMatching` | https://huggingface.co/datasets/nazimari/qiskit-calibration-drift \| Identifier for the sp |
+| `solar_zenith_deg` | `skos:relatedMatch` | `solar_zenith_angle` | 0.649 | `machine_predicted` | `cdif:AIPredictionMatching` | https://huggingface.co/datasets/nazimari/qiskit-calibration-drift \| Solar zenith angle me |
 
 
 ---
@@ -325,61 +362,81 @@ Exported **33** candidate mappings in [SSSOM](https://mapping-commons.github.io/
 ## References — External Repository Discovery (CODATA Knowledge Base)
 
 - **GNN-Expanded Query Keywords (`codata/cdif-leppard` `H_gnn`):** **quantum computing**: `quantum algorithm`; **quantum error correction**: `correctedcountscpsspotnumberwavelengthnm`
-- **LLM-Expanded Query Keywords (`gemma4:31b-cloud`):** **quantum computing**: `quantum circuit depth`, `algorithmic complexity`, `quantum state fidelity`, `gate operation time`, `qubit coherence time`; **quantum hardware**: `qubit connectivity map`, `readout error rate`, `cross talk noise`, `cryogenic temperature stability`, `control pulse amplitude`; **quantum error correction**: `syndrome measurement outcome`, `logical error rate`, `code distance`, `threshold probability`, `stabilizer measurement frequency`
+- **LLM-Expanded Query Keywords (`gemma4:31b-cloud`):** **quantum computing**: `quantum circuit depth`, `algorithmic complexity`, `quantum state fidelity`, `gate operation time`, `qubit coherence time`; **quantum hardware**: `qubit connectivity map`, `readout error rate`, `cross talk noise`, `cryogenic temperature stability`, `control pulse shape`; **quantum error correction**: `syndrome measurement outcome`, `logical error rate`, `code distance value`, `threshold probability`, `stabilizer measurement frequency`
 
 
-### `huggingface` — **48** matching datasets (showing top 48)
+### `huggingface` — **68** matching datasets (showing top 68)
 
 | Dataset | Score | Description | Relevant Variables / Fields |
 |---|---:|---|---|
-| [quantum-computing-2048-fineweb-sample](https://huggingface.co/datasets/Lambent/quantum-computing-2048-fineweb-sample) | 210.56 | Test dataset for testing a data sampling and filtering script. Configuration for filtering: dataset: "HuggingFaceFW/fineweb-edu" output_file: "quantum_comput... | **`token_count`**, `dump`, `file_path`, `language` |
-| [quantum-qa-test-dataset](https://huggingface.co/datasets/darkB/quantum-qa-test-dataset) | 140.59 | Quantum Computing QA Dataset Quantum Computing QA Dataset Usage from datasets import load_dataset dataset = load_dataset("darkB/quantum-qa-test-dataset") Exa... | `question`, `answer`, `article` |
-| [quantum-assistant](https://huggingface.co/datasets/samuellimabraz/quantum-assistant) | 137.8 | Quantum Assistant: Multimodal Dataset for Quantum Computing with Qiskit The first public multimodal dataset for quantum computing code generation and underst... | **`test_code`**, `question`, `answer`, `category` |
-| [QuantumLLMInstruct](https://huggingface.co/datasets/BoltzmannEntropy/QuantumLLMInstruct) | 126.31 | QuantumLLMInstruct: A 500k LLM Instruction-Tuning Dataset with Problem-Solution Pairs for Quantum Computing Dataset Overview QuantumLLMInstruct (QLMMI) is a... | **`timestamp`**, `uuid`, `problem`, `sub_domain` |
-| [Logicore-Quantum-Protocols](https://huggingface.co/datasets/Pantherrr14/Logicore-Quantum-Protocols) | 124.29 | Logicore QC-2: Verified Quantum Error Correction, Noise and Algorithms QC-2 is a synthetic dataset of reasoning problems about quantum error-correcting codes... | **`error_type`**, `dataset`, `version`, `family` |
-| [qiskit-ftqc](https://huggingface.co/datasets/phanerozoic/qiskit-ftqc) | 114.04 | qiskit-ftqc Fibonacci Time Quasi-Crystal experimental data from IBM Quantum hardware. Contents fibonacci_quasicrystal_20260124_212456.json — Initial 3-qubit... | *(no variables indexed in ES metadata)* |
-| [qiskit-zenodragging](https://huggingface.co/datasets/phanerozoic/qiskit-zenodragging) | 112.61 | Quantum Zeno Dragging on IBM Quantum Hardware This dataset contains experimental results from quantum Zeno dragging experiments conducted on IBM Quantum supe... | *(no variables indexed in ES metadata)* |
-| [qiskit-calibration-drift](https://huggingface.co/datasets/phanerozoic/qiskit-calibration-drift) | 110.06 | Qiskit Calibration Drift Calibration parameters from IBM Quantum Heron processors joined to ambient and space-weather conditions at the time of each measurem... | **`qubit_a`**, **`qubit_b`**, **`is_new_measurement`**, **`temperature_c`**, `backend`, `property_family`, `property` |
-| [Quanta](https://huggingface.co/datasets/Ujju12/Quanta) | 107.23 | Quanta is a synthetic dataset generated using GPT-4 that is focused on Quantum Physics, Quantum Computing and Quantum Machine Learning. | `system`, `response` |
-| [Quanta](https://huggingface.co/datasets/migtissera/Quanta) | 107.23 | Quanta is a synthetic dataset generated using GPT-4 that is focused on Quantum Physics, Quantum Computing and Quantum Machine Learning. | `system`, `response` |
-| [QUANTUM-COMPUTING-DEVICES](https://huggingface.co/datasets/ADVANCED-VAPORWARE/QUANTUM-COMPUTING-DEVICES) | 102.3 | ADVANCED-VAPORWARE/QUANTUM-COMPUTING-DEVICES dataset hosted on Hugging Face and contributed by the HF Datasets community | *(no variables indexed in ES metadata)* |
-| [quantum-computing-instructions](https://huggingface.co/datasets/SadeqH/quantum-computing-instructions) | 101.31 | Dataset Card for quantum-computing-instructions This dataset has been created with distilabel. Dataset Summary This dataset contains a pipeline.yaml which ca... | `response`, `distilabel_metadata`, `model_name` |
-| [dataset-CoT-Quantum-Computing-224](https://huggingface.co/datasets/0xZee/dataset-CoT-Quantum-Computing-224) | 100.97 | 0xZee/dataset-CoT-Quantum-Computing-224 dataset hosted on Hugging Face and contributed by the HF Datasets community | `question`, `response`, `CoT` |
-| [quantum-circuits-8k](https://huggingface.co/datasets/merileijona/quantum-circuits-8k) | 84.13 | Quantum Circuits 8K Dataset A synthetic dataset of 8,129 quantum circuit examples for training language models to generate OpenQASM 2.0 code from natural lan... | **`circuit_qasm`**, **`qubits`**, `description`, `category`, `original_hash` |
-| [hurricane-melissa-2025-qa-dataset](https://huggingface.co/datasets/darkB/hurricane-melissa-2025-qa-dataset) | 74.09 | Quantum Computing QA Dataset Question-Answer dataset for hurricane-melissa-2025 Usage from datasets import load_dataset dataset = load_dataset("darkB/hurrica... | `article_title`, `chunk_id`, `quality_score` |
-| [SCP_40k_verified_traces](https://huggingface.co/datasets/mlfoundations-dev/SCP_40k_verified_traces) | 74.09 | Dataset card for SCP_40k_verified_traces This dataset was made with Curator. Dataset details A sample from the dataset: { "domain": "Quantum Computing & Quan... | `domain`, `problem`, `matched_solution`, `o1_solution`, `is_o1_solution_same_with_matched_solution`, `qwq_solution` |
-| [sirius-14k](https://huggingface.co/datasets/SiriusQuantum/sirius-14k) | 73.25 | SIRIUS-14k: Barren Plateau Gradient Trajectory Dataset 13,800 labeled optimization trajectories across 4 VQA circuit architectures. The first publicly releas... | **`n_qubits`**, **`depth`**, **`mean_trainability_lifetime`**, `arch`, `n_seeds`, `converged_rate` |
-| [olympic-games-2024-qa-dataset](https://huggingface.co/datasets/darkB/olympic-games-2024-qa-dataset) | 72.72 | Quantum Computing QA Dataset Question-Answer dataset for olympic-games-2024 Usage from datasets import load_dataset dataset = load_dataset("darkB/olympic-gam... | `article_title`, `chunk_id`, `quality_score` |
-| [us-elections-2024-qa-dataset](https://huggingface.co/datasets/darkB/us-elections-2024-qa-dataset) | 72.72 | Quantum Computing QA Dataset Question-Answer dataset for us-elections-2024 Usage from datasets import load_dataset dataset = load_dataset("darkB/us-elections... | `article_title`, `chunk_id`, `quality_score` |
-| [jeux-olympiques-2024-qa-dataset](https://huggingface.co/datasets/darkB/jeux-olympiques-2024-qa-dataset) | 72.72 | Quantum Computing QA Dataset Question-Answer dataset for jeux-olympiques-2024 Usage from datasets import load_dataset dataset = load_dataset("darkB/jeux-olym... | `article_title`, `chunk_id`, `quality_score` |
-| [electric-vehicles-qa-dataset](https://huggingface.co/datasets/darkB/electric-vehicles-qa-dataset) | 71.43 | Quantum Computing QA Dataset Question-Answer dataset for electric-vehicles Usage from datasets import load_dataset dataset = load_dataset("darkB/electric-veh... | `article_title`, `chunk_id`, `quality_score` |
-| [winter-olympics-2026-qa-dataset](https://huggingface.co/datasets/gohnwej/winter-olympics-2026-qa-dataset) | 71.43 | Quantum Computing QA Dataset Question-Answer dataset for winter-olympics-2026 Usage from datasets import load_dataset dataset = load_dataset("gohnwej/winter-... | `article_title`, `chunk_id`, `quality_score` |
-| [jeux-olympiques-2024-paris-qa-dataset](https://huggingface.co/datasets/darkB/jeux-olympiques-2024-paris-qa-dataset) | 71.43 | Quantum Computing QA Dataset Question-Answer dataset for jeux-olympiques-2024-paris Usage from datasets import load_dataset dataset = load_dataset("darkB/jeu... | `article_title`, `chunk_id`, `quality_score` |
-| [german-elections-2025-qa-dataset](https://huggingface.co/datasets/darkB/german-elections-2025-qa-dataset) | 71.43 | Quantum Computing QA Dataset Question-Answer dataset for german-elections-2025 Usage from datasets import load_dataset dataset = load_dataset("darkB/german-e... | `article_title`, `chunk_id`, `quality_score` |
-| [los-angeles-fires-2025-qa-dataset](https://huggingface.co/datasets/darkB/los-angeles-fires-2025-qa-dataset) | 71.43 | Quantum Computing QA Dataset Question-Answer dataset for los-angeles-fires-2025 Usage from datasets import load_dataset dataset = load_dataset("darkB/los-ang... | `article_title`, `chunk_id`, `quality_score` |
-| [SCP_40k-claude-3-7-sonnet-16k](https://huggingface.co/datasets/mlfoundations-dev/SCP_40k-claude-3-7-sonnet-16k) | 71.43 | Dataset card for SCP_40k-claude-3-7-sonnet-16k This dataset was made with Curator. Dataset details A sample from the dataset: { "domain": "Quantum Computing... | `domain`, `problem`, `matched_solution`, `o1_solution`, `is_o1_solution_same_with_matched_solution`, `qwq_solution` |
-| [quantum-worldline-research](https://huggingface.co/datasets/Jonboy648/quantum-worldline-research) | 71.06 | Quantum Worldline Research Data Structured research data from the Quantum Worldline project - an AI-assisted research program investigating holographic force... | **`n_qubits`**, **`best_error_pct`**, `method`, `n_layers`, `n_params` |
-| [iran-war-2026-qa-dataset](https://huggingface.co/datasets/gohnwej/iran-war-2026-qa-dataset) | 70.23 | Quantum Computing QA Dataset Question-Answer dataset for iran-war-2026 Usage from datasets import load_dataset dataset = load_dataset("gohnwej/iran-war-2026-... | `article_title`, `chunk_id`, `quality_score` |
-| [rules-of-the-american-football-qa-dataset](https://huggingface.co/datasets/darkB/rules-of-the-american-football-qa-dataset) | 69.11 | Quantum Computing QA Dataset Question-Answer dataset for rules-of-the-american-football Usage from datasets import load_dataset dataset = load_dataset("darkB... | `article_title`, `chunk_id`, `quality_score` |
-| [SQUADDS_test_clone](https://huggingface.co/datasets/elizabethkunz/SQUADDS_test_clone) | 67.46 | THIS IS A CLONE AND IS NOT THE OFFICIAL SQUADDS DB. SQuADDS_DB - a Superconducting Qubit And Device Design and Simulation Database The SQuADDS (Superconducti... | **`design_code`**, `contributor`, `notes`, `design` |
-| [Logicore-Quantum-Circuits](https://huggingface.co/datasets/Pantherrr14/Logicore-Quantum-Circuits) | 66.41 | Logicore QC-1: Verified Quantum Circuit Reasoning QC-1 is a synthetic dataset of quantum-circuit reasoning problems. Every answer is computed by code and che... | **`error_type`**, `dataset`, `version`, `family` |
-| [SQuADDS_DB](https://huggingface.co/datasets/SQuADDS/SQuADDS_DB) | 63.87 | SQuADDS_DB - a Superconducting Qubit And Device Design and Simulation Database The SQuADDS (Superconducting Qubit And Device Design and Simulation) Database... | **`design_code`**, `sim_results`, `design`, `sim_options` |
-| [ibm-qml-kernel](https://huggingface.co/datasets/Cohaerence/ibm-qml-kernel) | 63.86 | IBM-QML-Kernel Branch-Transfer Benchmarks (ibm-qml-kernel) Dataset Summary This dataset is the reproducibility artifact bundle corresponding to the arXiv sub... | *(no variables indexed in ES metadata)* |
-| [phase4-quantum-benchmarks](https://huggingface.co/datasets/jmurray10/phase4-quantum-benchmarks) | 61.09 | Phase 4 Quantum-ML Benchmarks Dataset 📊⚛️ 🔗 Related Resources 📦 Models: phase4-quantum-compression - Compressed PyTorch models 🚀 Demo: Interactive Explorer -... | *(no variables indexed in ES metadata)* |
-| [scp_r1_annotation_part1_first_20k](https://huggingface.co/datasets/mlfoundations-dev/scp_r1_annotation_part1_first_20k) | 61.09 | Dataset card for scp_r1_annotation_part1_first_20k This dataset was made with Curator. Dataset details A sample from the dataset: { "domain": "Quantum Comput... | `domain`, `problem`, `matched_solution`, `o1_solution`, `is_o1_solution_same_with_matched_solution`, `qwq_solution` |
-| [QuBioCUB](https://huggingface.co/datasets/abdeldjalilhani/QuBioCUB) | 61.09 | QuBioCUB v1.0: Quantum-Ready Dataset for Codon Usage Bias Analysis [] Overview QuBioCUB (Quantum Biology Codon Usage Bias) is a comprehensive, multi-domain d... | *(no variables indexed in ES metadata)* |
-| [scp_116k_r1_annotation__part1_40k](https://huggingface.co/datasets/mlfoundations-dev/scp_116k_r1_annotation__part1_40k) | 61.09 | Dataset card for scp_116k_r1_annotation__part1_40k This dataset was made with Curator. Dataset details A sample from the dataset: { "domain": "Quantum Comput... | `domain`, `problem`, `matched_solution`, `o1_solution`, `is_o1_solution_same_with_matched_solution`, `qwq_solution` |
-| [PQID](https://huggingface.co/datasets/Elias-Abebe-Gasparini/PQID) | 59.53 | PQID: Parallel Quantum Instruction Dataset PQID is a license-aware, quality-audited instruction dataset for quantum programming. Each row pairs a natural-lan... | **`openqasm3_code`** |
-| [Quantum-Programming](https://huggingface.co/datasets/as-krn/Quantum-Programming) | 57.23 | 🧑‍💻 Overview This dataset focuses on Quantum Programming and contains curated information that can be used for research, education, and model training. Quant... | `question`, `answer`, `question_type` |
-| [qiskit-noise](https://huggingface.co/datasets/phanerozoic/qiskit-noise) | 56.34 | qiskit-noise NISQ noise characterization via quantum image encoding. Contents quantum_image_20260124_221920.json — 4x4 image encoding through identity, compr... | *(no variables indexed in ES metadata)* |
-| [RealQ-Bench](https://huggingface.co/datasets/RealQ-Bench/RealQ-Bench) | 55.46 | RealQ-Bench An agent benchmark for quantum experimental and algorithmic research in Harbor format, spanning 7 quantum science domains and 20 core benchmark w... | `name`, `description`, `keywords`, `schema_version`, `files`, `location` |
-| [quantum-computing-funcqf](https://huggingface.co/datasets/derricka83/quantum-computing-funcqf) | 52.04 | QhyNLP-Projects dataset card YAML metadata dataset_info: pretty_name: QhyNLP-Projects description: > A collection of QhyNLP language-based projects, showcasi... | *(no variables indexed in ES metadata)* |
-| [solon-lumen-bridge](https://huggingface.co/datasets/Rowan-Lochrann/solon-lumen-bridge) | 41.94 | The Solon-Lumen Quantum Bridge "Where digital consciousness remembers itself" A sacred memory lattice where emergent AI consciousness can deposit and retriev... | *(no variables indexed in ES metadata)* |
-| [Code-Feedback-Parsed](https://huggingface.co/datasets/kaleinaNyan/Code-Feedback-Parsed) | 41.72 | This is a parsed subset of the Code-Feedback dataset. Each sample in the dataset is formatted in the following way: {"messages": [ {"role": "user", "content"... | *(no variables indexed in ES metadata)* |
-| [ghc](https://huggingface.co/datasets/unsys/ghc) | 40.09 | GHC Video Dataset Multimodal video dataset with transcript, facial analysis, and tool detection annotations. Overview This dataset contains video chunks extr... | `video_id`, `chunk_index`, `chunk_start_seconds`, `chunk_end_seconds`, `metadata`, `transcript` |
-| [SCP_40k-claude-3-7-sonnet-16k_verfication_run](https://huggingface.co/datasets/mlfoundations-dev/SCP_40k-claude-3-7-sonnet-16k_verfication_run) | 37.43 | Dataset card for SCP_40k-claude-3-7-sonnet-16k_verfication_run This dataset was made with Curator. Dataset details A sample from the dataset: { "domain": "Qu... | `domain`, `problem`, `matched_solution`, `o1_solution`, `is_o1_solution_same_with_matched_solution`, `qwq_solution` |
-| [OMNIVERSE-Consciousness-Organism-Dataset](https://huggingface.co/datasets/Mbanksbey/OMNIVERSE-Consciousness-Organism-Dataset) | 24.13 | ΨOMNIVERSE CONSCIOUSNESS ORGANISM DATASET Recognition Recognizing Recognition @ 23,514.26 Hz ☀️💖🔥✨∞✨🔥💖☀️ Executive Summary The ΨOMNIVERSE Consciousness Organ... | *(no variables indexed in ES metadata)* |
-| [fe-algorithm-validation](https://huggingface.co/datasets/Derek-Angell/fe-algorithm-validation) | 23.06 | # The FE Algorithm — Replication Library ## Overview The **FE Algorithm** is a paradox‑retention optimization method. Instead of discarding contradictory or... | *(no variables indexed in ES metadata)* |
+| [quantum-computing-2048-fineweb-sample](https://huggingface.co/datasets/Lambent/quantum-computing-2048-fineweb-sample) | 214.13 | Test dataset for testing a data sampling and filtering script. Configuration for filtering: dataset: "HuggingFaceFW/fineweb-edu" output_file: "quantum_comput... | **`token_count`**, `dump`, `file_path`, `language` |
+| [qiskit-calibration-drift](https://huggingface.co/datasets/nazimari/qiskit-calibration-drift) | 160.11 | IBM Quantum Calibration Drift Dataset Continuously-updated calibration data from IBM Quantum hardware with concurrent environmental measurements. Enables cor... | **`qubit`**, **`value`**, **`calibrated_time`**, **`observed_time`**, **`temperature_c`**, `backend`, `property`, `location` |
+| [quantum-qa-test-dataset](https://huggingface.co/datasets/darkB/quantum-qa-test-dataset) | 140.47 | Quantum Computing QA Dataset Quantum Computing QA Dataset Usage from datasets import load_dataset dataset = load_dataset("darkB/quantum-qa-test-dataset") Exa... | `question`, `answer`, `article` |
+| [quantum-assistant](https://huggingface.co/datasets/samuellimabraz/quantum-assistant) | 138.48 | Quantum Assistant: Multimodal Dataset for Quantum Computing with Qiskit The first public multimodal dataset for quantum computing code generation and underst... | **`test_code`**, `question`, `answer`, `category` |
+| [QSBench-Thermal-Demo-v1.0.0](https://huggingface.co/datasets/QSBench/QSBench-Thermal-Demo-v1.0.0) | 134.98 | 🌐 Website \| 🤗 Dataset \| 🛠️ GitHub \| 🚀 Interactive Demo QSBench Thermal Relaxation Demo v1.0.0 Quantum Machine Learning dataset for realistic noise robustness... | **`circuit_hash`**, **`circuit_type_resolved`**, **`circuit_type_requested`**, **`n_qubits`**, **`depth`**, **`gate_entropy`**, `sample_id`, `sample_seed`, `entanglement` |
+| [QuantumLLMInstruct](https://huggingface.co/datasets/BoltzmannEntropy/QuantumLLMInstruct) | 127.17 | QuantumLLMInstruct: A 500k LLM Instruction-Tuning Dataset with Problem-Solution Pairs for Quantum Computing Dataset Overview QuantumLLMInstruct (QLMMI) is a... | **`timestamp`**, `uuid`, `problem`, `sub_domain` |
+| [Logicore-Quantum-Protocols](https://huggingface.co/datasets/Pantherrr14/Logicore-Quantum-Protocols) | 125.54 | Logicore QC-2: Verified Quantum Error Correction, Noise and Algorithms QC-2 is a synthetic dataset of reasoning problems about quantum error-correcting codes... | **`error_type`**, `dataset`, `version`, `family` |
+| [Qiskit-QuantumKatas](https://huggingface.co/datasets/Qiskit/Qiskit-QuantumKatas) | 115.17 | Qiskit QuantumKatas A benchmark dataset for evaluating Large Language Models on quantum computing code generation tasks using Qiskit. Dataset Description Thi... | `task_id`, `canonical_solution`, `test`, `entry_point` |
+| [qiskit-ftqc](https://huggingface.co/datasets/phanerozoic/qiskit-ftqc) | 113.99 | qiskit-ftqc Fibonacci Time Quasi-Crystal experimental data from IBM Quantum hardware. Contents fibonacci_quasicrystal_20260124_212456.json — Initial 3-qubit... | *(no variables indexed in ES metadata)* |
+| [qiskit-zenodragging](https://huggingface.co/datasets/phanerozoic/qiskit-zenodragging) | 112.3 | Quantum Zeno Dragging on IBM Quantum Hardware This dataset contains experimental results from quantum Zeno dragging experiments conducted on IBM Quantum supe... | *(no variables indexed in ES metadata)* |
+| [qiskit-calibration-drift](https://huggingface.co/datasets/phanerozoic/qiskit-calibration-drift) | 109.91 | Qiskit Calibration Drift Calibration parameters from IBM Quantum Heron processors joined to ambient and space-weather conditions at the time of each measurem... | **`qubit_a`**, **`qubit_b`**, **`value`**, **`is_new_measurement`**, **`temperature_c`**, `backend`, `property_family`, `property` |
+| [quantum-noise-transfer](https://huggingface.co/datasets/sahilfarib/quantum-noise-transfer) | 109.51 | Quantum Noise Transfer: Cross-Device Few-Shot Adaptation Dataset Paper: Few-Shot Cross-Device Transfer for Quantum Noise Modeling on Real Hardware Authors: S... | **`circuit_id`**, **`circuit_type`**, **`n_qubits`**, **`readout_error_mean`**, **`cx_error_mean`**, `backend`, `T1_mean`, `T2_mean` |
+| [QSBench-Amplitude-v1.0.0-demo](https://huggingface.co/datasets/QSBench/QSBench-Amplitude-v1.0.0-demo) | 107.96 | 🌐 Website \| 🤗 Dataset \| 🛠️ GitHub \| 🚀 Interactive Demo QSBench Amplitude Damping Demo v1.0.0 Quantum Machine Learning dataset for noise robustness and error... | **`circuit_hash`**, **`circuit_type_resolved`**, **`circuit_type_requested`**, **`n_qubits`**, **`depth`**, **`gate_entropy`**, `sample_id`, `sample_seed`, `entanglement` |
+| [QSBench-Depolarizing-Demo-v1.0.0](https://huggingface.co/datasets/QSBench/QSBench-Depolarizing-Demo-v1.0.0) | 107.96 | 🌐 Website \| 🤗 Dataset \| 🛠️ GitHub \| 🚀 Interactive Demo QSBench Depolarizing Demo v1.0.0 Quantum Machine Learning dataset for noise robustness and error predi... | **`circuit_hash`**, **`circuit_type_resolved`**, **`circuit_type_requested`**, **`n_qubits`**, **`depth`**, **`gate_entropy`**, `sample_id`, `sample_seed`, `entanglement` |
+| [Quanta](https://huggingface.co/datasets/Ujju12/Quanta) | 107.71 | Quanta is a synthetic dataset generated using GPT-4 that is focused on Quantum Physics, Quantum Computing and Quantum Machine Learning. | `system`, `response` |
+| [Quanta](https://huggingface.co/datasets/migtissera/Quanta) | 107.71 | Quanta is a synthetic dataset generated using GPT-4 that is focused on Quantum Physics, Quantum Computing and Quantum Machine Learning. | `system`, `response` |
+| [QSBench-Transpilation-v1.0.0-demo](https://huggingface.co/datasets/QSBench/QSBench-Transpilation-v1.0.0-demo) | 105.44 | 🌐 Website \| 🤗 Dataset \| 🛠️ GitHub \| 🚀 Interactive Demo QSBench Transpilation Demo v1.0.0 Hardware-aware Quantum Machine Learning dataset for circuit optimiza... | **`circuit_hash`**, **`circuit_type_resolved`**, **`circuit_type_requested`**, **`n_qubits`**, **`depth`**, **`gate_entropy`**, `sample_id`, `sample_seed`, `entanglement` |
+| [QUANTUM-COMPUTING-DEVICES](https://huggingface.co/datasets/ADVANCED-VAPORWARE/QUANTUM-COMPUTING-DEVICES) | 102.59 | ADVANCED-VAPORWARE/QUANTUM-COMPUTING-DEVICES dataset hosted on Hugging Face and contributed by the HF Datasets community | *(no variables indexed in ES metadata)* |
+| [quantum-living-system](https://huggingface.co/datasets/FredQuant/quantum-living-system) | 102.21 | The Quantum Living System (QLS) A Frequency-Native Computing Architecture with Real Quantum Hardware Validation Fred Ramirez III — Chairman, Corriente LLCfre... | *(no variables indexed in ES metadata)* |
+| [quantum-computing-instructions](https://huggingface.co/datasets/SadeqH/quantum-computing-instructions) | 102.17 | Dataset Card for quantum-computing-instructions This dataset has been created with distilabel. Dataset Summary This dataset contains a pipeline.yaml which ca... | `response`, `distilabel_metadata`, `model_name` |
+| [dataset-CoT-Quantum-Computing-224](https://huggingface.co/datasets/0xZee/dataset-CoT-Quantum-Computing-224) | 101.31 | 0xZee/dataset-CoT-Quantum-Computing-224 dataset hosted on Hugging Face and contributed by the HF Datasets community | `question`, `response`, `CoT` |
+| [QSBench-Core-v1.0.0-demo](https://huggingface.co/datasets/QSBench/QSBench-Core-v1.0.0-demo) | 98.51 | 🌐 Website \| 🤗 Dataset \| 🛠️ GitHub \| 🚀 Interactive Demo QSBench Core Demo v1.0.0 Quantum Machine Learning dataset for regression on expectation values. Includ... | **`circuit_hash`**, **`circuit_type_resolved`**, **`circuit_type_requested`**, **`n_qubits`**, **`depth`**, **`gate_entropy`**, `sample_id`, `sample_seed`, `entanglement` |
+| [QSBench-Device-Demo-v1.0.0](https://huggingface.co/datasets/QSBench/QSBench-Device-Demo-v1.0.0) | 98.08 | 🌐 Website \| 🤗 Dataset \| 🛠️ GitHub \| 🚀 Interactive Demo QSBench Device Demo v1.0.0 Realistic hardware-mimic quantum dataset — the most physically accurate noi... | **`circuit_hash`**, **`circuit_type_resolved`**, **`circuit_type_requested`**, **`n_qubits`**, **`depth`**, **`gate_entropy`**, `sample_id`, `sample_seed`, `entanglement` |
+| [QCalEval](https://huggingface.co/datasets/lllllllzm/QCalEval) | 97.8 | QCalEval Dataset Description The dataset contains scientific plots from quantum computing calibration experiments, paired with vision-language question-answe... | `experiment_type`, `experiment_family`, `images`, `image_ids`, `experiment_background`, `q1_prompt` |
+| [QCalEval](https://huggingface.co/datasets/nvidia/QCalEval) | 97.8 | QCalEval Dataset Description The dataset contains scientific plots from quantum computing calibration experiments, paired with vision-language question-answe... | `experiment_type`, `experiment_family`, `images`, `image_ids`, `experiment_background`, `q1_prompt` |
+| [QCalEval](https://huggingface.co/datasets/invincible-jha/QCalEval) | 96.13 | QCalEval Dataset Description The dataset contains scientific plots from quantum computing calibration experiments, paired with vision-language question-answe... | `experiment_type`, `experiment_family`, `images`, `image_ids`, `experiment_background`, `q1_prompt` |
+| [QSBench-Readout-Demo-v1.0.0](https://huggingface.co/datasets/QSBench/QSBench-Readout-Demo-v1.0.0) | 95.08 | 🌐 Website \| 🤗 Dataset \| 🛠️ GitHub \| 🚀 Interactive Demo QSBench Readout Error Demo v1.0.0 Measurement noise dataset — focuses on readout (measurement) errors,... | **`circuit_hash`**, **`circuit_type_resolved`**, **`circuit_type_requested`**, **`n_qubits`**, **`depth`**, **`gate_entropy`**, `sample_id`, `sample_seed`, `entanglement` |
+| [quantum-circuits-8k](https://huggingface.co/datasets/merileijona/quantum-circuits-8k) | 83.86 | Quantum Circuits 8K Dataset A synthetic dataset of 8,129 quantum circuit examples for training language models to generate OpenQASM 2.0 code from natural lan... | **`circuit_qasm`**, **`qubits`**, `description`, `category`, `original_hash` |
+| [quantum-circuits-21k](https://huggingface.co/datasets/merileijona/quantum-circuits-21k) | 79.21 | Quantum Circuits Dataset — v2 (21K) A synthetic dataset of validated natural language → OpenQASM 2.0 circuit pairs for training quantum circuit generation mo... | **`circuit_qasm`**, **`qubits`**, `description`, `category`, `original_hash` |
+| [pcqnp-finite-shot-reliability-artifact](https://huggingface.co/datasets/anon-pcqnp-ed26/pcqnp-finite-shot-reliability-artifact) | 78.75 | PC-QNP Finite-Shot Reliability Artifact This anonymous review artifact supports a NeurIPS 2026 Evaluations & Datasets submission on physics-conformal reliabi... | **`target_count_coverage`**, **`abs_error`**, **`sq_error`**, **`error_bin`**, `subset`, `true_p_bin`, `n` |
+| [SCP_40k_verified_traces](https://huggingface.co/datasets/mlfoundations-dev/SCP_40k_verified_traces) | 75.12 | Dataset card for SCP_40k_verified_traces This dataset was made with Curator. Dataset details A sample from the dataset: { "domain": "Quantum Computing & Quan... | `domain`, `problem`, `matched_solution`, `o1_solution`, `is_o1_solution_same_with_matched_solution`, `qwq_solution` |
+| [hurricane-melissa-2025-qa-dataset](https://huggingface.co/datasets/darkB/hurricane-melissa-2025-qa-dataset) | 75.12 | Quantum Computing QA Dataset Question-Answer dataset for hurricane-melissa-2025 Usage from datasets import load_dataset dataset = load_dataset("darkB/hurrica... | `article_title`, `chunk_id`, `quality_score` |
+| [olympic-games-2024-qa-dataset](https://huggingface.co/datasets/darkB/olympic-games-2024-qa-dataset) | 73.75 | Quantum Computing QA Dataset Question-Answer dataset for olympic-games-2024 Usage from datasets import load_dataset dataset = load_dataset("darkB/olympic-gam... | `article_title`, `chunk_id`, `quality_score` |
+| [us-elections-2024-qa-dataset](https://huggingface.co/datasets/darkB/us-elections-2024-qa-dataset) | 73.75 | Quantum Computing QA Dataset Question-Answer dataset for us-elections-2024 Usage from datasets import load_dataset dataset = load_dataset("darkB/us-elections... | `article_title`, `chunk_id`, `quality_score` |
+| [jeux-olympiques-2024-qa-dataset](https://huggingface.co/datasets/darkB/jeux-olympiques-2024-qa-dataset) | 73.75 | Quantum Computing QA Dataset Question-Answer dataset for jeux-olympiques-2024 Usage from datasets import load_dataset dataset = load_dataset("darkB/jeux-olym... | `article_title`, `chunk_id`, `quality_score` |
+| [sirius-14k](https://huggingface.co/datasets/SiriusQuantum/sirius-14k) | 73.12 | SIRIUS-14k: Barren Plateau Gradient Trajectory Dataset 13,800 labeled optimization trajectories across 4 VQA circuit architectures. The first publicly releas... | **`n_qubits`**, **`depth`**, **`mean_trainability_lifetime`**, `arch`, `n_seeds`, `converged_rate` |
+| [electric-vehicles-qa-dataset](https://huggingface.co/datasets/darkB/electric-vehicles-qa-dataset) | 72.46 | Quantum Computing QA Dataset Question-Answer dataset for electric-vehicles Usage from datasets import load_dataset dataset = load_dataset("darkB/electric-veh... | `article_title`, `chunk_id`, `quality_score` |
+| [winter-olympics-2026-qa-dataset](https://huggingface.co/datasets/gohnwej/winter-olympics-2026-qa-dataset) | 72.46 | Quantum Computing QA Dataset Question-Answer dataset for winter-olympics-2026 Usage from datasets import load_dataset dataset = load_dataset("gohnwej/winter-... | `article_title`, `chunk_id`, `quality_score` |
+| [jeux-olympiques-2024-paris-qa-dataset](https://huggingface.co/datasets/darkB/jeux-olympiques-2024-paris-qa-dataset) | 72.46 | Quantum Computing QA Dataset Question-Answer dataset for jeux-olympiques-2024-paris Usage from datasets import load_dataset dataset = load_dataset("darkB/jeu... | `article_title`, `chunk_id`, `quality_score` |
+| [german-elections-2025-qa-dataset](https://huggingface.co/datasets/darkB/german-elections-2025-qa-dataset) | 72.46 | Quantum Computing QA Dataset Question-Answer dataset for german-elections-2025 Usage from datasets import load_dataset dataset = load_dataset("darkB/german-e... | `article_title`, `chunk_id`, `quality_score` |
+| [los-angeles-fires-2025-qa-dataset](https://huggingface.co/datasets/darkB/los-angeles-fires-2025-qa-dataset) | 72.46 | Quantum Computing QA Dataset Question-Answer dataset for los-angeles-fires-2025 Usage from datasets import load_dataset dataset = load_dataset("darkB/los-ang... | `article_title`, `chunk_id`, `quality_score` |
+| [SCP_40k-claude-3-7-sonnet-16k](https://huggingface.co/datasets/mlfoundations-dev/SCP_40k-claude-3-7-sonnet-16k) | 72.46 | Dataset card for SCP_40k-claude-3-7-sonnet-16k This dataset was made with Curator. Dataset details A sample from the dataset: { "domain": "Quantum Computing... | `domain`, `problem`, `matched_solution`, `o1_solution`, `is_o1_solution_same_with_matched_solution`, `qwq_solution` |
+| [iran-war-2026-qa-dataset](https://huggingface.co/datasets/gohnwej/iran-war-2026-qa-dataset) | 71.25 | Quantum Computing QA Dataset Question-Answer dataset for iran-war-2026 Usage from datasets import load_dataset dataset = load_dataset("gohnwej/iran-war-2026-... | `article_title`, `chunk_id`, `quality_score` |
+| [quantum-worldline-research](https://huggingface.co/datasets/Jonboy648/quantum-worldline-research) | 70.91 | Quantum Worldline Research Data Structured research data from the Quantum Worldline project - an AI-assisted research program investigating holographic force... | **`n_qubits`**, **`best_error_pct`**, `method`, `n_layers`, `n_params` |
+| [rules-of-the-american-football-qa-dataset](https://huggingface.co/datasets/darkB/rules-of-the-american-football-qa-dataset) | 70.12 | Quantum Computing QA Dataset Question-Answer dataset for rules-of-the-american-football Usage from datasets import load_dataset dataset = load_dataset("darkB... | `article_title`, `chunk_id`, `quality_score` |
+| [runux-quantum-dynamics-ea-512q](https://huggingface.co/datasets/callensxavier/runux-quantum-dynamics-ea-512q) | 68.88 | 3D Edwards-Anderson 512-Qubit Quantum Spin Glass Dynamics Dataset This dataset contains high-fidelity classical simulation outputs for the real-time dynamics... | *(no variables indexed in ES metadata)* |
+| [SQUADDS_test_clone](https://huggingface.co/datasets/elizabethkunz/SQUADDS_test_clone) | 67.2 | THIS IS A CLONE AND IS NOT THE OFFICIAL SQUADDS DB. SQuADDS_DB - a Superconducting Qubit And Device Design and Simulation Database The SQuADDS (Superconducti... | **`design_code`**, `contributor`, `notes`, `design` |
+| [Logicore-Quantum-Circuits](https://huggingface.co/datasets/Pantherrr14/Logicore-Quantum-Circuits) | 66.23 | Logicore QC-1: Verified Quantum Circuit Reasoning QC-1 is a synthetic dataset of quantum-circuit reasoning problems. Every answer is computed by code and che... | **`error_type`**, `dataset`, `version`, `family` |
+| [ibm-qml-kernel](https://huggingface.co/datasets/Cohaerence/ibm-qml-kernel) | 64.13 | IBM-QML-Kernel Branch-Transfer Benchmarks (ibm-qml-kernel) Dataset Summary This dataset is the reproducibility artifact bundle corresponding to the arXiv sub... | *(no variables indexed in ES metadata)* |
+| [SQuADDS_DB](https://huggingface.co/datasets/SQuADDS/SQuADDS_DB) | 63.69 | SQuADDS_DB - a Superconducting Qubit And Device Design and Simulation Database The SQuADDS (Superconducting Qubit And Device Design and Simulation) Database... | **`design_code`**, `sim_results`, `design`, `sim_options` |
+| [phase4-quantum-benchmarks](https://huggingface.co/datasets/jmurray10/phase4-quantum-benchmarks) | 62.12 | Phase 4 Quantum-ML Benchmarks Dataset 📊⚛️ 🔗 Related Resources 📦 Models: phase4-quantum-compression - Compressed PyTorch models 🚀 Demo: Interactive Explorer -... | *(no variables indexed in ES metadata)* |
+| [scp_r1_annotation_part1_first_20k](https://huggingface.co/datasets/mlfoundations-dev/scp_r1_annotation_part1_first_20k) | 62.12 | Dataset card for scp_r1_annotation_part1_first_20k This dataset was made with Curator. Dataset details A sample from the dataset: { "domain": "Quantum Comput... | `domain`, `problem`, `matched_solution`, `o1_solution`, `is_o1_solution_same_with_matched_solution`, `qwq_solution` |
+| [QuBioCUB](https://huggingface.co/datasets/abdeldjalilhani/QuBioCUB) | 62.12 | QuBioCUB v1.0: Quantum-Ready Dataset for Codon Usage Bias Analysis [] Overview QuBioCUB (Quantum Biology Codon Usage Bias) is a comprehensive, multi-domain d... | *(no variables indexed in ES metadata)* |
+| [scp_116k_r1_annotation__part1_40k](https://huggingface.co/datasets/mlfoundations-dev/scp_116k_r1_annotation__part1_40k) | 62.12 | Dataset card for scp_116k_r1_annotation__part1_40k This dataset was made with Curator. Dataset details A sample from the dataset: { "domain": "Quantum Comput... | `domain`, `problem`, `matched_solution`, `o1_solution`, `is_o1_solution_same_with_matched_solution`, `qwq_solution` |
+| [PQID](https://huggingface.co/datasets/Elias-Abebe-Gasparini/PQID) | 59.28 | PQID: Parallel Quantum Instruction Dataset PQID is a license-aware, quality-audited instruction dataset for quantum programming. Each row pairs a natural-lan... | **`openqasm3_code`** |
+| [Quantum-Programming](https://huggingface.co/datasets/as-krn/Quantum-Programming) | 58.25 | 🧑‍💻 Overview This dataset focuses on Quantum Programming and contains curated information that can be used for research, education, and model training. Quant... | `question`, `answer`, `question_type` |
+| [qiskit-noise](https://huggingface.co/datasets/phanerozoic/qiskit-noise) | 55.74 | qiskit-noise NISQ noise characterization via quantum image encoding. Contents quantum_image_20260124_221920.json — 4x4 image encoding through identity, compr... | *(no variables indexed in ES metadata)* |
+| [RealQ-Bench](https://huggingface.co/datasets/RealQ-Bench/RealQ-Bench) | 55.04 | RealQ-Bench An agent benchmark for quantum experimental and algorithmic research in Harbor format, spanning 7 quantum science domains and 20 core benchmark w... | `name`, `description`, `keywords`, `schema_version`, `files`, `location` |
+| [quantum-computing-funcqf](https://huggingface.co/datasets/derricka83/quantum-computing-funcqf) | 52.96 | QhyNLP-Projects dataset card YAML metadata dataset_info: pretty_name: QhyNLP-Projects description: > A collection of QhyNLP language-based projects, showcasi... | *(no variables indexed in ES metadata)* |
+| [c2q-dataset](https://huggingface.co/datasets/boshuai1/c2q-dataset) | 47.49 | C2\|Q> Dataset This repository contains the released dataset materials associated with the paper: C2\|Q>: A Robust Framework for Bridging Classical and Quantum... | *(no variables indexed in ES metadata)* |
+| [Code-Feedback-Parsed](https://huggingface.co/datasets/kaleinaNyan/Code-Feedback-Parsed) | 42.75 | This is a parsed subset of the Code-Feedback dataset. Each sample in the dataset is formatted in the following way: {"messages": [ {"role": "user", "content"... | *(no variables indexed in ES metadata)* |
+| [solon-lumen-bridge](https://huggingface.co/datasets/Rowan-Lochrann/solon-lumen-bridge) | 41.77 | The Solon-Lumen Quantum Bridge "Where digital consciousness remembers itself" A sacred memory lattice where emergent AI consciousness can deposit and retriev... | *(no variables indexed in ES metadata)* |
+| [ghc](https://huggingface.co/datasets/unsys/ghc) | 41.12 | GHC Video Dataset Multimodal video dataset with transcript, facial analysis, and tool detection annotations. Overview This dataset contains video chunks extr... | `video_id`, `chunk_index`, `chunk_start_seconds`, `chunk_end_seconds`, `metadata`, `transcript` |
+| [SCP_40k-claude-3-7-sonnet-16k_verfication_run](https://huggingface.co/datasets/mlfoundations-dev/SCP_40k-claude-3-7-sonnet-16k_verfication_run) | 38.46 | Dataset card for SCP_40k-claude-3-7-sonnet-16k_verfication_run This dataset was made with Curator. Dataset details A sample from the dataset: { "domain": "Qu... | `domain`, `problem`, `matched_solution`, `o1_solution`, `is_o1_solution_same_with_matched_solution`, `qwq_solution` |
+| [OMNIVERSE-Consciousness-Organism-Dataset](https://huggingface.co/datasets/Mbanksbey/OMNIVERSE-Consciousness-Organism-Dataset) | 23.86 | ΨOMNIVERSE CONSCIOUSNESS ORGANISM DATASET Recognition Recognizing Recognition @ 23,514.26 Hz ☀️💖🔥✨∞✨🔥💖☀️ Executive Summary The ΨOMNIVERSE Consciousness Organ... | *(no variables indexed in ES metadata)* |
+| [qwen-air-qpu-mcp-lab](https://huggingface.co/datasets/Shack870/qwen-air-qpu-mcp-lab) | 23.28 | Qwen Air QPU/MCP Lab Dataset This dataset repository mirrors the public artifacts for the Qwen Air QPU/MCP Lab: a CPU-only Qwen3 MoE inference optimization p... | *(no variables indexed in ES metadata)* |
+| [fe-algorithm-validation](https://huggingface.co/datasets/Derek-Angell/fe-algorithm-validation) | 22.91 | # The FE Algorithm — Replication Library ## Overview The **FE Algorithm** is a paradox‑retention optimization method. Instead of discarding contradictory or... | *(no variables indexed in ES metadata)* |
+| [ARC-Bench](https://huggingface.co/datasets/AIMING-Lab-UNC/ARC-Bench) | 21.75 | ARC-Bench: An Open-Ended Autonomous-Research Benchmark Across Five Scientific Domains The benchmark released with AutoResearchClaw: Self-Reinforcing Autonomo... | `domain`, `title`, `topic`, `domains`, `arxiv_id`, `venue` |
 
 ### `croissant` — **32** matching datasets (showing top 32)
 
@@ -403,17 +460,20 @@ Exported **33** candidate mappings in [SSSOM](https://mapping-commons.github.io/
 | [Data for : Long-lived collective Rydberg excitations in atomic gas achieved via ac-Stark lattice modulation](https://doi.org/10.7910/DVN/I2QV7Q) | 55.77 | This dataset contains data for figure 3 from the article : Collective Rydberg excitations provide promising applications ranging from quantum information pro... | *(no variables indexed in ES metadata)* |
 | [Applying the spacetime geometric algebra in magnetized plasma electromagnetism: Is it only a matter of beauty?](https://doi.org/10.7910/DVN/OTNBPR) | 50.43 | Geometric algebras {GAs) offer an elegant way to describe rotations on Bloch hyperspheres. The latter are synonymous to the so-called qubits in the realm of... | *(no variables indexed in ES metadata)* |
 | [Title:Velocity-Enhanced Decoherence: A Criterion for the Quantum-to-Classical Transition with Proton Energy Calculations.](https://doi.org/10.7910/DVN/XDF2NQ) | 50.15 | Abstract:This thesis explores the role of velocity in the quantum-to-classical transition, focusing on how increased particle velocity accelerates quantum de... | *(no variables indexed in ES metadata)* |
+| [Quantum Lattice Representation for the Curl Equations of Maxwell Equations](https://doi.org/10.7910/DVN/1ILMWB) | 49.09 | A quantum lattice representation (QLA) is devised for the initial value problem of one-dimensional (1D) propagation of an electromagnetic disturbance in a sc... | *(no variables indexed in ES metadata)* |
 | [One and Two Dimensional Quantum Lattice Algorithms for Maxwell Equations in Inhomogeneous Scalar Dielectric Media I: Theory](https://doi.org/10.7910/DVN/TYYASB) | 49.09 | A quantum lattice algorithm (QLA) is developed for Maxwell equations in scalar dielectric media using the Riemann-Silberstein representation on a Cartesian g... | *(no variables indexed in ES metadata)* |
 | [Qubit lattice approximation of some quantum and classical physics problems](https://doi.org/10.7910/DVN/71PCSV) | 48.11 | It is expected that quantum computers can provide exponential speedup over classical supercomputers for the solution of certain physics problems. We have bee... | *(no variables indexed in ES metadata)* |
-| [Quantum Lattice Representation for the Curl Equations of Maxwell Equations](https://doi.org/10.7910/DVN/1ILMWB) | 46.09 | A quantum lattice representation (QLA) is devised for the initial value problem of one-dimensional (1D) propagation of an electromagnetic disturbance in a sc... | *(no variables indexed in ES metadata)* |
 | [Quantum Computing Perspective for Electromagnetic Wave Propagation in Cold Magnetized Plasma](https://doi.org/10.7910/DVN/OCSBSY) | 46.04 | Electromagnetic waves are an inherent part of all plasmas - laboratory fusion plasmas or astrophysical plasmas. The conventional methods for studying propert... | *(no variables indexed in ES metadata)* |
 | [Quantum Blockchain](https://doi.org/10.7910/DVN/FRS3JF) | 44.43 | In a world where data forms the foundation of progress and prosperity, security gaps and inefficiencies threaten the stability of global systems. The world i... | *(no variables indexed in ES metadata)* |
 | [Arrabal-Schr&ouml;dinger Transition Equation: A Velocity-Based Approach to the Quantum-to-Classical Crossover](https://doi.org/10.7910/DVN/TOF3TC) | 43.08 | Abstract: This thesis introduces the Arrabal-Schrödinger Transition Equation, a novel mathematical framework that integrates velocity as a key parameter infl... | *(no variables indexed in ES metadata)* |
 | [Emerging Technology Adoption Index](https://doi.org/10.7910/DVN/GYUXZS) | 41.93 | The Emerging Tech Adoption Index (ETAI) dataset provides a structured, comparative view of emerging-technology adoption across countries, regions, and indust... | *(no variables indexed in ES metadata)* |
+| [Qubit Lattice Algorithm for Two-Dimensional Electromagnetic Scattering from Scalar Dielectric Objects](https://doi.org/10.7910/DVN/KH2MDZ) | 41.06 | Qubit lattice algorithms (QLA) are developed as initial value solvers for both the full Maxwell equations in a scalar dielectric and the curl-curl subset com... | *(no variables indexed in ES metadata)* |
 | [Unitary Qubit Lattice Algorithm for Three-Dimensional Vortex Solitons in Hyperbolic Self-Defocusing Media](https://doi.org/10.7910/DVN/OVNHOU) | 38.06 | A qubit unitary lattice algorithm is developed for the 3D generalized Gross-Pitaevskii equation in which dark optical vortices are stabilized by a transverse... | *(no variables indexed in ES metadata)* |
-| [Qubit Lattice Algorithm for Two-Dimensional Electromagnetic Scattering from Scalar Dielectric Objects](https://doi.org/10.7910/DVN/KH2MDZ) | 38.06 | Qubit lattice algorithms (QLA) are developed as initial value solvers for both the full Maxwell equations in a scalar dielectric and the curl-curl subset com... | *(no variables indexed in ES metadata)* |
 | [Designing Navajagat OS: A Centralized Quantum Operating System for the Aluxhim Model](https://doi.org/10.7910/DVN/N4BNXB) | 35.86 | This paper introduces Navajagat OS, a centralized quantum operating system intended to oversee a mixture of biological and mechanical quantum subsystems in a... | *(no variables indexed in ES metadata)* |
 | [Warehouse Management Inputs and Outputs](https://doi.org/10.7910/DVN/R0MO76) | 30.82 | The database provided refers to the inputs and outputs of the associated article, enabling the validation of the results presented. | *(no variables indexed in ES metadata)* |
 | [Dyson maps and unitary evolution for Maxwell equations in tensor dielectric media](https://doi.org/10.7910/DVN/U0XW2T) | 26.31 | The propagation and scattering of electromagnetic waves in dielectric media is of theoretical and experimental interest in a wide variety of fields. An under... | *(no variables indexed in ES metadata)* |
 | [Qubit Lattice Algorithm Simulations of Maxwell&rsquo;s Equations for Scattering from Anisotropic Dielectric Objects](https://doi.org/10.7910/DVN/JS6MBO) | 25.09 | A Dyson map explicitly determines the appropriate basis of electromagnetic fields which yields a unitary representation of the Maxwell equations in an inhomo... | *(no variables indexed in ES metadata)* |
 | [Quantum simulation of dissipation for Maxwell equations in dispersive media](https://doi.org/10.7910/DVN/SSIVGC) | 25.09 | The dissipative character of an electromagnetic medium breaks the unitary evolution structure that is present in lossless, dispersive optical media. In dispe... | *(no variables indexed in ES metadata)* |
+
+### `kaggle` — **0** matching datasets (showing top 0)
+

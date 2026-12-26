@@ -16,8 +16,8 @@
   ],
   "dct:conformsTo": "https://w3id.org/cdif/core/1.1",
   "schema:name": "Automated Candidate Variable Discovery (Unreviewed Draft): income -> life expectancy",
-  "schema:description": "GNN-clustered and LLM-curated CDIF 1.1 variable schema for 'Cross-Domain Bridges: income -> life expectancy' (72 variables).",
-  "schema:dateModified": "2026-12-26T22:21:05.703511+00:00",
+  "schema:description": "GNN-clustered and LLM-curated CDIF 1.1 variable schema for 'Cross-Domain Bridges: income -> life expectancy' (74 variables).",
+  "schema:dateModified": "2026-12-26T22:30:05.187716+00:00",
   "schema:keywords": [
     "Cross-Domain Bridges: income -> life expectancy",
     "CDIF",
@@ -53,7 +53,7 @@
         },
         "cdif:modelIdentifier": "codata/cdif-leppard",
         "cdif:modelVersion": "appnp-2layer-768d-v1",
-        "cdif:evaluationTimestamp": "2026-12-26T22:21:05Z",
+        "cdif:evaluationTimestamp": "2026-12-26T22:30:04Z",
         "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
       }
     },
@@ -63,9 +63,9 @@
         "cdi:InstanceVariable",
         "schema:PropertyValue"
       ],
-      "schema:name": "low_life_expectancy_percentile",
+      "schema:name": "life_expectancy_low_percentile",
       "schema:alternateName": "Low life expectancy (percentile)",
-      "schema:description": "The percentile rank of a geographic area based on its low life expectancy relative to others.",
+      "schema:description": "The percentile rank of an area based on low life expectancy relative to others.",
       "cdif:physicalDataType": "xsd:double",
       "schema:unitText": "percentile",
       "schema:isPartOf": "Outcome (life expectancy) — B6ULET",
@@ -74,7 +74,7 @@
         "column": "Low life expectancy (percentile)",
         "transformation": "None"
       },
-      "cdif:canonicalConcept": "cdif:concept/low_life_expectancy_percentile",
+      "cdif:canonicalConcept": "cdif:concept/life_expectancy_low_percentile",
       "cdif:descriptionStatus": "machine_predicted",
       "cdif:mappingStatus": "machine_predicted",
       "cdif:aiPrediction": {
@@ -85,7 +85,7 @@
         },
         "cdif:modelIdentifier": "codata/cdif-leppard",
         "cdif:modelVersion": "appnp-2layer-768d-v1",
-        "cdif:evaluationTimestamp": "2026-12-26T22:21:05Z",
+        "cdif:evaluationTimestamp": "2026-12-26T22:30:04Z",
         "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
       }
     },
@@ -95,7 +95,7 @@
         "cdi:InstanceVariable",
         "schema:PropertyValue"
       ],
-      "schema:name": "median_household_income_percentage_of_ami",
+      "schema:name": "median_household_income_percent_ami",
       "schema:alternateName": "Median household income as a percent of area median income",
       "schema:description": "The median household income expressed as a percentage of the area's median income.",
       "cdif:physicalDataType": "xsd:double",
@@ -107,7 +107,7 @@
         "column": "Median household income as a percent of area median income",
         "transformation": "None"
       },
-      "cdif:canonicalConcept": "cdif:concept/median_household_income_percentage_of_ami",
+      "cdif:canonicalConcept": "cdif:concept/median_household_income_percent_ami",
       "cdif:descriptionStatus": "machine_predicted",
       "cdif:mappingStatus": "machine_predicted",
       "cdif:aiPrediction": {
@@ -118,7 +118,7 @@
         },
         "cdif:modelIdentifier": "codata/cdif-leppard",
         "cdif:modelVersion": "appnp-2layer-768d-v1",
-        "cdif:evaluationTimestamp": "2026-12-26T22:21:05Z",
+        "cdif:evaluationTimestamp": "2026-12-26T22:30:04Z",
         "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
       }
     },
@@ -151,7 +151,7 @@
         },
         "cdif:modelIdentifier": "codata/cdif-leppard",
         "cdif:modelVersion": "appnp-2layer-768d-v1",
-        "cdif:evaluationTimestamp": "2026-12-26T22:21:05Z",
+        "cdif:evaluationTimestamp": "2026-12-26T22:30:04Z",
         "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
       }
     },
@@ -184,7 +184,7 @@
         },
         "cdif:modelIdentifier": "codata/cdif-leppard",
         "cdif:modelVersion": "appnp-2layer-768d-v1",
-        "cdif:evaluationTimestamp": "2026-12-26T22:21:05Z",
+        "cdif:evaluationTimestamp": "2026-12-26T22:30:04Z",
         "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
       }
     },
@@ -196,7 +196,7 @@
       ],
       "schema:name": "median_housing_value_percentile",
       "schema:alternateName": "Median value ($) of owner-occupied housing units (percentile)",
-      "schema:description": "The percentile rank of the median value of owner-occupied housing units.",
+      "schema:description": "Percentile rank of the median value of owner-occupied housing units.",
       "cdif:physicalDataType": "xsd:double",
       "schema:unitText": "percentile",
       "schema:isPartOf": "Predictor (income) — B6ULET",
@@ -216,7 +216,7 @@
         },
         "cdif:modelIdentifier": "codata/cdif-leppard",
         "cdif:modelVersion": "appnp-2layer-768d-v1",
-        "cdif:evaluationTimestamp": "2026-12-26T22:21:05Z",
+        "cdif:evaluationTimestamp": "2026-12-26T22:30:04Z",
         "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
       }
     },
@@ -228,10 +228,9 @@
       ],
       "schema:name": "median_housing_value",
       "schema:alternateName": "Median value ($) of owner-occupied housing units",
-      "schema:description": "The median market value of housing units occupied by their owners.",
+      "schema:description": "The median market value of owner-occupied housing units.",
       "cdif:physicalDataType": "xsd:double",
-      "schema:unitText": "$",
-      "schema:unitCode": "http://qudt.org/vocab/unit/CCY_AUD",
+      "schema:unitText": "USD",
       "schema:isPartOf": "Predictor (income) — B6ULET",
       "prov:wasDerivedFrom": {
         "@id": "https://doi.org/10.7910/DVN/B6ULET",
@@ -249,7 +248,7 @@
         },
         "cdif:modelIdentifier": "codata/cdif-leppard",
         "cdif:modelVersion": "appnp-2layer-768d-v1",
-        "cdif:evaluationTimestamp": "2026-12-26T22:21:05Z",
+        "cdif:evaluationTimestamp": "2026-12-26T22:30:04Z",
         "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
       }
     },
@@ -261,7 +260,7 @@
       ],
       "schema:name": "pct_below_100_fpl_percentile",
       "schema:alternateName": "Percent of individuals < 100% Federal Poverty Line (percentile)",
-      "schema:description": "The percentile rank of the percentage of individuals living below 100% of the Federal Poverty Line.",
+      "schema:description": "Percentile rank of the percentage of individuals living below 100% of the Federal Poverty Line.",
       "cdif:physicalDataType": "xsd:double",
       "schema:unitText": "percentile",
       "schema:isPartOf": "Predictor (income) — B6ULET",
@@ -281,7 +280,7 @@
         },
         "cdif:modelIdentifier": "codata/cdif-leppard",
         "cdif:modelVersion": "appnp-2layer-768d-v1",
-        "cdif:evaluationTimestamp": "2026-12-26T22:21:05Z",
+        "cdif:evaluationTimestamp": "2026-12-26T22:30:04Z",
         "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
       }
     },
@@ -291,17 +290,18 @@
         "cdi:InstanceVariable",
         "schema:PropertyValue"
       ],
-      "schema:name": "income_p10_average",
+      "schema:name": "income_p10_gender_average",
       "schema:alternateName": "Income at p10, averaging men and women",
-      "schema:description": "The 10th percentile of income, averaged across males and females.",
+      "schema:description": "The 10th percentile of income, averaged across men and women.",
       "cdif:physicalDataType": "xsd:double",
+      "schema:unitText": "USD",
       "schema:isPartOf": "Outcome (life expectancy) — VVW76J",
       "prov:wasDerivedFrom": {
         "@id": "https://doi.org/10.7910/DVN/VVW76J",
         "column": "Income at p10, averaging men and women",
         "transformation": "None"
       },
-      "cdif:canonicalConcept": "cdif:concept/income_p10_average",
+      "cdif:canonicalConcept": "cdif:concept/income_p10_gender_average",
       "cdif:descriptionStatus": "machine_predicted",
       "cdif:mappingStatus": "machine_predicted",
       "cdif:aiPrediction": {
@@ -312,7 +312,7 @@
         },
         "cdif:modelIdentifier": "codata/cdif-leppard",
         "cdif:modelVersion": "appnp-2layer-768d-v1",
-        "cdif:evaluationTimestamp": "2026-12-26T22:21:05Z",
+        "cdif:evaluationTimestamp": "2026-12-26T22:30:04Z",
         "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
       }
     },
@@ -324,7 +324,7 @@
       ],
       "schema:name": "income_correlation_female",
       "schema:alternateName": "incomecorr_F",
-      "schema:description": "Correlation coefficient relating to female income.",
+      "schema:description": "Correlation coefficient related to income for females.",
       "cdif:physicalDataType": "xsd:double",
       "schema:isPartOf": "Outcome (life expectancy) — VVW76J",
       "prov:wasDerivedFrom": {
@@ -343,7 +343,7 @@
         },
         "cdif:modelIdentifier": "codata/cdif-leppard",
         "cdif:modelVersion": "appnp-2layer-768d-v1",
-        "cdif:evaluationTimestamp": "2026-12-26T22:21:05Z",
+        "cdif:evaluationTimestamp": "2026-12-26T22:30:04Z",
         "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
       }
     },
@@ -355,7 +355,7 @@
       ],
       "schema:name": "income_correlation_male",
       "schema:alternateName": "incomecorr_M",
-      "schema:description": "Correlation coefficient relating to male income.",
+      "schema:description": "Correlation coefficient related to income for males.",
       "cdif:physicalDataType": "xsd:double",
       "schema:isPartOf": "Outcome (life expectancy) — VVW76J",
       "prov:wasDerivedFrom": {
@@ -374,7 +374,7 @@
         },
         "cdif:modelIdentifier": "codata/cdif-leppard",
         "cdif:modelVersion": "appnp-2layer-768d-v1",
-        "cdif:evaluationTimestamp": "2026-12-26T22:21:05Z",
+        "cdif:evaluationTimestamp": "2026-12-26T22:30:04Z",
         "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
       }
     },
@@ -384,9 +384,9 @@
         "cdi:InstanceVariable",
         "schema:PropertyValue"
       ],
-      "schema:name": "rho_male_life_expectancy_income_control",
+      "schema:name": "rho_male_le_income_control",
       "schema:alternateName": "rho_M_le_IncomeControl",
-      "schema:description": "Correlation (rho) for male life expectancy controlling for income.",
+      "schema:description": "Correlation (rho) between life expectancy and income control for males.",
       "cdif:physicalDataType": "xsd:double",
       "schema:isPartOf": "Outcome (life expectancy) — VVW76J",
       "prov:wasDerivedFrom": {
@@ -394,7 +394,7 @@
         "column": "rho_M_le_IncomeControl",
         "transformation": "None"
       },
-      "cdif:canonicalConcept": "cdif:concept/rho_male_life_expectancy_income_control",
+      "cdif:canonicalConcept": "cdif:concept/rho_male_le_income_control",
       "cdif:descriptionStatus": "machine_predicted",
       "cdif:mappingStatus": "machine_predicted",
       "cdif:aiPrediction": {
@@ -405,7 +405,7 @@
         },
         "cdif:modelIdentifier": "codata/cdif-leppard",
         "cdif:modelVersion": "appnp-2layer-768d-v1",
-        "cdif:evaluationTimestamp": "2026-12-26T22:21:05Z",
+        "cdif:evaluationTimestamp": "2026-12-26T22:30:04Z",
         "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
       }
     },
@@ -415,9 +415,9 @@
         "cdi:InstanceVariable",
         "schema:PropertyValue"
       ],
-      "schema:name": "rho_female_life_expectancy_income_control",
+      "schema:name": "rho_female_le_income_control",
       "schema:alternateName": "rho_F_le_IncomeControl",
-      "schema:description": "Correlation (rho) for female life expectancy controlling for income.",
+      "schema:description": "Correlation (rho) between life expectancy and income control for females.",
       "cdif:physicalDataType": "xsd:double",
       "schema:isPartOf": "Outcome (life expectancy) — VVW76J",
       "prov:wasDerivedFrom": {
@@ -425,7 +425,7 @@
         "column": "rho_F_le_IncomeControl",
         "transformation": "None"
       },
-      "cdif:canonicalConcept": "cdif:concept/rho_female_life_expectancy_income_control",
+      "cdif:canonicalConcept": "cdif:concept/rho_female_le_income_control",
       "cdif:descriptionStatus": "machine_predicted",
       "cdif:mappingStatus": "machine_predicted",
       "cdif:aiPrediction": {
@@ -436,7 +436,7 @@
         },
         "cdif:modelIdentifier": "codata/cdif-leppard",
         "cdif:modelVersion": "appnp-2layer-768d-v1",
-        "cdif:evaluationTimestamp": "2026-12-26T22:21:05Z",
+        "cdif:evaluationTimestamp": "2026-12-26T22:30:04Z",
         "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
       }
     },
@@ -448,10 +448,9 @@
       ],
       "schema:name": "median_house_value",
       "schema:alternateName": "median_house_value",
-      "schema:description": "The median value of housing units in the study area.",
+      "schema:description": "The median value of residential housing units.",
       "cdif:physicalDataType": "xsd:double",
-      "schema:unitText": "$",
-      "schema:unitCode": "http://qudt.org/vocab/unit/CCY_AUD",
+      "schema:unitText": "USD",
       "schema:isPartOf": "Predictor (income) — VVW76J",
       "prov:wasDerivedFrom": {
         "@id": "https://doi.org/10.7910/DVN/VVW76J",
@@ -469,7 +468,7 @@
         },
         "cdif:modelIdentifier": "codata/cdif-leppard",
         "cdif:modelVersion": "appnp-2layer-768d-v1",
-        "cdif:evaluationTimestamp": "2026-12-26T22:21:05Z",
+        "cdif:evaluationTimestamp": "2026-12-26T22:30:04Z",
         "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
       }
     },
@@ -481,8 +480,9 @@
       ],
       "schema:name": "national_mean_income_p5_male",
       "schema:alternateName": "National mean income at p5 pooling ages and years: M",
-      "schema:description": "The national mean income at the 5th percentile for males across pooled ages and years.",
+      "schema:description": "The national mean income at the 5th percentile for males, pooled across ages and years.",
       "cdif:physicalDataType": "xsd:double",
+      "schema:unitText": "USD",
       "schema:isPartOf": "Outcome (life expectancy) — VVW76J",
       "prov:wasDerivedFrom": {
         "@id": "https://doi.org/10.7910/DVN/VVW76J",
@@ -500,7 +500,38 @@
         },
         "cdif:modelIdentifier": "codata/cdif-leppard",
         "cdif:modelVersion": "appnp-2layer-768d-v1",
-        "cdif:evaluationTimestamp": "2026-12-26T22:21:05Z",
+        "cdif:evaluationTimestamp": "2026-12-26T22:30:04Z",
+        "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
+      }
+    },
+    {
+      "@id": "#Table1_100MostPopulatedCommutingZones_RankedbyAverageBottomQuartileLifeExpectancy",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "rank_bottom_quartile_life_expectancy",
+      "schema:alternateName": "Table1:100MostPopulatedCommutingZones,RankedbyAverageBottomQuartileLifeExpectancy",
+      "schema:description": "Rank of the 100 most populated commuting zones based on bottom quartile life expectancy.",
+      "cdif:physicalDataType": "xsd:integer",
+      "schema:isPartOf": "Outcome (life expectancy) — VVW76J",
+      "prov:wasDerivedFrom": {
+        "@id": "https://doi.org/10.7910/DVN/VVW76J",
+        "column": "Table1:100MostPopulatedCommutingZones,RankedbyAverageBottomQuartileLifeExpectancy",
+        "transformation": "None"
+      },
+      "cdif:canonicalConcept": "cdif:concept/rank_bottom_quartile_life_expectancy",
+      "cdif:descriptionStatus": "machine_predicted",
+      "cdif:mappingStatus": "machine_predicted",
+      "cdif:aiPrediction": {
+        "cdif:bridgeScore": 0.7075,
+        "cdif:domainScores": {
+          "income": 0.696,
+          "life expectancy": 0.7544
+        },
+        "cdif:modelIdentifier": "codata/cdif-leppard",
+        "cdif:modelVersion": "appnp-2layer-768d-v1",
+        "cdif:evaluationTimestamp": "2026-12-26T22:30:04Z",
         "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
       }
     },
@@ -512,7 +543,7 @@
       ],
       "schema:name": "income_group",
       "schema:alternateName": "IncomeGroup",
-      "schema:description": "Categorical classification of countries based on income level.",
+      "schema:description": "Categorical classification of countries by income level (e.g., Low, Middle, High).",
       "cdif:physicalDataType": "xsd:string",
       "schema:isPartOf": "Outcome (life expectancy) — 1",
       "prov:wasDerivedFrom": {
@@ -531,7 +562,7 @@
         },
         "cdif:modelIdentifier": "codata/cdif-leppard",
         "cdif:modelVersion": "appnp-2layer-768d-v1",
-        "cdif:evaluationTimestamp": "2026-12-26T22:21:05Z",
+        "cdif:evaluationTimestamp": "2026-12-26T22:30:04Z",
         "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
       }
     },
@@ -543,7 +574,7 @@
       ],
       "schema:name": "income_composition_of_resources",
       "schema:alternateName": "Income_composition_of_resources",
-      "schema:description": "An index representing the composition of income and resources.",
+      "schema:description": "An index measuring the composition of income resources.",
       "cdif:physicalDataType": "xsd:double",
       "schema:isPartOf": "Outcome (life expectancy) — life-expectancy",
       "prov:wasDerivedFrom": {
@@ -562,7 +593,7 @@
         },
         "cdif:modelIdentifier": "codata/cdif-leppard",
         "cdif:modelVersion": "appnp-2layer-768d-v1",
-        "cdif:evaluationTimestamp": "2026-12-26T22:21:05Z",
+        "cdif:evaluationTimestamp": "2026-12-26T22:30:04Z",
         "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
       }
     },
@@ -595,7 +626,7 @@
         },
         "cdif:modelIdentifier": "codata/cdif-leppard",
         "cdif:modelVersion": "appnp-2layer-768d-v1",
-        "cdif:evaluationTimestamp": "2026-12-26T22:21:05Z",
+        "cdif:evaluationTimestamp": "2026-12-26T22:30:04Z",
         "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
       }
     },
@@ -628,7 +659,7 @@
         },
         "cdif:modelIdentifier": "codata/cdif-leppard",
         "cdif:modelVersion": "appnp-2layer-768d-v1",
-        "cdif:evaluationTimestamp": "2026-12-26T22:21:05Z",
+        "cdif:evaluationTimestamp": "2026-12-26T22:30:04Z",
         "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
       }
     },
@@ -640,7 +671,7 @@
       ],
       "schema:name": "corruption_index",
       "schema:alternateName": "Corruption",
-      "schema:description": "Measure of perceived public sector corruption.",
+      "schema:description": "Measure of perceived corruption within a country.",
       "cdif:physicalDataType": "xsd:double",
       "schema:isPartOf": "Outcome (life expectancy) — 1",
       "prov:wasDerivedFrom": {
@@ -659,7 +690,7 @@
         },
         "cdif:modelIdentifier": "codata/cdif-leppard",
         "cdif:modelVersion": "appnp-2layer-768d-v1",
-        "cdif:evaluationTimestamp": "2026-12-26T22:21:05Z",
+        "cdif:evaluationTimestamp": "2026-12-26T22:30:04Z",
         "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
       }
     },
@@ -671,7 +702,7 @@
       ],
       "schema:name": "life_expectancy",
       "schema:alternateName": "LE",
-      "schema:description": "Life expectancy value by sex for US states.",
+      "schema:description": "Life expectancy measurement.",
       "cdif:physicalDataType": "xsd:double",
       "schema:unitText": "yr",
       "schema:isPartOf": "Outcome (life expectancy) — us-state-life-expectancy-by-sex-2020",
@@ -691,7 +722,7 @@
         },
         "cdif:modelIdentifier": "codata/cdif-leppard",
         "cdif:modelVersion": "appnp-2layer-768d-v1",
-        "cdif:evaluationTimestamp": "2026-12-26T22:21:05Z",
+        "cdif:evaluationTimestamp": "2026-12-26T22:30:04Z",
         "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
       }
     },
@@ -703,7 +734,7 @@
       ],
       "schema:name": "injury_rate",
       "schema:alternateName": "Injuries",
-      "schema:description": "The rate or count of injuries within the population.",
+      "schema:description": "Number or rate of injuries in the population.",
       "cdif:physicalDataType": "xsd:double",
       "schema:isPartOf": "Outcome (life expectancy) — 1",
       "prov:wasDerivedFrom": {
@@ -722,7 +753,7 @@
         },
         "cdif:modelIdentifier": "codata/cdif-leppard",
         "cdif:modelVersion": "appnp-2layer-768d-v1",
-        "cdif:evaluationTimestamp": "2026-12-26T22:21:05Z",
+        "cdif:evaluationTimestamp": "2026-12-26T22:30:04Z",
         "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
       }
     },
@@ -732,9 +763,9 @@
         "cdi:InstanceVariable",
         "schema:PropertyValue"
       ],
-      "schema:name": "health_expenditure_percentage",
+      "schema:name": "health_expenditure_pct_gdp",
       "schema:alternateName": "Health Expenditure %",
-      "schema:description": "Health expenditure as a percentage of total expenditure or GDP.",
+      "schema:description": "Health expenditure as a percentage of GDP.",
       "cdif:physicalDataType": "xsd:double",
       "schema:unitText": "%",
       "schema:unitCode": "http://qudt.org/vocab/unit/PERCENT",
@@ -744,7 +775,7 @@
         "column": "Health Expenditure %",
         "transformation": "None"
       },
-      "cdif:canonicalConcept": "cdif:concept/health_expenditure_percentage",
+      "cdif:canonicalConcept": "cdif:concept/health_expenditure_pct_gdp",
       "cdif:descriptionStatus": "machine_predicted",
       "cdif:mappingStatus": "machine_predicted",
       "cdif:aiPrediction": {
@@ -755,7 +786,7 @@
         },
         "cdif:modelIdentifier": "codata/cdif-leppard",
         "cdif:modelVersion": "appnp-2layer-768d-v1",
-        "cdif:evaluationTimestamp": "2026-12-26T22:21:05Z",
+        "cdif:evaluationTimestamp": "2026-12-26T22:30:04Z",
         "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
       }
     },
@@ -765,9 +796,9 @@
         "cdi:InstanceVariable",
         "schema:PropertyValue"
       ],
-      "schema:name": "education_expenditure_percentage",
+      "schema:name": "education_expenditure_pct_gdp",
       "schema:alternateName": "Education Expenditure %",
-      "schema:description": "Education expenditure as a percentage of total expenditure or GDP.",
+      "schema:description": "Education expenditure as a percentage of GDP.",
       "cdif:physicalDataType": "xsd:double",
       "schema:unitText": "%",
       "schema:unitCode": "http://qudt.org/vocab/unit/PERCENT",
@@ -777,7 +808,7 @@
         "column": "Education Expenditure %",
         "transformation": "None"
       },
-      "cdif:canonicalConcept": "cdif:concept/education_expenditure_percentage",
+      "cdif:canonicalConcept": "cdif:concept/education_expenditure_pct_gdp",
       "cdif:descriptionStatus": "machine_predicted",
       "cdif:mappingStatus": "machine_predicted",
       "cdif:aiPrediction": {
@@ -788,7 +819,7 @@
         },
         "cdif:modelIdentifier": "codata/cdif-leppard",
         "cdif:modelVersion": "appnp-2layer-768d-v1",
-        "cdif:evaluationTimestamp": "2026-12-26T22:21:05Z",
+        "cdif:evaluationTimestamp": "2026-12-26T22:30:04Z",
         "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
       }
     },
@@ -798,9 +829,9 @@
         "cdi:InstanceVariable",
         "schema:PropertyValue"
       ],
-      "schema:name": "non_communicable_disease_rate",
+      "schema:name": "non_communicable_disease_burden",
       "schema:alternateName": "NonCommunicable",
-      "schema:description": "The prevalence or death rate from non-communicable diseases.",
+      "schema:description": "Prevalence or death rate from non-communicable diseases.",
       "cdif:physicalDataType": "xsd:double",
       "schema:isPartOf": "Outcome (life expectancy) — 1",
       "prov:wasDerivedFrom": {
@@ -808,7 +839,7 @@
         "column": "NonCommunicable",
         "transformation": "None"
       },
-      "cdif:canonicalConcept": "cdif:concept/non_communicable_disease_rate",
+      "cdif:canonicalConcept": "cdif:concept/non_communicable_disease_burden",
       "cdif:descriptionStatus": "machine_predicted",
       "cdif:mappingStatus": "machine_predicted",
       "cdif:aiPrediction": {
@@ -819,7 +850,7 @@
         },
         "cdif:modelIdentifier": "codata/cdif-leppard",
         "cdif:modelVersion": "appnp-2layer-768d-v1",
-        "cdif:evaluationTimestamp": "2026-12-26T22:21:05Z",
+        "cdif:evaluationTimestamp": "2026-12-26T22:30:04Z",
         "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
       }
     },
@@ -829,7 +860,7 @@
         "cdi:InstanceVariable",
         "schema:PropertyValue"
       ],
-      "schema:name": "life_expectancy_world_bank",
+      "schema:name": "life_expectancy_wb",
       "schema:alternateName": "Life Expectancy World Bank",
       "schema:description": "Life expectancy at birth as reported by the World Bank.",
       "cdif:physicalDataType": "xsd:double",
@@ -840,7 +871,7 @@
         "column": "Life Expectancy World Bank",
         "transformation": "None"
       },
-      "cdif:canonicalConcept": "cdif:concept/life_expectancy_world_bank",
+      "cdif:canonicalConcept": "cdif:concept/life_expectancy_wb",
       "cdif:descriptionStatus": "machine_predicted",
       "cdif:mappingStatus": "machine_predicted",
       "cdif:aiPrediction": {
@@ -851,7 +882,7 @@
         },
         "cdif:modelIdentifier": "codata/cdif-leppard",
         "cdif:modelVersion": "appnp-2layer-768d-v1",
-        "cdif:evaluationTimestamp": "2026-12-26T22:21:05Z",
+        "cdif:evaluationTimestamp": "2026-12-26T22:30:04Z",
         "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
       }
     },
@@ -861,9 +892,9 @@
         "cdi:InstanceVariable",
         "schema:PropertyValue"
       ],
-      "schema:name": "communicable_disease_rate",
+      "schema:name": "communicable_disease_burden",
       "schema:alternateName": "Communicable",
-      "schema:description": "The prevalence or death rate from communicable diseases.",
+      "schema:description": "Prevalence or death rate from communicable diseases.",
       "cdif:physicalDataType": "xsd:double",
       "schema:isPartOf": "Outcome (life expectancy) — 1",
       "prov:wasDerivedFrom": {
@@ -871,7 +902,7 @@
         "column": "Communicable",
         "transformation": "None"
       },
-      "cdif:canonicalConcept": "cdif:concept/communicable_disease_rate",
+      "cdif:canonicalConcept": "cdif:concept/communicable_disease_burden",
       "cdif:descriptionStatus": "machine_predicted",
       "cdif:mappingStatus": "machine_predicted",
       "cdif:aiPrediction": {
@@ -882,7 +913,7 @@
         },
         "cdif:modelIdentifier": "codata/cdif-leppard",
         "cdif:modelVersion": "appnp-2layer-768d-v1",
-        "cdif:evaluationTimestamp": "2026-12-26T22:21:05Z",
+        "cdif:evaluationTimestamp": "2026-12-26T22:30:04Z",
         "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
       }
     },
@@ -894,8 +925,9 @@
       ],
       "schema:name": "total_expenditure",
       "schema:alternateName": "Total_expenditure",
-      "schema:description": "Total amount of money spent by an individual or household.",
+      "schema:description": "Total expenditure per person.",
       "cdif:physicalDataType": "xsd:double",
+      "schema:unitText": "USD",
       "schema:isPartOf": "Outcome (life expectancy) — life-expectancy",
       "prov:wasDerivedFrom": {
         "@id": "https://huggingface.co/datasets/Deydeyi/life-expectancy",
@@ -913,7 +945,7 @@
         },
         "cdif:modelIdentifier": "codata/cdif-leppard",
         "cdif:modelVersion": "appnp-2layer-768d-v1",
-        "cdif:evaluationTimestamp": "2026-12-26T22:21:05Z",
+        "cdif:evaluationTimestamp": "2026-12-26T22:30:04Z",
         "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
       }
     },
@@ -925,7 +957,7 @@
       ],
       "schema:name": "unemployment_rate",
       "schema:alternateName": "Unemployment",
-      "schema:description": "The percentage of the labor force that is unemployed.",
+      "schema:description": "Percentage of the labor force that is unemployed.",
       "cdif:physicalDataType": "xsd:double",
       "schema:unitText": "%",
       "schema:unitCode": "http://qudt.org/vocab/unit/PERCENT",
@@ -946,7 +978,7 @@
         },
         "cdif:modelIdentifier": "codata/cdif-leppard",
         "cdif:modelVersion": "appnp-2layer-768d-v1",
-        "cdif:evaluationTimestamp": "2026-12-26T22:21:05Z",
+        "cdif:evaluationTimestamp": "2026-12-26T22:30:04Z",
         "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
       }
     },
@@ -958,7 +990,7 @@
       ],
       "schema:name": "expenditure_share_consumption",
       "schema:alternateName": "expenditureshareconsumptiononly",
-      "schema:description": "The proportion of expenditure dedicated only to consumption.",
+      "schema:description": "Share of expenditure allocated to consumption only.",
       "cdif:physicalDataType": "xsd:double",
       "schema:unitText": "%",
       "schema:unitCode": "http://qudt.org/vocab/unit/PERCENT",
@@ -979,7 +1011,7 @@
         },
         "cdif:modelIdentifier": "codata/cdif-leppard",
         "cdif:modelVersion": "appnp-2layer-768d-v1",
-        "cdif:evaluationTimestamp": "2026-12-26T22:21:05Z",
+        "cdif:evaluationTimestamp": "2026-12-26T22:30:04Z",
         "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
       }
     },
@@ -1010,7 +1042,7 @@
         },
         "cdif:modelIdentifier": "codata/cdif-leppard",
         "cdif:modelVersion": "appnp-2layer-768d-v1",
-        "cdif:evaluationTimestamp": "2026-12-26T22:21:05Z",
+        "cdif:evaluationTimestamp": "2026-12-26T22:30:04Z",
         "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
       }
     },
@@ -1020,9 +1052,9 @@
         "cdi:InstanceVariable",
         "schema:PropertyValue"
       ],
-      "schema:name": "life_expectancy_at_birth_1992",
+      "schema:name": "life_expectancy_1992",
       "schema:alternateName": "Life Expectancy at Birth (1992)",
-      "schema:description": "Life expectancy at birth for the year 1992.",
+      "schema:description": "Life expectancy at birth in the year 1992.",
       "cdif:physicalDataType": "xsd:double",
       "schema:unitText": "yr",
       "schema:isPartOf": "Outcome (life expectancy) — 7",
@@ -1031,7 +1063,7 @@
         "column": "Life Expectancy at Birth (1992)",
         "transformation": "None"
       },
-      "cdif:canonicalConcept": "cdif:concept/life_expectancy_at_birth_1992",
+      "cdif:canonicalConcept": "cdif:concept/life_expectancy_1992",
       "cdif:descriptionStatus": "machine_predicted",
       "cdif:mappingStatus": "machine_predicted",
       "cdif:aiPrediction": {
@@ -1042,7 +1074,7 @@
         },
         "cdif:modelIdentifier": "codata/cdif-leppard",
         "cdif:modelVersion": "appnp-2layer-768d-v1",
-        "cdif:evaluationTimestamp": "2026-12-26T22:21:05Z",
+        "cdif:evaluationTimestamp": "2026-12-26T22:30:04Z",
         "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
       }
     },
@@ -1073,7 +1105,7 @@
         },
         "cdif:modelIdentifier": "codata/cdif-leppard",
         "cdif:modelVersion": "appnp-2layer-768d-v1",
-        "cdif:evaluationTimestamp": "2026-12-26T22:21:05Z",
+        "cdif:evaluationTimestamp": "2026-12-26T22:30:04Z",
         "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
       }
     },
@@ -1083,9 +1115,9 @@
         "cdi:InstanceVariable",
         "schema:PropertyValue"
       ],
-      "schema:name": "life_expectancy_at_birth_1993",
+      "schema:name": "life_expectancy_1993",
       "schema:alternateName": "Life Expectancy at Birth (1993)",
-      "schema:description": "Life expectancy at birth for the year 1993.",
+      "schema:description": "Life expectancy at birth in the year 1993.",
       "cdif:physicalDataType": "xsd:double",
       "schema:unitText": "yr",
       "schema:isPartOf": "Outcome (life expectancy) — 7",
@@ -1094,7 +1126,7 @@
         "column": "Life Expectancy at Birth (1993)",
         "transformation": "None"
       },
-      "cdif:canonicalConcept": "cdif:concept/life_expectancy_at_birth_1993",
+      "cdif:canonicalConcept": "cdif:concept/life_expectancy_1993",
       "cdif:descriptionStatus": "machine_predicted",
       "cdif:mappingStatus": "machine_predicted",
       "cdif:aiPrediction": {
@@ -1105,7 +1137,7 @@
         },
         "cdif:modelIdentifier": "codata/cdif-leppard",
         "cdif:modelVersion": "appnp-2layer-768d-v1",
-        "cdif:evaluationTimestamp": "2026-12-26T22:21:05Z",
+        "cdif:evaluationTimestamp": "2026-12-26T22:30:04Z",
         "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
       }
     },
@@ -1115,9 +1147,9 @@
         "cdi:InstanceVariable",
         "schema:PropertyValue"
       ],
-      "schema:name": "life_expectancy_at_birth_1994",
+      "schema:name": "life_expectancy_1994",
       "schema:alternateName": "Life Expectancy at Birth (1994)",
-      "schema:description": "Life expectancy at birth for the year 1994.",
+      "schema:description": "Life expectancy at birth in the year 1994.",
       "cdif:physicalDataType": "xsd:double",
       "schema:unitText": "yr",
       "schema:isPartOf": "Outcome (life expectancy) — 7",
@@ -1126,7 +1158,7 @@
         "column": "Life Expectancy at Birth (1994)",
         "transformation": "None"
       },
-      "cdif:canonicalConcept": "cdif:concept/life_expectancy_at_birth_1994",
+      "cdif:canonicalConcept": "cdif:concept/life_expectancy_1994",
       "cdif:descriptionStatus": "machine_predicted",
       "cdif:mappingStatus": "machine_predicted",
       "cdif:aiPrediction": {
@@ -1137,7 +1169,7 @@
         },
         "cdif:modelIdentifier": "codata/cdif-leppard",
         "cdif:modelVersion": "appnp-2layer-768d-v1",
-        "cdif:evaluationTimestamp": "2026-12-26T22:21:05Z",
+        "cdif:evaluationTimestamp": "2026-12-26T22:30:04Z",
         "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
       }
     },
@@ -1147,9 +1179,9 @@
         "cdi:InstanceVariable",
         "schema:PropertyValue"
       ],
-      "schema:name": "life_expectancy_at_birth_1997",
+      "schema:name": "life_expectancy_1997",
       "schema:alternateName": "Life Expectancy at Birth (1997)",
-      "schema:description": "Life expectancy at birth for the year 1997.",
+      "schema:description": "Life expectancy at birth in the year 1997.",
       "cdif:physicalDataType": "xsd:double",
       "schema:unitText": "yr",
       "schema:isPartOf": "Outcome (life expectancy) — 7",
@@ -1158,7 +1190,7 @@
         "column": "Life Expectancy at Birth (1997)",
         "transformation": "None"
       },
-      "cdif:canonicalConcept": "cdif:concept/life_expectancy_at_birth_1997",
+      "cdif:canonicalConcept": "cdif:concept/life_expectancy_1997",
       "cdif:descriptionStatus": "machine_predicted",
       "cdif:mappingStatus": "machine_predicted",
       "cdif:aiPrediction": {
@@ -1169,7 +1201,7 @@
         },
         "cdif:modelIdentifier": "codata/cdif-leppard",
         "cdif:modelVersion": "appnp-2layer-768d-v1",
-        "cdif:evaluationTimestamp": "2026-12-26T22:21:05Z",
+        "cdif:evaluationTimestamp": "2026-12-26T22:30:04Z",
         "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
       }
     },
@@ -1179,9 +1211,9 @@
         "cdi:InstanceVariable",
         "schema:PropertyValue"
       ],
-      "schema:name": "life_expectancy_at_birth_1991",
+      "schema:name": "life_expectancy_1991",
       "schema:alternateName": "Life Expectancy at Birth (1991)",
-      "schema:description": "Life expectancy at birth for the year 1991.",
+      "schema:description": "Life expectancy at birth in the year 1991.",
       "cdif:physicalDataType": "xsd:double",
       "schema:unitText": "yr",
       "schema:isPartOf": "Outcome (life expectancy) — 7",
@@ -1190,7 +1222,7 @@
         "column": "Life Expectancy at Birth (1991)",
         "transformation": "None"
       },
-      "cdif:canonicalConcept": "cdif:concept/life_expectancy_at_birth_1991",
+      "cdif:canonicalConcept": "cdif:concept/life_expectancy_1991",
       "cdif:descriptionStatus": "machine_predicted",
       "cdif:mappingStatus": "machine_predicted",
       "cdif:aiPrediction": {
@@ -1201,7 +1233,7 @@
         },
         "cdif:modelIdentifier": "codata/cdif-leppard",
         "cdif:modelVersion": "appnp-2layer-768d-v1",
-        "cdif:evaluationTimestamp": "2026-12-26T22:21:05Z",
+        "cdif:evaluationTimestamp": "2026-12-26T22:30:04Z",
         "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
       }
     },
@@ -1211,9 +1243,9 @@
         "cdi:InstanceVariable",
         "schema:PropertyValue"
       ],
-      "schema:name": "life_expectancy_at_birth_1996",
+      "schema:name": "life_expectancy_1996",
       "schema:alternateName": "Life Expectancy at Birth (1996)",
-      "schema:description": "Life expectancy at birth for the year 1996.",
+      "schema:description": "Life expectancy at birth in the year 1996.",
       "cdif:physicalDataType": "xsd:double",
       "schema:unitText": "yr",
       "schema:isPartOf": "Outcome (life expectancy) — 7",
@@ -1222,7 +1254,7 @@
         "column": "Life Expectancy at Birth (1996)",
         "transformation": "None"
       },
-      "cdif:canonicalConcept": "cdif:concept/life_expectancy_at_birth_1996",
+      "cdif:canonicalConcept": "cdif:concept/life_expectancy_1996",
       "cdif:descriptionStatus": "machine_predicted",
       "cdif:mappingStatus": "machine_predicted",
       "cdif:aiPrediction": {
@@ -1233,7 +1265,7 @@
         },
         "cdif:modelIdentifier": "codata/cdif-leppard",
         "cdif:modelVersion": "appnp-2layer-768d-v1",
-        "cdif:evaluationTimestamp": "2026-12-26T22:21:05Z",
+        "cdif:evaluationTimestamp": "2026-12-26T22:30:04Z",
         "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
       }
     },
@@ -1243,9 +1275,9 @@
         "cdi:InstanceVariable",
         "schema:PropertyValue"
       ],
-      "schema:name": "life_expectancy_at_birth_1998",
+      "schema:name": "life_expectancy_1998",
       "schema:alternateName": "Life Expectancy at Birth (1998)",
-      "schema:description": "Life expectancy at birth for the year 1998.",
+      "schema:description": "Life expectancy at birth in the year 1998.",
       "cdif:physicalDataType": "xsd:double",
       "schema:unitText": "yr",
       "schema:isPartOf": "Outcome (life expectancy) — 7",
@@ -1254,7 +1286,7 @@
         "column": "Life Expectancy at Birth (1998)",
         "transformation": "None"
       },
-      "cdif:canonicalConcept": "cdif:concept/life_expectancy_at_birth_1998",
+      "cdif:canonicalConcept": "cdif:concept/life_expectancy_1998",
       "cdif:descriptionStatus": "machine_predicted",
       "cdif:mappingStatus": "machine_predicted",
       "cdif:aiPrediction": {
@@ -1265,7 +1297,7 @@
         },
         "cdif:modelIdentifier": "codata/cdif-leppard",
         "cdif:modelVersion": "appnp-2layer-768d-v1",
-        "cdif:evaluationTimestamp": "2026-12-26T22:21:05Z",
+        "cdif:evaluationTimestamp": "2026-12-26T22:30:04Z",
         "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
       }
     },
@@ -1277,7 +1309,7 @@
       ],
       "schema:name": "expenditure_share_low_income_2",
       "schema:alternateName": "expendituresharelowincome2",
-      "schema:description": "Expenditure share for low-income groups (version 2).",
+      "schema:description": "Expenditure share for low-income individuals (version 2).",
       "cdif:physicalDataType": "xsd:double",
       "schema:unitText": "%",
       "schema:unitCode": "http://qudt.org/vocab/unit/PERCENT",
@@ -1298,7 +1330,7 @@
         },
         "cdif:modelIdentifier": "codata/cdif-leppard",
         "cdif:modelVersion": "appnp-2layer-768d-v1",
-        "cdif:evaluationTimestamp": "2026-12-26T22:21:05Z",
+        "cdif:evaluationTimestamp": "2026-12-26T22:30:04Z",
         "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
       }
     },
@@ -1310,7 +1342,7 @@
       ],
       "schema:name": "percentage_expenditure",
       "schema:alternateName": "percentage_expenditure",
-      "schema:description": "The percentage of income spent on expenditures.",
+      "schema:description": "Percentage of income spent on expenditures.",
       "cdif:physicalDataType": "xsd:double",
       "schema:unitText": "%",
       "schema:unitCode": "http://qudt.org/vocab/unit/PERCENT",
@@ -1331,7 +1363,7 @@
         },
         "cdif:modelIdentifier": "codata/cdif-leppard",
         "cdif:modelVersion": "appnp-2layer-768d-v1",
-        "cdif:evaluationTimestamp": "2026-12-26T22:21:05Z",
+        "cdif:evaluationTimestamp": "2026-12-26T22:30:04Z",
         "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
       }
     },
@@ -1341,9 +1373,9 @@
         "cdi:InstanceVariable",
         "schema:PropertyValue"
       ],
-      "schema:name": "life_expectancy_at_birth_1990",
+      "schema:name": "life_expectancy_1990",
       "schema:alternateName": "Life Expectancy at Birth (1990)",
-      "schema:description": "Life expectancy at birth for the year 1990.",
+      "schema:description": "Life expectancy at birth in the year 1990.",
       "cdif:physicalDataType": "xsd:double",
       "schema:unitText": "yr",
       "schema:isPartOf": "Outcome (life expectancy) — 7",
@@ -1352,7 +1384,7 @@
         "column": "Life Expectancy at Birth (1990)",
         "transformation": "None"
       },
-      "cdif:canonicalConcept": "cdif:concept/life_expectancy_at_birth_1990",
+      "cdif:canonicalConcept": "cdif:concept/life_expectancy_1990",
       "cdif:descriptionStatus": "machine_predicted",
       "cdif:mappingStatus": "machine_predicted",
       "cdif:aiPrediction": {
@@ -1363,7 +1395,7 @@
         },
         "cdif:modelIdentifier": "codata/cdif-leppard",
         "cdif:modelVersion": "appnp-2layer-768d-v1",
-        "cdif:evaluationTimestamp": "2026-12-26T22:21:05Z",
+        "cdif:evaluationTimestamp": "2026-12-26T22:30:04Z",
         "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
       }
     },
@@ -1394,7 +1426,7 @@
         },
         "cdif:modelIdentifier": "codata/cdif-leppard",
         "cdif:modelVersion": "appnp-2layer-768d-v1",
-        "cdif:evaluationTimestamp": "2026-12-26T22:21:05Z",
+        "cdif:evaluationTimestamp": "2026-12-26T22:30:04Z",
         "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
       }
     },
@@ -1404,9 +1436,9 @@
         "cdi:InstanceVariable",
         "schema:PropertyValue"
       ],
-      "schema:name": "life_expectancy_at_birth_1995",
+      "schema:name": "life_expectancy_1995",
       "schema:alternateName": "Life Expectancy at Birth (1995)",
-      "schema:description": "Life expectancy at birth for the year 1995.",
+      "schema:description": "Life expectancy at birth in the year 1995.",
       "cdif:physicalDataType": "xsd:double",
       "schema:unitText": "yr",
       "schema:isPartOf": "Outcome (life expectancy) — 7",
@@ -1415,7 +1447,7 @@
         "column": "Life Expectancy at Birth (1995)",
         "transformation": "None"
       },
-      "cdif:canonicalConcept": "cdif:concept/life_expectancy_at_birth_1995",
+      "cdif:canonicalConcept": "cdif:concept/life_expectancy_1995",
       "cdif:descriptionStatus": "machine_predicted",
       "cdif:mappingStatus": "machine_predicted",
       "cdif:aiPrediction": {
@@ -1426,7 +1458,7 @@
         },
         "cdif:modelIdentifier": "codata/cdif-leppard",
         "cdif:modelVersion": "appnp-2layer-768d-v1",
-        "cdif:evaluationTimestamp": "2026-12-26T22:21:05Z",
+        "cdif:evaluationTimestamp": "2026-12-26T22:30:04Z",
         "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
       }
     },
@@ -1438,7 +1470,7 @@
       ],
       "schema:name": "expenditure_share_low_income",
       "schema:alternateName": "expendituresharelowincome",
-      "schema:description": "Expenditure share for low-income groups.",
+      "schema:description": "Expenditure share for low-income individuals.",
       "cdif:physicalDataType": "xsd:double",
       "schema:unitText": "%",
       "schema:unitCode": "http://qudt.org/vocab/unit/PERCENT",
@@ -1459,7 +1491,7 @@
         },
         "cdif:modelIdentifier": "codata/cdif-leppard",
         "cdif:modelVersion": "appnp-2layer-768d-v1",
-        "cdif:evaluationTimestamp": "2026-12-26T22:21:05Z",
+        "cdif:evaluationTimestamp": "2026-12-26T22:30:04Z",
         "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
       }
     },
@@ -1469,9 +1501,9 @@
         "cdi:InstanceVariable",
         "schema:PropertyValue"
       ],
-      "schema:name": "life_expectancy_at_birth_1999",
+      "schema:name": "life_expectancy_1999",
       "schema:alternateName": "Life Expectancy at Birth (1999)",
-      "schema:description": "Life expectancy at birth for the year 1999.",
+      "schema:description": "Life expectancy at birth in the year 1999.",
       "cdif:physicalDataType": "xsd:double",
       "schema:unitText": "yr",
       "schema:isPartOf": "Outcome (life expectancy) — 7",
@@ -1480,7 +1512,7 @@
         "column": "Life Expectancy at Birth (1999)",
         "transformation": "None"
       },
-      "cdif:canonicalConcept": "cdif:concept/life_expectancy_at_birth_1999",
+      "cdif:canonicalConcept": "cdif:concept/life_expectancy_1999",
       "cdif:descriptionStatus": "machine_predicted",
       "cdif:mappingStatus": "machine_predicted",
       "cdif:aiPrediction": {
@@ -1491,7 +1523,7 @@
         },
         "cdif:modelIdentifier": "codata/cdif-leppard",
         "cdif:modelVersion": "appnp-2layer-768d-v1",
-        "cdif:evaluationTimestamp": "2026-12-26T22:21:05Z",
+        "cdif:evaluationTimestamp": "2026-12-26T22:30:04Z",
         "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
       }
     },
@@ -1503,7 +1535,7 @@
       ],
       "schema:name": "polio_vaccination_rate",
       "schema:alternateName": "Polio",
-      "schema:description": "The percentage of the population vaccinated against polio.",
+      "schema:description": "Polio vaccination rate in the population.",
       "cdif:physicalDataType": "xsd:double",
       "schema:unitText": "%",
       "schema:unitCode": "http://qudt.org/vocab/unit/PERCENT",
@@ -1524,7 +1556,7 @@
         },
         "cdif:modelIdentifier": "codata/cdif-leppard",
         "cdif:modelVersion": "appnp-2layer-768d-v1",
-        "cdif:evaluationTimestamp": "2026-12-26T22:21:05Z",
+        "cdif:evaluationTimestamp": "2026-12-26T22:30:04Z",
         "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
       }
     },
@@ -1536,7 +1568,7 @@
       ],
       "schema:name": "average_schooling_years",
       "schema:alternateName": "Schooling",
-      "schema:description": "The average number of years of schooling completed.",
+      "schema:description": "Average number of years of schooling.",
       "cdif:physicalDataType": "xsd:double",
       "schema:unitText": "yr",
       "schema:isPartOf": "Outcome (life expectancy) — life-expectancy",
@@ -1556,7 +1588,7 @@
         },
         "cdif:modelIdentifier": "codata/cdif-leppard",
         "cdif:modelVersion": "appnp-2layer-768d-v1",
-        "cdif:evaluationTimestamp": "2026-12-26T22:21:05Z",
+        "cdif:evaluationTimestamp": "2026-12-26T22:30:04Z",
         "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
       }
     },
@@ -1568,7 +1600,7 @@
       ],
       "schema:name": "adult_mortality_rate",
       "schema:alternateName": "Adult_Mortality",
-      "schema:description": "The probability of dying between 15 and 60 years of age.",
+      "schema:description": "Death rate among adults.",
       "cdif:physicalDataType": "xsd:double",
       "schema:isPartOf": "Outcome (life expectancy) — life-expectancy",
       "prov:wasDerivedFrom": {
@@ -1587,7 +1619,7 @@
         },
         "cdif:modelIdentifier": "codata/cdif-leppard",
         "cdif:modelVersion": "appnp-2layer-768d-v1",
-        "cdif:evaluationTimestamp": "2026-12-26T22:21:05Z",
+        "cdif:evaluationTimestamp": "2026-12-26T22:30:04Z",
         "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
       }
     },
@@ -1599,7 +1631,7 @@
       ],
       "schema:name": "expenditure_share_high_income",
       "schema:alternateName": "expendituresharehighincome",
-      "schema:description": "Expenditure share for high-income groups.",
+      "schema:description": "Expenditure share for high-income individuals.",
       "cdif:physicalDataType": "xsd:double",
       "schema:unitText": "%",
       "schema:unitCode": "http://qudt.org/vocab/unit/PERCENT",
@@ -1620,7 +1652,7 @@
         },
         "cdif:modelIdentifier": "codata/cdif-leppard",
         "cdif:modelVersion": "appnp-2layer-768d-v1",
-        "cdif:evaluationTimestamp": "2026-12-26T22:21:05Z",
+        "cdif:evaluationTimestamp": "2026-12-26T22:30:04Z",
         "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
       }
     },
@@ -1632,7 +1664,7 @@
       ],
       "schema:name": "life_expectancy_1973",
       "schema:alternateName": "1973",
-      "schema:description": "Life expectancy at birth for the year 1973.",
+      "schema:description": "Life expectancy at birth in the year 1973.",
       "cdif:physicalDataType": "xsd:double",
       "schema:unitText": "yr",
       "schema:isPartOf": "Outcome (life expectancy) — abbas829_life-expectancy-at-birth-total-years",
@@ -1652,7 +1684,7 @@
         },
         "cdif:modelIdentifier": "codata/cdif-leppard",
         "cdif:modelVersion": "appnp-2layer-768d-v1",
-        "cdif:evaluationTimestamp": "2026-12-26T22:21:05Z",
+        "cdif:evaluationTimestamp": "2026-12-26T22:30:04Z",
         "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
       }
     },
@@ -1683,7 +1715,7 @@
         },
         "cdif:modelIdentifier": "codata/cdif-leppard",
         "cdif:modelVersion": "appnp-2layer-768d-v1",
-        "cdif:evaluationTimestamp": "2026-12-26T22:21:05Z",
+        "cdif:evaluationTimestamp": "2026-12-26T22:30:04Z",
         "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
       }
     },
@@ -1695,7 +1727,7 @@
       ],
       "schema:name": "expenditure_share_middle_income_2",
       "schema:alternateName": "expendituresharemiddleincome2",
-      "schema:description": "Expenditure share for middle-income groups (version 2).",
+      "schema:description": "Expenditure share for middle-income individuals (version 2).",
       "cdif:physicalDataType": "xsd:double",
       "schema:unitText": "%",
       "schema:unitCode": "http://qudt.org/vocab/unit/PERCENT",
@@ -1716,7 +1748,7 @@
         },
         "cdif:modelIdentifier": "codata/cdif-leppard",
         "cdif:modelVersion": "appnp-2layer-768d-v1",
-        "cdif:evaluationTimestamp": "2026-12-26T22:21:05Z",
+        "cdif:evaluationTimestamp": "2026-12-26T22:30:04Z",
         "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
       }
     },
@@ -1728,7 +1760,7 @@
       ],
       "schema:name": "measles_vaccination_rate",
       "schema:alternateName": "Measles_",
-      "schema:description": "The percentage of the population vaccinated against measles.",
+      "schema:description": "Measles vaccination rate in the population.",
       "cdif:physicalDataType": "xsd:double",
       "schema:unitText": "%",
       "schema:unitCode": "http://qudt.org/vocab/unit/PERCENT",
@@ -1749,7 +1781,7 @@
         },
         "cdif:modelIdentifier": "codata/cdif-leppard",
         "cdif:modelVersion": "appnp-2layer-768d-v1",
-        "cdif:evaluationTimestamp": "2026-12-26T22:21:05Z",
+        "cdif:evaluationTimestamp": "2026-12-26T22:30:04Z",
         "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
       }
     },
@@ -1761,7 +1793,7 @@
       ],
       "schema:name": "expenditure_share_middle_income",
       "schema:alternateName": "expendituresharemiddleincome",
-      "schema:description": "Expenditure share for middle-income groups.",
+      "schema:description": "Expenditure share for middle-income individuals.",
       "cdif:physicalDataType": "xsd:double",
       "schema:unitText": "%",
       "schema:unitCode": "http://qudt.org/vocab/unit/PERCENT",
@@ -1782,7 +1814,7 @@
         },
         "cdif:modelIdentifier": "codata/cdif-leppard",
         "cdif:modelVersion": "appnp-2layer-768d-v1",
-        "cdif:evaluationTimestamp": "2026-12-26T22:21:05Z",
+        "cdif:evaluationTimestamp": "2026-12-26T22:30:04Z",
         "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
       }
     },
@@ -1794,7 +1826,7 @@
       ],
       "schema:name": "life_expectancy_1966",
       "schema:alternateName": "1966",
-      "schema:description": "Life expectancy at birth for the year 1966.",
+      "schema:description": "Life expectancy at birth in the year 1966.",
       "cdif:physicalDataType": "xsd:double",
       "schema:unitText": "yr",
       "schema:isPartOf": "Outcome (life expectancy) — abbas829_life-expectancy-at-birth-total-years",
@@ -1814,7 +1846,7 @@
         },
         "cdif:modelIdentifier": "codata/cdif-leppard",
         "cdif:modelVersion": "appnp-2layer-768d-v1",
-        "cdif:evaluationTimestamp": "2026-12-26T22:21:05Z",
+        "cdif:evaluationTimestamp": "2026-12-26T22:30:04Z",
         "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
       }
     },
@@ -1826,7 +1858,7 @@
       ],
       "schema:name": "infant_mortality_rate",
       "schema:alternateName": "infant_deaths",
-      "schema:description": "The number of infant deaths per 1,000 live births.",
+      "schema:description": "Number of infant deaths per 1,000 live births.",
       "cdif:physicalDataType": "xsd:double",
       "schema:isPartOf": "Outcome (life expectancy) — life-expectancy",
       "prov:wasDerivedFrom": {
@@ -1845,7 +1877,7 @@
         },
         "cdif:modelIdentifier": "codata/cdif-leppard",
         "cdif:modelVersion": "appnp-2layer-768d-v1",
-        "cdif:evaluationTimestamp": "2026-12-26T22:21:05Z",
+        "cdif:evaluationTimestamp": "2026-12-26T22:30:04Z",
         "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
       }
     },
@@ -1857,7 +1889,7 @@
       ],
       "schema:name": "expenditure_share",
       "schema:alternateName": "expenditureshare",
-      "schema:description": "The share of income spent on specific expenditures.",
+      "schema:description": "Overall expenditure share.",
       "cdif:physicalDataType": "xsd:double",
       "schema:unitText": "%",
       "schema:unitCode": "http://qudt.org/vocab/unit/PERCENT",
@@ -1878,7 +1910,7 @@
         },
         "cdif:modelIdentifier": "codata/cdif-leppard",
         "cdif:modelVersion": "appnp-2layer-768d-v1",
-        "cdif:evaluationTimestamp": "2026-12-26T22:21:05Z",
+        "cdif:evaluationTimestamp": "2026-12-26T22:30:04Z",
         "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
       }
     },
@@ -1890,7 +1922,7 @@
       ],
       "schema:name": "life_expectancy_1970",
       "schema:alternateName": "1970",
-      "schema:description": "Life expectancy at birth for the year 1970.",
+      "schema:description": "Life expectancy at birth in the year 1970.",
       "cdif:physicalDataType": "xsd:double",
       "schema:unitText": "yr",
       "schema:isPartOf": "Outcome (life expectancy) — abbas829_life-expectancy-at-birth-total-years",
@@ -1910,7 +1942,7 @@
         },
         "cdif:modelIdentifier": "codata/cdif-leppard",
         "cdif:modelVersion": "appnp-2layer-768d-v1",
-        "cdif:evaluationTimestamp": "2026-12-26T22:21:05Z",
+        "cdif:evaluationTimestamp": "2026-12-26T22:30:04Z",
         "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
       }
     },
@@ -1922,7 +1954,7 @@
       ],
       "schema:name": "life_expectancy_1972",
       "schema:alternateName": "1972",
-      "schema:description": "Life expectancy at birth for the year 1972.",
+      "schema:description": "Life expectancy at birth in the year 1972.",
       "cdif:physicalDataType": "xsd:double",
       "schema:unitText": "yr",
       "schema:isPartOf": "Outcome (life expectancy) — abbas829_life-expectancy-at-birth-total-years",
@@ -1942,7 +1974,7 @@
         },
         "cdif:modelIdentifier": "codata/cdif-leppard",
         "cdif:modelVersion": "appnp-2layer-768d-v1",
-        "cdif:evaluationTimestamp": "2026-12-26T22:21:05Z",
+        "cdif:evaluationTimestamp": "2026-12-26T22:30:04Z",
         "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
       }
     },
@@ -1954,7 +1986,7 @@
       ],
       "schema:name": "under_five_mortality_rate",
       "schema:alternateName": "under-five_deaths_",
-      "schema:description": "The number of deaths of children under five per 1,000 live births.",
+      "schema:description": "Number of deaths of children under five per 1,000 live births.",
       "cdif:physicalDataType": "xsd:double",
       "schema:isPartOf": "Outcome (life expectancy) — life-expectancy",
       "prov:wasDerivedFrom": {
@@ -1973,7 +2005,7 @@
         },
         "cdif:modelIdentifier": "codata/cdif-leppard",
         "cdif:modelVersion": "appnp-2layer-768d-v1",
-        "cdif:evaluationTimestamp": "2026-12-26T22:21:05Z",
+        "cdif:evaluationTimestamp": "2026-12-26T22:30:04Z",
         "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
       }
     },
@@ -1983,17 +2015,26 @@
         "cdi:InstanceVariable",
         "schema:PropertyValue"
       ],
-      "schema:name": "alcohol_consumption",
+      "schema:name": "alcohol_consumption_per_capita",
       "schema:alternateName": "Alcohol",
-      "schema:description": "Alcohol consumption per capita.",
+      "schema:description": "Average alcohol consumption per capita.",
       "cdif:physicalDataType": "xsd:double",
+      "schema:unitText": "L/year",
+      "schema:additionalProperty": [
+        {
+          "@type": "schema:PropertyValue",
+          "schema:name": "SI base (m³/s)",
+          "schema:unitText": "m³/s",
+          "schema:unitCode": "http://qudt.org/vocab/unit/M3-PER-SEC"
+        }
+      ],
       "schema:isPartOf": "Outcome (life expectancy) — life-expectancy",
       "prov:wasDerivedFrom": {
         "@id": "https://huggingface.co/datasets/Deydeyi/life-expectancy",
         "column": "Alcohol",
         "transformation": "None"
       },
-      "cdif:canonicalConcept": "cdif:concept/alcohol_consumption",
+      "cdif:canonicalConcept": "cdif:concept/alcohol_consumption_per_capita",
       "cdif:descriptionStatus": "machine_predicted",
       "cdif:mappingStatus": "machine_predicted",
       "cdif:aiPrediction": {
@@ -2004,7 +2045,7 @@
         },
         "cdif:modelIdentifier": "codata/cdif-leppard",
         "cdif:modelVersion": "appnp-2layer-768d-v1",
-        "cdif:evaluationTimestamp": "2026-12-26T22:21:05Z",
+        "cdif:evaluationTimestamp": "2026-12-26T22:30:04Z",
         "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
       }
     },
@@ -2016,7 +2057,7 @@
       ],
       "schema:name": "life_expectancy",
       "schema:alternateName": "Life_expectancy_",
-      "schema:description": "General measure of life expectancy.",
+      "schema:description": "Measurement of life expectancy.",
       "cdif:physicalDataType": "xsd:double",
       "schema:unitText": "yr",
       "schema:isPartOf": "Outcome (life expectancy) — life-expectancy",
@@ -2036,7 +2077,7 @@
         },
         "cdif:modelIdentifier": "codata/cdif-leppard",
         "cdif:modelVersion": "appnp-2layer-768d-v1",
-        "cdif:evaluationTimestamp": "2026-12-26T22:21:05Z",
+        "cdif:evaluationTimestamp": "2026-12-26T22:30:04Z",
         "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
       }
     },
@@ -2048,7 +2089,7 @@
       ],
       "schema:name": "life_expectancy_1969",
       "schema:alternateName": "1969",
-      "schema:description": "Life expectancy at birth for the year 1969.",
+      "schema:description": "Life expectancy at birth in the year 1969.",
       "cdif:physicalDataType": "xsd:double",
       "schema:unitText": "yr",
       "schema:isPartOf": "Outcome (life expectancy) — abbas829_life-expectancy-at-birth-total-years",
@@ -2068,7 +2109,7 @@
         },
         "cdif:modelIdentifier": "codata/cdif-leppard",
         "cdif:modelVersion": "appnp-2layer-768d-v1",
-        "cdif:evaluationTimestamp": "2026-12-26T22:21:05Z",
+        "cdif:evaluationTimestamp": "2026-12-26T22:30:04Z",
         "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
       }
     },
@@ -2080,7 +2121,7 @@
       ],
       "schema:name": "hepatitis_b_vaccination_rate",
       "schema:alternateName": "Hepatitis_B",
-      "schema:description": "The percentage of the population vaccinated against Hepatitis B.",
+      "schema:description": "Hepatitis B vaccination rate in the population.",
       "cdif:physicalDataType": "xsd:double",
       "schema:unitText": "%",
       "schema:unitCode": "http://qudt.org/vocab/unit/PERCENT",
@@ -2101,7 +2142,7 @@
         },
         "cdif:modelIdentifier": "codata/cdif-leppard",
         "cdif:modelVersion": "appnp-2layer-768d-v1",
-        "cdif:evaluationTimestamp": "2026-12-26T22:21:05Z",
+        "cdif:evaluationTimestamp": "2026-12-26T22:30:04Z",
         "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
       }
     },
@@ -2113,7 +2154,7 @@
       ],
       "schema:name": "life_expectancy",
       "schema:alternateName": "LifeExpectancy",
-      "schema:description": "Life expectancy of the refugee population.",
+      "schema:description": "Life expectancy of the target population.",
       "cdif:physicalDataType": "xsd:double",
       "schema:unitText": "yr",
       "schema:isPartOf": "Outcome (life expectancy) — refugees",
@@ -2133,7 +2174,38 @@
         },
         "cdif:modelIdentifier": "codata/cdif-leppard",
         "cdif:modelVersion": "appnp-2layer-768d-v1",
-        "cdif:evaluationTimestamp": "2026-12-26T22:21:05Z",
+        "cdif:evaluationTimestamp": "2026-12-26T22:30:04Z",
+        "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
+      }
+    },
+    {
+      "@id": "#HDI_Rank_2021",
+      "@type": [
+        "cdi:InstanceVariable",
+        "schema:PropertyValue"
+      ],
+      "schema:name": "hdi_rank_2021",
+      "schema:alternateName": "HDI Rank (2021)",
+      "schema:description": "Global rank of a country based on the Human Development Index in 2021.",
+      "cdif:physicalDataType": "xsd:integer",
+      "schema:isPartOf": "Outcome (life expectancy) — 7",
+      "prov:wasDerivedFrom": {
+        "@id": "https://www.kaggle.com/datasets/iamsouravbanerjee/human-development-index-dataset/versions/7",
+        "column": "HDI Rank (2021)",
+        "transformation": "None"
+      },
+      "cdif:canonicalConcept": "cdif:concept/hdi_rank_2021",
+      "cdif:descriptionStatus": "machine_predicted",
+      "cdif:mappingStatus": "machine_predicted",
+      "cdif:aiPrediction": {
+        "cdif:bridgeScore": 0.6043,
+        "cdif:domainScores": {
+          "income": 0.5993,
+          "life expectancy": 0.6244
+        },
+        "cdif:modelIdentifier": "codata/cdif-leppard",
+        "cdif:modelVersion": "appnp-2layer-768d-v1",
+        "cdif:evaluationTimestamp": "2026-12-26T22:30:04Z",
         "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
       }
     },
@@ -2145,8 +2217,9 @@
       ],
       "schema:name": "gross_domestic_product",
       "schema:alternateName": "GDP",
-      "schema:description": "Total market value of all final goods and services produced within a country.",
+      "schema:description": "Total gross domestic product.",
       "cdif:physicalDataType": "xsd:double",
+      "schema:unitText": "USD",
       "schema:isPartOf": "Predictor (income) — refugees",
       "prov:wasDerivedFrom": {
         "@id": "https://huggingface.co/datasets/alexganea/refugees",
@@ -2164,7 +2237,7 @@
         },
         "cdif:modelIdentifier": "codata/cdif-leppard",
         "cdif:modelVersion": "appnp-2layer-768d-v1",
-        "cdif:evaluationTimestamp": "2026-12-26T22:21:05Z",
+        "cdif:evaluationTimestamp": "2026-12-26T22:30:04Z",
         "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
       }
     },
@@ -2176,10 +2249,17 @@
       ],
       "schema:name": "body_mass_index",
       "schema:alternateName": "_BMI_",
-      "schema:description": "The average Body Mass Index of the population.",
+      "schema:description": "Average Body Mass Index of the population.",
       "cdif:physicalDataType": "xsd:double",
-      "schema:unitText": "kg/m2",
-      "schema:unitCode": "http://qudt.org/vocab/unit/KiloGM-PER-M2",
+      "schema:unitText": "kg/m^2",
+      "schema:additionalProperty": [
+        {
+          "@type": "schema:PropertyValue",
+          "schema:name": "SI base (kg/m²)",
+          "schema:unitText": "kg/m²",
+          "schema:unitCode": "http://qudt.org/vocab/unit/KiloGM-PER-M2"
+        }
+      ],
       "schema:isPartOf": "Outcome (life expectancy) — life-expectancy",
       "prov:wasDerivedFrom": {
         "@id": "https://huggingface.co/datasets/Deydeyi/life-expectancy",
@@ -2197,7 +2277,7 @@
         },
         "cdif:modelIdentifier": "codata/cdif-leppard",
         "cdif:modelVersion": "appnp-2layer-768d-v1",
-        "cdif:evaluationTimestamp": "2026-12-26T22:21:05Z",
+        "cdif:evaluationTimestamp": "2026-12-26T22:30:04Z",
         "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability"
       }
     },
@@ -2364,7 +2444,7 @@
     "gold_matched_top_10": 2,
     "gold_matched_top_20": 4,
     "gold_matched_below_20": 5,
-    "total_predictions_evaluated": 68,
+    "total_predictions_evaluated": 70,
     "precision_at_5": 0.4,
     "precision_at_10": 0.2,
     "precision_at_20": 0.2,
@@ -2372,9 +2452,9 @@
     "recall_at_10": 0.0667,
     "recall_at_20": 0.1333,
     "ndcg_at_10": 0.3052,
-    "ndcg_at_20": 0.275,
+    "ndcg_at_20": 0.2727,
     "mrr": 1.0,
-    "map": 0.0925,
+    "map": 0.0902,
     "cross_domain_role_coverage": 1.0,
     "covered_roles": [
       "cross-domain",
@@ -2407,7 +2487,7 @@
         "bridge_score": 0.7332
       },
       {
-        "rank": 11,
+        "rank": 12,
         "predicted": "IncomeGroup",
         "gold": "IncomeGroup",
         "role": "income",
@@ -2415,7 +2495,7 @@
         "bridge_score": 0.7062
       },
       {
-        "rank": 12,
+        "rank": 13,
         "predicted": "Income_composition_of_resources",
         "gold": "Income_composition_of_resources",
         "role": "income",
@@ -2423,7 +2503,7 @@
         "bridge_score": 0.7047
       },
       {
-        "rank": 28,
+        "rank": 29,
         "predicted": "Total_expenditure",
         "gold": "Total_expenditure",
         "role": "cross-domain",
@@ -2431,7 +2511,7 @@
         "bridge_score": 0.6544
       },
       {
-        "rank": 41,
+        "rank": 42,
         "predicted": "percentage_expenditure",
         "gold": "percentage_expenditure",
         "role": "cross-domain",
@@ -2439,7 +2519,7 @@
         "bridge_score": 0.6431
       },
       {
-        "rank": 48,
+        "rank": 49,
         "predicted": "Schooling",
         "gold": "Schooling",
         "role": "cross-domain",
@@ -2447,7 +2527,7 @@
         "bridge_score": 0.638
       },
       {
-        "rank": 49,
+        "rank": 50,
         "predicted": "Adult_Mortality",
         "gold": "Adult_Mortality",
         "role": "cross-domain",
@@ -2455,7 +2535,7 @@
         "bridge_score": 0.6378
       },
       {
-        "rank": 67,
+        "rank": 69,
         "predicted": "GDP",
         "gold": "GDP_per_capita",
         "role": "cross-domain",
@@ -2466,13 +2546,14 @@
     "missed_variables": [
       "Healthy life expectancy",
       "family",
-      "Log GDP Per Capita",
-      "Healthy Life Expectancy At Birth",
       "Economy (GDP per Capita)",
       "Health (Life Expectancy)",
+      "Log GDP Per Capita",
+      "Healthy Life Expectancy At Birth",
       "Logged GDP per capita",
       "Explained by: Log GDP per capita",
       "Explained by: Healthy life expectancy",
+      "Income_Group",
       "maternal_mortality_ratio",
       "Life Expectancy at Birth (1990)",
       "Life Expectancy at Birth (1991)",
@@ -2483,8 +2564,7 @@
       "Life Expectancy at Birth (1996)",
       "Life Expectancy at Birth (1997)",
       "Life Expectancy at Birth (1998)",
-      "Life Expectancy at Birth (1999)",
-      "Income_Group"
+      "Life Expectancy at Birth (1999)"
     ]
   },
   "cdif:joinCompatibilityChecks": {
@@ -3826,19 +3906,21 @@
     },
     "unit_compatibility": {
       "status": "FAIL_UNIT_HARMONIZATION_REQUIRED",
-      "detail": "Multiple incompatible units detected within the same domain (life expectancy: %, kg/m2, years; income: $, %) — normalize via QUDT/Pint before statistical modeling.",
+      "detail": "Multiple incompatible units detected within the same domain (life expectancy: %, L/year, USD, kg/m^2, years; income: %, USD) — normalize via QUDT/Pint before statistical modeling.",
       "conflicts": {
         "life expectancy": [
           "%",
-          "kg/m2",
+          "L/year",
+          "USD",
+          "kg/m^2",
           "years"
         ],
         "income": [
-          "$",
-          "%"
+          "%",
+          "USD"
         ]
       },
-      "missing_units": 22
+      "missing_units": 19
     }
   },
   "cdif:joinKeyTaxonomy": {
@@ -3981,7 +4063,7 @@
       "role": "Exposure",
       "status": "Found, unverified",
       "source_and_column": "Gapminder: gdpPercap",
-      "action": "Verify time window coverage (2000-2026) and currency adjustment",
+      "action": "Verify time window (2000-2026) and currency normalization",
       "curation_status": "machine_predicted"
     },
     {
@@ -3989,23 +4071,15 @@
       "role": "Exposure",
       "status": "Found, unverified",
       "source_and_column": "life-expectancy: percentage_expenditure",
-      "action": "Verify if this represents total health expenditure or a specific subset",
+      "action": "Confirm if this is % of GDP or total spend and check for US-specific data",
       "curation_status": "machine_predicted"
     },
     {
-      "variable": "Schooling/Education Expenditure",
+      "variable": "Schooling/Education Years",
       "role": "Exposure",
       "status": "Needed",
       "source_and_column": "To be identified",
-      "action": "Find country-level data for mean years of schooling or education spend % GDP",
-      "curation_status": "machine_predicted"
-    },
-    {
-      "variable": "Household Income",
-      "role": "Exposure",
-      "status": "Definition unclear",
-      "source_and_column": "Replication Data for: The Association Between Income and Life Expectan: cty",
-      "action": "Determine if data is aggregated to national level or remains at county level",
+      "action": "Find country-level mean years of schooling or education expenditure",
       "curation_status": "machine_predicted"
     },
     {
@@ -4013,15 +4087,23 @@
       "role": "Outcome",
       "status": "Found, unverified",
       "source_and_column": "abdulmaliklodhra_predictions-2026-csv: Predicted_LE_2026",
-      "action": "Validate prediction methodology for the 2021-2026 window",
+      "action": "Integrate historical World Bank data with 2026 predictions for longitudinal analysis",
       "curation_status": "machine_predicted"
     },
     {
-      "variable": "Income Group",
+      "variable": "Household Income (National Average)",
+      "role": "Exposure",
+      "status": "Definition unclear",
+      "source_and_column": "Harmonized Income Dataset: t_country_year",
+      "action": "Extract specific median household income values from harmonized tables",
+      "curation_status": "machine_predicted"
+    },
+    {
+      "variable": "Unemployment Rate",
       "role": "Control",
       "status": "Found, unverified",
-      "source_and_column": "abdulmaliklodhra_predictions-2026-csv: Income_Group",
-      "action": "Cross-reference with World Bank income classifications for consistency",
+      "source_and_column": "bridging_variables: Unemployment",
+      "action": "Locate corresponding dataset in discovered list to verify time series",
       "curation_status": "machine_predicted"
     }
   ],
@@ -4048,8 +4130,8 @@
       "subject_id": "https://doi.org/10.7910/DVN/B6ULET#Low_life_expectancy_percentile",
       "subject_label": "Low life expectancy (percentile)",
       "predicate_id": "skos:relatedMatch",
-      "object_id": "cdif:concept/low_life_expectancy_percentile",
-      "object_label": "low_life_expectancy_percentile",
+      "object_id": "cdif:concept/life_expectancy_low_percentile",
+      "object_label": "life_expectancy_low_percentile",
       "mapping_justification": "cdif:AIPredictionMatching",
       "similarity_score": 0.7303,
       "similarity_measure": "cdif-leppard:appnp_gnn_bridge",
@@ -4057,7 +4139,7 @@
       "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
       "review_status": "machine_predicted",
       "reviewer_id": "",
-      "source_evidence": "https://doi.org/10.7910/DVN/B6ULET | The percentile rank of a geographic area based on its low life expectancy relative to others.",
+      "source_evidence": "https://doi.org/10.7910/DVN/B6ULET | The percentile rank of an area based on low life expectancy relative to others.",
       "mapping_tool": "codata/cdif-leppard",
       "mapping_date": "2026-12-26",
       "comment": "candidate_cross_domain_gnn_bridge"
@@ -4066,8 +4148,8 @@
       "subject_id": "https://doi.org/10.7910/DVN/TPZ0OA#Median_household_income_as_a_percent_of_area_median_income",
       "subject_label": "Median household income as a percent of area median income",
       "predicate_id": "skos:relatedMatch",
-      "object_id": "cdif:concept/median_household_income_percentage_of_ami",
-      "object_label": "median_household_income_percentage_of_ami",
+      "object_id": "cdif:concept/median_household_income_percent_ami",
+      "object_label": "median_household_income_percent_ami",
       "mapping_justification": "cdif:AIPredictionMatching",
       "similarity_score": 0.7176,
       "similarity_measure": "cdif-leppard:appnp_gnn_bridge",
@@ -4129,7 +4211,7 @@
       "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
       "review_status": "machine_predicted",
       "reviewer_id": "",
-      "source_evidence": "https://doi.org/10.7910/DVN/B6ULET | The percentile rank of the median value of owner-occupied housing units.",
+      "source_evidence": "https://doi.org/10.7910/DVN/B6ULET | Percentile rank of the median value of owner-occupied housing units.",
       "mapping_tool": "codata/cdif-leppard",
       "mapping_date": "2026-12-26",
       "comment": "candidate_cross_domain_gnn_bridge"
@@ -4147,7 +4229,7 @@
       "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
       "review_status": "machine_predicted",
       "reviewer_id": "",
-      "source_evidence": "https://doi.org/10.7910/DVN/B6ULET | The median market value of housing units occupied by their owners.",
+      "source_evidence": "https://doi.org/10.7910/DVN/B6ULET | The median market value of owner-occupied housing units.",
       "mapping_tool": "codata/cdif-leppard",
       "mapping_date": "2026-12-26",
       "comment": "candidate_cross_domain_gnn_bridge"
@@ -4165,7 +4247,7 @@
       "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
       "review_status": "machine_predicted",
       "reviewer_id": "",
-      "source_evidence": "https://doi.org/10.7910/DVN/B6ULET | The percentile rank of the percentage of individuals living below 100% of the Federal Poverty Line.",
+      "source_evidence": "https://doi.org/10.7910/DVN/B6ULET | Percentile rank of the percentage of individuals living below 100% of the Federal Poverty Line.",
       "mapping_tool": "codata/cdif-leppard",
       "mapping_date": "2026-12-26",
       "comment": "candidate_cross_domain_gnn_bridge"
@@ -4174,8 +4256,8 @@
       "subject_id": "https://doi.org/10.7910/DVN/VVW76J#Income_at_p10_averaging_men_and_women",
       "subject_label": "Income at p10, averaging men and women",
       "predicate_id": "skos:relatedMatch",
-      "object_id": "cdif:concept/income_p10_average",
-      "object_label": "income_p10_average",
+      "object_id": "cdif:concept/income_p10_gender_average",
+      "object_label": "income_p10_gender_average",
       "mapping_justification": "cdif:AIPredictionMatching",
       "similarity_score": 0.7521,
       "similarity_measure": "cdif-leppard:appnp_gnn_bridge",
@@ -4183,7 +4265,7 @@
       "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
       "review_status": "machine_predicted",
       "reviewer_id": "",
-      "source_evidence": "https://doi.org/10.7910/DVN/VVW76J | The 10th percentile of income, averaged across males and females.",
+      "source_evidence": "https://doi.org/10.7910/DVN/VVW76J | The 10th percentile of income, averaged across men and women.",
       "mapping_tool": "codata/cdif-leppard",
       "mapping_date": "2026-12-26",
       "comment": "candidate_cross_domain_gnn_bridge"
@@ -4201,7 +4283,7 @@
       "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
       "review_status": "machine_predicted",
       "reviewer_id": "",
-      "source_evidence": "https://doi.org/10.7910/DVN/VVW76J | Correlation coefficient relating to female income.",
+      "source_evidence": "https://doi.org/10.7910/DVN/VVW76J | Correlation coefficient related to income for females.",
       "mapping_tool": "codata/cdif-leppard",
       "mapping_date": "2026-12-26",
       "comment": "candidate_cross_domain_gnn_bridge"
@@ -4219,7 +4301,7 @@
       "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
       "review_status": "machine_predicted",
       "reviewer_id": "",
-      "source_evidence": "https://doi.org/10.7910/DVN/VVW76J | Correlation coefficient relating to male income.",
+      "source_evidence": "https://doi.org/10.7910/DVN/VVW76J | Correlation coefficient related to income for males.",
       "mapping_tool": "codata/cdif-leppard",
       "mapping_date": "2026-12-26",
       "comment": "candidate_cross_domain_gnn_bridge"
@@ -4228,8 +4310,8 @@
       "subject_id": "https://doi.org/10.7910/DVN/VVW76J#rho_M_le_IncomeControl",
       "subject_label": "rho_M_le_IncomeControl",
       "predicate_id": "skos:relatedMatch",
-      "object_id": "cdif:concept/rho_male_life_expectancy_income_control",
-      "object_label": "rho_male_life_expectancy_income_control",
+      "object_id": "cdif:concept/rho_male_le_income_control",
+      "object_label": "rho_male_le_income_control",
       "mapping_justification": "cdif:AIPredictionMatching",
       "similarity_score": 0.7333,
       "similarity_measure": "cdif-leppard:appnp_gnn_bridge",
@@ -4237,7 +4319,7 @@
       "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
       "review_status": "machine_predicted",
       "reviewer_id": "",
-      "source_evidence": "https://doi.org/10.7910/DVN/VVW76J | Correlation (rho) for male life expectancy controlling for income.",
+      "source_evidence": "https://doi.org/10.7910/DVN/VVW76J | Correlation (rho) between life expectancy and income control for males.",
       "mapping_tool": "codata/cdif-leppard",
       "mapping_date": "2026-12-26",
       "comment": "candidate_cross_domain_gnn_bridge"
@@ -4246,8 +4328,8 @@
       "subject_id": "https://doi.org/10.7910/DVN/VVW76J#rho_F_le_IncomeControl",
       "subject_label": "rho_F_le_IncomeControl",
       "predicate_id": "skos:relatedMatch",
-      "object_id": "cdif:concept/rho_female_life_expectancy_income_control",
-      "object_label": "rho_female_life_expectancy_income_control",
+      "object_id": "cdif:concept/rho_female_le_income_control",
+      "object_label": "rho_female_le_income_control",
       "mapping_justification": "cdif:AIPredictionMatching",
       "similarity_score": 0.7214,
       "similarity_measure": "cdif-leppard:appnp_gnn_bridge",
@@ -4255,7 +4337,7 @@
       "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
       "review_status": "machine_predicted",
       "reviewer_id": "",
-      "source_evidence": "https://doi.org/10.7910/DVN/VVW76J | Correlation (rho) for female life expectancy controlling for income.",
+      "source_evidence": "https://doi.org/10.7910/DVN/VVW76J | Correlation (rho) between life expectancy and income control for females.",
       "mapping_tool": "codata/cdif-leppard",
       "mapping_date": "2026-12-26",
       "comment": "candidate_cross_domain_gnn_bridge"
@@ -4273,7 +4355,7 @@
       "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
       "review_status": "machine_predicted",
       "reviewer_id": "",
-      "source_evidence": "https://doi.org/10.7910/DVN/VVW76J | The median value of housing units in the study area.",
+      "source_evidence": "https://doi.org/10.7910/DVN/VVW76J | The median value of residential housing units.",
       "mapping_tool": "codata/cdif-leppard",
       "mapping_date": "2026-12-26",
       "comment": "candidate_cross_domain_gnn_bridge"
@@ -4291,7 +4373,25 @@
       "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
       "review_status": "machine_predicted",
       "reviewer_id": "",
-      "source_evidence": "https://doi.org/10.7910/DVN/VVW76J | The national mean income at the 5th percentile for males across pooled ages and years.",
+      "source_evidence": "https://doi.org/10.7910/DVN/VVW76J | The national mean income at the 5th percentile for males, pooled across ages and years.",
+      "mapping_tool": "codata/cdif-leppard",
+      "mapping_date": "2026-12-26",
+      "comment": "candidate_cross_domain_gnn_bridge"
+    },
+    {
+      "subject_id": "https://doi.org/10.7910/DVN/VVW76J#Table1_100MostPopulatedCommutingZones_RankedbyAverageBottomQuartileLifeExpectancy",
+      "subject_label": "Table1:100MostPopulatedCommutingZones,RankedbyAverageBottomQuartileLifeExpectancy",
+      "predicate_id": "skos:relatedMatch",
+      "object_id": "cdif:concept/rank_bottom_quartile_life_expectancy",
+      "object_label": "rank_bottom_quartile_life_expectancy",
+      "mapping_justification": "cdif:AIPredictionMatching",
+      "similarity_score": 0.7075,
+      "similarity_measure": "cdif-leppard:appnp_gnn_bridge",
+      "confidence": "",
+      "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
+      "review_status": "machine_predicted",
+      "reviewer_id": "",
+      "source_evidence": "https://doi.org/10.7910/DVN/VVW76J | Rank of the 100 most populated commuting zones based on bottom quartile life expectancy.",
       "mapping_tool": "codata/cdif-leppard",
       "mapping_date": "2026-12-26",
       "comment": "candidate_cross_domain_gnn_bridge"
@@ -4309,7 +4409,7 @@
       "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
       "review_status": "machine_predicted",
       "reviewer_id": "",
-      "source_evidence": "https://www.kaggle.com/datasets/mjshri23/life-expectancy-and-socio-economic-world-bank/versions/1 | Categorical classification of countries based on income level.",
+      "source_evidence": "https://www.kaggle.com/datasets/mjshri23/life-expectancy-and-socio-economic-world-bank/versions/1 | Categorical classification of countries by income level (e.g., Low, Middle, High).",
       "mapping_tool": "codata/cdif-leppard",
       "mapping_date": "2026-12-26",
       "comment": "candidate_cross_domain_gnn_bridge"
@@ -4327,7 +4427,7 @@
       "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
       "review_status": "machine_predicted",
       "reviewer_id": "",
-      "source_evidence": "https://huggingface.co/datasets/Deydeyi/life-expectancy | An index representing the composition of income and resources.",
+      "source_evidence": "https://huggingface.co/datasets/Deydeyi/life-expectancy | An index measuring the composition of income resources.",
       "mapping_tool": "codata/cdif-leppard",
       "mapping_date": "2026-12-26",
       "comment": "candidate_cross_domain_gnn_bridge"
@@ -4381,7 +4481,7 @@
       "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
       "review_status": "machine_predicted",
       "reviewer_id": "",
-      "source_evidence": "https://www.kaggle.com/datasets/mjshri23/life-expectancy-and-socio-economic-world-bank/versions/1 | Measure of perceived public sector corruption.",
+      "source_evidence": "https://www.kaggle.com/datasets/mjshri23/life-expectancy-and-socio-economic-world-bank/versions/1 | Measure of perceived corruption within a country.",
       "mapping_tool": "codata/cdif-leppard",
       "mapping_date": "2026-12-26",
       "comment": "candidate_cross_domain_gnn_bridge"
@@ -4399,7 +4499,7 @@
       "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
       "review_status": "machine_predicted",
       "reviewer_id": "",
-      "source_evidence": "https://huggingface.co/datasets/HHS-Official/us-state-life-expectancy-by-sex-2020 | Life expectancy value by sex for US states.",
+      "source_evidence": "https://huggingface.co/datasets/HHS-Official/us-state-life-expectancy-by-sex-2020 | Life expectancy measurement.",
       "mapping_tool": "codata/cdif-leppard",
       "mapping_date": "2026-12-26",
       "comment": "candidate_cross_domain_gnn_bridge"
@@ -4417,7 +4517,7 @@
       "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
       "review_status": "machine_predicted",
       "reviewer_id": "",
-      "source_evidence": "https://www.kaggle.com/datasets/mjshri23/life-expectancy-and-socio-economic-world-bank/versions/1 | The rate or count of injuries within the population.",
+      "source_evidence": "https://www.kaggle.com/datasets/mjshri23/life-expectancy-and-socio-economic-world-bank/versions/1 | Number or rate of injuries in the population.",
       "mapping_tool": "codata/cdif-leppard",
       "mapping_date": "2026-12-26",
       "comment": "candidate_cross_domain_gnn_bridge"
@@ -4426,8 +4526,8 @@
       "subject_id": "https://www.kaggle.com/datasets/mjshri23/life-expectancy-and-socio-economic-world-bank/versions/1#Health_Expenditure",
       "subject_label": "Health Expenditure %",
       "predicate_id": "skos:relatedMatch",
-      "object_id": "cdif:concept/health_expenditure_percentage",
-      "object_label": "health_expenditure_percentage",
+      "object_id": "cdif:concept/health_expenditure_pct_gdp",
+      "object_label": "health_expenditure_pct_gdp",
       "mapping_justification": "cdif:AIPredictionMatching",
       "similarity_score": 0.6681,
       "similarity_measure": "cdif-leppard:appnp_gnn_bridge",
@@ -4435,7 +4535,7 @@
       "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
       "review_status": "machine_predicted",
       "reviewer_id": "",
-      "source_evidence": "https://www.kaggle.com/datasets/mjshri23/life-expectancy-and-socio-economic-world-bank/versions/1 | Health expenditure as a percentage of total expenditure or GDP.",
+      "source_evidence": "https://www.kaggle.com/datasets/mjshri23/life-expectancy-and-socio-economic-world-bank/versions/1 | Health expenditure as a percentage of GDP.",
       "mapping_tool": "codata/cdif-leppard",
       "mapping_date": "2026-12-26",
       "comment": "candidate_cross_domain_gnn_bridge"
@@ -4444,8 +4544,8 @@
       "subject_id": "https://www.kaggle.com/datasets/mjshri23/life-expectancy-and-socio-economic-world-bank/versions/1#Education_Expenditure",
       "subject_label": "Education Expenditure %",
       "predicate_id": "skos:relatedMatch",
-      "object_id": "cdif:concept/education_expenditure_percentage",
-      "object_label": "education_expenditure_percentage",
+      "object_id": "cdif:concept/education_expenditure_pct_gdp",
+      "object_label": "education_expenditure_pct_gdp",
       "mapping_justification": "cdif:AIPredictionMatching",
       "similarity_score": 0.6624,
       "similarity_measure": "cdif-leppard:appnp_gnn_bridge",
@@ -4453,7 +4553,7 @@
       "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
       "review_status": "machine_predicted",
       "reviewer_id": "",
-      "source_evidence": "https://www.kaggle.com/datasets/mjshri23/life-expectancy-and-socio-economic-world-bank/versions/1 | Education expenditure as a percentage of total expenditure or GDP.",
+      "source_evidence": "https://www.kaggle.com/datasets/mjshri23/life-expectancy-and-socio-economic-world-bank/versions/1 | Education expenditure as a percentage of GDP.",
       "mapping_tool": "codata/cdif-leppard",
       "mapping_date": "2026-12-26",
       "comment": "candidate_cross_domain_gnn_bridge"
@@ -4462,8 +4562,8 @@
       "subject_id": "https://www.kaggle.com/datasets/mjshri23/life-expectancy-and-socio-economic-world-bank/versions/1#NonCommunicable",
       "subject_label": "NonCommunicable",
       "predicate_id": "skos:relatedMatch",
-      "object_id": "cdif:concept/non_communicable_disease_rate",
-      "object_label": "non_communicable_disease_rate",
+      "object_id": "cdif:concept/non_communicable_disease_burden",
+      "object_label": "non_communicable_disease_burden",
       "mapping_justification": "cdif:AIPredictionMatching",
       "similarity_score": 0.6615,
       "similarity_measure": "cdif-leppard:appnp_gnn_bridge",
@@ -4471,7 +4571,7 @@
       "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
       "review_status": "machine_predicted",
       "reviewer_id": "",
-      "source_evidence": "https://www.kaggle.com/datasets/mjshri23/life-expectancy-and-socio-economic-world-bank/versions/1 | The prevalence or death rate from non-communicable diseases.",
+      "source_evidence": "https://www.kaggle.com/datasets/mjshri23/life-expectancy-and-socio-economic-world-bank/versions/1 | Prevalence or death rate from non-communicable diseases.",
       "mapping_tool": "codata/cdif-leppard",
       "mapping_date": "2026-12-26",
       "comment": "candidate_cross_domain_gnn_bridge"
@@ -4480,8 +4580,8 @@
       "subject_id": "https://www.kaggle.com/datasets/mjshri23/life-expectancy-and-socio-economic-world-bank/versions/1#Life_Expectancy_World_Bank",
       "subject_label": "Life Expectancy World Bank",
       "predicate_id": "skos:relatedMatch",
-      "object_id": "cdif:concept/life_expectancy_world_bank",
-      "object_label": "life_expectancy_world_bank",
+      "object_id": "cdif:concept/life_expectancy_wb",
+      "object_label": "life_expectancy_wb",
       "mapping_justification": "cdif:AIPredictionMatching",
       "similarity_score": 0.6607,
       "similarity_measure": "cdif-leppard:appnp_gnn_bridge",
@@ -4498,8 +4598,8 @@
       "subject_id": "https://www.kaggle.com/datasets/mjshri23/life-expectancy-and-socio-economic-world-bank/versions/1#Communicable",
       "subject_label": "Communicable",
       "predicate_id": "skos:relatedMatch",
-      "object_id": "cdif:concept/communicable_disease_rate",
-      "object_label": "communicable_disease_rate",
+      "object_id": "cdif:concept/communicable_disease_burden",
+      "object_label": "communicable_disease_burden",
       "mapping_justification": "cdif:AIPredictionMatching",
       "similarity_score": 0.6553,
       "similarity_measure": "cdif-leppard:appnp_gnn_bridge",
@@ -4507,7 +4607,7 @@
       "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
       "review_status": "machine_predicted",
       "reviewer_id": "",
-      "source_evidence": "https://www.kaggle.com/datasets/mjshri23/life-expectancy-and-socio-economic-world-bank/versions/1 | The prevalence or death rate from communicable diseases.",
+      "source_evidence": "https://www.kaggle.com/datasets/mjshri23/life-expectancy-and-socio-economic-world-bank/versions/1 | Prevalence or death rate from communicable diseases.",
       "mapping_tool": "codata/cdif-leppard",
       "mapping_date": "2026-12-26",
       "comment": "candidate_cross_domain_gnn_bridge"
@@ -4525,7 +4625,7 @@
       "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
       "review_status": "machine_predicted",
       "reviewer_id": "",
-      "source_evidence": "https://huggingface.co/datasets/Deydeyi/life-expectancy | Total amount of money spent by an individual or household.",
+      "source_evidence": "https://huggingface.co/datasets/Deydeyi/life-expectancy | Total expenditure per person.",
       "mapping_tool": "codata/cdif-leppard",
       "mapping_date": "2026-12-26",
       "comment": "candidate_cross_domain_gnn_bridge"
@@ -4543,7 +4643,7 @@
       "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
       "review_status": "machine_predicted",
       "reviewer_id": "",
-      "source_evidence": "https://www.kaggle.com/datasets/mjshri23/life-expectancy-and-socio-economic-world-bank/versions/1 | The percentage of the labor force that is unemployed.",
+      "source_evidence": "https://www.kaggle.com/datasets/mjshri23/life-expectancy-and-socio-economic-world-bank/versions/1 | Percentage of the labor force that is unemployed.",
       "mapping_tool": "codata/cdif-leppard",
       "mapping_date": "2026-12-26",
       "comment": "candidate_cross_domain_gnn_bridge"
@@ -4561,7 +4661,7 @@
       "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
       "review_status": "machine_predicted",
       "reviewer_id": "",
-      "source_evidence": "https://doi.org/10.7910/DVN/ODQWMF | The proportion of expenditure dedicated only to consumption.",
+      "source_evidence": "https://doi.org/10.7910/DVN/ODQWMF | Share of expenditure allocated to consumption only.",
       "mapping_tool": "codata/cdif-leppard",
       "mapping_date": "2026-12-26",
       "comment": "candidate_cross_domain_gnn_bridge"
@@ -4588,8 +4688,8 @@
       "subject_id": "https://www.kaggle.com/datasets/iamsouravbanerjee/human-development-index-dataset/versions/7#Life_Expectancy_at_Birth_1992",
       "subject_label": "Life Expectancy at Birth (1992)",
       "predicate_id": "skos:relatedMatch",
-      "object_id": "cdif:concept/life_expectancy_at_birth_1992",
-      "object_label": "life_expectancy_at_birth_1992",
+      "object_id": "cdif:concept/life_expectancy_1992",
+      "object_label": "life_expectancy_1992",
       "mapping_justification": "cdif:AIPredictionMatching",
       "similarity_score": 0.6496,
       "similarity_measure": "cdif-leppard:appnp_gnn_bridge",
@@ -4597,7 +4697,7 @@
       "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
       "review_status": "machine_predicted",
       "reviewer_id": "",
-      "source_evidence": "https://www.kaggle.com/datasets/iamsouravbanerjee/human-development-index-dataset/versions/7 | Life expectancy at birth for the year 1992.",
+      "source_evidence": "https://www.kaggle.com/datasets/iamsouravbanerjee/human-development-index-dataset/versions/7 | Life expectancy at birth in the year 1992.",
       "mapping_tool": "codata/cdif-leppard",
       "mapping_date": "2026-12-26",
       "comment": "candidate_cross_domain_gnn_bridge"
@@ -4624,8 +4724,8 @@
       "subject_id": "https://www.kaggle.com/datasets/iamsouravbanerjee/human-development-index-dataset/versions/7#Life_Expectancy_at_Birth_1993",
       "subject_label": "Life Expectancy at Birth (1993)",
       "predicate_id": "skos:relatedMatch",
-      "object_id": "cdif:concept/life_expectancy_at_birth_1993",
-      "object_label": "life_expectancy_at_birth_1993",
+      "object_id": "cdif:concept/life_expectancy_1993",
+      "object_label": "life_expectancy_1993",
       "mapping_justification": "cdif:AIPredictionMatching",
       "similarity_score": 0.649,
       "similarity_measure": "cdif-leppard:appnp_gnn_bridge",
@@ -4633,7 +4733,7 @@
       "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
       "review_status": "machine_predicted",
       "reviewer_id": "",
-      "source_evidence": "https://www.kaggle.com/datasets/iamsouravbanerjee/human-development-index-dataset/versions/7 | Life expectancy at birth for the year 1993.",
+      "source_evidence": "https://www.kaggle.com/datasets/iamsouravbanerjee/human-development-index-dataset/versions/7 | Life expectancy at birth in the year 1993.",
       "mapping_tool": "codata/cdif-leppard",
       "mapping_date": "2026-12-26",
       "comment": "candidate_cross_domain_gnn_bridge"
@@ -4642,8 +4742,8 @@
       "subject_id": "https://www.kaggle.com/datasets/iamsouravbanerjee/human-development-index-dataset/versions/7#Life_Expectancy_at_Birth_1994",
       "subject_label": "Life Expectancy at Birth (1994)",
       "predicate_id": "skos:relatedMatch",
-      "object_id": "cdif:concept/life_expectancy_at_birth_1994",
-      "object_label": "life_expectancy_at_birth_1994",
+      "object_id": "cdif:concept/life_expectancy_1994",
+      "object_label": "life_expectancy_1994",
       "mapping_justification": "cdif:AIPredictionMatching",
       "similarity_score": 0.6485,
       "similarity_measure": "cdif-leppard:appnp_gnn_bridge",
@@ -4651,7 +4751,7 @@
       "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
       "review_status": "machine_predicted",
       "reviewer_id": "",
-      "source_evidence": "https://www.kaggle.com/datasets/iamsouravbanerjee/human-development-index-dataset/versions/7 | Life expectancy at birth for the year 1994.",
+      "source_evidence": "https://www.kaggle.com/datasets/iamsouravbanerjee/human-development-index-dataset/versions/7 | Life expectancy at birth in the year 1994.",
       "mapping_tool": "codata/cdif-leppard",
       "mapping_date": "2026-12-26",
       "comment": "candidate_cross_domain_gnn_bridge"
@@ -4660,8 +4760,8 @@
       "subject_id": "https://www.kaggle.com/datasets/iamsouravbanerjee/human-development-index-dataset/versions/7#Life_Expectancy_at_Birth_1997",
       "subject_label": "Life Expectancy at Birth (1997)",
       "predicate_id": "skos:relatedMatch",
-      "object_id": "cdif:concept/life_expectancy_at_birth_1997",
-      "object_label": "life_expectancy_at_birth_1997",
+      "object_id": "cdif:concept/life_expectancy_1997",
+      "object_label": "life_expectancy_1997",
       "mapping_justification": "cdif:AIPredictionMatching",
       "similarity_score": 0.6485,
       "similarity_measure": "cdif-leppard:appnp_gnn_bridge",
@@ -4669,7 +4769,7 @@
       "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
       "review_status": "machine_predicted",
       "reviewer_id": "",
-      "source_evidence": "https://www.kaggle.com/datasets/iamsouravbanerjee/human-development-index-dataset/versions/7 | Life expectancy at birth for the year 1997.",
+      "source_evidence": "https://www.kaggle.com/datasets/iamsouravbanerjee/human-development-index-dataset/versions/7 | Life expectancy at birth in the year 1997.",
       "mapping_tool": "codata/cdif-leppard",
       "mapping_date": "2026-12-26",
       "comment": "candidate_cross_domain_gnn_bridge"
@@ -4678,8 +4778,8 @@
       "subject_id": "https://www.kaggle.com/datasets/iamsouravbanerjee/human-development-index-dataset/versions/7#Life_Expectancy_at_Birth_1991",
       "subject_label": "Life Expectancy at Birth (1991)",
       "predicate_id": "skos:relatedMatch",
-      "object_id": "cdif:concept/life_expectancy_at_birth_1991",
-      "object_label": "life_expectancy_at_birth_1991",
+      "object_id": "cdif:concept/life_expectancy_1991",
+      "object_label": "life_expectancy_1991",
       "mapping_justification": "cdif:AIPredictionMatching",
       "similarity_score": 0.6461,
       "similarity_measure": "cdif-leppard:appnp_gnn_bridge",
@@ -4687,7 +4787,7 @@
       "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
       "review_status": "machine_predicted",
       "reviewer_id": "",
-      "source_evidence": "https://www.kaggle.com/datasets/iamsouravbanerjee/human-development-index-dataset/versions/7 | Life expectancy at birth for the year 1991.",
+      "source_evidence": "https://www.kaggle.com/datasets/iamsouravbanerjee/human-development-index-dataset/versions/7 | Life expectancy at birth in the year 1991.",
       "mapping_tool": "codata/cdif-leppard",
       "mapping_date": "2026-12-26",
       "comment": "candidate_cross_domain_gnn_bridge"
@@ -4696,8 +4796,8 @@
       "subject_id": "https://www.kaggle.com/datasets/iamsouravbanerjee/human-development-index-dataset/versions/7#Life_Expectancy_at_Birth_1996",
       "subject_label": "Life Expectancy at Birth (1996)",
       "predicate_id": "skos:relatedMatch",
-      "object_id": "cdif:concept/life_expectancy_at_birth_1996",
-      "object_label": "life_expectancy_at_birth_1996",
+      "object_id": "cdif:concept/life_expectancy_1996",
+      "object_label": "life_expectancy_1996",
       "mapping_justification": "cdif:AIPredictionMatching",
       "similarity_score": 0.6458,
       "similarity_measure": "cdif-leppard:appnp_gnn_bridge",
@@ -4705,7 +4805,7 @@
       "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
       "review_status": "machine_predicted",
       "reviewer_id": "",
-      "source_evidence": "https://www.kaggle.com/datasets/iamsouravbanerjee/human-development-index-dataset/versions/7 | Life expectancy at birth for the year 1996.",
+      "source_evidence": "https://www.kaggle.com/datasets/iamsouravbanerjee/human-development-index-dataset/versions/7 | Life expectancy at birth in the year 1996.",
       "mapping_tool": "codata/cdif-leppard",
       "mapping_date": "2026-12-26",
       "comment": "candidate_cross_domain_gnn_bridge"
@@ -4714,8 +4814,8 @@
       "subject_id": "https://www.kaggle.com/datasets/iamsouravbanerjee/human-development-index-dataset/versions/7#Life_Expectancy_at_Birth_1998",
       "subject_label": "Life Expectancy at Birth (1998)",
       "predicate_id": "skos:relatedMatch",
-      "object_id": "cdif:concept/life_expectancy_at_birth_1998",
-      "object_label": "life_expectancy_at_birth_1998",
+      "object_id": "cdif:concept/life_expectancy_1998",
+      "object_label": "life_expectancy_1998",
       "mapping_justification": "cdif:AIPredictionMatching",
       "similarity_score": 0.6455,
       "similarity_measure": "cdif-leppard:appnp_gnn_bridge",
@@ -4723,7 +4823,7 @@
       "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
       "review_status": "machine_predicted",
       "reviewer_id": "",
-      "source_evidence": "https://www.kaggle.com/datasets/iamsouravbanerjee/human-development-index-dataset/versions/7 | Life expectancy at birth for the year 1998.",
+      "source_evidence": "https://www.kaggle.com/datasets/iamsouravbanerjee/human-development-index-dataset/versions/7 | Life expectancy at birth in the year 1998.",
       "mapping_tool": "codata/cdif-leppard",
       "mapping_date": "2026-12-26",
       "comment": "candidate_cross_domain_gnn_bridge"
@@ -4741,7 +4841,7 @@
       "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
       "review_status": "machine_predicted",
       "reviewer_id": "",
-      "source_evidence": "https://doi.org/10.7910/DVN/ODQWMF | Expenditure share for low-income groups (version 2).",
+      "source_evidence": "https://doi.org/10.7910/DVN/ODQWMF | Expenditure share for low-income individuals (version 2).",
       "mapping_tool": "codata/cdif-leppard",
       "mapping_date": "2026-12-26",
       "comment": "candidate_cross_domain_gnn_bridge"
@@ -4759,7 +4859,7 @@
       "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
       "review_status": "machine_predicted",
       "reviewer_id": "",
-      "source_evidence": "https://huggingface.co/datasets/Deydeyi/life-expectancy | The percentage of income spent on expenditures.",
+      "source_evidence": "https://huggingface.co/datasets/Deydeyi/life-expectancy | Percentage of income spent on expenditures.",
       "mapping_tool": "codata/cdif-leppard",
       "mapping_date": "2026-12-26",
       "comment": "candidate_cross_domain_gnn_bridge"
@@ -4768,8 +4868,8 @@
       "subject_id": "https://www.kaggle.com/datasets/iamsouravbanerjee/human-development-index-dataset/versions/7#Life_Expectancy_at_Birth_1990",
       "subject_label": "Life Expectancy at Birth (1990)",
       "predicate_id": "skos:relatedMatch",
-      "object_id": "cdif:concept/life_expectancy_at_birth_1990",
-      "object_label": "life_expectancy_at_birth_1990",
+      "object_id": "cdif:concept/life_expectancy_1990",
+      "object_label": "life_expectancy_1990",
       "mapping_justification": "cdif:AIPredictionMatching",
       "similarity_score": 0.643,
       "similarity_measure": "cdif-leppard:appnp_gnn_bridge",
@@ -4777,7 +4877,7 @@
       "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
       "review_status": "machine_predicted",
       "reviewer_id": "",
-      "source_evidence": "https://www.kaggle.com/datasets/iamsouravbanerjee/human-development-index-dataset/versions/7 | Life expectancy at birth for the year 1990.",
+      "source_evidence": "https://www.kaggle.com/datasets/iamsouravbanerjee/human-development-index-dataset/versions/7 | Life expectancy at birth in the year 1990.",
       "mapping_tool": "codata/cdif-leppard",
       "mapping_date": "2026-12-26",
       "comment": "candidate_cross_domain_gnn_bridge"
@@ -4804,8 +4904,8 @@
       "subject_id": "https://www.kaggle.com/datasets/iamsouravbanerjee/human-development-index-dataset/versions/7#Life_Expectancy_at_Birth_1995",
       "subject_label": "Life Expectancy at Birth (1995)",
       "predicate_id": "skos:relatedMatch",
-      "object_id": "cdif:concept/life_expectancy_at_birth_1995",
-      "object_label": "life_expectancy_at_birth_1995",
+      "object_id": "cdif:concept/life_expectancy_1995",
+      "object_label": "life_expectancy_1995",
       "mapping_justification": "cdif:AIPredictionMatching",
       "similarity_score": 0.6424,
       "similarity_measure": "cdif-leppard:appnp_gnn_bridge",
@@ -4813,7 +4913,7 @@
       "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
       "review_status": "machine_predicted",
       "reviewer_id": "",
-      "source_evidence": "https://www.kaggle.com/datasets/iamsouravbanerjee/human-development-index-dataset/versions/7 | Life expectancy at birth for the year 1995.",
+      "source_evidence": "https://www.kaggle.com/datasets/iamsouravbanerjee/human-development-index-dataset/versions/7 | Life expectancy at birth in the year 1995.",
       "mapping_tool": "codata/cdif-leppard",
       "mapping_date": "2026-12-26",
       "comment": "candidate_cross_domain_gnn_bridge"
@@ -4831,7 +4931,7 @@
       "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
       "review_status": "machine_predicted",
       "reviewer_id": "",
-      "source_evidence": "https://doi.org/10.7910/DVN/ODQWMF | Expenditure share for low-income groups.",
+      "source_evidence": "https://doi.org/10.7910/DVN/ODQWMF | Expenditure share for low-income individuals.",
       "mapping_tool": "codata/cdif-leppard",
       "mapping_date": "2026-12-26",
       "comment": "candidate_cross_domain_gnn_bridge"
@@ -4840,8 +4940,8 @@
       "subject_id": "https://www.kaggle.com/datasets/iamsouravbanerjee/human-development-index-dataset/versions/7#Life_Expectancy_at_Birth_1999",
       "subject_label": "Life Expectancy at Birth (1999)",
       "predicate_id": "skos:relatedMatch",
-      "object_id": "cdif:concept/life_expectancy_at_birth_1999",
-      "object_label": "life_expectancy_at_birth_1999",
+      "object_id": "cdif:concept/life_expectancy_1999",
+      "object_label": "life_expectancy_1999",
       "mapping_justification": "cdif:AIPredictionMatching",
       "similarity_score": 0.6419,
       "similarity_measure": "cdif-leppard:appnp_gnn_bridge",
@@ -4849,7 +4949,7 @@
       "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
       "review_status": "machine_predicted",
       "reviewer_id": "",
-      "source_evidence": "https://www.kaggle.com/datasets/iamsouravbanerjee/human-development-index-dataset/versions/7 | Life expectancy at birth for the year 1999.",
+      "source_evidence": "https://www.kaggle.com/datasets/iamsouravbanerjee/human-development-index-dataset/versions/7 | Life expectancy at birth in the year 1999.",
       "mapping_tool": "codata/cdif-leppard",
       "mapping_date": "2026-12-26",
       "comment": "candidate_cross_domain_gnn_bridge"
@@ -4867,7 +4967,7 @@
       "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
       "review_status": "machine_predicted",
       "reviewer_id": "",
-      "source_evidence": "https://huggingface.co/datasets/Deydeyi/life-expectancy | The percentage of the population vaccinated against polio.",
+      "source_evidence": "https://huggingface.co/datasets/Deydeyi/life-expectancy | Polio vaccination rate in the population.",
       "mapping_tool": "codata/cdif-leppard",
       "mapping_date": "2026-12-26",
       "comment": "candidate_cross_domain_gnn_bridge"
@@ -4885,7 +4985,7 @@
       "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
       "review_status": "machine_predicted",
       "reviewer_id": "",
-      "source_evidence": "https://huggingface.co/datasets/Deydeyi/life-expectancy | The average number of years of schooling completed.",
+      "source_evidence": "https://huggingface.co/datasets/Deydeyi/life-expectancy | Average number of years of schooling.",
       "mapping_tool": "codata/cdif-leppard",
       "mapping_date": "2026-12-26",
       "comment": "candidate_cross_domain_gnn_bridge"
@@ -4903,7 +5003,7 @@
       "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
       "review_status": "machine_predicted",
       "reviewer_id": "",
-      "source_evidence": "https://huggingface.co/datasets/Deydeyi/life-expectancy | The probability of dying between 15 and 60 years of age.",
+      "source_evidence": "https://huggingface.co/datasets/Deydeyi/life-expectancy | Death rate among adults.",
       "mapping_tool": "codata/cdif-leppard",
       "mapping_date": "2026-12-26",
       "comment": "candidate_cross_domain_gnn_bridge"
@@ -4921,7 +5021,7 @@
       "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
       "review_status": "machine_predicted",
       "reviewer_id": "",
-      "source_evidence": "https://doi.org/10.7910/DVN/ODQWMF | Expenditure share for high-income groups.",
+      "source_evidence": "https://doi.org/10.7910/DVN/ODQWMF | Expenditure share for high-income individuals.",
       "mapping_tool": "codata/cdif-leppard",
       "mapping_date": "2026-12-26",
       "comment": "candidate_cross_domain_gnn_bridge"
@@ -4939,7 +5039,7 @@
       "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
       "review_status": "machine_predicted",
       "reviewer_id": "",
-      "source_evidence": "https://huggingface.co/datasets/jason1966/abbas829_life-expectancy-at-birth-total-years | Life expectancy at birth for the year 1973.",
+      "source_evidence": "https://huggingface.co/datasets/jason1966/abbas829_life-expectancy-at-birth-total-years | Life expectancy at birth in the year 1973.",
       "mapping_tool": "codata/cdif-leppard",
       "mapping_date": "2026-12-26",
       "comment": "candidate_cross_domain_gnn_bridge"
@@ -4975,7 +5075,7 @@
       "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
       "review_status": "machine_predicted",
       "reviewer_id": "",
-      "source_evidence": "https://doi.org/10.7910/DVN/ODQWMF | Expenditure share for middle-income groups (version 2).",
+      "source_evidence": "https://doi.org/10.7910/DVN/ODQWMF | Expenditure share for middle-income individuals (version 2).",
       "mapping_tool": "codata/cdif-leppard",
       "mapping_date": "2026-12-26",
       "comment": "candidate_cross_domain_gnn_bridge"
@@ -4993,7 +5093,7 @@
       "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
       "review_status": "machine_predicted",
       "reviewer_id": "",
-      "source_evidence": "https://huggingface.co/datasets/Deydeyi/life-expectancy | The percentage of the population vaccinated against measles.",
+      "source_evidence": "https://huggingface.co/datasets/Deydeyi/life-expectancy | Measles vaccination rate in the population.",
       "mapping_tool": "codata/cdif-leppard",
       "mapping_date": "2026-12-26",
       "comment": "candidate_cross_domain_gnn_bridge"
@@ -5011,7 +5111,7 @@
       "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
       "review_status": "machine_predicted",
       "reviewer_id": "",
-      "source_evidence": "https://doi.org/10.7910/DVN/ODQWMF | Expenditure share for middle-income groups.",
+      "source_evidence": "https://doi.org/10.7910/DVN/ODQWMF | Expenditure share for middle-income individuals.",
       "mapping_tool": "codata/cdif-leppard",
       "mapping_date": "2026-12-26",
       "comment": "candidate_cross_domain_gnn_bridge"
@@ -5029,7 +5129,7 @@
       "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
       "review_status": "machine_predicted",
       "reviewer_id": "",
-      "source_evidence": "https://huggingface.co/datasets/jason1966/abbas829_life-expectancy-at-birth-total-years | Life expectancy at birth for the year 1966.",
+      "source_evidence": "https://huggingface.co/datasets/jason1966/abbas829_life-expectancy-at-birth-total-years | Life expectancy at birth in the year 1966.",
       "mapping_tool": "codata/cdif-leppard",
       "mapping_date": "2026-12-26",
       "comment": "candidate_cross_domain_gnn_bridge"
@@ -5047,7 +5147,7 @@
       "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
       "review_status": "machine_predicted",
       "reviewer_id": "",
-      "source_evidence": "https://huggingface.co/datasets/Deydeyi/life-expectancy | The number of infant deaths per 1,000 live births.",
+      "source_evidence": "https://huggingface.co/datasets/Deydeyi/life-expectancy | Number of infant deaths per 1,000 live births.",
       "mapping_tool": "codata/cdif-leppard",
       "mapping_date": "2026-12-26",
       "comment": "candidate_cross_domain_gnn_bridge"
@@ -5065,7 +5165,7 @@
       "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
       "review_status": "machine_predicted",
       "reviewer_id": "",
-      "source_evidence": "https://doi.org/10.7910/DVN/ODQWMF | The share of income spent on specific expenditures.",
+      "source_evidence": "https://doi.org/10.7910/DVN/ODQWMF | Overall expenditure share.",
       "mapping_tool": "codata/cdif-leppard",
       "mapping_date": "2026-12-26",
       "comment": "candidate_cross_domain_gnn_bridge"
@@ -5083,7 +5183,7 @@
       "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
       "review_status": "machine_predicted",
       "reviewer_id": "",
-      "source_evidence": "https://huggingface.co/datasets/jason1966/abbas829_life-expectancy-at-birth-total-years | Life expectancy at birth for the year 1970.",
+      "source_evidence": "https://huggingface.co/datasets/jason1966/abbas829_life-expectancy-at-birth-total-years | Life expectancy at birth in the year 1970.",
       "mapping_tool": "codata/cdif-leppard",
       "mapping_date": "2026-12-26",
       "comment": "candidate_cross_domain_gnn_bridge"
@@ -5101,7 +5201,7 @@
       "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
       "review_status": "machine_predicted",
       "reviewer_id": "",
-      "source_evidence": "https://huggingface.co/datasets/jason1966/abbas829_life-expectancy-at-birth-total-years | Life expectancy at birth for the year 1972.",
+      "source_evidence": "https://huggingface.co/datasets/jason1966/abbas829_life-expectancy-at-birth-total-years | Life expectancy at birth in the year 1972.",
       "mapping_tool": "codata/cdif-leppard",
       "mapping_date": "2026-12-26",
       "comment": "candidate_cross_domain_gnn_bridge"
@@ -5119,7 +5219,7 @@
       "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
       "review_status": "machine_predicted",
       "reviewer_id": "",
-      "source_evidence": "https://huggingface.co/datasets/Deydeyi/life-expectancy | The number of deaths of children under five per 1,000 live births.",
+      "source_evidence": "https://huggingface.co/datasets/Deydeyi/life-expectancy | Number of deaths of children under five per 1,000 live births.",
       "mapping_tool": "codata/cdif-leppard",
       "mapping_date": "2026-12-26",
       "comment": "candidate_cross_domain_gnn_bridge"
@@ -5128,8 +5228,8 @@
       "subject_id": "https://huggingface.co/datasets/Deydeyi/life-expectancy#Alcohol",
       "subject_label": "Alcohol",
       "predicate_id": "skos:relatedMatch",
-      "object_id": "cdif:concept/alcohol_consumption",
-      "object_label": "alcohol_consumption",
+      "object_id": "cdif:concept/alcohol_consumption_per_capita",
+      "object_label": "alcohol_consumption_per_capita",
       "mapping_justification": "cdif:AIPredictionMatching",
       "similarity_score": 0.6208,
       "similarity_measure": "cdif-leppard:appnp_gnn_bridge",
@@ -5137,7 +5237,7 @@
       "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
       "review_status": "machine_predicted",
       "reviewer_id": "",
-      "source_evidence": "https://huggingface.co/datasets/Deydeyi/life-expectancy | Alcohol consumption per capita.",
+      "source_evidence": "https://huggingface.co/datasets/Deydeyi/life-expectancy | Average alcohol consumption per capita.",
       "mapping_tool": "codata/cdif-leppard",
       "mapping_date": "2026-12-26",
       "comment": "candidate_cross_domain_gnn_bridge"
@@ -5155,7 +5255,7 @@
       "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
       "review_status": "machine_predicted",
       "reviewer_id": "",
-      "source_evidence": "https://huggingface.co/datasets/Deydeyi/life-expectancy | General measure of life expectancy. | gnn_sameAs=https://doi.org/10.7910/DVN/XRNMXK",
+      "source_evidence": "https://huggingface.co/datasets/Deydeyi/life-expectancy | Measurement of life expectancy. | gnn_sameAs=https://doi.org/10.7910/DVN/XRNMXK",
       "mapping_tool": "codata/cdif-leppard",
       "mapping_date": "2026-12-26",
       "comment": "automated_gnn_neighbor_mapping"
@@ -5173,7 +5273,7 @@
       "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
       "review_status": "machine_predicted",
       "reviewer_id": "",
-      "source_evidence": "https://huggingface.co/datasets/jason1966/abbas829_life-expectancy-at-birth-total-years | Life expectancy at birth for the year 1969.",
+      "source_evidence": "https://huggingface.co/datasets/jason1966/abbas829_life-expectancy-at-birth-total-years | Life expectancy at birth in the year 1969.",
       "mapping_tool": "codata/cdif-leppard",
       "mapping_date": "2026-12-26",
       "comment": "candidate_cross_domain_gnn_bridge"
@@ -5191,7 +5291,7 @@
       "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
       "review_status": "machine_predicted",
       "reviewer_id": "",
-      "source_evidence": "https://huggingface.co/datasets/Deydeyi/life-expectancy | The percentage of the population vaccinated against Hepatitis B.",
+      "source_evidence": "https://huggingface.co/datasets/Deydeyi/life-expectancy | Hepatitis B vaccination rate in the population.",
       "mapping_tool": "codata/cdif-leppard",
       "mapping_date": "2026-12-26",
       "comment": "candidate_cross_domain_gnn_bridge"
@@ -5209,7 +5309,25 @@
       "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
       "review_status": "machine_predicted",
       "reviewer_id": "",
-      "source_evidence": "https://huggingface.co/datasets/alexganea/refugees | Life expectancy of the refugee population.",
+      "source_evidence": "https://huggingface.co/datasets/alexganea/refugees | Life expectancy of the target population.",
+      "mapping_tool": "codata/cdif-leppard",
+      "mapping_date": "2026-12-26",
+      "comment": "candidate_cross_domain_gnn_bridge"
+    },
+    {
+      "subject_id": "https://www.kaggle.com/datasets/iamsouravbanerjee/human-development-index-dataset/versions/7#HDI_Rank_2021",
+      "subject_label": "HDI Rank (2021)",
+      "predicate_id": "skos:relatedMatch",
+      "object_id": "cdif:concept/hdi_rank_2021",
+      "object_label": "hdi_rank_2021",
+      "mapping_justification": "cdif:AIPredictionMatching",
+      "similarity_score": 0.6043,
+      "similarity_measure": "cdif-leppard:appnp_gnn_bridge",
+      "confidence": "",
+      "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
+      "review_status": "machine_predicted",
+      "reviewer_id": "",
+      "source_evidence": "https://www.kaggle.com/datasets/iamsouravbanerjee/human-development-index-dataset/versions/7 | Global rank of a country based on the Human Development Index in 2021.",
       "mapping_tool": "codata/cdif-leppard",
       "mapping_date": "2026-12-26",
       "comment": "candidate_cross_domain_gnn_bridge"
@@ -5227,7 +5345,7 @@
       "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
       "review_status": "machine_predicted",
       "reviewer_id": "",
-      "source_evidence": "https://huggingface.co/datasets/alexganea/refugees | Total market value of all final goods and services produced within a country.",
+      "source_evidence": "https://huggingface.co/datasets/alexganea/refugees | Total gross domestic product.",
       "mapping_tool": "codata/cdif-leppard",
       "mapping_date": "2026-12-26",
       "comment": "candidate_cross_domain_gnn_bridge"
@@ -5245,7 +5363,7 @@
       "confidence_calibration_status": "uncalibrated_pending_independent_expert_evaluation",
       "review_status": "machine_predicted",
       "reviewer_id": "",
-      "source_evidence": "https://huggingface.co/datasets/Deydeyi/life-expectancy | The average Body Mass Index of the population.",
+      "source_evidence": "https://huggingface.co/datasets/Deydeyi/life-expectancy | Average Body Mass Index of the population.",
       "mapping_tool": "codata/cdif-leppard",
       "mapping_date": "2026-12-26",
       "comment": "candidate_cross_domain_gnn_bridge"
