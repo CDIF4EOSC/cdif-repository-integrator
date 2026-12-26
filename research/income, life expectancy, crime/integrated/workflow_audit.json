@@ -16,8 +16,8 @@
     "terms_count": 31
   },
   "package": "research/income, life expectancy, crime",
-  "executed_at": "2026-12-26T14:52:57Z",
-  "duration_seconds": 8.78,
+  "executed_at": "2026-12-26T22:10:10Z",
+  "duration_seconds": 8.86,
   "dry_run": false,
   "harvested_datasets": [
     {

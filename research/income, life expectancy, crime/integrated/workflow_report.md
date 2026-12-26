@@ -1,7 +1,7 @@
 # CDIF Data Integration & Join Validation Report
 
 - **Package:** `research/income, life expectancy, crime`
-- **Executed At:** `2026-12-26T14:52:57Z` (8.78s)
+- **Executed At:** `2026-12-26T22:10:10Z` (8.86s)
 - **Mode:** `live harvest + join validation`
 
 ## 1. Harvested Data Files & Column Verification
