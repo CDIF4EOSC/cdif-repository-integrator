@@ -1023,6 +1023,8 @@ def main() -> None:
                         row["cdif_sssom_geo_fk"] = fk_map.get(raw_k) or fk_map.get(_normalize_geo_value(jk_col, raw_k), "")
                 integrated_path = out_dir / "integrated_dataset.csv"
                 j_cols = list(jres["joined_rows"][0].keys())
+                if "cdif_sssom_geo_fk" in j_cols:
+                    j_cols = ["cdif_sssom_geo_fk"] + [c for c in j_cols if c != "cdif_sssom_geo_fk"]
                 with integrated_path.open("w", encoding="utf-8", newline="") as f:
                     w = csv.DictWriter(f, fieldnames=j_cols)
                     w.writeheader()
