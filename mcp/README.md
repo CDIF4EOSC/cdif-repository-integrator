@@ -150,3 +150,38 @@ Edit **`~/.config/zed/settings.json`** (`zed: open settings`) and add under `con
   }
 }
 ```
+
+---
+
+### 7. Grok (xAI API / Remote MCP)
+
+Expose `http://localhost:8080/mcp` over HTTPS (e.g., `cloudflared tunnel --url http://localhost:8080`), then attach it as a remote MCP tool in xAI Responses API requests:
+```json
+{
+  "model": "grok-4",
+  "tools": [
+    {
+      "type": "mcp",
+      "server_label": "cdif-repository-integrator",
+      "server_url": "https://<your-tunnel-host>/mcp"
+    }
+  ]
+}
+```
+
+---
+
+### 8. Manus Studio
+
+1. Open **Settings → Integrations / MCP Servers → Add Custom MCP Server**.
+2. Choose **Streamable HTTP** and set Server URL to `https://<your-tunnel-host>/mcp` (or `http://localhost:8080/mcp` for local Manus desktop/CLI):
+```json
+{
+  "mcpServers": {
+    "cdif-repository-integrator": {
+      "transport": "streamable-http",
+      "url": "https://<your-tunnel-host>/mcp"
+    }
+  }
+}
+```
