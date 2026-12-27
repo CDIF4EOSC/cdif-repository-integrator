@@ -372,6 +372,80 @@ def _normalize_geo_value(col_name: str, val: Any) -> str:
     return re.sub(r"[^a-z0-9_]+", "_", s).strip("_")
 
 
+def build_sssom_dimension_crosswalk(
+    loaded_tables: List[Tuple[str, List[str], List[Dict[str, Any]]]],
+    out_dir: Path,
+) -> Dict[str, Any]:
+    """Build a canonical SSSOM dimension crosswalk (`dim_geo.sssom.tsv`) mapping observed
+    geographic values across harvested datasets to canonical `object_id` Foreign Keys
+    (`cdif_geo:<slug>` / `fips:us_state_<fips>`)."""
+    _geo_col_re = re.compile(r"^(state|country|country.?name|county|geoid|fips|census[\s_-]?tract.*id|tract)$", re.I)
+    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    seen_pairs = set()
+    rows: List[Dict[str, str]] = []
+    val_to_fk: Dict[str, str] = {}
+
+    for ds_url, cols, data_rows in loaded_tables:
+        geo_col = next((c for c in cols if _geo_col_re.match(c.strip())), None)
+        if not geo_col:
+            continue
+        is_state = bool(re.search(r"\bstate\b", geo_col, re.I))
+        for r in data_rows:
+            raw_v = str(r.get(geo_col) or "").strip()
+            if not raw_v or raw_v.lower() in ("na", "nan", "none", "null"):
+                continue
+            norm_v = _normalize_geo_value(geo_col, raw_v)
+            if not norm_v:
+                continue
+            obj_id = f"fips:{norm_v}" if (is_state and norm_v.startswith("us_state_")) else f"cdif_geo:{norm_v}"
+            subj_slug = re.sub(r"[^A-Za-z0-9_]+", "_", raw_v).strip("_") or "val"
+            subj_id = f"local:{subj_slug}"
+            val_to_fk[raw_v.lower()] = obj_id
+            val_to_fk[norm_v] = obj_id
+            pair_k = (subj_id, obj_id)
+            if pair_k in seen_pairs:
+                continue
+            seen_pairs.add(pair_k)
+            rows.append({
+                "subject_id": subj_id,
+                "subject_label": raw_v,
+                "predicate_id": "skos:exactMatch" if (is_state and norm_v.startswith("us_state_")) else "skos:relatedMatch",
+                "object_id": obj_id,
+                "object_label": norm_v,
+                "mapping_justification": "semapv:ExactStringMatching" if (is_state and norm_v.startswith("us_state_")) else "cdif:AIPredictionMatching",
+                "review_status": "source_verified" if (is_state and norm_v.startswith("us_state_")) else "machine_predicted",
+                "mapping_date": today,
+            })
+
+    cols_out = [
+        "subject_id", "subject_label", "predicate_id", "object_id", "object_label",
+        "mapping_justification", "review_status", "mapping_date",
+    ]
+    tsv_lines = [
+        "#curie_map:",
+        "#  local: https://w3id.org/cdif/local/",
+        "#  fips: https://w3id.org/cdif/fips/",
+        "#  cdif_geo: https://w3id.org/cdif/geo/",
+        "#  skos: http://www.w3.org/2004/02/skos/core#",
+        "#  semapv: https://w3id.org/semapv/vocab/",
+        "#  cdif: https://w3id.org/cdif/core#",
+        f"#mapping_set_id: https://w3id.org/cdif/dimensions/dim_geo",
+        f"#mapping_date: {today}",
+        "\t".join(cols_out),
+    ]
+    for r in rows:
+        tsv_lines.append("\t".join(r[c].replace("\t", " ").replace("\n", " ") for c in cols_out))
+
+    sssom_path = out_dir / "dim_geo.sssom.tsv"
+    sssom_path.write_text("\n".join(tsv_lines) + "\n", encoding="utf-8")
+    return {
+        "sssom_path": str(sssom_path),
+        "sssom_sha256": sha256_file(sssom_path),
+        "mappings_count": len(rows),
+        "val_to_fk": val_to_fk,
+    }
+
+
 def restore_hf_dataset_cached(
     source_url: str,
     cache_dir: Path,
@@ -924,6 +998,13 @@ def main() -> None:
         harvest_results.append(hres)
 
     print(f"[3/3] Validating & executing joins across {len(loaded_tables)} harvested tables...", flush=True)
+    sssom_dim = build_sssom_dimension_crosswalk(loaded_tables, out_dir) if loaded_tables else None
+    if sssom_dim:
+        print(
+            f"  [SSSOM-DIM] Built canonical dimension crosswalk {sssom_dim['sssom_path']} "
+            f"({sssom_dim['mappings_count']:,} entity mappings -> object_id Foreign Keys)",
+            flush=True,
+        )
     join_results: List[Dict[str, Any]] = []
     integrated_path: Optional[Path] = None
     for i in range(len(loaded_tables)):
@@ -933,6 +1014,13 @@ def main() -> None:
             jres = validate_and_execute_join(l_url, l_cols, l_rows, r_url, r_cols, r_rows, preferred_keys)
             print(f"  [{jres['status']}] {l_url.rsplit('/', 1)[-1]} <-> {r_url.rsplit('/', 1)[-1]}: {jres['reason']}", flush=True)
             if jres["status"] == "JOIN_SUCCEEDED" and jres.get("joined_rows") and integrated_path is None:
+                # Materialize SSSOM object_id as canonical Foreign Key column (`cdif_sssom_geo_fk`)
+                if sssom_dim:
+                    fk_map = sssom_dim["val_to_fk"]
+                    jk_col = jres["join_key"].split(" <-> ")[0]
+                    for row in jres["joined_rows"]:
+                        raw_k = str(row.get(jk_col) or "").strip().lower()
+                        row["cdif_sssom_geo_fk"] = fk_map.get(raw_k) or fk_map.get(_normalize_geo_value(jk_col, raw_k), "")
                 integrated_path = out_dir / "integrated_dataset.csv"
                 j_cols = list(jres["joined_rows"][0].keys())
                 with integrated_path.open("w", encoding="utf-8", newline="") as f:
@@ -985,6 +1073,13 @@ def main() -> None:
             for j in join_results
         ],
     }
+    if sssom_dim:
+        audit["cdif:sssomDimensionCrosswalk"] = {
+            "sssom_path": sssom_dim["sssom_path"],
+            "sssom_sha256": sssom_dim["sssom_sha256"],
+            "mappings_count": sssom_dim["mappings_count"],
+            "foreign_key_column": "cdif_sssom_geo_fk",
+        }
     if sparql_audit:
         audit["cdif:sparqlIntegration"] = sparql_audit
     if integrated_path:
@@ -1051,6 +1146,13 @@ def main() -> None:
     else:
         md.append("*(Fewer than 2 tabular datasets were harvested; no cross-file join attempted.)*")
 
+    if sssom_dim:
+        audit["cdif:sssomDimensionCrosswalk"] = {
+            "sssom_path": sssom_dim["sssom_path"],
+            "sssom_sha256": sssom_dim["sssom_sha256"],
+            "mappings_count": sssom_dim["mappings_count"],
+            "foreign_key_column": "cdif_sssom_geo_fk",
+        }
     if sparql_audit:
         md.append("\n## 4. SPARQL 1.1 Semantic Integration\n")
         md.append(f"- **Execution Status:** `{sparql_audit['status']}`" + (f" *(error: {sparql_audit['error']})*" if sparql_audit.get("error") else ""))
@@ -1062,6 +1164,13 @@ def main() -> None:
     rep_path.write_text("\n".join(md) + "\n", encoding="utf-8")
     print(f"\nSaved workflow report to {rep_path}")
     print(f"Saved audit JSON to {audit_path}")
+    if sssom_dim:
+        audit["cdif:sssomDimensionCrosswalk"] = {
+            "sssom_path": sssom_dim["sssom_path"],
+            "sssom_sha256": sssom_dim["sssom_sha256"],
+            "mappings_count": sssom_dim["mappings_count"],
+            "foreign_key_column": "cdif_sssom_geo_fk",
+        }
     if sparql_audit:
         audit["cdif:sparqlIntegration"] = sparql_audit
     if integrated_path:
