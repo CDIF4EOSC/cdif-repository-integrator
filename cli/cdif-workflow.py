@@ -803,6 +803,309 @@ def _ttl_escape(val: Any) -> str:
     return f'"{s}"'
 
 
+def build_star_schema_integration(
+    loaded_tables: List[Tuple[str, List[str], List[Dict[str, Any]]]],
+    ds_sha_map: Dict[str, str],
+    sssom_dim: Optional[Dict[str, Any]],
+    out_dir: Path,
+    max_rows: int = 50000,
+) -> Optional[Dict[str, Any]]:
+    """Build a multi-table star-schema LEFT JOIN (ds1, ds2, ds3, ...) anchored on
+    dim_geo.sssom.tsv (`cdif_sssom_geo_fk`) + `year` (when available).
+    - Deduplicates identical-SHA256 source files.
+    - Joins 1:1 Country x Year panels on `(cdif_sssom_geo_fk, year)`.
+    - Joins N:1 static Country-level tables on `cdif_sssom_geo_fk`.
+    - Prefixes every measurement column with `ds1__`, `ds2__`, `ds3__`, ... for explicit provenance.
+    """
+    if not loaded_tables or not sssom_dim:
+        return None
+
+    _geo_col_re = re.compile(
+        r"^(country[\s_-]?name|country|entity|state[\s_-]?name|state|county|geoid|fips|municipality)$",
+        re.I,
+    )
+    _yr_col_re = re.compile(r"^(year|yr|survey[\s_-]?year|obs[\s_-]?year)$", re.I)
+    fk_map: Dict[str, str] = sssom_dim.get("val_to_fk") or {}
+
+    def _resolve_fk(col_name: str, raw_val: Any) -> str:
+        s = str(raw_val or "").strip()
+        if not s or s.upper() in ("NA", "NULL", "NONE", "NAN"):
+            return ""
+        return fk_map.get(s.lower()) or fk_map.get(_normalize_geo_value(col_name, s), "")
+
+    def _norm_year(raw_val: Any) -> str:
+        s = str(raw_val or "").strip()
+        if not s:
+            return ""
+        if s.endswith(".0"):
+            s = s[:-2]
+        return s
+
+    # 1. Deduplicate by SHA-256 and classify each table's grain
+    seen_shas: set = set()
+    candidates: List[Dict[str, Any]] = []
+    skipped: List[Dict[str, Any]] = []
+
+    for ds_url, cols, rows in loaded_tables:
+        sha = ds_sha_map.get(ds_url, "")
+        if sha and sha in seen_shas:
+            skipped.append({"dataset": ds_url, "reason": f"duplicate_sha256 ({sha[:12]}...)"})
+            continue
+        if sha:
+            seen_shas.add(sha)
+
+        geo_col = next((c for c in cols if _geo_col_re.match(c.strip())), None)
+        yr_col = next((c for c in cols if _yr_col_re.match(c.strip())), None)
+        if not geo_col:
+            skipped.append({"dataset": ds_url, "reason": "no_geo_column"})
+            continue
+
+        if yr_col:
+            idx: Dict[Tuple[str, str], Dict[str, Any]] = {}
+            valid_rows = 0
+            for r in rows:
+                fk = _resolve_fk(geo_col, r.get(geo_col))
+                yr = _norm_year(r.get(yr_col))
+                if not fk or not yr:
+                    continue
+                valid_rows += 1
+                if (fk, yr) not in idx:
+                    idx[(fk, yr)] = r
+            if not idx or (valid_rows > 0 and len(idx) / valid_rows < 0.80):
+                skipped.append({"dataset": ds_url, "reason": f"non_unique_panel_grain ({len(idx)}/{valid_rows})"})
+                continue
+            candidates.append({
+                "dataset": ds_url,
+                "sha256": sha,
+                "cols": cols,
+                "geo_col": geo_col,
+                "yr_col": yr_col,
+                "grain": "1:1_panel",
+                "index": idx,
+                "row_count": len(idx),
+            })
+        else:
+            idx_s: Dict[str, Dict[str, Any]] = {}
+            valid_rows = 0
+            for r in rows:
+                fk = _resolve_fk(geo_col, r.get(geo_col))
+                if not fk:
+                    continue
+                valid_rows += 1
+                if fk not in idx_s:
+                    idx_s[fk] = r
+            if not idx_s or (valid_rows > 0 and len(idx_s) / valid_rows < 0.80):
+                skipped.append({"dataset": ds_url, "reason": f"non_unique_static_grain ({len(idx_s)}/{valid_rows})"})
+                continue
+            candidates.append({
+                "dataset": ds_url,
+                "sha256": sha,
+                "cols": cols,
+                "geo_col": geo_col,
+                "yr_col": None,
+                "grain": "N:1_static",
+                "index": idx_s,
+                "row_count": len(idx_s),
+            })
+
+    if len(candidates) < 2:
+        return None
+
+    # 2. Pick base table (ds1): prefer largest 1:1_panel, else largest N:1_static
+    panels = [c for c in candidates if c["grain"] == "1:1_panel"]
+    statics = [c for c in candidates if c["grain"] == "N:1_static"]
+    panels.sort(key=lambda c: c["row_count"], reverse=True)
+    statics.sort(key=lambda c: c["row_count"], reverse=True)
+    ordered = panels + statics
+    base = ordered[0]
+    others = ordered[1:]
+
+    # 3. Build base rows anchored on (cdif_sssom_geo_fk, country_name, [year])
+    base_is_panel = base["grain"] == "1:1_panel"
+    base_key_cols = {base["geo_col"]} | ({base["yr_col"]} if base["yr_col"] else set())
+    base_meas_cols = [c for c in base["cols"] if c not in base_key_cols]
+
+    merged_rows: List[Dict[str, Any]] = []
+    row_keys: List[Tuple[str, str]] = []
+    for k, r in list(base["index"].items())[:max_rows]:
+        if base_is_panel:
+            fk, yr = k
+        else:
+            fk, yr = k, ""
+        out_r: Dict[str, Any] = {
+            "cdif_sssom_geo_fk": fk,
+            "geo_label": r.get(base["geo_col"], ""),
+        }
+        if base_is_panel:
+            out_r["year"] = yr
+        for mc in base_meas_cols:
+            out_r[f"ds1__{mc}"] = r.get(mc, "")
+        merged_rows.append(out_r)
+        row_keys.append((fk, yr))
+
+    source_aliases: Dict[str, Dict[str, Any]] = {
+        "ds1": {
+            "dataset": base["dataset"],
+            "sha256": base["sha256"],
+            "grain": base["grain"],
+            "join_type": "BASE",
+            "matched_rows": len(merged_rows),
+        }
+    }
+    col_provenance: List[Dict[str, Any]] = [
+        {
+            "output_column": "cdif_sssom_geo_fk",
+            "role": "canonical_sssom_foreign_key",
+            "source_alias": "dim_geo.sssom.tsv",
+            "source_dataset": sssom_dim["sssom_path"],
+            "original_column": "object_id",
+            "source_sha256": sssom_dim.get("sssom_sha256", ""),
+        },
+        {
+            "output_column": "geo_label",
+            "role": "join_key_label",
+            "source_alias": "ds1",
+            "source_dataset": base["dataset"],
+            "original_column": base["geo_col"],
+            "source_sha256": base["sha256"],
+        },
+    ]
+    if base_is_panel:
+        col_provenance.append({
+            "output_column": "year",
+            "role": "join_key",
+            "source_alias": "ds1",
+            "source_dataset": base["dataset"],
+            "original_column": base["yr_col"],
+            "source_sha256": base["sha256"],
+        })
+    for mc in base_meas_cols:
+        col_provenance.append({
+            "output_column": f"ds1__{mc}",
+            "role": "measurement",
+            "source_alias": "ds1",
+            "source_dataset": base["dataset"],
+            "original_column": mc,
+            "source_sha256": base["sha256"],
+        })
+
+    # 4. Iteratively LEFT JOIN every other compatible table (ds2, ds3, ...)
+    ds_num = 2
+    for cand in others:
+        cand_key_cols = {cand["geo_col"]} | ({cand["yr_col"]} if cand["yr_col"] else set())
+        cand_meas_cols = [c for c in cand["cols"] if c not in cand_key_cols]
+        # Cap ultra-wide static tables (e.g., 880-col HDI) to first 40 columns so CSV stays readable
+        if len(cand_meas_cols) > 40:
+            cand_meas_cols = cand_meas_cols[:40]
+        alias = f"ds{ds_num}"
+        matched = 0
+        if cand["grain"] == "1:1_panel" and base_is_panel:
+            for idx_i, (fk, yr) in enumerate(row_keys):
+                rr = cand["index"].get((fk, yr))
+                if rr is not None:
+                    matched += 1
+                    for mc in cand_meas_cols:
+                        merged_rows[idx_i][f"{alias}__{mc}"] = rr.get(mc, "")
+                else:
+                    for mc in cand_meas_cols:
+                        merged_rows[idx_i][f"{alias}__{mc}"] = ""
+            join_type = "LEFT JOIN 1:1 on (cdif_sssom_geo_fk, year)"
+        elif cand["grain"] == "N:1_static":
+            for idx_i, (fk, _yr) in enumerate(row_keys):
+                rr = cand["index"].get(fk)
+                if rr is not None:
+                    matched += 1
+                    for mc in cand_meas_cols:
+                        merged_rows[idx_i][f"{alias}__{mc}"] = rr.get(mc, "")
+                else:
+                    for mc in cand_meas_cols:
+                        merged_rows[idx_i][f"{alias}__{mc}"] = ""
+            join_type = "LEFT JOIN N:1 on (cdif_sssom_geo_fk)"
+        else:
+            skipped.append({"dataset": cand["dataset"], "reason": "incompatible_grain_with_base"})
+            continue
+
+        if matched == 0:
+            # Roll back empty columns if 0 rows matched
+            for r in merged_rows:
+                for mc in cand_meas_cols:
+                    r.pop(f"{alias}__{mc}", None)
+            skipped.append({"dataset": cand["dataset"], "reason": "0_overlapping_keys_with_base"})
+            continue
+
+        source_aliases[alias] = {
+            "dataset": cand["dataset"],
+            "sha256": cand["sha256"],
+            "grain": cand["grain"],
+            "join_type": join_type,
+            "matched_rows": matched,
+        }
+        for mc in cand_meas_cols:
+            col_provenance.append({
+                "output_column": f"{alias}__{mc}",
+                "role": "measurement",
+                "source_alias": alias,
+                "source_dataset": cand["dataset"],
+                "original_column": mc,
+                "source_sha256": cand["sha256"],
+            })
+        ds_num += 1
+
+    if len(source_aliases) < 2:
+        return None
+
+    # 5. Detect overlapping measurement concepts across distinct aliases
+    overlap_warnings: List[Dict[str, str]] = []
+    meas_entries = [cp for cp in col_provenance if cp["role"] == "measurement"]
+    for i in range(len(meas_entries)):
+        for j in range(i + 1, len(meas_entries)):
+            a, b = meas_entries[i], meas_entries[j]
+            if a["source_alias"] == b["source_alias"]:
+                continue
+            na, nb = _norm_col(a["original_column"]), _norm_col(b["original_column"])
+            if na and nb and (na == nb or (len(na) >= 6 and (na in nb or nb in na))):
+                overlap_warnings.append({
+                    "left_column": a["output_column"],
+                    "right_column": b["output_column"],
+                    "left_source": a["source_dataset"],
+                    "right_source": b["source_dataset"],
+                    "warning": "Potentially overlapping measurement concepts from different sources; verify definitions, units, and values before selecting one (do not silently coalesce).",
+                })
+
+    # 6. Write integrated_dataset.csv & integrated_columns.json
+    integrated_path = out_dir / "integrated_dataset.csv"
+    fieldnames = list(merged_rows[0].keys())
+    with integrated_path.open("w", encoding="utf-8", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=fieldnames)
+        w.writeheader()
+        w.writerows(merged_rows)
+
+    prov_path = out_dir / "integrated_columns.json"
+    prov_path.write_text(json.dumps({
+        "merge_strategy": "star_schema_left_join",
+        "integrated_csv": str(integrated_path),
+        "integrated_rows": len(merged_rows),
+        "integrated_columns": len(fieldnames),
+        "source_aliases": source_aliases,
+        "skipped_datasets": skipped,
+        "columns": col_provenance,
+        "overlapping_concept_warnings": overlap_warnings,
+    }, indent=2, ensure_ascii=False), encoding="utf-8")
+
+    return {
+        "output_csv": str(integrated_path),
+        "output_sha256": sha256_file(integrated_path),
+        "column_provenance_json": str(prov_path),
+        "row_count": len(merged_rows),
+        "column_count": len(fieldnames),
+        "merged_datasets_count": len(source_aliases),
+        "source_aliases": source_aliases,
+        "skipped_datasets": skipped,
+        "overlapping_concept_warnings_count": len(overlap_warnings),
+        "geo_entities": sorted({fk for fk, _ in row_keys if fk}),
+    }
+
+
 def export_rdf_and_sparql(
     loaded_tables: List[Tuple[str, List[str], List[Dict[str, Any]]]],
     ds_to_cols: Dict[str, List[str]],
@@ -810,11 +1113,14 @@ def export_rdf_and_sparql(
     out_dir: Path,
     sparql_endpoint: str = "",
     max_rdf_rows: int = 2000,
+    star_merge: Optional[Dict[str, Any]] = None,
 ) -> Dict[str, Any]:
     """Export harvested observations + SSSOM mappings to RDF Turtle (graph.ttl),
     generate an auditable SPARQL 1.1 integration query (integrate.rq), and execute it
-    via rdflib (local) or a remote SPARQL endpoint (e.g. QLever / Fuseki)."""
-    _geo_col_re = re.compile(r"^(state|country|county|geoid|fips|census[\s_-]?tract.*id|tract|municipality)$", re.I)
+    via rdflib (local) or a remote SPARQL endpoint (e.g. QLever / Fuseki).
+    When star_merge is provided, also runs verify_star_merge.rq to verify multi-table
+    entity linkage via SPARQL 1.1."""
+    _geo_col_re = re.compile(r"^(country[\s_-]?name|country|entity|state[\s_-]?name|state|county|geoid|fips|census[\s_-]?tract.*id|tract|municipality)$", re.I)
     _yr_col_re = re.compile(r"^(year|yr|survey[\s_-]?year|obs[\s_-]?year)$", re.I)
 
     ttl_lines = [
@@ -971,6 +1277,62 @@ LIMIT 100
             w.writeheader()
             w.writerows(res_rows)
 
+    # SPARQL 1.1 Verification of Multi-Table Star-Schema Merge
+    verify_query = """PREFIX cdif: <https://w3id.org/cdif/core#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+
+# CDIF Star-Schema Multi-Table Verification Query (SPARQL 1.1)
+# Counts how many distinct source datasets link to each canonical ?geoEntity.
+SELECT ?geoEntity (COUNT(DISTINCT ?ds) AS ?dataset_count) (SUM(?obs) AS ?total_obs)
+WHERE {
+  ?s a cdif:EntitySummary ;
+     prov:wasDerivedFrom ?ds ;
+     cdif:geoEntity ?geoEntity ;
+     cdif:observationCount ?obs .
+}
+GROUP BY ?geoEntity
+HAVING (COUNT(DISTINCT ?ds) >= 2)
+ORDER BY DESC(?dataset_count) DESC(?total_obs)
+"""
+    verify_rq_path = out_dir / "verify_star_merge.rq"
+    verify_rq_path.write_text(verify_query, encoding="utf-8")
+    sparql_verification: Dict[str, Any] = {
+        "query_rq": str(verify_rq_path),
+        "verified_multi_dataset_entities": 0,
+        "max_datasets_per_entity": 0,
+        "csv_geo_entities": 0,
+        "csv_entities_verified_by_sparql": 0,
+        "agreement_pct": 0.0,
+    }
+    if exec_status == "executed_local_rdflib" and HAS_RDFLIB:
+        try:
+            vqres = g.query(verify_query)
+            sparql_geo_slugs: set = set()
+            max_ds_cnt = 0
+            v_rows: List[Dict[str, Any]] = []
+            for vrow in vqres:
+                g_uri = str(vrow[0])
+                slug = g_uri.rsplit("/", 1)[-1]
+                d_cnt = int(str(vrow[1]))
+                t_obs = int(str(vrow[2]))
+                sparql_geo_slugs.add(slug)
+                if d_cnt > max_ds_cnt:
+                    max_ds_cnt = d_cnt
+                v_rows.append({"geoEntity": g_uri, "dataset_count": d_cnt, "total_obs": t_obs})
+            sparql_verification["verified_multi_dataset_entities"] = len(sparql_geo_slugs)
+            sparql_verification["max_datasets_per_entity"] = max_ds_cnt
+            sparql_verification["sample_verified"] = v_rows[:10]
+            if star_merge and star_merge.get("geo_entities"):
+                csv_slugs = {fk.split(":", 1)[-1] for fk in star_merge["geo_entities"]}
+                matched_slugs = csv_slugs & sparql_geo_slugs
+                sparql_verification["csv_geo_entities"] = len(csv_slugs)
+                sparql_verification["csv_entities_verified_by_sparql"] = len(matched_slugs)
+                sparql_verification["agreement_pct"] = round(
+                    (len(matched_slugs) / len(csv_slugs) * 100.0) if csv_slugs else 0.0, 1
+                )
+        except Exception as exc:
+            sparql_verification["error"] = str(exc)
+
     return {
         "status": exec_status,
         "error": exec_error,
@@ -981,6 +1343,7 @@ LIMIT 100
         "approx_triples": triple_est,
         "result_row_count": len(res_rows),
         "sample_results": res_rows[:10],
+        "star_merge_verification": sparql_verification,
     }
 
 
@@ -1109,6 +1472,25 @@ def main() -> None:
         )
     join_results: List[Dict[str, Any]] = []
     integrated_path: Optional[Path] = None
+    star_merge = build_star_schema_integration(
+        loaded_tables, ds_sha_map, sssom_dim, out_dir, max_rows=args.max_rows
+    )
+    if star_merge:
+        integrated_path = Path(star_merge["output_csv"])
+        print(
+            f"  [STAR-MERGE] Merged {star_merge['merged_datasets_count']} distinct datasets "
+            f"({', '.join(star_merge['source_aliases'].keys())}) -> "
+            f"{star_merge['row_count']:,} rows x {star_merge['column_count']} cols "
+            f"({integrated_path})",
+            flush=True,
+        )
+        for alias, meta in star_merge["source_aliases"].items():
+            print(
+                f"    • {alias}: {meta['dataset'].rsplit('/', 1)[-1]} "
+                f"[{meta['join_type']}, matched={meta['matched_rows']:,}]",
+                flush=True,
+            )
+
     for i in range(len(loaded_tables)):
         for j in range(i + 1, len(loaded_tables)):
             l_url, l_cols, l_rows = loaded_tables[i]
@@ -1178,12 +1560,21 @@ def main() -> None:
             loaded_tables, ds_to_cols, pkg.get("sssom") or [], out_dir,
             sparql_endpoint=args.sparql_endpoint,
             max_rdf_rows=args.sparql_max_rows,
+            star_merge=star_merge,
         )
+        smv = sparql_audit.get("star_merge_verification") or {}
         print(
             f"  [SPARQL:{sparql_audit['status']}] graph={sparql_audit['graph_ttl']} "
             f"(~{sparql_audit['approx_triples']:,} triples) -> {sparql_audit['result_row_count']} joined entity groups",
             flush=True,
         )
+        if smv.get("verified_multi_dataset_entities"):
+            print(
+                f"  [SPARQL-VERIFY] {smv['verified_multi_dataset_entities']} canonical geo entities linked across "
+                f"up to {smv['max_datasets_per_entity']} datasets "
+                f"(CSV agreement: {smv['csv_entities_verified_by_sparql']}/{smv['csv_geo_entities']} = {smv['agreement_pct']}%)",
+                flush=True,
+            )
 
     # Write machine-readable JSON-LD audit (cdif:WorkflowAudit) + Markdown workflow report
     audit: Dict[str, Any] = {
@@ -1218,6 +1609,10 @@ def main() -> None:
             "sssom_sha256": sssom_dim["sssom_sha256"],
             "mappings_count": sssom_dim["mappings_count"],
             "foreign_key_column": "cdif_sssom_geo_fk",
+        }
+    if star_merge:
+        audit["cdif:starSchemaMerge"] = {
+            k: v for k, v in star_merge.items() if k != "geo_entities"
         }
     if sparql_audit:
         audit["cdif:sparqlIntegration"] = sparql_audit
@@ -1292,12 +1687,37 @@ def main() -> None:
             "mappings_count": sssom_dim["mappings_count"],
             "foreign_key_column": "cdif_sssom_geo_fk",
         }
+    if star_merge:
+        md.append("\n## 3b. Multi-Table Star-Schema Integration (`integrated_dataset.csv`)\n")
+        md.append(f"- **Output CSV:** `{star_merge['output_csv']}` ({star_merge['row_count']:,} rows × {star_merge['column_count']} columns, SHA-256: `{star_merge['output_sha256'][:12]}...`)")
+        md.append(f"- **Provenance Sidecar:** `{star_merge['column_provenance_json']}`")
+        md.append(f"- **Overlapping Concept Warnings:** {star_merge['overlapping_concept_warnings_count']}\n")
+        md.append("| Alias | Source Dataset | Grain | Join Type | Matched Rows |")
+        md.append("|---|---|---|---|---:|")
+        for alias, meta in star_merge["source_aliases"].items():
+            md.append(
+                f"| `{alias}` | `{meta['dataset'].rsplit('/', 1)[-1]}` | `{meta['grain']}` | "
+                f"`{meta['join_type']}` | {meta['matched_rows']:,} |"
+            )
+
     if sparql_audit:
-        md.append("\n## 4. SPARQL 1.1 Semantic Integration\n")
+        md.append("\n## 4. SPARQL 1.1 Semantic Integration & Verification\n")
         md.append(f"- **Execution Status:** `{sparql_audit['status']}`" + (f" *(error: {sparql_audit['error']})*" if sparql_audit.get("error") else ""))
         md.append(f"- **RDF Graph:** `{sparql_audit['graph_ttl']}` (~{sparql_audit['approx_triples']:,} triples, SHA-256: `{sparql_audit['graph_sha256'][:12]}...`)")
         md.append(f"- **SPARQL Query:** `{sparql_audit['query_rq']}`")
         md.append(f"- **Matched Cross-Dataset Entity Groups:** **{sparql_audit['result_row_count']}**")
+        smv = sparql_audit.get("star_merge_verification") or {}
+        if smv.get("verified_multi_dataset_entities"):
+            md.append(f"- **SPARQL Verification Query:** `{smv['query_rq']}`")
+            md.append(
+                f"- **SPARQL-Verified Multi-Dataset Geo Entities:** **{smv['verified_multi_dataset_entities']}** "
+                f"(linked across up to **{smv['max_datasets_per_entity']}** distinct datasets)"
+            )
+            if smv.get("csv_geo_entities"):
+                md.append(
+                    f"- **CSV ↔ SPARQL Entity Agreement:** **{smv['csv_entities_verified_by_sparql']}/{smv['csv_geo_entities']}** "
+                    f"(**{smv['agreement_pct']}%**)"
+                )
 
     rep_path = out_dir / "workflow_report.md"
     rep_path.write_text("\n".join(md) + "\n", encoding="utf-8")
@@ -1309,6 +1729,10 @@ def main() -> None:
             "sssom_sha256": sssom_dim["sssom_sha256"],
             "mappings_count": sssom_dim["mappings_count"],
             "foreign_key_column": "cdif_sssom_geo_fk",
+        }
+    if star_merge:
+        audit["cdif:starSchemaMerge"] = {
+            k: v for k, v in star_merge.items() if k != "geo_entities"
         }
     if sparql_audit:
         audit["cdif:sparqlIntegration"] = sparql_audit
