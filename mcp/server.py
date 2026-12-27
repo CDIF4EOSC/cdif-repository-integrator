@@ -240,7 +240,9 @@ def cdif_restore_dataset(
                 "dataset_url": dataset_url,
                 "variables_count": len(vms),
                 "display_instruction": (
-                    f"Output ALL {len(vms)} rows of markdown_table verbatim. Do NOT summarize or omit rows."
+                    f"MANDATORY: Copy markdown_table verbatim with ALL {len(vms)} rows and ALL 9 columns "
+                    "(# | Original Column | Canonical Variable | Unit | Type | Description | Recommended Authority | Key Property | Proposed New Join Columns). "
+                    "NEVER drop Unit, Type, Key Property, or Proposed New Join Columns, and NEVER merge columns or omit rows."
                 ),
                 "markdown_table": "\n".join(tbl_lines),
             }
