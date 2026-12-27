@@ -1134,6 +1134,7 @@ def build_star_schema_integration(
                 "values": [
                     {
                         "value": str(val),
+                        "datatype": "xsd:string",
                         "count": int(cnt),
                         "proposed_key": f"cdif_{slug}:{re.sub(r'[^a-z0-9]+', '_', str(val).lower()).strip('_')}",
                     }
@@ -1186,6 +1187,7 @@ def build_star_schema_integration(
                 "values": [
                     {
                         "value": val,
+                        "datatype": "xsd:string",
                         "count": cnt,
                         "proposed_key": f"cdif_{slug}:{re.sub(r'[^a-z0-9]+', '_', val.lower()).strip('_')}",
                     }
