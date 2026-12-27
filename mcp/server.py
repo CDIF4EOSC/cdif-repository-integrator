@@ -21,7 +21,10 @@ import sys
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
-from mcp.server.fastmcp import FastMCP
+try:
+    from mcp.server.mcpserver import MCPServer as FastMCP
+except ImportError:
+    from mcp.server.fastmcp import FastMCP
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 CLI_DIR = REPO_ROOT / "cli"
@@ -276,9 +279,12 @@ def main() -> None:
     if args.transport == "stdio":
         mcp.run(transport="stdio")
     else:
-        mcp.settings.host = args.host
-        mcp.settings.port = args.port
-        mcp.run(transport=args.transport)
+        if hasattr(mcp, "settings"):
+            mcp.settings.host = args.host
+            mcp.settings.port = args.port
+            mcp.run(transport=args.transport)
+        else:
+            mcp.run(transport=args.transport, host=args.host, port=args.port)
 
 
 if __name__ == "__main__":
