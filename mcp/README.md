@@ -18,26 +18,31 @@ Model Context Protocol (MCP) server packaging all 11 interactive CLI use cases o
 | `cdif_workflow` | `cli/cdif-workflow.py` | Raw data harvesting, missing-values audit, join validation & SPARQL 1.1 integration |
 | `cdif_explain` | `cli/cdif-explanation.py` | Evidence-grounded empirical explanation (`explanation.md`) |
 
-## Quickstart with Docker Compose
+---
+
+## Quickstart with Docker Compose (HTTP / `streamable-http`)
 
 ```bash
 cd mcp
-OLLAMA_HOST=http://10.147.18.19:11435 \
-KAGGLE_USERNAME=your_user \
-KAGGLE_KEY=your_key \
+cp .env.example .env   # edit OLLAMA_HOST, KAGGLE_USERNAME, KAGGLE_KEY
 docker compose up -d --build
 ```
 
-The MCP server listens on `http://localhost:8080/mcp` (`streamable-http` transport), mounts `../research` for persistent research packages, and caches `codata/cdif-leppard` weights and `cdif-hf-restore.py` outputs in named Docker volumes.
+The MCP server listens on **`http://localhost:8080/mcp`** (`streamable-http` transport), mounts `../research` for persistent research packages, and caches `codata/cdif-leppard` weights and `cdif-hf-restore.py` outputs in named Docker volumes.
 
-## Local `stdio` Mode (IDE / Agent Clients)
-
+For local `stdio` mode without Docker:
 ```bash
 pip install -r mcp/requirements.txt
 python3 mcp/server.py --transport stdio
 ```
 
-Example MCP client config:
+---
+
+## Client Configuration Guides
+
+### 1. Claude (Claude Desktop & Claude Code)
+
+**Claude Desktop** (`~/Library/Application Support/Claude/claude_desktop_config.json` on macOS, `%APPDATA%\Claude\claude_desktop_config.json` on Windows, or `~/.config/Claude/claude_desktop_config.json` on Linux):
 ```json
 {
   "mcpServers": {
@@ -45,8 +50,102 @@ Example MCP client config:
       "command": "python3",
       "args": ["/path/to/cdif-repository-integrator/mcp/server.py"],
       "env": {
-        "OLLAMA_HOST": "http://10.147.18.19:11435"
+        "OLLAMA_HOST": "http://localhost:11434",
+        "KAGGLE_USERNAME": "your_username",
+        "KAGGLE_KEY": "your_key"
       }
+    }
+  }
+}
+```
+
+**Claude Code CLI (using Docker HTTP server):**
+```bash
+claude mcp add --transport http cdif-repository-integrator http://localhost:8080/mcp
+```
+
+---
+
+### 2. OpenAI Codex CLI
+
+Add via CLI:
+```bash
+codex mcp add cdif-repository-integrator -- python3 /path/to/cdif-repository-integrator/mcp/server.py
+```
+
+Or edit **`~/.codex/config.toml`**:
+```toml
+[mcp_servers.cdif-repository-integrator]
+url = "http://localhost:8080/mcp"
+```
+*(For local `stdio`, replace `url` with `command = "python3"` and `args = ["/path/to/cdif-repository-integrator/mcp/server.py"]`.)*
+
+---
+
+### 3. LM Studio
+
+Open **Program → Install → Edit `mcp.json`** (or edit **`~/.lmstudio/mcp.json`**):
+```json
+{
+  "mcpServers": {
+    "cdif-repository-integrator": {
+      "url": "http://localhost:8080/mcp"
+    }
+  }
+}
+```
+*(Or use `"command": "python3"` and `"args": ["/path/to/cdif-repository-integrator/mcp/server.py"]` for local `stdio`.)*
+
+---
+
+### 4. AionUI (AioUI)
+
+1. Open **Settings → MCP Servers → Add Server**.
+2. Choose **Streamable HTTP** and set URL to `http://localhost:8080/mcp` (or choose **STDIO** with command `python3` and args `/path/to/cdif-repository-integrator/mcp/server.py`).
+3. Alternatively, paste the JSON config:
+```json
+{
+  "mcpServers": {
+    "cdif-repository-integrator": {
+      "type": "streamable-http",
+      "url": "http://localhost:8080/mcp"
+    }
+  }
+}
+```
+
+---
+
+### 5. Zed
+
+Edit **`~/.config/zed/settings.json`** (`zed: open settings`) and add under `context_servers`:
+```json
+{
+  "context_servers": {
+    "cdif-repository-integrator": {
+      "command": {
+        "path": "python3",
+        "args": ["/path/to/cdif-repository-integrator/mcp/server.py"],
+        "env": {
+          "OLLAMA_HOST": "http://localhost:11434"
+        }
+      }
+    }
+  }
+}
+```
+
+---
+
+### 6. Google AI Studio / Gemini CLI / Antigravity
+
+- **Google AI Studio (Web):** Expose `http://localhost:8080/mcp` via a public HTTPS tunnel (e.g., `cloudflared tunnel --url http://localhost:8080` or `ngrok http 8080`), then in AI Studio open **Tools → MCP Servers → Add MCP Server** and enter `https://<your-tunnel-host>/mcp`.
+- **Gemini CLI / Antigravity** (`~/.gemini/settings.json`):
+```json
+{
+  "mcpServers": {
+    "cdif-repository-integrator": {
+      "httpUrl": "http://localhost:8080/mcp"
     }
   }
 }
