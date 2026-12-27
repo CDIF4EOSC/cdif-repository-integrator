@@ -1545,6 +1545,9 @@ def export_rdf_and_sparql(
     star_merge: Optional[Dict[str, Any]] = None,
     col_to_unit: Optional[Dict[str, str]] = None,
     sparql_all_rows: bool = False,
+    qlever_endpoint: str = "",
+    qlever_graph: str = "https://w3id.org/cdif/graph/integrated",
+    qlever_token: str = "",
 ) -> Dict[str, Any]:
     """Export harvested observations + SSSOM mappings to RDF Turtle (graph.ttl),
     generate an auditable SPARQL 1.1 integration query (integrate.rq), and execute it
@@ -1729,22 +1732,54 @@ LIMIT 100
     res_rows: List[Dict[str, Any]] = []
     exec_status = "generated_only"
     exec_error = ""
+    qlever_load_info: Optional[Dict[str, Any]] = None
 
-    if sparql_endpoint:
+    effective_endpoint = (qlever_endpoint or sparql_endpoint or "").strip()
+
+    # If --qlever-endpoint is provided, attempt to load graph.ttl via SPARQL Graph Store Protocol
+    if qlever_endpoint:
+        q_ep = qlever_endpoint.rstrip("/")
+        qlever_load_info = {
+            "endpoint": q_ep,
+            "graph_uri": qlever_graph,
+            "status": "pending",
+        }
+        try:
+            params: Dict[str, str] = {"graph": qlever_graph}
+            headers: Dict[str, str] = {"Content-Type": "text/turtle; charset=utf-8"}
+            if qlever_token:
+                params["access-token"] = qlever_token
+                headers["Authorization"] = f"Bearer {qlever_token}"
+            with ttl_path.open("rb") as tf:
+                lr = requests.post(q_ep, params=params, data=tf, headers=headers, timeout=120)
+            if lr.status_code in (200, 201, 204):
+                qlever_load_info["status"] = "loaded_via_gsp"
+                qlever_load_info["http_status"] = lr.status_code
+            else:
+                qlever_load_info["status"] = f"gsp_http_{lr.status_code}"
+                qlever_load_info["detail"] = lr.text[:300]
+                qlever_load_info["offline_index_hint"] = (
+                    f"qlever setup-config --name cdif && qlever index --input-files {ttl_path} && qlever start"
+                )
+        except Exception as exc:
+            qlever_load_info["status"] = "load_failed"
+            qlever_load_info["detail"] = str(exc)
+
+    if effective_endpoint:
         try:
             r = requests.post(
-                sparql_endpoint,
+                effective_endpoint,
                 data={"query": sparql_query},
                 headers={"Accept": "application/sparql-results+json"},
-                timeout=30,
+                timeout=60,
             )
             r.raise_for_status()
             bindings = ((r.json() or {}).get("results") or {}).get("bindings") or []
             for b in bindings:
                 res_rows.append({k: v.get("value", "") for k, v in b.items()})
-            exec_status = "executed_remote_endpoint"
+            exec_status = "executed_qlever_endpoint" if qlever_endpoint else "executed_remote_endpoint"
         except Exception as exc:
-            exec_status = "remote_endpoint_failed"
+            exec_status = "qlever_endpoint_failed" if qlever_endpoint else "remote_endpoint_failed"
             exec_error = str(exc)
     elif HAS_RDFLIB:
         try:
@@ -1797,7 +1832,42 @@ ORDER BY DESC(?dataset_count) DESC(?total_obs)
         "csv_entities_verified_by_sparql": 0,
         "agreement_pct": 0.0,
     }
-    if exec_status == "executed_local_rdflib" and HAS_RDFLIB:
+    if exec_status in ("executed_qlever_endpoint", "executed_remote_endpoint") and effective_endpoint:
+        try:
+            vr = requests.post(
+                effective_endpoint,
+                data={"query": verify_query},
+                headers={"Accept": "application/sparql-results+json"},
+                timeout=60,
+            )
+            vr.raise_for_status()
+            vbindings = ((vr.json() or {}).get("results") or {}).get("bindings") or []
+            sparql_geo_slugs: set = set()
+            max_ds_cnt = 0
+            v_rows: List[Dict[str, Any]] = []
+            for vb in vbindings:
+                g_uri = (vb.get("geoEntity") or {}).get("value", "")
+                slug = g_uri.rsplit("/", 1)[-1]
+                d_cnt = int((vb.get("dataset_count") or {}).get("value", "0"))
+                t_obs = int((vb.get("total_obs") or {}).get("value", "0"))
+                sparql_geo_slugs.add(slug)
+                if d_cnt > max_ds_cnt:
+                    max_ds_cnt = d_cnt
+                v_rows.append({"geoEntity": g_uri, "dataset_count": d_cnt, "total_obs": t_obs})
+            sparql_verification["verified_multi_dataset_entities"] = len(sparql_geo_slugs)
+            sparql_verification["max_datasets_per_entity"] = max_ds_cnt
+            sparql_verification["sample_verified"] = v_rows[:10]
+            if star_merge and star_merge.get("geo_entities"):
+                csv_slugs = {fk.split(":", 1)[-1] for fk in star_merge["geo_entities"]}
+                matched_slugs = csv_slugs & sparql_geo_slugs
+                sparql_verification["csv_geo_entities"] = len(csv_slugs)
+                sparql_verification["csv_entities_verified_by_sparql"] = len(matched_slugs)
+                sparql_verification["agreement_pct"] = round(
+                    (len(matched_slugs) / len(csv_slugs) * 100.0) if csv_slugs else 0.0, 1
+                )
+        except Exception as exc:
+            sparql_verification["error"] = str(exc)
+    elif exec_status == "executed_local_rdflib" and HAS_RDFLIB:
         try:
             vqres = g.query(verify_query)
             sparql_geo_slugs: set = set()
@@ -1837,6 +1907,7 @@ ORDER BY DESC(?dataset_count) DESC(?total_obs)
         "result_row_count": len(res_rows),
         "sample_results": res_rows[:10],
         "star_merge_verification": sparql_verification,
+        **({"qlever_load": qlever_load_info} if qlever_load_info else {}),
     }
 
 
@@ -1856,6 +1927,9 @@ def main() -> None:
     p.add_argument("--ollama-url", default=os.environ.get("OLLAMA_HOST", "http://10.147.18.24:11434"), help="Ollama endpoint URL for --restore-hf (default: $OLLAMA_HOST)")
     p.add_argument("--sparql", action="store_true", help="Export harvested datasets + SSSOM mappings as RDF Turtle (graph.ttl), generate SPARQL query (integrate.rq), and execute it")
     p.add_argument("--sparql-endpoint", default="", help="Optional remote SPARQL endpoint URL (e.g. QLever/Fuseki) to execute integrate.rq against")
+    p.add_argument("--qlever-endpoint", default=os.environ.get("QLEVER_ENDPOINT", ""), help="QLever SPARQL endpoint URL (e.g. http://localhost:7001); uploads graph.ttl via Graph Store Protocol and runs SPARQL verification against QLever")
+    p.add_argument("--qlever-graph", default="https://w3id.org/cdif/graph/integrated", help="Named graph URI when loading graph.ttl into QLever (default: https://w3id.org/cdif/graph/integrated)")
+    p.add_argument("--qlever-token", default=os.environ.get("QLEVER_ACCESS_TOKEN", ""), help="Optional QLever access token for write/update operations (default: $QLEVER_ACCESS_TOKEN)")
     p.add_argument("--sparql-max-rows", type=int, default=2000, help="Max rows per dataset serialized to RDF Turtle when --sparql is set (default: 2000)")
     p.add_argument("--sparql-all-rows", action="store_true", help="Serialize ALL rows of every harvested dataset into RDF Turtle (lifts both --sparql-max-rows and the 100-row local Observation cap)")
     p.add_argument("--dry-run", action="store_true", help="Resolve download URLs and validate metadata without downloading data files")
@@ -2063,7 +2137,7 @@ def main() -> None:
             join_results.append(jres)
 
     sparql_audit: Optional[Dict[str, Any]] = None
-    if args.sparql and loaded_tables:
+    if (args.sparql or args.qlever_endpoint) and loaded_tables:
         col_to_unit: Dict[str, str] = {}
         for v in vms:
             u_txt = str(v.get("schema:unitText") or v.get("qudt:unit") or "").strip()
@@ -2079,7 +2153,13 @@ def main() -> None:
             star_merge=star_merge,
             col_to_unit=col_to_unit,
             sparql_all_rows=args.sparql_all_rows,
+            qlever_endpoint=args.qlever_endpoint,
+            qlever_graph=args.qlever_graph,
+            qlever_token=args.qlever_token,
         )
+        if sparql_audit.get("qlever_load"):
+            ql = sparql_audit["qlever_load"]
+            print(f"  [QLEVER-LOAD:{ql['status']}] {ql['endpoint']} (graph={ql['graph_uri']})", flush=True)
         smv = sparql_audit.get("star_merge_verification") or {}
         print(
             f"  [SPARQL:{sparql_audit['status']}] graph={sparql_audit['graph_ttl']} "
