@@ -1,8 +1,8 @@
-# cdif-repository-integrator
+# CDIF Repository Integrator
 
 Graph Neural Network (GNN) tools for **CDIF 1.1 (Cross-Domain Interoperability Framework)** variable discovery, schema harmonization, unit normalization (QUDT + `pint`), and cross-dataset linking powered by [`codata/cdif-leppard`](https://huggingface.co/codata/cdif-leppard).
 
-This tool also allows ingesting detailed CDIF graphs with linked vocabularies and ontologies into a target data store (e.g., **CKAN**, **Dataverse**, or dedicated **triple stores**).
+This tool also allows building and ingesting detailed CDIF graphs with linked vocabularies and ontologies from and into a target data store (e.g., **Dataverse**, **Hugging Face**, **Kaggle**, **OpenML**, or dedicated **triple stores**).
 
 ## Tools
 
