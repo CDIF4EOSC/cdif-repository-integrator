@@ -148,14 +148,18 @@ def harvest_dataset(
             result["error"] = str(exc)
             return result
 
-    # 2. Harvard Dataverse DOI -> Dataverse native API
+    # 2. Dataverse DOI -> Dataverse native API (supports DATAVERSE_HOST & DATAVERSE_TOKEN)
     dv_m = re.search(r"(10\.7910/DVN/[A-Za-z0-9]+)", source_url)
     if dv_m:
         doi = f"doi:{dv_m.group(1)}"
+        dv_host = os.environ.get("DATAVERSE_HOST", "https://dataverse.harvard.edu").rstrip("/")
+        dv_token = os.environ.get("DATAVERSE_TOKEN", "").strip()
+        dv_headers = {"X-Dataverse-key": dv_token} if dv_token else {}
         result["provider"] = "harvard_dataverse"
         try:
             r = session.get(
-                f"https://dataverse.harvard.edu/api/datasets/:persistentId/?persistentId={quote(doi, safe=':')}",
+                f"{dv_host}/api/datasets/:persistentId/?persistentId={quote(doi, safe=':')}",
+                headers=dv_headers,
                 timeout=timeout,
             )
             if not r.ok:
@@ -176,7 +180,7 @@ def harvest_dataset(
                 return result
             fid = tab_file["id"]
             fn = str(tab_file.get("filename") or f"{fid}.tab")
-            dl_url = f"https://dataverse.harvard.edu/api/access/datafile/{fid}?format=tab"
+            dl_url = f"{dv_host}/api/access/datafile/{fid}?format=tab"
             result["download_url"] = dl_url
             result["format"] = "tsv" if fn.lower().endswith((".tab", ".tsv")) else "csv"
             if dry_run:
@@ -184,7 +188,7 @@ def harvest_dataset(
                 return result
             out_path = raw_dir / f"{_safe_fname(dv_m.group(1))}_{_safe_fname(fn)}"
             if not out_path.exists():
-                dr = session.get(dl_url, timeout=timeout, stream=True)
+                dr = session.get(dl_url, headers=dv_headers, timeout=timeout, stream=True)
                 dr.raise_for_status()
                 with out_path.open("wb") as f:
                     for chunk in dr.iter_content(chunk_size=65536):

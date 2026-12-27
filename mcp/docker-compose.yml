@@ -12,6 +12,8 @@ services:
       - KAGGLE_USERNAME=${KAGGLE_USERNAME:-}
       - KAGGLE_KEY=${KAGGLE_KEY:-}
       - HF_TOKEN=${HF_TOKEN:-}
+      - DATAVERSE_HOST=${DATAVERSE_HOST:-https://dataverse.harvard.edu}
+      - DATAVERSE_TOKEN=${DATAVERSE_TOKEN:-}
       - HF_HOME=/cache/huggingface
     volumes:
       - ../research:/app/research
