@@ -296,6 +296,21 @@ def cdif_workflow(
 
 
 @mcp.tool()
+def cdif_predict_keys(
+    query: str = "",
+    cdif_path: str = "",
+    hf_repo: str = "codata/cdif-leppard",
+) -> Dict[str, Any]:
+    """Predict canonical external authority keys (GeoNames, ISO 3166-1, US State FIPS, Census GEOID, GLEIF LEI, ROR, GBIF, ISO 8601) for string/identifier variables like Country, State, City, or LEI using GNN."""
+    args = ["--hf-repo", hf_repo]
+    if query:
+        args += ["--query", query]
+    if cdif_path:
+        args += ["--cdif", cdif_path]
+    return _run_cli("cdif-link-keys.py", args)
+
+
+@mcp.tool()
 def cdif_explain(
     integrated_dir: str,
     model: str = DEFAULT_OLLAMA_MODEL,
@@ -315,6 +330,7 @@ _TOOLS_CATALOG = [
     ("cdif_restore_dataset", "cli/cdif-hf-restore.py", "Restore rich column descriptions, QUDT units, and CDIF 1.1 JSON-LD for Hugging Face and Kaggle datasets."),
     ("cdif_bridge", "cli/cdif-bridge.py", "Run CDIF Bridges cross-domain discovery to generate README.md, schema.cdif.jsonld, dataset.croissant.jsonld, and mappings.sssom.tsv."),
     ("cdif_workflow", "cli/cdif-workflow.py", "Harvest raw data files (HF, Kaggle, Dataverse), verify columns & missing values, validate joins, and run SPARQL 1.1 integration."),
+    ("cdif_predict_keys", "cli/cdif-link-keys.py", "Predict canonical external authority keys (GeoNames, ISO 3166, FIPS, GLEIF LEI, GBIF, ISO 8601) for string/ID columns via GNN."),
     ("cdif_explain", "cli/cdif-explanation.py", "Compute empirical statistics & correlations from an integrated/ folder and generate an Ollama LLM explanation (explanation.md)."),
 ]
 
