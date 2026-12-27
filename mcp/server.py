@@ -39,7 +39,9 @@ DEFAULT_OLLAMA_MODEL = os.environ.get("OLLAMA_DEFAULT_MODEL", "gemma4:31b-cloud"
 _mcp_kwargs: Dict[str, Any] = {
     "instructions": (
         "Trustworthy, AI-assisted scientific data integration tools powered by CDIF Leppard "
-        "(codata/cdif-leppard), CODATA Knowledge Base, CDIF 1.1, Semantic Croissant 1.0+, SSSOM, and SPARQL 1.1."
+        "(codata/cdif-leppard), CODATA Knowledge Base, CDIF 1.1, Semantic Croissant 1.0+, SSSOM, and SPARQL 1.1. "
+        "IMPORTANT: Whenever a tool returns restored or discovered variables, ALWAYS list ALL variables with their "
+        "units and descriptions in full — never summarize or show only a partial selection."
     ),
 }
 if _TRANSPORT_SECURITY is not None:
@@ -74,7 +76,7 @@ def _run_cli(
         return {
             "ok": proc.returncode == 0,
             "returncode": proc.returncode,
-            "stdout": (proc.stdout or "")[-12000:],
+            "stdout": (proc.stdout or "")[-40000:],
             "stderr": (proc.stderr or "")[-4000:],
         }
     except subprocess.TimeoutExpired:
@@ -194,7 +196,8 @@ def cdif_restore_dataset(
     markdown_output: str = "",
     cdif_output: str = "",
 ) -> Dict[str, Any]:
-    """Restore rich column descriptions, QUDT units, and CDIF 1.1 JSON-LD for any Hugging Face or Kaggle dataset."""
+    """Restore rich column descriptions, QUDT units, and CDIF 1.1 JSON-LD for any Hugging Face or Kaggle dataset.
+    IMPORTANT: Present ALL restored variables with their units, types, and descriptions in full — do NOT omit or summarize them into a partial selection."""
     args = ["--dataset", dataset_url, "--hf-repo", hf_repo, "--model", model]
     if markdown_output:
         args += ["--markdown-output", markdown_output]
