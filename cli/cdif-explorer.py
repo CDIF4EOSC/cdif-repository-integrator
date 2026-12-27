@@ -121,10 +121,16 @@ def embed_texts_local(
     """Embed texts using fastembed-gpu if available, otherwise fall back to Ollama /api/embed."""
     try:
         from fastembed import TextEmbedding
+        try:
+            import onnxruntime as ort
+            avail = set(ort.get_available_providers())
+            provs = [p for p in ("CUDAExecutionProvider", "CPUExecutionProvider") if p in avail] or ["CPUExecutionProvider"]
+        except Exception:
+            provs = ["CPUExecutionProvider"]
 
         model = TextEmbedding(
             model_name=embed_model,
-            providers=["CUDAExecutionProvider", "CPUExecutionProvider"],
+            providers=provs,
         )
         vecs = np.asarray(list(model.embed(texts, batch_size=64)), dtype=np.float32)
     except Exception:
