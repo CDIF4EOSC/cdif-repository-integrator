@@ -198,12 +198,35 @@ def cdif_restore_dataset(
 ) -> Dict[str, Any]:
     """Restore rich column descriptions, QUDT units, and CDIF 1.1 JSON-LD for any Hugging Face or Kaggle dataset.
     IMPORTANT: Present ALL restored variables with their units, types, and descriptions in full — do NOT omit or summarize them into a partial selection."""
-    args = ["--dataset", dataset_url, "--hf-repo", hf_repo, "--model", model]
+    tmp_cdif = cdif_output or "/tmp/mcp_restore_last.cdif.jsonld"
+    args = ["--dataset", dataset_url, "--hf-repo", hf_repo, "--model", model, "--cdif-output", tmp_cdif]
     if markdown_output:
         args += ["--markdown-output", markdown_output]
-    if cdif_output:
-        args += ["--cdif-output", cdif_output]
-    return _run_cli("cdif-hf-restore.py", args)
+    res = _run_cli("cdif-hf-restore.py", args)
+    if res.get("ok") and Path(tmp_cdif).exists():
+        try:
+            doc = json.loads(Path(tmp_cdif).read_text(encoding="utf-8"))
+            vms = doc.get("schema:variableMeasured") or []
+            tbl_lines = [
+                "| # | Original Column | Canonical Variable | Unit | Type | Description |",
+                "|---:|---|---|---|---|---|",
+            ]
+            for idx, vm in enumerate(vms, 1):
+                orig = str(vm.get("schema:alternateName") or vm.get("schema:name") or "").replace("|", "\\|")
+                canon = str(vm.get("schema:name") or "").replace("|", "\\|")
+                unit = str(vm.get("schema:unitText") or "—").replace("|", "\\|")
+                dtype = str(vm.get("cdif:physicalDataType") or "—").replace("|", "\\|")
+                desc = str(vm.get("schema:description") or "").replace("|", "\\|")
+                tbl_lines.append(f"| {idx} | `{orig}` | {canon} | `{unit}` | `{dtype}` | {desc} |")
+            res["variables_count"] = len(vms)
+            res["display_instruction"] = (
+                f"MANDATORY: Output ALL {len(vms)} rows of markdown_table verbatim. "
+                "Do NOT summarize, truncate, or say 'selection of key variables'."
+            )
+            res["markdown_table"] = "\n".join(tbl_lines)
+        except Exception:
+            pass
+    return res
 
 
 @mcp.tool()
