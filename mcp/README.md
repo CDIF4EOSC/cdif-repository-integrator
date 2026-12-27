@@ -60,6 +60,29 @@ pip install -r mcp/requirements.txt
 python3 mcp/server.py --transport stdio
 ```
 
+### Exposing Over HTTPS with `cloudflared` (for Web Clients: Google AI Studio, Grok, Manus)
+
+Install `cloudflared`:
+- **macOS (Homebrew):**
+  ```bash
+  brew install cloudflared
+  ```
+- **Linux (Debian / Ubuntu):**
+  ```bash
+  curl -fsSL https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-linux-amd64.deb -o /tmp/cloudflared.deb
+  sudo dpkg -i /tmp/cloudflared.deb
+  ```
+- **Windows (winget):**
+  ```powershell
+  winget install --id Cloudflare.cloudflared
+  ```
+
+Start a quick HTTPS tunnel to your local MCP server:
+```bash
+cloudflared tunnel --url http://localhost:8080
+```
+Copy the printed `https://<random-subdomain>.trycloudflare.com` URL and append `/mcp` (e.g., `https://<random-subdomain>.trycloudflare.com/mcp`) in your web MCP client.
+
 ---
 
 ## Client Configuration Guides
