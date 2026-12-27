@@ -4,7 +4,8 @@ WORKDIR /app
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
-    HF_HOME=/cache/huggingface
+    HF_HOME=/cache/huggingface \
+    FASTEMBED_CACHE_PATH=/cache/huggingface/fastembed
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
     git curl ca-certificates \

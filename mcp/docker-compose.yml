@@ -16,6 +16,7 @@ services:
       - DATAVERSE_HOST=${DATAVERSE_HOST:-https://dataverse.harvard.edu}
       - DATAVERSE_TOKEN=${DATAVERSE_TOKEN:-}
       - HF_HOME=/cache/huggingface
+      - FASTEMBED_CACHE_PATH=/cache/huggingface/fastembed
     volumes:
       - ../research:/app/research
       - ../config.json:/app/config.json:ro
