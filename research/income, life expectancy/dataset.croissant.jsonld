@@ -19,8 +19,8 @@
   "@type": "sc:Dataset",
   "conformsTo": "http://mlcommons.org/croissant/1.0",
   "name": "Automated Candidate Variable Discovery (Unreviewed Draft): income -> life expectancy",
-  "description": "GNN-clustered and LLM-curated Croissant 1.0 variable schema for 'Cross-Domain Bridges: income -> life expectancy' (73 variables across 15 groups).",
-  "datePublished": "2026-12-26T22:48:31.514290+00:00",
+  "description": "GNN-clustered and LLM-curated Croissant 1.0 variable schema for 'Cross-Domain Bridges: income -> life expectancy' (52 variables across 14 groups).",
+  "datePublished": "2026-12-27T09:37:16.211018+00:00",
   "keywords": [
     "Cross-Domain Bridges: income -> life expectancy",
     "GNN",
@@ -54,17 +54,9 @@
     },
     {
       "@type": "cr:FileObject",
-      "@id": "https://www.kaggle.com/datasets/mjshri23/life-expectancy-and-socio-economic-world-bank/versions/1",
-      "name": "1",
-      "contentUrl": "https://www.kaggle.com/datasets/mjshri23/life-expectancy-and-socio-economic-world-bank/versions/1",
-      "encodingFormat": "text/html",
-      "description": "Dataset DOI landing page — resolve downloadable tabular file before loading"
-    },
-    {
-      "@type": "cr:FileObject",
-      "@id": "https://huggingface.co/datasets/Deydeyi/life-expectancy",
-      "name": "life-expectancy",
-      "contentUrl": "https://huggingface.co/datasets/Deydeyi/life-expectancy",
+      "@id": "https://huggingface.co/datasets/tresor2k/us-dental-deserts-atlas-2026",
+      "name": "us-dental-deserts-atlas-2026",
+      "contentUrl": "https://huggingface.co/datasets/tresor2k/us-dental-deserts-atlas-2026",
       "encodingFormat": "text/html",
       "description": "Dataset DOI landing page — resolve downloadable tabular file before loading"
     },
@@ -94,6 +86,14 @@
     },
     {
       "@type": "cr:FileObject",
+      "@id": "https://www.kaggle.com/datasets/mysarahmadbhat/police-killings/versions/1",
+      "name": "1",
+      "contentUrl": "https://www.kaggle.com/datasets/mysarahmadbhat/police-killings/versions/1",
+      "encodingFormat": "text/html",
+      "description": "Dataset DOI landing page — resolve downloadable tabular file before loading"
+    },
+    {
+      "@type": "cr:FileObject",
       "@id": "https://huggingface.co/datasets/jason1966/abbas829_life-expectancy-at-birth-total-years",
       "name": "abbas829_life-expectancy-at-birth-total-years",
       "contentUrl": "https://huggingface.co/datasets/jason1966/abbas829_life-expectancy-at-birth-total-years",
@@ -115,17 +115,17 @@
       "description": "TRIZ & GNN Cross-Domain Hypothesis Report (income -> life expectancy)",
       "contentUrl": "https://raw.githubusercontent.com/CDIF4EOSC/cdif-repository-integrator/refs/heads/develop/research/income%2C%20life%20expectancy/README.md",
       "encodingFormat": "text/markdown",
-      "sha256": "73581558365de7b27e36d8f9cf9ac85eda54732273b546ac037e65878f800c9e"
+      "sha256": "43cd61814cc26ebba162d0ae9e47afa4c688fc6af4d06b6d562b5e82a280b5ce"
     },
     {
       "@type": "cr:FileObject",
       "@id": "cdif-bridge-schema-jsonld",
       "name": "schema.cdif.jsonld",
-      "description": "CDIF 1.1 JSON-LD Variable Schema (73 variables)",
+      "description": "CDIF 1.1 JSON-LD Variable Schema (52 variables)",
       "contentUrl": "https://raw.githubusercontent.com/CDIF4EOSC/cdif-repository-integrator/refs/heads/develop/research/income%2C%20life%20expectancy/schema.cdif.jsonld",
       "encodingFormat": "application/ld+json",
       "conformsTo": "https://w3id.org/cdif/core/1.1",
-      "sha256": "4a0dcfec2d8f0425911a8f0c28d236e823f7c16d12e0905848eae22a93fd526e"
+      "sha256": "5313602588f2cc169c07ea7b12fcb869cd6fabe8e0204dd71a5188594bdce475"
     }
   ],
   "recordSet": [
@@ -157,7 +157,7 @@
           "@id": "group_1/Low_life_expectancy_percentile_",
           "name": "low_life_expectancy_percentile",
           "alternateName": "Low life expectancy (percentile)",
-          "description": "The percentile rank of an area's life expectancy relative to others, identifying areas with lower longevity.",
+          "description": "The percentile ranking of areas with low life expectancy.",
           "dataType": "sc:Float",
           "unitText": "percentile",
           "source": {
@@ -180,9 +180,9 @@
         {
           "@type": "cr:Field",
           "@id": "group_2/Median_household_income_as_a_percent_of_area_median_income",
-          "name": "median_household_income_percent_ami",
+          "name": "median_household_income_pct_ami",
           "alternateName": "Median household income as a percent of area median income",
-          "description": "The median household income expressed as a percentage of the median income for the surrounding area.",
+          "description": "Median household income expressed as a percentage of the area median income.",
           "dataType": "sc:Float",
           "unitText": "%",
           "source": {
@@ -205,9 +205,9 @@
         {
           "@type": "cr:Field",
           "@id": "group_3/Adjusted_percent_of_individuals_below_200_Federal_Poverty_Line",
-          "name": "percent_below_200_fpl_adjusted",
+          "name": "pct_below_200_fpl_adjusted",
           "alternateName": "Adjusted percent of individuals below 200% Federal Poverty Line",
-          "description": "The adjusted percentage of the population living on less than 200% of the Federal Poverty Line.",
+          "description": "The adjusted percentage of the population living below 200% of the Federal Poverty Line.",
           "dataType": "sc:Float",
           "unitText": "%",
           "source": {
@@ -222,9 +222,9 @@
         {
           "@type": "cr:Field",
           "@id": "group_3/Percent_of_individuals_below_200_Federal_Poverty_Line",
-          "name": "percent_below_200_fpl",
+          "name": "pct_below_200_fpl",
           "alternateName": "Percent of individuals below 200% Federal Poverty Line",
-          "description": "The percentage of the population living on less than 200% of the Federal Poverty Line.",
+          "description": "The percentage of the population living below 200% of the Federal Poverty Line.",
           "dataType": "sc:Float",
           "unitText": "%",
           "source": {
@@ -238,44 +238,10 @@
         },
         {
           "@type": "cr:Field",
-          "@id": "group_3/Median_value_of_owner-occupied_housing_units_percentile_",
-          "name": "median_housing_value_percentile",
-          "alternateName": "Median value ($) of owner-occupied housing units (percentile)",
-          "description": "The percentile rank of the median value of owner-occupied housing units.",
-          "dataType": "sc:Float",
-          "unitText": "percentile",
-          "source": {
-            "fileObject": {
-              "@id": "https://doi.org/10.7910/DVN/B6ULET"
-            },
-            "extract": {
-              "column": "Median value ($) of owner-occupied housing units (percentile)"
-            }
-          }
-        },
-        {
-          "@type": "cr:Field",
-          "@id": "group_3/Median_value_of_owner-occupied_housing_units",
-          "name": "median_housing_value",
-          "alternateName": "Median value ($) of owner-occupied housing units",
-          "description": "The median market value of housing units occupied by their owners.",
-          "dataType": "sc:Float",
-          "unitText": "$",
-          "source": {
-            "fileObject": {
-              "@id": "https://doi.org/10.7910/DVN/B6ULET"
-            },
-            "extract": {
-              "column": "Median value ($) of owner-occupied housing units"
-            }
-          }
-        },
-        {
-          "@type": "cr:Field",
           "@id": "group_3/Percent_of_individuals_100_Federal_Poverty_Line_percentile_",
-          "name": "percent_below_100_fpl_percentile",
+          "name": "pct_below_100_fpl_percentile",
           "alternateName": "Percent of individuals < 100% Federal Poverty Line (percentile)",
-          "description": "The percentile rank of the percentage of individuals living below 100% of the Federal Poverty Line.",
+          "description": "The percentile ranking of the percentage of individuals living below 100% of the Federal Poverty Line.",
           "dataType": "sc:Float",
           "unitText": "percentile",
           "source": {
@@ -302,6 +268,7 @@
           "alternateName": "Income at p10, averaging men and women",
           "description": "The 10th percentile of income, averaged across genders.",
           "dataType": "sc:Float",
+          "unitText": "USD",
           "source": {
             "fileObject": {
               "@id": "https://doi.org/10.7910/DVN/VVW76J"
@@ -316,7 +283,7 @@
           "@id": "group_4/incomecorr_F",
           "name": "income_correlation_female",
           "alternateName": "incomecorr_F",
-          "description": "The correlation coefficient between income and life expectancy for females.",
+          "description": "Income correlation coefficient for females.",
           "dataType": "sc:Float",
           "source": {
             "fileObject": {
@@ -332,7 +299,7 @@
           "@id": "group_4/incomecorr_M",
           "name": "income_correlation_male",
           "alternateName": "incomecorr_M",
-          "description": "The correlation coefficient between income and life expectancy for males.",
+          "description": "Income correlation coefficient for males.",
           "dataType": "sc:Float",
           "source": {
             "fileObject": {
@@ -346,9 +313,9 @@
         {
           "@type": "cr:Field",
           "@id": "group_4/rho_M_le_IncomeControl",
-          "name": "rho_male_le_income_control",
+          "name": "rho_male_life_exp_income_control",
           "alternateName": "rho_M_le_IncomeControl",
-          "description": "Correlation parameter for male life expectancy controlling for income.",
+          "description": "Correlation coefficient between life expectancy and income for males with controls.",
           "dataType": "sc:Float",
           "source": {
             "fileObject": {
@@ -362,9 +329,9 @@
         {
           "@type": "cr:Field",
           "@id": "group_4/rho_F_le_IncomeControl",
-          "name": "rho_female_le_income_control",
+          "name": "rho_female_life_exp_income_control",
           "alternateName": "rho_F_le_IncomeControl",
-          "description": "Correlation parameter for female life expectancy controlling for income.",
+          "description": "Correlation coefficient between life expectancy and income for females with controls.",
           "dataType": "sc:Float",
           "source": {
             "fileObject": {
@@ -378,10 +345,11 @@
         {
           "@type": "cr:Field",
           "@id": "group_4/National_mean_income_at_p5_pooling_ages_and_years_M",
-          "name": "national_mean_income_p5_male",
+          "name": "nat_mean_income_p5_male",
           "alternateName": "National mean income at p5 pooling ages and years: M",
-          "description": "The national mean income at the 5th percentile for males, aggregated across ages and years.",
+          "description": "The national mean income at the 5th percentile for males across aggregated ages and years.",
           "dataType": "sc:Float",
+          "unitText": "USD",
           "source": {
             "fileObject": {
               "@id": "https://doi.org/10.7910/DVN/VVW76J"
@@ -390,45 +358,45 @@
               "column": "National mean income at p5 pooling ages and years: M"
             }
           }
-        },
-        {
-          "@type": "cr:Field",
-          "@id": "group_4/Table1_100MostPopulatedCommutingZones_RankedbyAverageBottomQuartileLifeExpectancy",
-          "name": "bottom_quartile_le_rank",
-          "alternateName": "Table1:100MostPopulatedCommutingZones,RankedbyAverageBottomQuartileLifeExpectancy",
-          "description": "Ranking of the most populated commuting zones based on the average life expectancy of the bottom income quartile.",
-          "dataType": "sc:Text",
-          "source": {
-            "fileObject": {
-              "@id": "https://doi.org/10.7910/DVN/VVW76J"
-            },
-            "extract": {
-              "column": "Table1:100MostPopulatedCommutingZones,RankedbyAverageBottomQuartileLifeExpectancy"
-            }
-          }
         }
       ]
     },
     {
       "@type": "cr:RecordSet",
       "@id": "group_5",
-      "name": "Predictor (income) — VVW76J",
-      "description": "Curated variable group for 'Cross-Domain Bridges: income -> life expectancy': Predictor (income) — VVW76J",
+      "name": "Predictor (income) — us-dental-deserts-atlas-2026",
+      "description": "Curated variable group for 'Cross-Domain Bridges: income -> life expectancy': Predictor (income) — us-dental-deserts-atlas-2026",
       "field": [
         {
           "@type": "cr:Field",
-          "@id": "group_5/median_house_value",
-          "name": "median_house_value",
-          "alternateName": "median_house_value",
-          "description": "The median value of housing units in the study area.",
+          "@id": "group_5/median_household_income_usd",
+          "name": "median_household_income",
+          "alternateName": "median_household_income_usd",
+          "description": "The median income of households in US dollars.",
           "dataType": "sc:Float",
-          "unitText": "$",
+          "unitText": "USD",
           "source": {
             "fileObject": {
-              "@id": "https://doi.org/10.7910/DVN/VVW76J"
+              "@id": "https://huggingface.co/datasets/tresor2k/us-dental-deserts-atlas-2026"
             },
             "extract": {
-              "column": "median_house_value"
+              "column": "median_household_income_usd"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "group_5/income_level",
+          "name": "income_level",
+          "alternateName": "income_level",
+          "description": "Categorical classification of income level.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "https://huggingface.co/datasets/tresor2k/us-dental-deserts-atlas-2026"
+            },
+            "extract": {
+              "column": "income_level"
             }
           }
         }
@@ -437,428 +405,15 @@
     {
       "@type": "cr:RecordSet",
       "@id": "group_6",
-      "name": "Outcome (life expectancy) — 1",
-      "description": "Curated variable group for 'Cross-Domain Bridges: income -> life expectancy': Outcome (life expectancy) — 1",
-      "field": [
-        {
-          "@type": "cr:Field",
-          "@id": "group_6/IncomeGroup",
-          "name": "income_group",
-          "alternateName": "IncomeGroup",
-          "description": "Categorical classification of countries based on income levels (e.g., Low, Middle, High).",
-          "dataType": "sc:Text",
-          "source": {
-            "fileObject": {
-              "@id": "https://www.kaggle.com/datasets/mjshri23/life-expectancy-and-socio-economic-world-bank/versions/1"
-            },
-            "extract": {
-              "column": "IncomeGroup"
-            }
-          }
-        },
-        {
-          "@type": "cr:Field",
-          "@id": "group_6/Prevelance_of_Undernourishment",
-          "name": "prevalence_of_undernourishment",
-          "alternateName": "Prevelance of Undernourishment",
-          "description": "The proportion of the population whose food consumption is insufficient to provide the dietary energy requirements.",
-          "dataType": "sc:Float",
-          "unitText": "%",
-          "source": {
-            "fileObject": {
-              "@id": "https://www.kaggle.com/datasets/mjshri23/life-expectancy-and-socio-economic-world-bank/versions/1"
-            },
-            "extract": {
-              "column": "Prevelance of Undernourishment"
-            }
-          }
-        },
-        {
-          "@type": "cr:Field",
-          "@id": "group_6/Sanitation",
-          "name": "sanitation_access",
-          "alternateName": "Sanitation",
-          "description": "The level or percentage of access to improved sanitation services.",
-          "dataType": "sc:Float",
-          "unitText": "%",
-          "source": {
-            "fileObject": {
-              "@id": "https://www.kaggle.com/datasets/mjshri23/life-expectancy-and-socio-economic-world-bank/versions/1"
-            },
-            "extract": {
-              "column": "Sanitation"
-            }
-          }
-        },
-        {
-          "@type": "cr:Field",
-          "@id": "group_6/Injuries",
-          "name": "injury_rate",
-          "alternateName": "Injuries",
-          "description": "The rate of injuries within the population affecting life expectancy.",
-          "dataType": "sc:Float",
-          "source": {
-            "fileObject": {
-              "@id": "https://www.kaggle.com/datasets/mjshri23/life-expectancy-and-socio-economic-world-bank/versions/1"
-            },
-            "extract": {
-              "column": "Injuries"
-            }
-          }
-        },
-        {
-          "@type": "cr:Field",
-          "@id": "group_6/Health_Expenditure_",
-          "name": "health_expenditure_percent_gdp",
-          "alternateName": "Health Expenditure %",
-          "description": "Health expenditure as a percentage of GDP.",
-          "dataType": "sc:Float",
-          "unitText": "%",
-          "source": {
-            "fileObject": {
-              "@id": "https://www.kaggle.com/datasets/mjshri23/life-expectancy-and-socio-economic-world-bank/versions/1"
-            },
-            "extract": {
-              "column": "Health Expenditure %"
-            }
-          }
-        },
-        {
-          "@type": "cr:Field",
-          "@id": "group_6/Education_Expenditure_",
-          "name": "education_expenditure_percent_gdp",
-          "alternateName": "Education Expenditure %",
-          "description": "Education expenditure as a percentage of GDP.",
-          "dataType": "sc:Float",
-          "unitText": "%",
-          "source": {
-            "fileObject": {
-              "@id": "https://www.kaggle.com/datasets/mjshri23/life-expectancy-and-socio-economic-world-bank/versions/1"
-            },
-            "extract": {
-              "column": "Education Expenditure %"
-            }
-          }
-        },
-        {
-          "@type": "cr:Field",
-          "@id": "group_6/NonCommunicable",
-          "name": "non_communicable_disease_rate",
-          "alternateName": "NonCommunicable",
-          "description": "The prevalence or death rate from non-communicable diseases.",
-          "dataType": "sc:Float",
-          "source": {
-            "fileObject": {
-              "@id": "https://www.kaggle.com/datasets/mjshri23/life-expectancy-and-socio-economic-world-bank/versions/1"
-            },
-            "extract": {
-              "column": "NonCommunicable"
-            }
-          }
-        },
-        {
-          "@type": "cr:Field",
-          "@id": "group_6/Life_Expectancy_World_Bank",
-          "name": "life_expectancy_world_bank",
-          "alternateName": "Life Expectancy World Bank",
-          "description": "Life expectancy at birth as reported by the World Bank.",
-          "dataType": "sc:Float",
-          "unitText": "years",
-          "source": {
-            "fileObject": {
-              "@id": "https://www.kaggle.com/datasets/mjshri23/life-expectancy-and-socio-economic-world-bank/versions/1"
-            },
-            "extract": {
-              "column": "Life Expectancy World Bank"
-            }
-          }
-        },
-        {
-          "@type": "cr:Field",
-          "@id": "group_6/Communicable",
-          "name": "communicable_disease_rate",
-          "alternateName": "Communicable",
-          "description": "The prevalence or death rate from communicable diseases.",
-          "dataType": "sc:Float",
-          "source": {
-            "fileObject": {
-              "@id": "https://www.kaggle.com/datasets/mjshri23/life-expectancy-and-socio-economic-world-bank/versions/1"
-            },
-            "extract": {
-              "column": "Communicable"
-            }
-          }
-        },
-        {
-          "@type": "cr:Field",
-          "@id": "group_6/Unemployment",
-          "name": "unemployment_rate",
-          "alternateName": "Unemployment",
-          "description": "The percentage of the labor force that is unemployed.",
-          "dataType": "sc:Float",
-          "unitText": "%",
-          "source": {
-            "fileObject": {
-              "@id": "https://www.kaggle.com/datasets/mjshri23/life-expectancy-and-socio-economic-world-bank/versions/1"
-            },
-            "extract": {
-              "column": "Unemployment"
-            }
-          }
-        }
-      ]
-    },
-    {
-      "@type": "cr:RecordSet",
-      "@id": "group_7",
-      "name": "Outcome (life expectancy) — life-expectancy",
-      "description": "Curated variable group for 'Cross-Domain Bridges: income -> life expectancy': Outcome (life expectancy) — life-expectancy",
-      "field": [
-        {
-          "@type": "cr:Field",
-          "@id": "group_7/Income_composition_of_resources",
-          "name": "income_composition_of_resources",
-          "alternateName": "Income_composition_of_resources",
-          "description": "An index measuring the composition of resources and income available to a population.",
-          "dataType": "sc:Float",
-          "source": {
-            "fileObject": {
-              "@id": "https://huggingface.co/datasets/Deydeyi/life-expectancy"
-            },
-            "extract": {
-              "column": "Income_composition_of_resources"
-            }
-          }
-        },
-        {
-          "@type": "cr:Field",
-          "@id": "group_7/Total_expenditure",
-          "name": "total_expenditure",
-          "alternateName": "Total_expenditure",
-          "description": "The total amount spent by a household or individual.",
-          "dataType": "sc:Float",
-          "source": {
-            "fileObject": {
-              "@id": "https://huggingface.co/datasets/Deydeyi/life-expectancy"
-            },
-            "extract": {
-              "column": "Total_expenditure"
-            }
-          }
-        },
-        {
-          "@type": "cr:Field",
-          "@id": "group_7/percentage_expenditure",
-          "name": "percentage_expenditure",
-          "alternateName": "percentage_expenditure",
-          "description": "Percentage of income used for expenditure.",
-          "dataType": "sc:Float",
-          "unitText": "%",
-          "source": {
-            "fileObject": {
-              "@id": "https://huggingface.co/datasets/Deydeyi/life-expectancy"
-            },
-            "extract": {
-              "column": "percentage_expenditure"
-            }
-          }
-        },
-        {
-          "@type": "cr:Field",
-          "@id": "group_7/Polio",
-          "name": "polio_vaccination_rate",
-          "alternateName": "Polio",
-          "description": "The percentage of the population vaccinated against Polio.",
-          "dataType": "sc:Float",
-          "unitText": "%",
-          "source": {
-            "fileObject": {
-              "@id": "https://huggingface.co/datasets/Deydeyi/life-expectancy"
-            },
-            "extract": {
-              "column": "Polio"
-            }
-          }
-        },
-        {
-          "@type": "cr:Field",
-          "@id": "group_7/Schooling",
-          "name": "average_schooling_years",
-          "alternateName": "Schooling",
-          "description": "The average number of years of schooling received.",
-          "dataType": "sc:Float",
-          "unitText": "years",
-          "source": {
-            "fileObject": {
-              "@id": "https://huggingface.co/datasets/Deydeyi/life-expectancy"
-            },
-            "extract": {
-              "column": "Schooling"
-            }
-          }
-        },
-        {
-          "@type": "cr:Field",
-          "@id": "group_7/Adult_Mortality",
-          "name": "adult_mortality_rate",
-          "alternateName": "Adult_Mortality",
-          "description": "The probability of dying between 15 and 60 years of age.",
-          "dataType": "sc:Float",
-          "source": {
-            "fileObject": {
-              "@id": "https://huggingface.co/datasets/Deydeyi/life-expectancy"
-            },
-            "extract": {
-              "column": "Adult_Mortality"
-            }
-          }
-        },
-        {
-          "@type": "cr:Field",
-          "@id": "group_7/Measles_",
-          "name": "measles_vaccination_rate",
-          "alternateName": "Measles_",
-          "description": "The percentage of the population vaccinated against Measles.",
-          "dataType": "sc:Float",
-          "unitText": "%",
-          "source": {
-            "fileObject": {
-              "@id": "https://huggingface.co/datasets/Deydeyi/life-expectancy"
-            },
-            "extract": {
-              "column": "Measles_"
-            }
-          }
-        },
-        {
-          "@type": "cr:Field",
-          "@id": "group_7/infant_deaths",
-          "name": "infant_mortality_rate",
-          "alternateName": "infant_deaths",
-          "description": "The number of infant deaths per 1,000 live births.",
-          "dataType": "sc:Float",
-          "source": {
-            "fileObject": {
-              "@id": "https://huggingface.co/datasets/Deydeyi/life-expectancy"
-            },
-            "extract": {
-              "column": "infant_deaths"
-            }
-          }
-        },
-        {
-          "@type": "cr:Field",
-          "@id": "group_7/under-five_deaths_",
-          "name": "under_five_mortality_rate",
-          "alternateName": "under-five_deaths_",
-          "description": "The number of deaths of children under five per 1,000 live births.",
-          "dataType": "sc:Float",
-          "source": {
-            "fileObject": {
-              "@id": "https://huggingface.co/datasets/Deydeyi/life-expectancy"
-            },
-            "extract": {
-              "column": "under-five_deaths_"
-            }
-          }
-        },
-        {
-          "@type": "cr:Field",
-          "@id": "group_7/Alcohol",
-          "name": "alcohol_consumption_per_capita",
-          "alternateName": "Alcohol",
-          "description": "The average alcohol consumption per capita.",
-          "dataType": "sc:Float",
-          "source": {
-            "fileObject": {
-              "@id": "https://huggingface.co/datasets/Deydeyi/life-expectancy"
-            },
-            "extract": {
-              "column": "Alcohol"
-            }
-          }
-        },
-        {
-          "@type": "cr:Field",
-          "@id": "group_7/Life_expectancy_",
-          "name": "life_expectancy",
-          "alternateName": "Life_expectancy_",
-          "description": "The expected life span of a person.",
-          "dataType": "sc:Float",
-          "unitText": "years",
-          "source": {
-            "fileObject": {
-              "@id": "https://huggingface.co/datasets/Deydeyi/life-expectancy"
-            },
-            "extract": {
-              "column": "Life_expectancy_"
-            }
-          }
-        },
-        {
-          "@type": "cr:Field",
-          "@id": "group_7/Hepatitis_B",
-          "name": "hepatitis_b_vaccination_rate",
-          "alternateName": "Hepatitis_B",
-          "description": "The percentage of the population vaccinated against Hepatitis B.",
-          "dataType": "sc:Float",
-          "unitText": "%",
-          "source": {
-            "fileObject": {
-              "@id": "https://huggingface.co/datasets/Deydeyi/life-expectancy"
-            },
-            "extract": {
-              "column": "Hepatitis_B"
-            }
-          }
-        },
-        {
-          "@type": "cr:Field",
-          "@id": "group_7/_BMI_",
-          "name": "body_mass_index",
-          "alternateName": "_BMI_",
-          "description": "The average body mass index of the population.",
-          "dataType": "sc:Float",
-          "unitText": "kg/m^2",
-          "source": {
-            "fileObject": {
-              "@id": "https://huggingface.co/datasets/Deydeyi/life-expectancy"
-            },
-            "extract": {
-              "column": "_BMI_"
-            }
-          }
-        }
-      ]
-    },
-    {
-      "@type": "cr:RecordSet",
-      "@id": "group_8",
       "name": "Outcome (life expectancy) — us-state-life-expectancy-by-sex-2020",
       "description": "Curated variable group for 'Cross-Domain Bridges: income -> life expectancy': Outcome (life expectancy) — us-state-life-expectancy-by-sex-2020",
       "field": [
         {
           "@type": "cr:Field",
-          "@id": "group_8/Quartile",
-          "name": "income_quartile",
-          "alternateName": "Quartile",
-          "description": "The income quartile group for the associated life expectancy data.",
-          "dataType": "sc:Text",
-          "source": {
-            "fileObject": {
-              "@id": "https://huggingface.co/datasets/HHS-Official/us-state-life-expectancy-by-sex-2020"
-            },
-            "extract": {
-              "column": "Quartile"
-            }
-          }
-        },
-        {
-          "@type": "cr:Field",
-          "@id": "group_8/LE",
+          "@id": "group_6/LE",
           "name": "life_expectancy",
           "alternateName": "LE",
-          "description": "Life expectancy measured by sex and state.",
+          "description": "Life expectancy measurement by sex and state.",
           "dataType": "sc:Float",
           "unitText": "years",
           "source": {
@@ -874,30 +429,13 @@
     },
     {
       "@type": "cr:RecordSet",
-      "@id": "group_9",
+      "@id": "group_7",
       "name": "Predictor (income) — ODQWMF",
       "description": "Curated variable group for 'Cross-Domain Bridges: income -> life expectancy': Predictor (income) — ODQWMF",
       "field": [
         {
           "@type": "cr:Field",
-          "@id": "group_9/expenditureshareconsumptiononly",
-          "name": "expenditure_share_consumption",
-          "alternateName": "expenditureshareconsumptiononly",
-          "description": "The share of expenditure spent solely on consumption.",
-          "dataType": "sc:Float",
-          "unitText": "%",
-          "source": {
-            "fileObject": {
-              "@id": "https://doi.org/10.7910/DVN/ODQWMF"
-            },
-            "extract": {
-              "column": "expenditureshareconsumptiononly"
-            }
-          }
-        },
-        {
-          "@type": "cr:Field",
-          "@id": "group_9/logpci",
+          "@id": "group_7/logpci",
           "name": "log_per_capita_income",
           "alternateName": "logpci",
           "description": "The natural logarithm of per capita income.",
@@ -913,7 +451,7 @@
         },
         {
           "@type": "cr:Field",
-          "@id": "group_9/incelastmeanshareslowincome",
+          "@id": "group_7/incelastmeanshareslowincome",
           "name": "income_elasticity_mean_share_low_income",
           "alternateName": "incelastmeanshareslowincome",
           "description": "The mean income elasticity of expenditure shares for low-income groups.",
@@ -929,10 +467,10 @@
         },
         {
           "@type": "cr:Field",
-          "@id": "group_9/expendituresharelowincome2",
-          "name": "expenditure_share_low_income_2",
+          "@id": "group_7/expendituresharelowincome2",
+          "name": "expenditure_share_low_income_sq",
           "alternateName": "expendituresharelowincome2",
-          "description": "The second measure of expenditure share for low-income populations.",
+          "description": "The square of the expenditure share for low-income groups.",
           "dataType": "sc:Float",
           "unitText": "%",
           "source": {
@@ -946,7 +484,7 @@
         },
         {
           "@type": "cr:Field",
-          "@id": "group_9/incelastmeanshareshighincome",
+          "@id": "group_7/incelastmeanshareshighincome",
           "name": "income_elasticity_mean_share_high_income",
           "alternateName": "incelastmeanshareshighincome",
           "description": "The mean income elasticity of expenditure shares for high-income groups.",
@@ -962,10 +500,10 @@
         },
         {
           "@type": "cr:Field",
-          "@id": "group_9/expendituresharelowincome",
+          "@id": "group_7/expendituresharelowincome",
           "name": "expenditure_share_low_income",
           "alternateName": "expendituresharelowincome",
-          "description": "The share of total expenditure for low-income populations.",
+          "description": "The share of expenditures for low-income groups.",
           "dataType": "sc:Float",
           "unitText": "%",
           "source": {
@@ -979,10 +517,10 @@
         },
         {
           "@type": "cr:Field",
-          "@id": "group_9/expendituresharehighincome",
+          "@id": "group_7/expendituresharehighincome",
           "name": "expenditure_share_high_income",
           "alternateName": "expendituresharehighincome",
-          "description": "The share of total expenditure for high-income populations.",
+          "description": "The share of expenditures for high-income groups.",
           "dataType": "sc:Float",
           "unitText": "%",
           "source": {
@@ -996,7 +534,7 @@
         },
         {
           "@type": "cr:Field",
-          "@id": "group_9/incelastmeansharesmiddleincome",
+          "@id": "group_7/incelastmeansharesmiddleincome",
           "name": "income_elasticity_mean_share_middle_income",
           "alternateName": "incelastmeansharesmiddleincome",
           "description": "The mean income elasticity of expenditure shares for middle-income groups.",
@@ -1012,10 +550,10 @@
         },
         {
           "@type": "cr:Field",
-          "@id": "group_9/expendituresharemiddleincome2",
-          "name": "expenditure_share_middle_income_2",
+          "@id": "group_7/expendituresharemiddleincome2",
+          "name": "expenditure_share_middle_income_sq",
           "alternateName": "expendituresharemiddleincome2",
-          "description": "The second measure of expenditure share for middle-income populations.",
+          "description": "The square of the expenditure share for middle-income groups.",
           "dataType": "sc:Float",
           "unitText": "%",
           "source": {
@@ -1029,10 +567,10 @@
         },
         {
           "@type": "cr:Field",
-          "@id": "group_9/expendituresharemiddleincome",
+          "@id": "group_7/expendituresharemiddleincome",
           "name": "expenditure_share_middle_income",
           "alternateName": "expendituresharemiddleincome",
-          "description": "The share of total expenditure for middle-income populations.",
+          "description": "The share of expenditures for middle-income groups.",
           "dataType": "sc:Float",
           "unitText": "%",
           "source": {
@@ -1046,10 +584,10 @@
         },
         {
           "@type": "cr:Field",
-          "@id": "group_9/expenditureshare",
+          "@id": "group_7/expenditureshare",
           "name": "expenditure_share",
           "alternateName": "expenditureshare",
-          "description": "The general share of income spent on expenditures.",
+          "description": "The general expenditure share.",
           "dataType": "sc:Float",
           "unitText": "%",
           "source": {
@@ -1065,16 +603,16 @@
     },
     {
       "@type": "cr:RecordSet",
-      "@id": "group_10",
+      "@id": "group_8",
       "name": "Outcome (life expectancy) — 7",
       "description": "Curated variable group for 'Cross-Domain Bridges: income -> life expectancy': Outcome (life expectancy) — 7",
       "field": [
         {
           "@type": "cr:Field",
-          "@id": "group_10/Life_Expectancy_at_Birth_1992_",
-          "name": "life_expectancy_birth_1992",
+          "@id": "group_8/Life_Expectancy_at_Birth_1992_",
+          "name": "life_expectancy_at_birth_1992",
           "alternateName": "Life Expectancy at Birth (1992)",
-          "description": "Life expectancy at birth in the year 1992.",
+          "description": "The average life expectancy at birth for the year 1992.",
           "dataType": "sc:Float",
           "unitText": "years",
           "source": {
@@ -1088,10 +626,10 @@
         },
         {
           "@type": "cr:Field",
-          "@id": "group_10/Life_Expectancy_at_Birth_1993_",
-          "name": "life_expectancy_birth_1993",
+          "@id": "group_8/Life_Expectancy_at_Birth_1993_",
+          "name": "life_expectancy_at_birth_1993",
           "alternateName": "Life Expectancy at Birth (1993)",
-          "description": "Life expectancy at birth in the year 1993.",
+          "description": "The average life expectancy at birth for the year 1993.",
           "dataType": "sc:Float",
           "unitText": "years",
           "source": {
@@ -1105,10 +643,10 @@
         },
         {
           "@type": "cr:Field",
-          "@id": "group_10/Life_Expectancy_at_Birth_1994_",
-          "name": "life_expectancy_birth_1994",
+          "@id": "group_8/Life_Expectancy_at_Birth_1994_",
+          "name": "life_expectancy_at_birth_1994",
           "alternateName": "Life Expectancy at Birth (1994)",
-          "description": "Life expectancy at birth in the year 1994.",
+          "description": "The average life expectancy at birth for the year 1994.",
           "dataType": "sc:Float",
           "unitText": "years",
           "source": {
@@ -1122,10 +660,10 @@
         },
         {
           "@type": "cr:Field",
-          "@id": "group_10/Life_Expectancy_at_Birth_1997_",
-          "name": "life_expectancy_birth_1997",
+          "@id": "group_8/Life_Expectancy_at_Birth_1997_",
+          "name": "life_expectancy_at_birth_1997",
           "alternateName": "Life Expectancy at Birth (1997)",
-          "description": "Life expectancy at birth in the year 1997.",
+          "description": "The average life expectancy at birth for the year 1997.",
           "dataType": "sc:Float",
           "unitText": "years",
           "source": {
@@ -1139,10 +677,10 @@
         },
         {
           "@type": "cr:Field",
-          "@id": "group_10/Life_Expectancy_at_Birth_1991_",
-          "name": "life_expectancy_birth_1991",
+          "@id": "group_8/Life_Expectancy_at_Birth_1991_",
+          "name": "life_expectancy_at_birth_1991",
           "alternateName": "Life Expectancy at Birth (1991)",
-          "description": "Life expectancy at birth in the year 1991.",
+          "description": "The average life expectancy at birth for the year 1991.",
           "dataType": "sc:Float",
           "unitText": "years",
           "source": {
@@ -1156,10 +694,10 @@
         },
         {
           "@type": "cr:Field",
-          "@id": "group_10/Life_Expectancy_at_Birth_1996_",
-          "name": "life_expectancy_birth_1996",
+          "@id": "group_8/Life_Expectancy_at_Birth_1996_",
+          "name": "life_expectancy_at_birth_1996",
           "alternateName": "Life Expectancy at Birth (1996)",
-          "description": "Life expectancy at birth in the year 1996.",
+          "description": "The average life expectancy at birth for the year 1996.",
           "dataType": "sc:Float",
           "unitText": "years",
           "source": {
@@ -1173,10 +711,10 @@
         },
         {
           "@type": "cr:Field",
-          "@id": "group_10/Life_Expectancy_at_Birth_1998_",
-          "name": "life_expectancy_birth_1998",
+          "@id": "group_8/Life_Expectancy_at_Birth_1998_",
+          "name": "life_expectancy_at_birth_1998",
           "alternateName": "Life Expectancy at Birth (1998)",
-          "description": "Life expectancy at birth in the year 1998.",
+          "description": "The average life expectancy at birth for the year 1998.",
           "dataType": "sc:Float",
           "unitText": "years",
           "source": {
@@ -1190,10 +728,10 @@
         },
         {
           "@type": "cr:Field",
-          "@id": "group_10/Life_Expectancy_at_Birth_1990_",
-          "name": "life_expectancy_birth_1990",
+          "@id": "group_8/Life_Expectancy_at_Birth_1990_",
+          "name": "life_expectancy_at_birth_1990",
           "alternateName": "Life Expectancy at Birth (1990)",
-          "description": "Life expectancy at birth in the year 1990.",
+          "description": "The average life expectancy at birth for the year 1990.",
           "dataType": "sc:Float",
           "unitText": "years",
           "source": {
@@ -1207,10 +745,10 @@
         },
         {
           "@type": "cr:Field",
-          "@id": "group_10/Life_Expectancy_at_Birth_1995_",
-          "name": "life_expectancy_birth_1995",
+          "@id": "group_8/Life_Expectancy_at_Birth_1995_",
+          "name": "life_expectancy_at_birth_1995",
           "alternateName": "Life Expectancy at Birth (1995)",
-          "description": "Life expectancy at birth in the year 1995.",
+          "description": "The average life expectancy at birth for the year 1995.",
           "dataType": "sc:Float",
           "unitText": "years",
           "source": {
@@ -1224,10 +762,10 @@
         },
         {
           "@type": "cr:Field",
-          "@id": "group_10/Life_Expectancy_at_Birth_1999_",
-          "name": "life_expectancy_birth_1999",
+          "@id": "group_8/Life_Expectancy_at_Birth_1999_",
+          "name": "life_expectancy_at_birth_1999",
           "alternateName": "Life Expectancy at Birth (1999)",
-          "description": "Life expectancy at birth in the year 1999.",
+          "description": "The average life expectancy at birth for the year 1999.",
           "dataType": "sc:Float",
           "unitText": "years",
           "source": {
@@ -1243,16 +781,73 @@
     },
     {
       "@type": "cr:RecordSet",
-      "@id": "group_11",
+      "@id": "group_9",
+      "name": "Predictor (income) — 1",
+      "description": "Curated variable group for 'Cross-Domain Bridges: income -> life expectancy': Predictor (income) — 1",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "group_9/comp_income",
+          "name": "complainant_income",
+          "alternateName": "comp_income",
+          "description": "Income of the complainant in police killing records.",
+          "dataType": "sc:Float",
+          "unitText": "USD",
+          "source": {
+            "fileObject": {
+              "@id": "https://www.kaggle.com/datasets/mysarahmadbhat/police-killings/versions/1"
+            },
+            "extract": {
+              "column": "comp_income"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "group_9/h_income",
+          "name": "high_income_indicator",
+          "alternateName": "h_income",
+          "description": "Indicator of high income in police killing records.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "https://www.kaggle.com/datasets/mysarahmadbhat/police-killings/versions/1"
+            },
+            "extract": {
+              "column": "h_income"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "group_9/p_income",
+          "name": "poor_income_indicator",
+          "alternateName": "p_income",
+          "description": "Indicator of poor income in police killing records.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "https://www.kaggle.com/datasets/mysarahmadbhat/police-killings/versions/1"
+            },
+            "extract": {
+              "column": "p_income"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "group_10",
       "name": "Outcome (life expectancy) — abbas829_life-expectancy-at-birth-total-years",
       "description": "Curated variable group for 'Cross-Domain Bridges: income -> life expectancy': Outcome (life expectancy) — abbas829_life-expectancy-at-birth-total-years",
       "field": [
         {
           "@type": "cr:Field",
-          "@id": "group_11/1973",
+          "@id": "group_10/1973",
           "name": "life_expectancy_1973",
           "alternateName": "1973",
-          "description": "Life expectancy at birth in the year 1973.",
+          "description": "Life expectancy at birth for the year 1973.",
           "dataType": "sc:Float",
           "unitText": "years",
           "source": {
@@ -1266,10 +861,10 @@
         },
         {
           "@type": "cr:Field",
-          "@id": "group_11/1966",
+          "@id": "group_10/1966",
           "name": "life_expectancy_1966",
           "alternateName": "1966",
-          "description": "Life expectancy at birth in the year 1966.",
+          "description": "Life expectancy at birth for the year 1966.",
           "dataType": "sc:Float",
           "unitText": "years",
           "source": {
@@ -1283,10 +878,10 @@
         },
         {
           "@type": "cr:Field",
-          "@id": "group_11/1970",
+          "@id": "group_10/1970",
           "name": "life_expectancy_1970",
           "alternateName": "1970",
-          "description": "Life expectancy at birth in the year 1970.",
+          "description": "Life expectancy at birth for the year 1970.",
           "dataType": "sc:Float",
           "unitText": "years",
           "source": {
@@ -1300,10 +895,10 @@
         },
         {
           "@type": "cr:Field",
-          "@id": "group_11/1972",
+          "@id": "group_10/1972",
           "name": "life_expectancy_1972",
           "alternateName": "1972",
-          "description": "Life expectancy at birth in the year 1972.",
+          "description": "Life expectancy at birth for the year 1972.",
           "dataType": "sc:Float",
           "unitText": "years",
           "source": {
@@ -1317,10 +912,27 @@
         },
         {
           "@type": "cr:Field",
-          "@id": "group_11/1969",
+          "@id": "group_10/1964",
+          "name": "life_expectancy_1964",
+          "alternateName": "1964",
+          "description": "Life expectancy at birth for the year 1964.",
+          "dataType": "sc:Float",
+          "unitText": "years",
+          "source": {
+            "fileObject": {
+              "@id": "https://huggingface.co/datasets/jason1966/abbas829_life-expectancy-at-birth-total-years"
+            },
+            "extract": {
+              "column": "1964"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "group_10/1969",
           "name": "life_expectancy_1969",
           "alternateName": "1969",
-          "description": "Life expectancy at birth in the year 1969.",
+          "description": "Life expectancy at birth for the year 1969.",
           "dataType": "sc:Float",
           "unitText": "years",
           "source": {
@@ -1336,16 +948,16 @@
     },
     {
       "@type": "cr:RecordSet",
-      "@id": "group_12",
+      "@id": "group_11",
       "name": "Outcome (life expectancy) — refugees",
       "description": "Curated variable group for 'Cross-Domain Bridges: income -> life expectancy': Outcome (life expectancy) — refugees",
       "field": [
         {
           "@type": "cr:Field",
-          "@id": "group_12/LifeExpectancy",
+          "@id": "group_11/LifeExpectancy",
           "name": "life_expectancy",
           "alternateName": "LifeExpectancy",
-          "description": "The average number of years a person is expected to live within the refugee dataset.",
+          "description": "Life expectancy measurement for refugees.",
           "dataType": "sc:Float",
           "unitText": "years",
           "source": {
@@ -1361,17 +973,18 @@
     },
     {
       "@type": "cr:RecordSet",
-      "@id": "group_13",
+      "@id": "group_12",
       "name": "Predictor (income) — refugees",
       "description": "Curated variable group for 'Cross-Domain Bridges: income -> life expectancy': Predictor (income) — refugees",
       "field": [
         {
           "@type": "cr:Field",
-          "@id": "group_13/GDP",
+          "@id": "group_12/GDP",
           "name": "gross_domestic_product",
           "alternateName": "GDP",
-          "description": "The total monetary value of all finished goods and services produced within a country.",
+          "description": "Gross Domestic Product of the refugee origin country.",
           "dataType": "sc:Float",
+          "unitText": "USD",
           "source": {
             "fileObject": {
               "@id": "https://huggingface.co/datasets/alexganea/refugees"
@@ -1380,18 +993,34 @@
               "column": "GDP"
             }
           }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "group_12/IncomeGroup",
+          "name": "income_group",
+          "alternateName": "IncomeGroup",
+          "description": "Categorical income group classification for refugee origin countries.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "https://huggingface.co/datasets/alexganea/refugees"
+            },
+            "extract": {
+              "column": "IncomeGroup"
+            }
+          }
         }
       ]
     },
     {
       "@type": "cr:RecordSet",
-      "@id": "group_14",
+      "@id": "group_13",
       "name": "Join Key (Identifier)",
       "description": "Curated variable group for 'Cross-Domain Bridges: income -> life expectancy': Join Key (Identifier)",
       "field": [
         {
           "@type": "cr:Field",
-          "@id": "group_14/Census_tract_2010_ID",
+          "@id": "group_13/Census_tract_2010_ID",
           "name": "Census tract 2010 ID",
           "alternateName": "Census tract 2010 ID",
           "description": "[JOIN KEY] Shared geographic/entity identifier linking 2 dataset(s).",
@@ -1407,7 +1036,7 @@
         },
         {
           "@type": "cr:Field",
-          "@id": "group_14/County_Name",
+          "@id": "group_13/County_Name",
           "name": "County Name",
           "alternateName": "County Name",
           "description": "[JOIN KEY] Shared geographic/entity identifier linking 2 dataset(s).",
@@ -1423,7 +1052,7 @@
         },
         {
           "@type": "cr:Field",
-          "@id": "group_14/Names_of_Tribal_areas_within_Census_tract",
+          "@id": "group_13/Names_of_Tribal_areas_within_Census_tract",
           "name": "Names of Tribal areas within Census tract",
           "alternateName": "Names of Tribal areas within Census tract",
           "description": "[JOIN KEY] Shared geographic/entity identifier linking 2 dataset(s).",
@@ -1441,16 +1070,29 @@
     },
     {
       "@type": "cr:RecordSet",
-      "@id": "group_15",
+      "@id": "group_14",
       "name": "Exposure Variable",
       "description": "Curated variable group for 'Cross-Domain Bridges: income -> life expectancy': Exposure Variable",
       "field": [
         {
           "@type": "cr:Field",
-          "@id": "group_15/healthcare_expenditure",
+          "@id": "group_14/healthcare_expenditure",
           "name": "healthcare expenditure",
           "alternateName": "healthcare expenditure",
           "description": "[STUDY EXPOSURE] User-specified exposure/predictor variable 'healthcare expenditure' for income -> life expectancy.",
+          "dataType": "sc:Float",
+          "transform": [
+            {
+              "description": "External / harmonized exposure variable"
+            }
+          ]
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "group_14/schooling",
+          "name": "schooling",
+          "alternateName": "schooling",
+          "description": "[STUDY EXPOSURE] User-specified exposure/predictor variable 'schooling' for income -> life expectancy.",
           "dataType": "sc:Float",
           "transform": [
             {
