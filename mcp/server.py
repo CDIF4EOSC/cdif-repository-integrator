@@ -25,6 +25,7 @@ from mcp.server.fastmcp import FastMCP
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 CLI_DIR = REPO_ROOT / "cli"
+DEFAULT_OLLAMA_MODEL = os.environ.get("OLLAMA_DEFAULT_MODEL", "gemma4:31b-cloud")
 
 mcp = FastMCP(
     "cdif-repository-integrator",
@@ -148,7 +149,7 @@ def cdif_vocabularies(
 @mcp.tool()
 def cdif_hypothesis(
     question: str,
-    model: str = "gemma4:31b-cloud",
+    model: str = DEFAULT_OLLAMA_MODEL,
     hf_repo: str = "codata/cdif-leppard",
     cdif_output: str = "",
 ) -> Dict[str, Any]:
@@ -162,7 +163,7 @@ def cdif_hypothesis(
 @mcp.tool()
 def cdif_multilingual(
     query: str,
-    model: str = "gemma4:31b-cloud",
+    model: str = DEFAULT_OLLAMA_MODEL,
     hf_repo: str = "codata/cdif-leppard",
     cdif_output: str = "",
 ) -> Dict[str, Any]:
@@ -176,7 +177,7 @@ def cdif_multilingual(
 @mcp.tool()
 def cdif_restore_dataset(
     dataset_url: str,
-    model: str = "gemma4:31b-cloud",
+    model: str = DEFAULT_OLLAMA_MODEL,
     hf_repo: str = "codata/cdif-leppard",
     markdown_output: str = "",
     cdif_output: str = "",
@@ -201,7 +202,7 @@ def cdif_bridge(
     outcome: str = "",
     min_relevance: float = 0.60,
     top_bridges: int = 12,
-    model: str = "gemma4:31b-cloud",
+    model: str = DEFAULT_OLLAMA_MODEL,
     hf_repo: str = "codata/cdif-leppard",
     config_path: str = "config.json",
     triz: bool = False,
@@ -240,7 +241,7 @@ def cdif_workflow(
     restore_hf: bool = True,
     sparql: bool = True,
     sparql_endpoint: str = "",
-    model: str = "gemma4:31b-cloud",
+    model: str = DEFAULT_OLLAMA_MODEL,
     dry_run: bool = False,
 ) -> Dict[str, Any]:
     """Harvest raw data files (Hugging Face, Kaggle, Dataverse) from a CDIF Bridges package, verify columns & missing values, validate/execute joins, and run SPARQL 1.1 integration."""
@@ -259,7 +260,7 @@ def cdif_workflow(
 @mcp.tool()
 def cdif_explain(
     integrated_dir: str,
-    model: str = "gemma4:31b-cloud",
+    model: str = DEFAULT_OLLAMA_MODEL,
 ) -> Dict[str, Any]:
     """Compute empirical summary statistics & correlations from an integrated/ folder and generate an evidence-grounded Ollama LLM explanation (explanation.md)."""
     return _run_cli("cdif-explanation.py", ["--integrated-dir", integrated_dir, "--model", model], timeout=180)

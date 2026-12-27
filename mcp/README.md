@@ -75,6 +75,7 @@ python3 mcp/server.py --transport stdio
       "args": ["/path/to/cdif-repository-integrator/mcp/server.py"],
       "env": {
         "OLLAMA_HOST": "http://localhost:11434",
+        "OLLAMA_DEFAULT_MODEL": "gemma4:31b-cloud",
         "HF_TOKEN": "your_hf_token",
         "KAGGLE_USERNAME": "your_username",
         "KAGGLE_KEY": "your_key",
@@ -155,6 +156,7 @@ Edit **`~/.config/zed/settings.json`** (`zed: open settings`) and add under `con
         "args": ["/path/to/cdif-repository-integrator/mcp/server.py"],
         "env": {
           "OLLAMA_HOST": "http://localhost:11434",
+          "OLLAMA_DEFAULT_MODEL": "gemma4:31b-cloud",
           "HF_TOKEN": "your_hf_token",
           "DATAVERSE_HOST": "https://dataverse.harvard.edu",
           "DATAVERSE_TOKEN": "your_dataverse_api_token"
