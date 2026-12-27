@@ -1092,10 +1092,142 @@ def build_star_schema_integration(
         "overlapping_concept_warnings": overlap_warnings,
     }, indent=2, ensure_ascii=False), encoding="utf-8")
 
+    # 7. Write integrated_values.json using pandas (with stdlib fallback): collect all
+    #    string/categorical columns & distinct values to identify dimension table candidates.
+    prov_by_col = {cp["output_column"]: cp for cp in col_provenance}
+    string_columns: List[Dict[str, Any]] = []
+    col_val_sets: Dict[str, set] = {}
+
+    try:
+        import pandas as pd  # type: ignore
+
+        df_int = pd.read_csv(integrated_path, dtype=str, keep_default_na=True)
+        for col in df_int.columns:
+            ser = df_int[col].dropna().astype(str).str.strip()
+            ser = ser[ser != ""]
+            non_null = int(len(ser))
+            if non_null == 0:
+                continue
+            num_parsed = pd.to_numeric(ser.str.replace(",", "", regex=False), errors="coerce")
+            if (num_parsed.notna().sum() / non_null) >= 0.5:
+                continue
+            vc = ser.value_counts()
+            uniq_cnt = int(len(vc))
+            card_ratio = round(uniq_cnt / non_null, 4)
+            cp = prov_by_col.get(col, {})
+            orig_col = cp.get("original_column") or col
+            slug = re.sub(r"[^a-z0-9]+", "_", orig_col.lower()).strip("_") or "dim"
+            dim_candidate = (uniq_cnt >= 2) and (card_ratio <= 0.5 or uniq_cnt <= 250)
+            col_val_sets[col] = set(vc.index.tolist())
+            string_columns.append({
+                "output_column": col,
+                "role": cp.get("role", ""),
+                "source_alias": cp.get("source_alias", ""),
+                "original_column": orig_col,
+                "source_dataset": cp.get("source_dataset", ""),
+                "total_non_null": non_null,
+                "unique_count": uniq_cnt,
+                "cardinality_ratio": card_ratio,
+                "dimension_table_candidate": dim_candidate,
+                "proposed_dimension_table": f"dim_{slug}" if dim_candidate else None,
+                "proposed_key_column": f"cdif_{slug}_fk" if dim_candidate else None,
+                "values": [
+                    {
+                        "value": str(val),
+                        "count": int(cnt),
+                        "proposed_key": f"cdif_{slug}:{re.sub(r'[^a-z0-9]+', '_', str(val).lower()).strip('_')}",
+                    }
+                    for val, cnt in list(vc.items())[:200]
+                ],
+                "truncated": uniq_cnt > 200,
+            })
+    except ImportError:
+        def _is_num(s: str) -> bool:
+            try:
+                float(s.replace(",", ""))
+                return True
+            except ValueError:
+                return False
+
+        for col in fieldnames:
+            counts: Dict[str, int] = {}
+            non_null = 0
+            non_numeric = 0
+            for r in merged_rows:
+                v = str(r.get(col) if r.get(col) is not None else "").strip()
+                if not v or v.upper() in ("NA", "NULL", "NONE", "NAN"):
+                    continue
+                non_null += 1
+                if not _is_num(v):
+                    non_numeric += 1
+                counts[v] = counts.get(v, 0) + 1
+            if non_null == 0 or (non_numeric / non_null) < 0.5:
+                continue
+            uniq_cnt = len(counts)
+            card_ratio = round(uniq_cnt / non_null, 4)
+            cp = prov_by_col.get(col, {})
+            orig_col = cp.get("original_column") or col
+            slug = re.sub(r"[^a-z0-9]+", "_", orig_col.lower()).strip("_") or "dim"
+            dim_candidate = (uniq_cnt >= 2) and (card_ratio <= 0.5 or uniq_cnt <= 250)
+            sorted_vals = sorted(counts.items(), key=lambda kv: (-kv[1], kv[0]))
+            col_val_sets[col] = set(counts.keys())
+            string_columns.append({
+                "output_column": col,
+                "role": cp.get("role", ""),
+                "source_alias": cp.get("source_alias", ""),
+                "original_column": orig_col,
+                "source_dataset": cp.get("source_dataset", ""),
+                "total_non_null": non_null,
+                "unique_count": uniq_cnt,
+                "cardinality_ratio": card_ratio,
+                "dimension_table_candidate": dim_candidate,
+                "proposed_dimension_table": f"dim_{slug}" if dim_candidate else None,
+                "proposed_key_column": f"cdif_{slug}_fk" if dim_candidate else None,
+                "values": [
+                    {
+                        "value": val,
+                        "count": cnt,
+                        "proposed_key": f"cdif_{slug}:{re.sub(r'[^a-z0-9]+', '_', val.lower()).strip('_')}",
+                    }
+                    for val, cnt in sorted_vals[:200]
+                ],
+                "truncated": uniq_cnt > 200,
+            })
+
+    # Detect cross-column shared string value domains (candidates for a single shared lookup table)
+    shared_domains: List[Dict[str, Any]] = []
+    sc_names = list(col_val_sets.keys())
+    for i in range(len(sc_names)):
+        for j in range(i + 1, len(sc_names)):
+            c1, c2 = sc_names[i], sc_names[j]
+            s1, s2 = col_val_sets[c1], col_val_sets[c2]
+            inter = s1 & s2
+            if inter:
+                union_sz = len(s1 | s2)
+                shared_domains.append({
+                    "column_a": c1,
+                    "column_b": c2,
+                    "shared_values_count": len(inter),
+                    "jaccard_similarity": round(len(inter) / union_sz, 3) if union_sz else 0.0,
+                    "sample_shared_values": sorted(inter)[:20],
+                    "recommendation": "Unify into a single shared dimension/lookup table with one canonical foreign key.",
+                })
+
+    values_path = out_dir / "integrated_values.json"
+    values_path.write_text(json.dumps({
+        "integrated_csv": str(integrated_path),
+        "total_rows": len(merged_rows),
+        "string_columns_count": len(string_columns),
+        "dimension_candidates_count": sum(1 for sc in string_columns if sc["dimension_table_candidate"]),
+        "string_columns": string_columns,
+        "shared_value_domains": shared_domains,
+    }, indent=2, ensure_ascii=False), encoding="utf-8")
+
     return {
         "output_csv": str(integrated_path),
         "output_sha256": sha256_file(integrated_path),
         "column_provenance_json": str(prov_path),
+        "integrated_values_json": str(values_path),
         "row_count": len(merged_rows),
         "column_count": len(fieldnames),
         "merged_datasets_count": len(source_aliases),
