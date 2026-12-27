@@ -1062,7 +1062,7 @@ def main() -> None:
                 # Materialize SSSOM object_id as canonical Foreign Key column (`cdif_sssom_geo_fk`)
                 if sssom_dim:
                     fk_map = sssom_dim["val_to_fk"]
-                    jk_col = jres["join_key"].split(" <-> ")[0]
+                    jk_col = jres["join_key"].split(" + ")[0].split(" <-> ")[0].strip()
                     for row in jres["joined_rows"]:
                         raw_k = str(row.get(jk_col) or "").strip().lower()
                         row["cdif_sssom_geo_fk"] = fk_map.get(raw_k) or fk_map.get(_normalize_geo_value(jk_col, raw_k), "")
