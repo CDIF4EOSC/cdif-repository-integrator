@@ -51,6 +51,7 @@ python3 mcp/server.py --transport stdio
       "args": ["/path/to/cdif-repository-integrator/mcp/server.py"],
       "env": {
         "OLLAMA_HOST": "http://localhost:11434",
+        "HF_TOKEN": "your_hf_token",
         "KAGGLE_USERNAME": "your_username",
         "KAGGLE_KEY": "your_key"
       }
@@ -127,7 +128,8 @@ Edit **`~/.config/zed/settings.json`** (`zed: open settings`) and add under `con
         "path": "python3",
         "args": ["/path/to/cdif-repository-integrator/mcp/server.py"],
         "env": {
-          "OLLAMA_HOST": "http://localhost:11434"
+          "OLLAMA_HOST": "http://localhost:11434",
+          "HF_TOKEN": "your_hf_token"
         }
       }
     }
