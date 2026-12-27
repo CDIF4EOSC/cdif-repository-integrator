@@ -1543,25 +1543,92 @@ def export_rdf_and_sparql(
     sparql_endpoint: str = "",
     max_rdf_rows: int = 2000,
     star_merge: Optional[Dict[str, Any]] = None,
+    col_to_unit: Optional[Dict[str, str]] = None,
 ) -> Dict[str, Any]:
     """Export harvested observations + SSSOM mappings to RDF Turtle (graph.ttl),
     generate an auditable SPARQL 1.1 integration query (integrate.rq), and execute it
     via rdflib (local) or a remote SPARQL endpoint (e.g. QLever / Fuseki).
-    When star_merge is provided, also runs verify_star_merge.rq to verify multi-table
-    entity linkage via SPARQL 1.1."""
+    Emits XSD-typed literals (xsd:gYear, xsd:decimal, xsd:integer), distinguishes
+    region aggregates from countries (cdif:geoLevel), normalizes World Bank country
+    names, and declares QUDT units on observation predicates."""
     _geo_col_re = re.compile(r"^(country[\s_-]?name|country|entity|state[\s_-]?name|state|county|geoid|fips|census[\s_-]?tract.*id|tract|municipality)$", re.I)
     _yr_col_re = re.compile(r"^(year|yr|survey[\s_-]?year|obs[\s_-]?year)$", re.I)
+    _agg_re = re.compile(
+        r"(excluding|high income|low income|middle income|world|europe & central asia|"
+        r"sub-saharan|latin america|east asia|middle east|north america|south asia|"
+        r"euro area|oecd|arab world|ibrd|ida|dividend|fragile|heavily indebted|"
+        r"least developed|small states|caribbean|pacific island)",
+        re.I,
+    )
+    _wb_country_norm: Dict[str, str] = {
+        "egypt_arab_rep": "egypt",
+        "iran_islamic_rep": "iran",
+        "korea_rep": "south_korea",
+        "korea_dem_peoples_rep": "north_korea",
+        "russian_federation": "russia",
+        "slovak_republic": "slovakia",
+        "czech_republic": "czechia",
+        "yemen_rep": "yemen",
+        "venezuela_rb": "venezuela",
+        "syrian_arab_republic": "syria",
+        "turkiye": "turkey",
+        "united_states_of_america": "united_states",
+        "uk": "united_kingdom",
+        "great_britain": "united_kingdom",
+    }
+
+    def _canon_geo(col_name: str, raw_val: Any) -> Tuple[str, str]:
+        g_slug = _normalize_geo_value(col_name, raw_val)
+        g_slug = _wb_country_norm.get(g_slug, g_slug)
+        g_level = "region_aggregate" if _agg_re.search(str(raw_val or "")) else "country"
+        return g_slug, g_level
+
+    def _typed_ttl_literal(val: Any) -> str:
+        s = str(val if val is not None else "").strip()
+        if re.fullmatch(r"-?\d+", s):
+            return f'"{s}"^^xsd:integer'
+        if re.fullmatch(r"-?\d+\.\d+", s):
+            return f'"{s}"^^xsd:decimal'
+        return _ttl_escape(s)
+
+    def _typed_year_literal(val: Any) -> str:
+        s = str(val if val is not None else "").strip()
+        if s.endswith(".0"):
+            s = s[:-2]
+        if re.fullmatch(r"\d{4}", s):
+            return f'"{s}"^^xsd:gYear'
+        if re.fullmatch(r"\d+", s):
+            return f'"{s}"^^xsd:integer'
+        return _ttl_escape(s)
 
     ttl_lines = [
         "@prefix cdif: <https://w3id.org/cdif/core#> .",
         "@prefix schema: <https://schema.org/> .",
         "@prefix prov: <http://www.w3.org/ns/prov#> .",
+        "@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .",
         "@prefix skos: <http://www.w3.org/2004/02/skos/core#> .",
+        "@prefix qudt: <http://qudt.org/schema/qudt/> .",
         "@prefix geo: <https://w3id.org/cdif/geo/> .",
         "@prefix obs: <https://w3id.org/cdif/obs/> .",
         "@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .",
         "",
     ]
+
+    # Emit QUDT unit declarations for observation predicates
+    if col_to_unit:
+        seen_preds: set = set()
+        for col_name, unit_txt in col_to_unit.items():
+            if not unit_txt:
+                continue
+            pslug = _norm_col(col_name) or "val"
+            if pslug in seen_preds:
+                continue
+            seen_preds.add(pslug)
+            ttl_lines.append(
+                f"cdif:var_{pslug} a rdf:Property ; "
+                f"schema:name {_ttl_escape(col_name)} ; "
+                f"schema:unitText {_ttl_escape(unit_txt)} ."
+            )
 
     # Emit SSSOM mappings with review status
     for idx, sr in enumerate(sssom_rows or []):
@@ -1593,23 +1660,24 @@ def export_rdf_and_sparql(
             keep_cols = cols[:6]
 
         # Emit compact per-dataset EntitySummary nodes for fast O(E) SPARQL joins
-        geo_counts: Dict[str, Tuple[str, int]] = {}
+        geo_counts: Dict[str, Tuple[str, str, int]] = {}
         for r_i, row in enumerate(rows[:max_rdf_rows]):
             if geo_col and row.get(geo_col) not in (None, "", "NA"):
-                g_slug = _normalize_geo_value(geo_col, row[geo_col])
+                g_slug, g_level = _canon_geo(geo_col, row[geo_col])
                 if g_slug:
-                    prev_lbl, prev_c = geo_counts.get(g_slug, (str(row[geo_col]), 0))
-                    geo_counts[g_slug] = (prev_lbl, prev_c + 1)
-        for g_slug, (g_lbl, g_cnt) in geo_counts.items():
+                    prev_lbl, prev_lvl, prev_c = geo_counts.get(g_slug, (str(row[geo_col]), g_level, 0))
+                    geo_counts[g_slug] = (prev_lbl, prev_lvl, prev_c + 1)
+        for g_slug, (g_lbl, g_lvl, g_cnt) in geo_counts.items():
             sum_id = f"obs:ds{d_i}_{g_slug}"
             ttl_lines.append(
                 f"{sum_id} a cdif:EntitySummary ; "
                 f"prov:wasDerivedFrom <{ds_url}> ; "
                 f"cdif:geoEntity geo:{g_slug} ; "
+                f"cdif:geoLevel {_ttl_escape(g_lvl)} ; "
                 f"cdif:geoLabel {_ttl_escape(g_lbl)} ; "
                 f"cdif:observationCount {g_cnt} ."
             )
-            triple_est += 5
+            triple_est += 6
 
         # Also emit sample raw Observation triples (up to 100 per dataset for local rdflib speed)
         sample_cap = min(max_rdf_rows, 100) if not sparql_endpoint else max_rdf_rows
@@ -1617,18 +1685,19 @@ def export_rdf_and_sparql(
             obs_id = f"obs:ds{d_i}_r{r_i}"
             parts = [f"a cdif:Observation", f"prov:wasDerivedFrom <{ds_url}>"]
             if geo_col and row.get(geo_col) not in (None, "", "NA"):
-                g_slug = _normalize_geo_value(geo_col, row[geo_col])
+                g_slug, g_level = _canon_geo(geo_col, row[geo_col])
                 if g_slug:
                     parts.append(f"cdif:geoEntity geo:{g_slug}")
+                    parts.append(f"cdif:geoLevel {_ttl_escape(g_level)}")
                     parts.append(f"cdif:geoLabel {_ttl_escape(row[geo_col])}")
             if yr_col and row.get(yr_col) not in (None, "", "NA"):
-                parts.append(f"cdif:observationYear {_ttl_escape(row[yr_col])}")
+                parts.append(f"cdif:observationYear {_typed_year_literal(row[yr_col])}")
             for kc in keep_cols[:8]:
                 val = row.get(kc)
                 if val in (None, "", "NA"):
                     continue
                 pred_slug = _norm_col(kc) or "val"
-                parts.append(f"cdif:var_{pred_slug} {_ttl_escape(val)}")
+                parts.append(f"cdif:var_{pred_slug} {_typed_ttl_literal(val)}")
             ttl_lines.append(f"{obs_id} " + " ; ".join(parts) + " .")
             triple_est += len(parts)
 
@@ -1999,12 +2068,20 @@ def main() -> None:
 
     sparql_audit: Optional[Dict[str, Any]] = None
     if args.sparql and loaded_tables:
+        col_to_unit: Dict[str, str] = {}
+        for v in vms:
+            u_txt = str(v.get("schema:unitText") or v.get("qudt:unit") or "").strip()
+            if u_txt:
+                for k_name in (v.get("schema:alternateName"), v.get("schema:name")):
+                    if k_name:
+                        col_to_unit[str(k_name).strip()] = u_txt
         print(f"  Exporting RDF Turtle + running SPARQL integration across {len(loaded_tables)} datasets...", flush=True)
         sparql_audit = export_rdf_and_sparql(
             loaded_tables, ds_to_cols, pkg.get("sssom") or [], out_dir,
             sparql_endpoint=args.sparql_endpoint,
             max_rdf_rows=args.sparql_max_rows,
             star_merge=star_merge,
+            col_to_unit=col_to_unit,
         )
         smv = sparql_audit.get("star_merge_verification") or {}
         print(
