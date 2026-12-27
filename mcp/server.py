@@ -278,6 +278,95 @@ def cdif_explain(
     return _run_cli("cdif-explanation.py", ["--integrated-dir", integrated_dir, "--model", model], timeout=180)
 
 
+_TOOLS_CATALOG = [
+    ("cdif_explore", "cli/cdif-explorer.py", "Inspect CSV/Parquet/CDIF datasets or queries, restore descriptions, and predict QUDT units via GNN + Pint."),
+    ("cdif_discover", "cli/cdif-discovery.py", "Discover related scientific datasets across 1.68M+ variables in codata/cdif-leppard using MaxSim H_gnn embeddings."),
+    ("cdif_gaps", "cli/cdif-gaps.py", "Recommend frequently co-measured scientific covariates missing from a variable list."),
+    ("cdif_audit", "cli/cdif-audit.py", "Audit CDIF JSON-LD schemas for missing units, unit/scale anomalies, and FAIR metadata completeness."),
+    ("cdif_vocabularies", "cli/cdif-vocabularies.py", "Ground variables (or web URLs) to QUDT QuantityKinds, CF Standard Names, and Darwin Core via 2-layer APPNP GNN."),
+    ("cdif_hypothesis", "cli/cdif-hypothesis.py", "Design an interactive study schema and sampling protocol from a research question using GNN + Ollama LLM."),
+    ("cdif_multilingual", "cli/cdif-multilingual.py", "Harmonize non-English scientific headers into English definitions with multilingual schema:alternateName labels."),
+    ("cdif_restore_dataset", "cli/cdif-hf-restore.py", "Restore rich column descriptions, QUDT units, and CDIF 1.1 JSON-LD for Hugging Face and Kaggle datasets."),
+    ("cdif_bridge", "cli/cdif-bridge.py", "Run CDIF Bridges cross-domain discovery to generate README.md, schema.cdif.jsonld, dataset.croissant.jsonld, and mappings.sssom.tsv."),
+    ("cdif_workflow", "cli/cdif-workflow.py", "Harvest raw data files (HF, Kaggle, Dataverse), verify columns & missing values, validate joins, and run SPARQL 1.1 integration."),
+    ("cdif_explain", "cli/cdif-explanation.py", "Compute empirical statistics & correlations from an integrated/ folder and generate an Ollama LLM explanation (explanation.md)."),
+]
+
+if hasattr(mcp, "custom_route"):
+    from starlette.responses import HTMLResponse, JSONResponse
+
+    @mcp.custom_route("/health", methods=["GET"])
+    async def _health(_request: Any) -> Any:
+        return JSONResponse({
+            "status": "ok",
+            "service": "cdif-repository-integrator-mcp",
+            "mcp_endpoint": "/mcp",
+            "default_model": DEFAULT_OLLAMA_MODEL,
+            "tools_count": len(_TOOLS_CATALOG),
+        })
+
+    @mcp.custom_route("/", methods=["GET"])
+    async def _landing_page(request: Any) -> Any:
+        base = str(request.base_url).rstrip("/")
+        rows_html = "".join(
+            f"<tr><td><code>{name}</code></td><td><code>{cli}</code></td><td>{desc}</td></tr>"
+            for name, cli, desc in _TOOLS_CATALOG
+        )
+        html = f"""<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CDIF Repository Integrator — MCP Server</title>
+  <style>
+    body {{ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 980px; margin: 40px auto; padding: 0 20px; color: #1a202c; line-height: 1.55; }}
+    h1 {{ color: #1a365d; margin-bottom: 6px; }}
+    .badge {{ display: inline-block; background: #ebf8ff; color: #2b6cb0; border: 1px solid #bee3f8; padding: 2px 10px; border-radius: 999px; font-size: 0.85rem; margin-right: 6px; }}
+    .card {{ background: #f7fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 14px 18px; margin: 18px 0; }}
+    table {{ width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.93rem; }}
+    th, td {{ border: 1px solid #e2e8f0; padding: 9px 11px; text-align: left; vertical-align: top; }}
+    th {{ background: #edf2f7; color: #2d3748; }}
+    code {{ background: #edf2f7; padding: 2px 5px; border-radius: 4px; font-size: 0.88em; }}
+    pre {{ background: #1a202c; color: #f7fafc; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 0.86rem; }}
+    a {{ color: #2b6cb0; text-decoration: none; }}
+    a:hover {{ text-decoration: underline; }}
+  </style>
+</head>
+<body>
+  <h1>CDIF Repository Integrator — MCP Server</h1>
+  <div>
+    <span class="badge">MCP Streamable HTTP: <code>/mcp</code></span>
+    <span class="badge">Default Model: <code>{DEFAULT_OLLAMA_MODEL}</code></span>
+    <span class="badge">{len(_TOOLS_CATALOG)} Tools Ready</span>
+  </div>
+  <p>Trustworthy, AI-assisted scientific data integration powered by <strong>CDIF Leppard</strong> (<a href="https://huggingface.co/codata/cdif-leppard" target="_blank">codata/cdif-leppard</a>), CODATA Knowledge Base, CDIF 1.1, Semantic Croissant 1.0+, SSSOM, and SPARQL 1.1.</p>
+
+  <div class="card">
+    <strong>MCP Endpoint URL:</strong> <code>{base}/mcp</code> &nbsp;|&nbsp;
+    <strong>Health Check:</strong> <a href="{base}/health"><code>{base}/health</code></a> &nbsp;|&nbsp;
+    <strong>Docs:</strong> <a href="https://github.com/CDIF4EOSC/cdif-repository-integrator/tree/main/mcp" target="_blank">GitHub MCP Guide</a>
+  </div>
+
+  <h2>Available MCP Tools ({len(_TOOLS_CATALOG)})</h2>
+  <table>
+    <thead><tr><th>Tool Name</th><th>Backing CLI</th><th>Description</th></tr></thead>
+    <tbody>{rows_html}</tbody>
+  </table>
+
+  <h2>Quick Connect (JSON)</h2>
+  <pre>{{
+  "mcpServers": {{
+    "cdif-repository-integrator": {{
+      "type": "streamable-http",
+      "url": "{base}/mcp"
+    }}
+  }}
+}}</pre>
+</body>
+</html>"""
+        return HTMLResponse(html)
+
+
 def main() -> None:
     p = argparse.ArgumentParser(description="CDIF Repository Integrator MCP Server")
     p.add_argument("--transport", default="stdio", choices=["stdio", "sse", "streamable-http"])
