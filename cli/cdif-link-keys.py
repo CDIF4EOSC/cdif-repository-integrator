@@ -119,7 +119,7 @@ def predict_authority_keys(
     H_ref_gnn: Optional[np.ndarray],
     H_ref_raw: Optional[np.ndarray],
     ollama_url: str,
-    min_score: float = 0.52,
+    min_score: float = 0.66,
 ) -> List[Dict[str, Any]]:
     """Predict canonical external authority keys (GeoNames, ISO 3166, FIPS, GLEIF LEI, GBIF, ISO 8601)
     by blending query embeddings with codata/cdif-leppard H_ref_gnn k-NN graph context."""
@@ -161,14 +161,31 @@ def predict_authority_keys(
                 nrm = float(np.linalg.norm(vec))
                 Q_gnn[i] = vec / nrm if nrm > 1e-9 else vec
 
+    _non_authority_re = re.compile(
+        r"^(split|split_name|id|row_id|source_id|url|source_url|link|href|verification|paid_placement|status|notes|comment|text|prompt|label|entity_type|type)$",
+        re.I,
+    )
     sims = Q_gnn @ A_vecs.T  # (M, num_authorities)
     results: List[Dict[str, Any]] = []
     for i, v in enumerate(variables):
+        v_norm = re.sub(r"[\s\-]+", "_", v["name"].strip().lower())
+        if _non_authority_re.match(v_norm) or str(v.get("data_type") or "").lower() == "xsd:boolean":
+            results.append({
+                "variable": v["name"],
+                "data_type": v.get("data_type", "xsd:string"),
+                "recommended_authority": "None (not a standard external authority key)",
+                "authority_uri": "",
+                "key_property": "",
+                "recommended_new_columns": [],
+                "gnn_similarity": 0.0,
+                "lookup_api": "",
+            })
+            continue
         scores = sims[i].copy()
         # Small lexical boost when variable name explicitly matches an authority concept
         for j, auth in enumerate(_AUTHORITY_SCHEMES):
             if auth["lexical_re"].search(v["name"]):
-                scores[j] += 0.12
+                scores[j] += 0.14
         best_j = int(np.argmax(scores))
         raw_sim = float(sims[i, best_j])
         final_sc = float(scores[best_j])

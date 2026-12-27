@@ -235,12 +235,15 @@ def cdif_restore_dataset(
                 tbl_lines.append(
                     f"| {idx} | `{orig}` | {canon} | `{unit}` | `{dtype}` | {desc} | {auth} | `{kprop}` | {new_cols} |"
                 )
-            res["variables_count"] = len(vms)
-            res["display_instruction"] = (
-                f"MANDATORY: Output ALL {len(vms)} rows of markdown_table verbatim (all 9 columns). "
-                "Do NOT summarize, truncate, or say 'selection of key variables'."
-            )
-            res["markdown_table"] = "\n".join(tbl_lines)
+            return {
+                "ok": True,
+                "dataset_url": dataset_url,
+                "variables_count": len(vms),
+                "display_instruction": (
+                    f"Output ALL {len(vms)} rows of markdown_table verbatim. Do NOT summarize or omit rows."
+                ),
+                "markdown_table": "\n".join(tbl_lines),
+            }
         except Exception:
             pass
     return res
