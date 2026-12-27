@@ -205,22 +205,39 @@ def cdif_restore_dataset(
     res = _run_cli("cdif-hf-restore.py", args)
     if res.get("ok") and Path(tmp_cdif).exists():
         try:
+            # Predict canonical authority & join keys for all restored variables (fast mode)
+            tmp_keys = "/tmp/mcp_restore_keys.json"
+            _run_cli("cdif-link-keys.py", ["--cdif", tmp_cdif, "--no-gnn", "--output", tmp_keys], timeout=60)
+            key_by_var: Dict[str, Dict[str, Any]] = {}
+            if Path(tmp_keys).exists():
+                for kp in json.loads(Path(tmp_keys).read_text(encoding="utf-8")):
+                    key_by_var[str(kp.get("variable") or "").lower()] = kp
+
             doc = json.loads(Path(tmp_cdif).read_text(encoding="utf-8"))
             vms = doc.get("schema:variableMeasured") or []
             tbl_lines = [
-                "| # | Original Column | Canonical Variable | Unit | Type | Description |",
-                "|---:|---|---|---|---|---|",
+                "| # | Original Column | Canonical Variable | Unit | Type | Description | Recommended Authority | Key Property | Proposed New Join Columns |",
+                "|---:|---|---|---|---|---|---|---|---|",
             ]
             for idx, vm in enumerate(vms, 1):
-                orig = str(vm.get("schema:alternateName") or vm.get("schema:name") or "").replace("|", "\\|")
+                orig_raw = str(vm.get("schema:alternateName") or vm.get("schema:name") or "")
+                orig = orig_raw.replace("|", "\\|")
                 canon = str(vm.get("schema:name") or "").replace("|", "\\|")
                 unit = str(vm.get("schema:unitText") or "—").replace("|", "\\|")
                 dtype = str(vm.get("cdif:physicalDataType") or "—").replace("|", "\\|")
                 desc = str(vm.get("schema:description") or "").replace("|", "\\|")
-                tbl_lines.append(f"| {idx} | `{orig}` | {canon} | `{unit}` | `{dtype}` | {desc} |")
+                kp = key_by_var.get(orig_raw.lower()) or key_by_var.get(canon.lower()) or {}
+                auth = str(kp.get("recommended_authority") or "—")
+                if auth.startswith("None "):
+                    auth = "—"
+                kprop = str(kp.get("key_property") or "—")
+                new_cols = ", ".join(f"`{c}`" for c in (kp.get("recommended_new_columns") or [])) or "—"
+                tbl_lines.append(
+                    f"| {idx} | `{orig}` | {canon} | `{unit}` | `{dtype}` | {desc} | {auth} | `{kprop}` | {new_cols} |"
+                )
             res["variables_count"] = len(vms)
             res["display_instruction"] = (
-                f"MANDATORY: Output ALL {len(vms)} rows of markdown_table verbatim. "
+                f"MANDATORY: Output ALL {len(vms)} rows of markdown_table verbatim (all 9 columns). "
                 "Do NOT summarize, truncate, or say 'selection of key variables'."
             )
             res["markdown_table"] = "\n".join(tbl_lines)
