@@ -20,6 +20,30 @@ Model Context Protocol (MCP) server packaging all 11 interactive CLI use cases o
 
 ---
 
+## Prerequisites — Obtaining Repository Tokens
+
+All tokens are optional (public metadata works without them), but recommended for full dataset harvesting, higher rate limits, and downloading restricted/authenticated files:
+
+### 1. Dataverse API Token (`DATAVERSE_HOST`, `DATAVERSE_TOKEN`)
+1. Sign in to your Dataverse instance (e.g., [Harvard Dataverse](https://dataverse.harvard.edu)).
+2. Click your **username** in the top-right corner → **API Token**.
+3. Click **Create Token** (or **Recreate Token**) and copy the UUID token.
+4. Set `DATAVERSE_HOST=https://dataverse.harvard.edu` (or your institution's Dataverse URL) and `DATAVERSE_TOKEN=<your_token>` in `mcp/.env`.
+
+### 2. Hugging Face Token (`HF_TOKEN`)
+1. Sign in to [Hugging Face](https://huggingface.co).
+2. Go to **Settings → Access Tokens** ([huggingface.co/settings/tokens](https://huggingface.co/settings/tokens)).
+3. Click **+ Create new token**, choose **Read** (sufficient for downloading `codata/cdif-leppard` weights and gated datasets), and copy the `hf_...` token.
+4. Set `HF_TOKEN=hf_...` in `mcp/.env` (or pass it in your MCP client's `env` block).
+
+### 3. Kaggle Username & API Token (`KAGGLE_USERNAME`, `KAGGLE_KEY`)
+1. Sign in to [Kaggle](https://www.kaggle.com).
+2. Click your profile avatar → **Settings** ([kaggle.com/settings](https://www.kaggle.com/settings)) → scroll to the **API** section.
+3. Click **Create New Token** (generates either a `KGAT_...` Bearer token or downloads `kaggle.json` containing `{"username": "...", "key": "..."}`).
+4. Set `KAGGLE_USERNAME=<your_kaggle_username>` and `KAGGLE_KEY=<your_token>` in `mcp/.env` (or place `kaggle.json` at `~/.kaggle/kaggle.json` with `chmod 600 ~/.kaggle/kaggle.json`).
+
+---
+
 ## Quickstart with Docker Compose (HTTP / `streamable-http`)
 
 ```bash
