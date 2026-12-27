@@ -701,6 +701,7 @@ def validate_and_execute_join(
 
         joined: List[Dict[str, Any]] = []
         r_key_set = set(r_keys)
+        r_slug = re.sub(r"[^a-z0-9]+", "_", right_name.rstrip("/").rsplit("/", 1)[-1].lower()).strip("_")[:24] or "src2"
         for lr in left_rows:
             kv = _make_key(lr, l_keys)
             if kv is None or kv not in r_index:
@@ -710,7 +711,7 @@ def validate_and_execute_join(
                 for rk, rv in rr.items():
                     if rk in r_key_set:
                         continue
-                    merged[f"{rk}__right" if rk in merged else rk] = rv
+                    merged[f"{rk}__{r_slug}" if rk in merged else rk] = rv
                 joined.append(merged)
                 if len(joined) >= 50000:
                     break
@@ -999,6 +1000,7 @@ def main() -> None:
 
     harvest_results: List[Dict[str, Any]] = []
     loaded_tables: List[Tuple[str, List[str], List[Dict[str, Any]]]] = []
+    ds_sha_map: Dict[str, str] = {}
 
     print(f"[2/3] Harvesting data files ({'dry-run' if args.dry_run else 'live download'})...", flush=True)
     for ds_url, exp_cols in ds_to_cols.items():
@@ -1028,6 +1030,7 @@ def main() -> None:
                 cols, rows = load_tabular(Path(hres["local_path"]), hres["format"], max_rows=args.max_rows)
                 hres["profile"] = profile_columns(cols, rows, exp_cols)
                 loaded_tables.append((ds_url, cols, rows))
+                ds_sha_map[ds_url] = hres.get("sha256", "")
                 v_ok = sum(1 for x in hres["profile"]["verified_variables"] if x["exists"])
                 print(
                     f"  [OK] {ds_url} -> {len(rows):,} rows, {len(cols)} cols "
@@ -1056,6 +1059,18 @@ def main() -> None:
         for j in range(i + 1, len(loaded_tables)):
             l_url, l_cols, l_rows = loaded_tables[i]
             r_url, r_cols, r_rows = loaded_tables[j]
+            if ds_sha_map.get(l_url) and ds_sha_map.get(l_url) == ds_sha_map.get(r_url):
+                jres = {
+                    "left": l_url,
+                    "right": r_url,
+                    "status": "JOIN_REFUSED",
+                    "reason": f"Identical SHA-256 ({ds_sha_map[l_url][:12]}...) — duplicate underlying data file; skipping self-join.",
+                    "join_key": "",
+                    "overlap_count": 0,
+                }
+                print(f"  [JOIN_REFUSED] {l_url.rsplit('/', 1)[-1]} <-> {r_url.rsplit('/', 1)[-1]}: {jres['reason']}", flush=True)
+                join_results.append(jres)
+                continue
             jres = validate_and_execute_join(l_url, l_cols, l_rows, r_url, r_cols, r_rows, preferred_keys)
             print(f"  [{jres['status']}] {l_url.rsplit('/', 1)[-1]} <-> {r_url.rsplit('/', 1)[-1]}: {jres['reason']}", flush=True)
             if jres["status"] == "JOIN_SUCCEEDED" and jres.get("joined_rows") and integrated_path is None:
