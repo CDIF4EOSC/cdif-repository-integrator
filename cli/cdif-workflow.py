@@ -1544,6 +1544,7 @@ def export_rdf_and_sparql(
     max_rdf_rows: int = 2000,
     star_merge: Optional[Dict[str, Any]] = None,
     col_to_unit: Optional[Dict[str, str]] = None,
+    sparql_all_rows: bool = False,
 ) -> Dict[str, Any]:
     """Export harvested observations + SSSOM mappings to RDF Turtle (graph.ttl),
     generate an auditable SPARQL 1.1 integration query (integrate.rq), and execute it
@@ -1653,8 +1654,9 @@ def export_rdf_and_sparql(
         keep_cols = [c for c in cols if c not in (geo_col, yr_col)]
 
         # Emit compact per-dataset EntitySummary nodes for fast O(E) SPARQL joins
+        summary_rows = rows if sparql_all_rows else rows[:max_rdf_rows]
         geo_counts: Dict[str, Tuple[str, str, int]] = {}
-        for r_i, row in enumerate(rows[:max_rdf_rows]):
+        for r_i, row in enumerate(summary_rows):
             if geo_col and row.get(geo_col) not in (None, "", "NA"):
                 g_slug, g_level = _canon_geo(geo_col, row[geo_col])
                 if g_slug:
@@ -1672,9 +1674,9 @@ def export_rdf_and_sparql(
             )
             triple_est += 6
 
-        # Also emit sample raw Observation triples (up to 100 per dataset for local rdflib speed)
-        sample_cap = min(max_rdf_rows, 100) if not sparql_endpoint else max_rdf_rows
-        for r_i, row in enumerate(rows[:sample_cap]):
+        # Also emit raw Observation triples (all rows if --sparql-all-rows, else capped for local rdflib speed)
+        obs_rows = rows if sparql_all_rows else rows[:(max_rdf_rows if sparql_endpoint else min(max_rdf_rows, 100))]
+        for r_i, row in enumerate(obs_rows):
             obs_id = f"obs:ds{d_i}_r{r_i}"
             parts = [f"a cdif:Observation", f"prov:wasDerivedFrom <{ds_url}>"]
             if geo_col and row.get(geo_col) not in (None, "", "NA"):
@@ -1855,6 +1857,7 @@ def main() -> None:
     p.add_argument("--sparql", action="store_true", help="Export harvested datasets + SSSOM mappings as RDF Turtle (graph.ttl), generate SPARQL query (integrate.rq), and execute it")
     p.add_argument("--sparql-endpoint", default="", help="Optional remote SPARQL endpoint URL (e.g. QLever/Fuseki) to execute integrate.rq against")
     p.add_argument("--sparql-max-rows", type=int, default=2000, help="Max rows per dataset serialized to RDF Turtle when --sparql is set (default: 2000)")
+    p.add_argument("--sparql-all-rows", action="store_true", help="Serialize ALL rows of every harvested dataset into RDF Turtle (lifts both --sparql-max-rows and the 100-row local Observation cap)")
     p.add_argument("--dry-run", action="store_true", help="Resolve download URLs and validate metadata without downloading data files")
     args = p.parse_args()
 
@@ -2075,6 +2078,7 @@ def main() -> None:
             max_rdf_rows=args.sparql_max_rows,
             star_merge=star_merge,
             col_to_unit=col_to_unit,
+            sparql_all_rows=args.sparql_all_rows,
         )
         smv = sparql_audit.get("star_merge_verification") or {}
         print(
