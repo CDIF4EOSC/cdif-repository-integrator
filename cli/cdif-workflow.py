@@ -1618,21 +1618,28 @@ def export_rdf_and_sparql(
         "",
     ]
 
-    # Emit QUDT unit declarations for observation predicates
+    # Emit RDF Property metadata (name, description, unitText) for every variable
     if col_to_unit:
         seen_preds: set = set()
-        for col_name, unit_txt in col_to_unit.items():
-            if not unit_txt:
-                continue
+        for col_name, meta in col_to_unit.items():
             pslug = _norm_col(col_name) or "val"
             if pslug in seen_preds:
                 continue
             seen_preds.add(pslug)
-            ttl_lines.append(
-                f"cdif:var_{pslug} a rdf:Property ; "
-                f"schema:name {_ttl_escape(col_name)} ; "
-                f"schema:unitText {_ttl_escape(unit_txt)} ."
-            )
+            if isinstance(meta, dict):
+                desc_txt = str(meta.get("description") or "").strip()
+                unit_txt = str(meta.get("unit") or "").strip()
+            else:
+                desc_txt = ""
+                unit_txt = str(meta or "").strip()
+            if not desc_txt and not unit_txt:
+                continue
+            prop_parts = ["a rdf:Property", f"schema:name {_ttl_escape(col_name)}"]
+            if desc_txt:
+                prop_parts.append(f"schema:description {_ttl_escape(desc_txt)}")
+            if unit_txt:
+                prop_parts.append(f"schema:unitText {_ttl_escape(unit_txt)}")
+            ttl_lines.append(f"cdif:var_{pslug} " + " ; ".join(prop_parts) + " .")
 
     # Emit SSSOM mappings with review status
     for idx, sr in enumerate(sssom_rows or []):
@@ -2138,20 +2145,33 @@ def main() -> None:
 
     sparql_audit: Optional[Dict[str, Any]] = None
     if (args.sparql or args.qlever_endpoint) and loaded_tables:
-        col_to_unit: Dict[str, str] = {}
+        col_to_meta: Dict[str, Dict[str, str]] = {}
         for v in vms:
             u_txt = str(v.get("schema:unitText") or v.get("qudt:unit") or "").strip()
-            if u_txt:
+            d_txt = str(v.get("schema:description") or "").strip()
+            if u_txt or d_txt:
                 for k_name in (v.get("schema:alternateName"), v.get("schema:name")):
                     if k_name:
-                        col_to_unit[str(k_name).strip()] = u_txt
+                        col_to_meta[str(k_name).strip()] = {"description": d_txt, "unit": u_txt}
+        # Also include restored variable descriptions & units from --restore-hf cache
+        for h in harvest_results:
+            for rv in ((h.get("hf_restore") or {}).get("restored_variables") or []):
+                r_name = str(rv.get("name") or "").strip()
+                r_desc = str(rv.get("description") or "").strip()
+                r_unit = str(rv.get("unit") or "").strip()
+                if r_name and (r_desc or r_unit):
+                    prev = col_to_meta.get(r_name) or {}
+                    col_to_meta[r_name] = {
+                        "description": prev.get("description") or r_desc,
+                        "unit": prev.get("unit") or r_unit,
+                    }
         print(f"  Exporting RDF Turtle + running SPARQL integration across {len(loaded_tables)} datasets...", flush=True)
         sparql_audit = export_rdf_and_sparql(
             loaded_tables, ds_to_cols, pkg.get("sssom") or [], out_dir,
             sparql_endpoint=args.sparql_endpoint,
             max_rdf_rows=args.sparql_max_rows,
             star_merge=star_merge,
-            col_to_unit=col_to_unit,
+            col_to_unit=col_to_meta,
             sparql_all_rows=args.sparql_all_rows,
             qlever_endpoint=args.qlever_endpoint,
             qlever_graph=args.qlever_graph,
