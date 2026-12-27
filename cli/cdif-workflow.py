@@ -1649,15 +1649,8 @@ def export_rdf_and_sparql(
         ds_uris.append(ds_url)
         geo_col = next((c for c in cols if _geo_col_re.match(c.strip())), None)
         yr_col = next((c for c in cols if _yr_col_re.match(c.strip())), None)
-        exp_cols = ds_to_cols.get(ds_url) or []
-        norm_map = {_norm_col(c): c for c in cols}
-        keep_cols = []
-        for ec in exp_cols:
-            mc = ec if ec in cols else norm_map.get(_norm_col(ec))
-            if mc and mc not in keep_cols:
-                keep_cols.append(mc)
-        if not keep_cols:
-            keep_cols = cols[:6]
+        # Serialize ALL columns of the dataset (excluding geo_col/yr_col already emitted as geoEntity/observationYear)
+        keep_cols = [c for c in cols if c not in (geo_col, yr_col)]
 
         # Emit compact per-dataset EntitySummary nodes for fast O(E) SPARQL joins
         geo_counts: Dict[str, Tuple[str, str, int]] = {}
@@ -1692,7 +1685,7 @@ def export_rdf_and_sparql(
                     parts.append(f"cdif:geoLabel {_ttl_escape(row[geo_col])}")
             if yr_col and row.get(yr_col) not in (None, "", "NA"):
                 parts.append(f"cdif:observationYear {_typed_year_literal(row[yr_col])}")
-            for kc in keep_cols[:8]:
+            for kc in keep_cols:
                 val = row.get(kc)
                 if val in (None, "", "NA"):
                     continue
