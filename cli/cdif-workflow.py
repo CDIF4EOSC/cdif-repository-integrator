@@ -803,6 +803,226 @@ def _ttl_escape(val: Any) -> str:
     return f'"{s}"'
 
 
+_GEO_SYNONYMS_MAP: Dict[str, List[str]] = {
+    "united_kingdom": ["United Kingdom", "UK", "GB", "GBR", "Great Britain"],
+    "united_states": ["United States", "US", "USA", "United States of America"],
+    "germany": ["Germany", "DE", "DEU"],
+    "france": ["France", "FR", "FRA"],
+    "spain": ["Spain", "ES", "ESP"],
+    "italy": ["Italy", "IT", "ITA"],
+    "sweden": ["Sweden", "SE", "SWE"],
+    "switzerland": ["Switzerland", "CH", "CHE"],
+    "slovenia": ["Slovenia", "SI", "SVN"],
+    "slovakia": ["Slovakia", "SK", "SVK"],
+    "poland": ["Poland", "PL", "POL"],
+    "netherlands": ["Netherlands", "NL", "NLD"],
+    "belgium": ["Belgium", "BE", "BEL"],
+    "austria": ["Austria", "AT", "AUT"],
+    "norway": ["Norway", "NO", "NOR"],
+    "denmark": ["Denmark", "DK", "DNK"],
+    "finland": ["Finland", "FI", "FIN"],
+    "ireland": ["Ireland", "IE", "IRL"],
+    "portugal": ["Portugal", "PT", "PRT"],
+    "greece": ["Greece", "GR", "GRC"],
+    "czechia": ["Czechia", "Czech Republic", "CZ", "CZE"],
+    "hungary": ["Hungary", "HU", "HUN"],
+    "romania": ["Romania", "RO", "ROU"],
+    "bulgaria": ["Bulgaria", "BG", "BGR"],
+    "croatia": ["Croatia", "HR", "HRV"],
+    "serbia": ["Serbia", "RS", "SRB"],
+    "ukraine": ["Ukraine", "UA", "UKR"],
+    "canada": ["Canada", "CA", "CAN"],
+    "japan": ["Japan", "JP", "JPN"],
+    "china": ["China", "CN", "CHN"],
+    "india": ["India", "IN", "IND"],
+    "australia": ["Australia", "AU", "AUS"],
+    "brazil": ["Brazil", "BR", "BRA"],
+}
+
+
+def preprocess_dataset_for_integration(
+    ds_index: int,
+    ds_url: str,
+    cols: List[str],
+    rows: List[Dict[str, Any]],
+    sha256: str,
+    sssom_dim: Optional[Dict[str, Any]],
+    out_dir: Path,
+) -> Dict[str, Any]:
+    """Pre-process an individual harvested dataset BEFORE cross-table integration:
+    1. Writes per-dataset `integrated_columns.json` (schema, datatypes, missingness).
+    2. Writes per-dataset `integrated_values.json` (all string/categorical values with
+       `xsd:string` datatype, `alternative_names`, and proposed dimension keys).
+    3. Materializes canonical keys (`cdif_sssom_geo_fk` + proposed categorical `cdif_<slug>_fk`
+       keys) directly into `processed.csv` for downstream joins.
+    """
+    _geo_col_re = re.compile(
+        r"^(country[\s_-]?name|country|entity|state[\s_-]?name|state|county|geoid|fips|municipality)$",
+        re.I,
+    )
+    _yr_col_re = re.compile(r"^(year|yr|survey[\s_-]?year|obs[\s_-]?year)$", re.I)
+
+    ds_tail = re.sub(r"[^a-zA-Z0-9_-]+", "_", ds_url.rstrip("/").rsplit("/", 1)[-1]).strip("_")[:60] or f"dataset_{ds_index}"
+    ds_dir = out_dir / "processed" / f"ds{ds_index}_{ds_tail}"
+    ds_dir.mkdir(parents=True, exist_ok=True)
+
+    fk_map: Dict[str, str] = (sssom_dim or {}).get("val_to_fk") or {}
+    geo_col = next((c for c in cols if _geo_col_re.match(c.strip())), None)
+    yr_col = next((c for c in cols if _yr_col_re.match(c.strip())), None)
+
+    def _is_num(s: str) -> bool:
+        try:
+            float(s.replace(",", ""))
+            return True
+        except ValueError:
+            return False
+
+    def _get_alts(raw_val: str) -> List[str]:
+        s = str(raw_val).strip()
+        slug = s.split(":", 1)[-1].lower() if ":" in s else re.sub(r"[^a-z0-9]+", "_", s.lower()).strip("_")
+        alts: List[str] = []
+        seen: set = {s.lower()}
+        for syn_slug, syn_list in _GEO_SYNONYMS_MAP.items():
+            if slug == syn_slug or s.lower() in {x.lower() for x in syn_list}:
+                for x in syn_list:
+                    if x.lower() not in seen:
+                        seen.add(x.lower())
+                        alts.append(x)
+                break
+        return alts
+
+    col_entries: List[Dict[str, Any]] = []
+    string_columns: List[Dict[str, Any]] = []
+    added_fk_specs: List[Tuple[str, str, str]] = []  # (fk_col_name, source_col, slug)
+
+    total_rows = len(rows)
+    for col in cols:
+        counts: Dict[str, int] = {}
+        non_null = 0
+        non_numeric = 0
+        for r in rows:
+            v = str(r.get(col) if r.get(col) is not None else "").strip()
+            if not v or v.upper() in ("NA", "NULL", "NONE", "NAN"):
+                continue
+            non_null += 1
+            if not _is_num(v):
+                non_numeric += 1
+            counts[v] = counts.get(v, 0) + 1
+        uniq_cnt = len(counts)
+        is_str = (non_null > 0) and ((non_numeric / non_null) >= 0.5)
+        if col == yr_col:
+            dtype = "xsd:gYear"
+            role = "join_key"
+        elif col == geo_col:
+            dtype = "xsd:string"
+            role = "join_key"
+        elif is_str:
+            dtype = "xsd:string"
+            role = "categorical_or_identifier"
+        else:
+            dtype = "xsd:decimal"
+            role = "measurement"
+
+        col_entries.append({
+            "column": col,
+            "datatype": dtype,
+            "role": role,
+            "total_non_null": non_null,
+            "percent_missing": round((1.0 - non_null / total_rows) * 100.0, 2) if total_rows else 0.0,
+            "unique_count": uniq_cnt,
+        })
+
+        if is_str:
+            card_ratio = round(uniq_cnt / non_null, 4) if non_null else 0.0
+            slug = re.sub(r"[^a-z0-9]+", "_", col.lower()).strip("_") or "dim"
+            dim_candidate = (uniq_cnt >= 2) and (card_ratio <= 0.5 or uniq_cnt <= 250)
+            fk_col = f"cdif_{slug}_fk" if dim_candidate else None
+            if dim_candidate and fk_col and col != geo_col:
+                added_fk_specs.append((fk_col, col, slug))
+            sorted_vals = sorted(counts.items(), key=lambda kv: (-kv[1], kv[0]))
+            string_columns.append({
+                "column": col,
+                "datatype": "xsd:string",
+                "total_non_null": non_null,
+                "unique_count": uniq_cnt,
+                "cardinality_ratio": card_ratio,
+                "dimension_table_candidate": dim_candidate,
+                "proposed_dimension_table": f"dim_{slug}" if dim_candidate else None,
+                "proposed_key_column": fk_col,
+                "values": [
+                    {
+                        "value": val,
+                        "datatype": "xsd:string",
+                        "alternative_names": _get_alts(val),
+                        "count": cnt,
+                        "proposed_key": f"cdif_{slug}:{re.sub(r'[^a-z0-9]+', '_', val.lower()).strip('_')}",
+                    }
+                    for val, cnt in sorted_vals[:200]
+                ],
+                "truncated": uniq_cnt > 200,
+            })
+
+    # Materialize keys into processed.csv
+    added_key_cols: List[str] = []
+    if geo_col and fk_map:
+        added_key_cols.append("cdif_sssom_geo_fk")
+    for fk_col, _src_col, _slug in added_fk_specs:
+        if fk_col not in added_key_cols and fk_col not in cols:
+            added_key_cols.append(fk_col)
+
+    proc_csv_path = ds_dir / "processed.csv"
+    out_fieldnames = added_key_cols + list(cols)
+    with proc_csv_path.open("w", encoding="utf-8", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=out_fieldnames)
+        w.writeheader()
+        for r in rows:
+            out_r = dict(r)
+            if "cdif_sssom_geo_fk" in added_key_cols and geo_col:
+                raw_g = str(r.get(geo_col) or "").strip()
+                out_r["cdif_sssom_geo_fk"] = fk_map.get(raw_g.lower()) or fk_map.get(_normalize_geo_value(geo_col, raw_g), "")
+            for fk_col, src_col, slug in added_fk_specs:
+                if fk_col in added_key_cols:
+                    raw_v = str(r.get(src_col) or "").strip()
+                    if raw_v and raw_v.upper() not in ("NA", "NULL", "NONE", "NAN"):
+                        out_r[fk_col] = f"cdif_{slug}:{re.sub(r'[^a-z0-9]+', '_', raw_v.lower()).strip('_')}"
+                    else:
+                        out_r[fk_col] = ""
+            w.writerow(out_r)
+
+    cols_json_path = ds_dir / "integrated_columns.json"
+    cols_json_path.write_text(json.dumps({
+        "dataset": ds_url,
+        "sha256": sha256,
+        "processed_csv": str(proc_csv_path),
+        "total_rows": total_rows,
+        "added_key_columns": added_key_cols,
+        "columns": col_entries,
+    }, indent=2, ensure_ascii=False), encoding="utf-8")
+
+    vals_json_path = ds_dir / "integrated_values.json"
+    vals_json_path.write_text(json.dumps({
+        "dataset": ds_url,
+        "sha256": sha256,
+        "processed_csv": str(proc_csv_path),
+        "total_rows": total_rows,
+        "string_columns_count": len(string_columns),
+        "dimension_candidates_count": sum(1 for sc in string_columns if sc["dimension_table_candidate"]),
+        "string_columns": string_columns,
+    }, indent=2, ensure_ascii=False), encoding="utf-8")
+
+    return {
+        "dataset": ds_url,
+        "sha256": sha256,
+        "processed_dir": str(ds_dir),
+        "processed_csv": str(proc_csv_path),
+        "integrated_columns_json": str(cols_json_path),
+        "integrated_values_json": str(vals_json_path),
+        "added_key_columns": added_key_cols,
+        "string_columns_count": len(string_columns),
+        "row_count": total_rows,
+    }
+
+
 def build_star_schema_integration(
     loaded_tables: List[Tuple[str, List[str], List[Dict[str, Any]]]],
     ds_sha_map: Dict[str, str],
@@ -1679,6 +1899,21 @@ def main() -> None:
             f"({sssom_dim['mappings_count']:,} entity mappings -> object_id Foreign Keys)",
             flush=True,
         )
+
+    # Pre-process every dataset individually BEFORE cross-table integration:
+    # creates per-dataset integrated_columns.json, integrated_values.json, and processed.csv with keys.
+    preprocessed_datasets: List[Dict[str, Any]] = []
+    for ds_i, (ds_url, ds_cols, ds_rows) in enumerate(loaded_tables, 1):
+        pp = preprocess_dataset_for_integration(
+            ds_i, ds_url, ds_cols, ds_rows, ds_sha_map.get(ds_url, ""), sssom_dim, out_dir
+        )
+        preprocessed_datasets.append(pp)
+        print(
+            f"  [PRE-PROCESS] ds{ds_i} ({ds_url.rsplit('/', 1)[-1]}) -> "
+            f"added keys={pp['added_key_columns']} | {pp['processed_dir']}",
+            flush=True,
+        )
+
     join_results: List[Dict[str, Any]] = []
     integrated_path: Optional[Path] = None
     star_merge = build_star_schema_integration(
@@ -1819,6 +2054,8 @@ def main() -> None:
             "mappings_count": sssom_dim["mappings_count"],
             "foreign_key_column": "cdif_sssom_geo_fk",
         }
+    if preprocessed_datasets:
+        audit["cdif:preprocessedDatasets"] = preprocessed_datasets
     if star_merge:
         audit["cdif:starSchemaMerge"] = {
             k: v for k, v in star_merge.items() if k != "geo_entities"
@@ -1939,6 +2176,8 @@ def main() -> None:
             "mappings_count": sssom_dim["mappings_count"],
             "foreign_key_column": "cdif_sssom_geo_fk",
         }
+    if preprocessed_datasets:
+        audit["cdif:preprocessedDatasets"] = preprocessed_datasets
     if star_merge:
         audit["cdif:starSchemaMerge"] = {
             k: v for k, v in star_merge.items() if k != "geo_entities"
