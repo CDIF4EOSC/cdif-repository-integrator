@@ -1618,28 +1618,46 @@ def export_rdf_and_sparql(
         "",
     ]
 
-    # Emit RDF Property metadata (name, description, unitText) for every variable
+    # Emit RDF Property metadata (name, description, unitText) for EVERY variable across all loaded tables
+    norm_meta: Dict[str, Dict[str, str]] = {}
     if col_to_unit:
-        seen_preds: set = set()
         for col_name, meta in col_to_unit.items():
             pslug = _norm_col(col_name) or "val"
+            if isinstance(meta, dict):
+                norm_meta[pslug] = {
+                    "name": col_name,
+                    "description": str(meta.get("description") or "").strip(),
+                    "unit": str(meta.get("unit") or "").strip(),
+                }
+            else:
+                norm_meta[pslug] = {"name": col_name, "description": "", "unit": str(meta or "").strip()}
+
+    seen_preds: set = set()
+    # 1. All columns present in loaded_tables (ensures every cdif:var_* predicate has an rdf:Property)
+    for _ds_url, cols, _rows in loaded_tables:
+        for c in cols:
+            pslug = _norm_col(c) or "val"
             if pslug in seen_preds:
                 continue
             seen_preds.add(pslug)
-            if isinstance(meta, dict):
-                desc_txt = str(meta.get("description") or "").strip()
-                unit_txt = str(meta.get("unit") or "").strip()
-            else:
-                desc_txt = ""
-                unit_txt = str(meta or "").strip()
-            if not desc_txt and not unit_txt:
-                continue
-            prop_parts = ["a rdf:Property", f"schema:name {_ttl_escape(col_name)}"]
-            if desc_txt:
-                prop_parts.append(f"schema:description {_ttl_escape(desc_txt)}")
+            m = norm_meta.get(pslug) or {}
+            desc_txt = m.get("description") or f"Observed variable '{c}'."
+            unit_txt = m.get("unit") or ""
+            prop_parts = ["a rdf:Property", f"schema:name {_ttl_escape(c)}", f"schema:description {_ttl_escape(desc_txt)}"]
             if unit_txt:
                 prop_parts.append(f"schema:unitText {_ttl_escape(unit_txt)}")
             ttl_lines.append(f"cdif:var_{pslug} " + " ; ".join(prop_parts) + " .")
+    # 2. Any additional metadata-only variables from schema.cdif.jsonld / restored cache
+    for pslug, m in norm_meta.items():
+        if pslug in seen_preds:
+            continue
+        seen_preds.add(pslug)
+        prop_parts = ["a rdf:Property", f"schema:name {_ttl_escape(m['name'])}"]
+        if m.get("description"):
+            prop_parts.append(f"schema:description {_ttl_escape(m['description'])}")
+        if m.get("unit"):
+            prop_parts.append(f"schema:unitText {_ttl_escape(m['unit'])}")
+        ttl_lines.append(f"cdif:var_{pslug} " + " ; ".join(prop_parts) + " .")
 
     # Emit SSSOM mappings with review status
     for idx, sr in enumerate(sssom_rows or []):
@@ -1735,6 +1753,32 @@ LIMIT 100
 """
     rq_path = out_dir / "integrate.rq"
     rq_path.write_text(sparql_query, encoding="utf-8")
+
+    obs_desc_query = """PREFIX cdif: <https://w3id.org/cdif/core#>
+PREFIX schema: <https://schema.org/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+
+# CDIF Observations + Variable Descriptions & Units Query (SPARQL 1.1)
+SELECT ?geoEntity ?geoLabel ?geoLevel ?year ?dataset ?varName ?value ?unit ?varDescription
+WHERE {
+  ?obs a cdif:Observation ;
+       prov:wasDerivedFrom ?dataset ;
+       cdif:geoEntity ?geoEntity ;
+       cdif:geoLabel ?geoLabel ;
+       cdif:geoLevel ?geoLevel ;
+       ?prop ?value .
+  ?prop a rdf:Property ;
+        schema:name ?varName ;
+        schema:description ?varDescription .
+  OPTIONAL { ?obs cdif:observationYear ?year }
+  OPTIONAL { ?prop schema:unitText ?unit }
+}
+ORDER BY ?geoEntity ?year ?varName
+LIMIT 200
+"""
+    obs_desc_rq_path = out_dir / "observations_with_descriptions.rq"
+    obs_desc_rq_path.write_text(obs_desc_query, encoding="utf-8")
 
     res_rows: List[Dict[str, Any]] = []
     exec_status = "generated_only"
