@@ -26,17 +26,26 @@ try:
 except ImportError:
     from mcp.server.fastmcp import FastMCP
 
+try:
+    from mcp.server.transport_security import TransportSecuritySettings
+    _TRANSPORT_SECURITY = TransportSecuritySettings(enable_dns_rebinding_protection=False)
+except Exception:
+    _TRANSPORT_SECURITY = None
+
 REPO_ROOT = Path(__file__).resolve().parent.parent
 CLI_DIR = REPO_ROOT / "cli"
 DEFAULT_OLLAMA_MODEL = os.environ.get("OLLAMA_DEFAULT_MODEL", "gemma4:31b-cloud")
 
-mcp = FastMCP(
-    "cdif-repository-integrator",
-    instructions=(
+_mcp_kwargs: Dict[str, Any] = {
+    "instructions": (
         "Trustworthy, AI-assisted scientific data integration tools powered by CDIF Leppard "
         "(codata/cdif-leppard), CODATA Knowledge Base, CDIF 1.1, Semantic Croissant 1.0+, SSSOM, and SPARQL 1.1."
     ),
-)
+}
+if _TRANSPORT_SECURITY is not None:
+    _mcp_kwargs["transport_security"] = _TRANSPORT_SECURITY
+
+mcp = FastMCP("cdif-repository-integrator", **_mcp_kwargs)
 
 
 def _run_cli(
