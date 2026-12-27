@@ -692,7 +692,7 @@ def validate_and_execute_join(
             }
             continue
 
-        # Execute inner join (indexed by right_rows; cap at 50k rows)
+        # Execute inner join with explicit ds1__/ds2__ provenance prefixes on all non-key columns
         r_index: Dict[Tuple[str, ...], List[Dict[str, Any]]] = {}
         for rr in right_rows:
             kv = _make_key(rr, r_keys)
@@ -700,18 +700,70 @@ def validate_and_execute_join(
                 r_index.setdefault(kv, []).append(rr)
 
         joined: List[Dict[str, Any]] = []
+        l_key_set = set(l_keys)
         r_key_set = set(r_keys)
-        r_slug = re.sub(r"[^a-z0-9]+", "_", right_name.rstrip("/").rsplit("/", 1)[-1].lower()).strip("_")[:24] or "src2"
+        col_provenance: List[Dict[str, Any]] = []
+        for lk in l_keys:
+            col_provenance.append({
+                "output_column": lk,
+                "role": "join_key",
+                "source_alias": "shared_key",
+                "source_dataset": left_name,
+                "original_column": lk,
+            })
+        for lc in left_cols:
+            if lc not in l_key_set:
+                col_provenance.append({
+                    "output_column": f"ds1__{lc}",
+                    "role": "measurement",
+                    "source_alias": "ds1",
+                    "source_dataset": left_name,
+                    "original_column": lc,
+                })
+        for rc in right_cols:
+            if rc not in r_key_set:
+                col_provenance.append({
+                    "output_column": f"ds2__{rc}",
+                    "role": "measurement",
+                    "source_alias": "ds2",
+                    "source_dataset": right_name,
+                    "original_column": rc,
+                })
+
+        # Detect semantically overlapping measurement columns across ds1 and ds2 (e.g. Child mortality vs Child mortality rate)
+        overlap_warnings: List[Dict[str, str]] = []
+        l_meas = [c for c in left_cols if c not in l_key_set]
+        r_meas = [c for c in right_cols if c not in r_key_set]
+        for lc in l_meas:
+            lt = {w for w in re.split(r"[^a-z0-9]+", lc.lower()) if len(w) >= 3}
+            if not lt:
+                continue
+            for rc in r_meas:
+                rt = {w for w in re.split(r"[^a-z0-9]+", rc.lower()) if len(w) >= 3}
+                if not rt:
+                    continue
+                jacc = len(lt & rt) / max(1, len(lt | rt))
+                if jacc >= 0.50 or (len(lt) >= 2 and lt.issubset(rt)) or (len(rt) >= 2 and rt.issubset(lt)):
+                    overlap_warnings.append({
+                        "left_column": f"ds1__{lc}",
+                        "right_column": f"ds2__{rc}",
+                        "warning": "Potentially overlapping measurement concepts from different sources; verify definitions, units, and values before selecting one (do not silently coalesce).",
+                    })
+
         for lr in left_rows:
             kv = _make_key(lr, l_keys)
             if kv is None or kv not in r_index:
                 continue
             for rr in r_index[kv]:
-                merged = dict(lr)
-                for rk, rv in rr.items():
-                    if rk in r_key_set:
-                        continue
-                    merged[f"{rk}__{r_slug}" if rk in merged else rk] = rv
+                merged: Dict[str, Any] = {}
+                for lk in l_keys:
+                    merged[lk] = lr.get(lk)
+                for lc, lv in lr.items():
+                    if lc not in l_key_set:
+                        merged[f"ds1__{lc}"] = lv
+                for rc, rv in rr.items():
+                    if rc not in r_key_set:
+                        merged[f"ds2__{rc}"] = rv
                 joined.append(merged)
                 if len(joined) >= 50000:
                     break
@@ -730,6 +782,8 @@ def validate_and_execute_join(
             "overlap_count": len(inter),
             "overlap_pct": overlap_pct,
             "joined_row_count": len(joined),
+            "column_provenance": col_provenance,
+            "overlapping_concept_warnings": overlap_warnings,
             "joined_rows": joined,
         }
 
@@ -1091,6 +1145,29 @@ def main() -> None:
                     w.writerows(jres["joined_rows"])
                 jres["output_csv"] = str(integrated_path)
                 jres["output_sha256"] = sha256_file(integrated_path)
+                # Write companion column-provenance sidecar (integrated_columns.json)
+                prov_list = jres.get("column_provenance") or []
+                if sssom_dim:
+                    prov_list = [{
+                        "output_column": "cdif_sssom_geo_fk",
+                        "role": "canonical_sssom_foreign_key",
+                        "source_alias": "dim_geo.sssom.tsv",
+                        "source_dataset": sssom_dim["sssom_path"],
+                        "original_column": "object_id",
+                    }] + prov_list
+                for cp in prov_list:
+                    cp["source_sha256"] = ds_sha_map.get(cp.get("source_dataset", ""), "")
+                prov_path = out_dir / "integrated_columns.json"
+                prov_path.write_text(json.dumps({
+                    "integrated_csv": str(integrated_path),
+                    "source_aliases": {
+                        "ds1": {"dataset": l_url, "sha256": ds_sha_map.get(l_url, "")},
+                        "ds2": {"dataset": r_url, "sha256": ds_sha_map.get(r_url, "")},
+                    },
+                    "columns": prov_list,
+                    "overlapping_concept_warnings": jres.get("overlapping_concept_warnings") or [],
+                }, indent=2, ensure_ascii=False), encoding="utf-8")
+                jres["column_provenance_json"] = str(prov_path)
             jres.pop("joined_rows", None)
             join_results.append(jres)
 
