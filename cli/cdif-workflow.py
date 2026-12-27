@@ -589,25 +589,46 @@ def validate_and_execute_join(
         r"\b(id|geoid|fips|tract|iso|country|state|county|municipality|zip|zcta|year|date|code|key|identifier)\b",
         re.I,
     )
+    _geo_country_re = re.compile(r"^(country|country.?name|entity|location)$", re.I)
+    _geo_iso3_re = re.compile(r"^(iso3|iso.?3|code|country.?code|iso3166.*)$", re.I)
+    _geo_state_re = re.compile(r"^(state|state.?name|state.?fips)$", re.I)
+    _yr_col_re = re.compile(r"^(year|yr|survey.?year|obs.?year)$", re.I)
+
+    def _find_col(cols_list: List[str], rx: re.Pattern) -> Optional[str]:
+        return next((c for c in cols_list if rx.match(c.strip()) and not _bad_join_re.search(c)), None)
+
+    # 1. Detect semantic geo pairs (ISO3 <-> Code, Country <-> Entity, State <-> state) and temporal pair (Year <-> year)
+    geo_pair: Optional[Tuple[str, str]] = None
+    for rx in (_geo_iso3_re, _geo_country_re, _geo_state_re):
+        lc = _find_col(left_cols, rx)
+        rc = _find_col(right_cols, rx)
+        if lc and rc:
+            geo_pair = (lc, rc)
+            break
+    yr_l, yr_r = _find_col(left_cols, _yr_col_re), _find_col(right_cols, _yr_col_re)
+    yr_pair: Optional[Tuple[str, str]] = (yr_l, yr_r) if (yr_l and yr_r) else None
+
+    # 2. Build ordered candidate join specs: composite (geo, year) first, then geo_pair, then exact/normalized shared keys
+    candidate_specs: List[List[Tuple[str, str]]] = []
+    if geo_pair and yr_pair:
+        candidate_specs.append([geo_pair, yr_pair])
+    if geo_pair:
+        candidate_specs.append([geo_pair])
+
     r_norm_map = {_norm_col(c): c for c in right_cols}
+    pref_norm = {_norm_col(k) for k in preferred_keys}
     shared_pairs: List[Tuple[str, str]] = []
     for lc in left_cols:
         rc = lc if lc in set(right_cols) else r_norm_map.get(_norm_col(lc))
-        if not rc:
-            continue
-        if _bad_join_re.search(lc) or _bad_join_re.search(rc):
+        if not rc or _bad_join_re.search(lc) or _bad_join_re.search(rc):
             continue
         if lc in preferred_keys or rc in preferred_keys or _valid_join_key_re.search(lc):
-            shared_pairs.append((lc, rc))
+            if [ (lc, rc) ] not in candidate_specs:
+                shared_pairs.append((lc, rc))
+    for p in ([p for p in shared_pairs if _norm_col(p[0]) in pref_norm] + [p for p in shared_pairs if _norm_col(p[0]) not in pref_norm]):
+        candidate_specs.append([p])
 
-    # Prioritize explicitly preferred join keys (e.g. Census tract 2010 ID, State, Country, Year)
-    pref_norm = {_norm_col(k) for k in preferred_keys}
-    ordered_pairs = (
-        [p for p in shared_pairs if _norm_col(p[0]) in pref_norm]
-        + [p for p in shared_pairs if _norm_col(p[0]) not in pref_norm]
-    )
-
-    if not ordered_pairs:
+    if not candidate_specs:
         return {
             "left": left_name,
             "right": right_name,
@@ -618,83 +639,107 @@ def validate_and_execute_join(
             "joined_rows": [],
         }
 
-    l_key, r_key = ordered_pairs[0]
-    best_key = l_key if l_key == r_key else f"{l_key} <-> {r_key}"
-    l_vals = [_normalize_geo_value(l_key, r.get(l_key)) for r in left_rows]
-    l_vals = [v for v in l_vals if v]
-    r_vals = [_normalize_geo_value(r_key, r.get(r_key)) for r in right_rows]
-    r_vals = [v for v in r_vals if v]
-    l_set, r_set = set(l_vals), set(r_vals)
-    inter = l_set & r_set
-    overlap_pct = round(100.0 * len(inter) / max(1, min(len(l_set), len(r_set))), 2)
+    def _make_key(row: Dict[str, Any], key_cols: List[str]) -> Optional[Tuple[str, ...]]:
+        vals = []
+        for kc in key_cols:
+            v = _normalize_geo_value(kc, row.get(kc))
+            if not v:
+                return None
+            vals.append(v)
+        return tuple(vals)
 
-    if not inter:
+    last_refusal: Optional[Dict[str, Any]] = None
+    for spec in candidate_specs:
+        l_keys = [p[0] for p in spec]
+        r_keys = [p[1] for p in spec]
+        key_label = " + ".join(l if l == r else f"{l} <-> {r}" for l, r in spec)
+
+        l_vals = [k for k in (_make_key(r, l_keys) for r in left_rows) if k is not None]
+        r_vals = [k for k in (_make_key(r, r_keys) for r in right_rows) if k is not None]
+        l_set, r_set = set(l_vals), set(r_vals)
+        inter = l_set & r_set
+        overlap_pct = round(100.0 * len(inter) / max(1, min(len(l_set), len(r_set))), 2)
+
+        if not inter:
+            last_refusal = {
+                "left": left_name,
+                "right": right_name,
+                "status": "JOIN_REFUSED",
+                "reason": f"Shared key '{key_label}' has 0 overlapping values (left={len(l_set)}, right={len(r_set)}).",
+                "join_key": key_label,
+                "overlap_count": 0,
+                "overlap_pct": 0.0,
+                "joined_rows": [],
+            }
+            continue
+
+        l_unique = len(l_set) == len(l_vals)
+        r_unique = len(r_set) == len(r_vals)
+        cardinality = "1:1" if (l_unique and r_unique) else ("1:N" if l_unique else ("N:1" if r_unique else "M:N"))
+        if cardinality == "M:N":
+            last_refusal = {
+                "left": left_name,
+                "right": right_name,
+                "status": "JOIN_REFUSED",
+                "reason": f"Unsafe many-to-many (M:N) join on '{key_label}' ({len(inter):,} overlapping keys); requires composite key or pre-aggregation.",
+                "join_key": key_label,
+                "cardinality": cardinality,
+                "left_unique_keys": len(l_set),
+                "right_unique_keys": len(r_set),
+                "overlap_count": len(inter),
+                "overlap_pct": overlap_pct,
+                "joined_rows": [],
+            }
+            continue
+
+        # Execute inner join (indexed by right_rows; cap at 50k rows)
+        r_index: Dict[Tuple[str, ...], List[Dict[str, Any]]] = {}
+        for rr in right_rows:
+            kv = _make_key(rr, r_keys)
+            if kv is not None and kv in inter:
+                r_index.setdefault(kv, []).append(rr)
+
+        joined: List[Dict[str, Any]] = []
+        r_key_set = set(r_keys)
+        for lr in left_rows:
+            kv = _make_key(lr, l_keys)
+            if kv is None or kv not in r_index:
+                continue
+            for rr in r_index[kv]:
+                merged = dict(lr)
+                for rk, rv in rr.items():
+                    if rk in r_key_set:
+                        continue
+                    merged[f"{rk}__right" if rk in merged else rk] = rv
+                joined.append(merged)
+                if len(joined) >= 50000:
+                    break
+            if len(joined) >= 50000:
+                break
+
         return {
             "left": left_name,
             "right": right_name,
-            "status": "JOIN_REFUSED",
-            "reason": f"Shared column '{best_key}' has 0 overlapping values (left={len(l_set)}, right={len(r_set)}).",
-            "join_key": best_key,
-            "overlap_count": 0,
-            "overlap_pct": 0.0,
-            "joined_rows": [],
-        }
-
-    l_unique = len(l_set) == len(l_vals)
-    r_unique = len(r_set) == len(r_vals)
-    cardinality = "1:1" if (l_unique and r_unique) else ("1:N" if l_unique else ("N:1" if r_unique else "M:N"))
-    if cardinality == "M:N":
-        return {
-            "left": left_name,
-            "right": right_name,
-            "status": "JOIN_REFUSED",
-            "reason": f"Unsafe many-to-many (M:N) join on '{best_key}' ({len(inter):,} overlapping keys); requires composite key or pre-aggregation.",
-            "join_key": best_key,
+            "status": "JOIN_SUCCEEDED",
+            "reason": f"Joined on '{key_label}' ({cardinality}, {len(inter):,} overlapping keys, {overlap_pct:.1f}% overlap).",
+            "join_key": key_label,
             "cardinality": cardinality,
             "left_unique_keys": len(l_set),
             "right_unique_keys": len(r_set),
             "overlap_count": len(inter),
             "overlap_pct": overlap_pct,
-            "joined_rows": [],
+            "joined_row_count": len(joined),
+            "joined_rows": joined,
         }
 
-    # Execute inner join (indexed by right_rows; cap at 50k rows)
-    r_index: Dict[str, List[Dict[str, Any]]] = {}
-    for rr in right_rows:
-        kv = _normalize_geo_value(r_key, rr.get(r_key))
-        if kv in inter:
-            r_index.setdefault(kv, []).append(rr)
-
-    joined: List[Dict[str, Any]] = []
-    for lr in left_rows:
-        kv = _normalize_geo_value(l_key, lr.get(l_key))
-        if kv not in r_index:
-            continue
-        for rr in r_index[kv]:
-            merged = dict(lr)
-            for rk, rv in rr.items():
-                if rk == r_key:
-                    continue
-                merged[f"{rk}__right" if rk in merged else rk] = rv
-            joined.append(merged)
-            if len(joined) >= 50000:
-                break
-        if len(joined) >= 50000:
-            break
-
-    return {
+    return last_refusal or {
         "left": left_name,
         "right": right_name,
-        "status": "JOIN_SUCCEEDED",
-        "reason": f"Joined on '{best_key}' ({cardinality}, {len(inter):,} overlapping keys, {overlap_pct:.1f}% overlap).",
-        "join_key": best_key,
-        "cardinality": cardinality,
-        "left_unique_keys": len(l_set),
-        "right_unique_keys": len(r_set),
-        "overlap_count": len(inter),
-        "overlap_pct": overlap_pct,
-        "joined_row_count": len(joined),
-        "joined_rows": joined,
+        "status": "JOIN_REFUSED",
+        "reason": "No valid shared join-key column found between harvested tables.",
+        "join_key": "",
+        "overlap_count": 0,
+        "joined_rows": [],
     }
 
 
