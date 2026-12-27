@@ -1098,6 +1098,79 @@ def build_star_schema_integration(
     string_columns: List[Dict[str, Any]] = []
     col_val_sets: Dict[str, set] = {}
 
+    # Build alternative names lookup from SSSOM crosswalk, observed ISO3/label columns, and common geo synonyms
+    _GEO_SYNONYMS: Dict[str, List[str]] = {
+        "united_kingdom": ["United Kingdom", "UK", "GB", "GBR", "Great Britain"],
+        "united_states": ["United States", "US", "USA", "United States of America"],
+        "germany": ["Germany", "DE", "DEU"],
+        "france": ["France", "FR", "FRA"],
+        "spain": ["Spain", "ES", "ESP"],
+        "italy": ["Italy", "IT", "ITA"],
+        "sweden": ["Sweden", "SE", "SWE"],
+        "switzerland": ["Switzerland", "CH", "CHE"],
+        "slovenia": ["Slovenia", "SI", "SVN"],
+        "slovakia": ["Slovakia", "SK", "SVK"],
+        "poland": ["Poland", "PL", "POL"],
+        "netherlands": ["Netherlands", "NL", "NLD"],
+        "belgium": ["Belgium", "BE", "BEL"],
+        "austria": ["Austria", "AT", "AUT"],
+        "norway": ["Norway", "NO", "NOR"],
+        "denmark": ["Denmark", "DK", "DNK"],
+        "finland": ["Finland", "FI", "FIN"],
+        "ireland": ["Ireland", "IE", "IRL"],
+        "portugal": ["Portugal", "PT", "PRT"],
+        "greece": ["Greece", "GR", "GRC"],
+        "czechia": ["Czechia", "Czech Republic", "CZ", "CZE"],
+        "hungary": ["Hungary", "HU", "HUN"],
+        "romania": ["Romania", "RO", "ROU"],
+        "bulgaria": ["Bulgaria", "BG", "BGR"],
+        "croatia": ["Croatia", "HR", "HRV"],
+        "serbia": ["Serbia", "RS", "SRB"],
+        "ukraine": ["Ukraine", "UA", "UKR"],
+        "canada": ["Canada", "CA", "CAN"],
+        "japan": ["Japan", "JP", "JPN"],
+        "china": ["China", "CN", "CHN"],
+        "india": ["India", "IN", "IND"],
+        "australia": ["Australia", "AU", "AUS"],
+        "brazil": ["Brazil", "BR", "BRA"],
+    }
+    observed_geo_aliases: Dict[str, set] = {}
+    iso_cols = [c for c in fieldnames if re.search(r"(iso3|iso_3|country_code|geo_label)", c, re.I)]
+    for r in merged_rows:
+        fk_v = str(r.get("cdif_sssom_geo_fk") or "").strip()
+        if not fk_v:
+            continue
+        g_slug = fk_v.split(":", 1)[-1].lower()
+        aset = observed_geo_aliases.setdefault(g_slug, set())
+        for ic in iso_cols:
+            iv = str(r.get(ic) or "").strip()
+            if iv and iv.upper() not in ("NA", "NULL", "NONE", "NAN"):
+                aset.add(iv)
+
+    def _get_alt_names(raw_val: str) -> List[str]:
+        s = str(raw_val).strip()
+        slug = s.split(":", 1)[-1].lower() if ":" in s else re.sub(r"[^a-z0-9]+", "_", s.lower()).strip("_")
+        alts: List[str] = []
+        seen: set = {s.lower()}
+        # Match by slug directly or by ISO/synonym reverse lookup
+        for syn_slug, syn_list in _GEO_SYNONYMS.items():
+            if slug == syn_slug or s.lower() in {x.lower() for x in syn_list}:
+                for x in syn_list:
+                    if x.lower() not in seen:
+                        seen.add(x.lower())
+                        alts.append(x)
+                for x in sorted(observed_geo_aliases.get(syn_slug, set())):
+                    if x.lower() not in seen:
+                        seen.add(x.lower())
+                        alts.append(x)
+                break
+        if not alts and slug in observed_geo_aliases:
+            for x in sorted(observed_geo_aliases[slug]):
+                if x.lower() not in seen:
+                    seen.add(x.lower())
+                    alts.append(x)
+        return alts
+
     try:
         import pandas as pd  # type: ignore
 
@@ -1135,6 +1208,7 @@ def build_star_schema_integration(
                     {
                         "value": str(val),
                         "datatype": "xsd:string",
+                        "alternative_names": _get_alt_names(str(val)),
                         "count": int(cnt),
                         "proposed_key": f"cdif_{slug}:{re.sub(r'[^a-z0-9]+', '_', str(val).lower()).strip('_')}",
                     }
@@ -1188,6 +1262,7 @@ def build_star_schema_integration(
                     {
                         "value": val,
                         "datatype": "xsd:string",
+                        "alternative_names": _get_alt_names(val),
                         "count": cnt,
                         "proposed_key": f"cdif_{slug}:{re.sub(r'[^a-z0-9]+', '_', val.lower()).strip('_')}",
                     }
