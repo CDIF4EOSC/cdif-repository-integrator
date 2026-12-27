@@ -195,9 +195,9 @@ def cdif_restore_dataset(
     hf_repo: str = "codata/cdif-leppard",
     markdown_output: str = "",
     cdif_output: str = "",
-) -> Dict[str, Any]:
+) -> str:
     """Restore rich column descriptions, QUDT units, and CDIF 1.1 JSON-LD for any Hugging Face or Kaggle dataset.
-    IMPORTANT: Present ALL restored variables with their units, types, and descriptions in full — do NOT omit or summarize them into a partial selection."""
+    Returns a complete 9-column Markdown table of ALL restored variables — output the entire table verbatim without omitting any rows or columns."""
     tmp_cdif = cdif_output or "/tmp/mcp_restore_last.cdif.jsonld"
     args = ["--dataset", dataset_url, "--hf-repo", hf_repo, "--model", model, "--cdif-output", tmp_cdif]
     if markdown_output:
@@ -216,6 +216,7 @@ def cdif_restore_dataset(
             doc = json.loads(Path(tmp_cdif).read_text(encoding="utf-8"))
             vms = doc.get("schema:variableMeasured") or []
             tbl_lines = [
+                f"### Restored Variables for `{dataset_url}` ({len(vms)} variables — output ALL {len(vms)} rows and ALL 9 columns verbatim)\n",
                 "| # | Original Column | Canonical Variable | Unit | Type | Description | Recommended Authority | Key Property | Proposed New Join Columns |",
                 "|---:|---|---|---|---|---|---|---|---|",
             ]
@@ -235,20 +236,10 @@ def cdif_restore_dataset(
                 tbl_lines.append(
                     f"| {idx} | `{orig}` | {canon} | `{unit}` | `{dtype}` | {desc} | {auth} | `{kprop}` | {new_cols} |"
                 )
-            return {
-                "ok": True,
-                "dataset_url": dataset_url,
-                "variables_count": len(vms),
-                "display_instruction": (
-                    f"MANDATORY: Copy markdown_table verbatim with ALL {len(vms)} rows and ALL 9 columns "
-                    "(# | Original Column | Canonical Variable | Unit | Type | Description | Recommended Authority | Key Property | Proposed New Join Columns). "
-                    "NEVER drop Unit, Type, Key Property, or Proposed New Join Columns, and NEVER merge columns or omit rows."
-                ),
-                "markdown_table": "\n".join(tbl_lines),
-            }
+            return "\n".join(tbl_lines)
         except Exception:
             pass
-    return res
+    return json.dumps(res, indent=2, ensure_ascii=False)
 
 
 @mcp.tool()
