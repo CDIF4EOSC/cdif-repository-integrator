@@ -170,8 +170,8 @@ def fetch_kaggle_croissant(session: Any, slug: str, ds_url: str) -> Tuple[List[D
                 "source_dataset": canon_url,
             })
     # Fallback for non-CSV Kaggle datasets (e.g. SQLite like hugomathien/soccer, JSON, images)
-    if not fields and isinstance(doc, dict):
-        for dist in (doc.get("distribution") or []):
+    if not fields and isinstance(cr, dict):
+        for dist in (cr.get("distribution") or []):
             if not isinstance(dist, dict):
                 continue
             dname = str(dist.get("name") or dist.get("contentUrl") or "").strip()
