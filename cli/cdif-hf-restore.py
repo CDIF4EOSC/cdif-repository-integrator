@@ -64,7 +64,7 @@ def fetch_kaggle_croissant(session: Any, slug: str, ds_url: str) -> Tuple[List[D
     cr: Dict[str, Any] = {}
     # 1. Try Kaggle official Croissant download endpoint (supports KGAT_ Bearer token or Basic Auth)
     kg_user = os.environ.get("KAGGLE_USERNAME", "").strip()
-    kg_key = os.environ.get("KAGGLE_KEY", "").strip()
+    kg_key = (os.environ.get("KAGGLE_API_TOKEN") or os.environ.get("KAGGLE_KEY") or "").strip()
     if not kg_key:
         kj = Path.home() / ".kaggle" / "kaggle.json"
         if kj.exists():
@@ -177,7 +177,7 @@ def fetch_kaggle_croissant(session: Any, slug: str, ds_url: str) -> Tuple[List[D
             str(d.get("name") or d.get("contentUrl") or "").lower().endswith((".sqlite", ".sqlite3", ".db"))
             for d in dists
         )
-        k_key = os.environ.get("KAGGLE_KEY", "").strip()
+        k_key = (os.environ.get("KAGGLE_API_TOKEN") or os.environ.get("KAGGLE_KEY") or "").strip()
         k_user = os.environ.get("KAGGLE_USERNAME", "").strip()
         if has_sqlite and k_key:
             try:
