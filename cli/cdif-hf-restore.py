@@ -573,12 +573,15 @@ def restore_descriptions_with_llm(
     markdown_ctx: str,
     fields: List[Dict[str, Any]],
 ) -> List[Dict[str, Any]]:
-    """Use the dataset's Markdown card as context for Ollama to predict column descriptions."""
+    """Use the dataset's Markdown card as context for Ollama to predict column descriptions.
+    For ultra-wide tables/matrices (>60 columns), describes the first 60 columns via LLM
+    and preserves existing descriptions for the rest so Ollama never times out."""
+    llm_fields = fields[:60]
     col_lines = "\n".join(
         f"- `{f['original_field']}` (recordSet={f['record_set']}, dataType={f['data_type']}"
         + (f", existing_desc={f['existing_description'][:120]}" if f["existing_description"] else "")
         + ")"
-        for f in fields
+        for f in llm_fields
     )
     prompt = (
         f"You are a scientific data curator restoring CDIF 1.1 metadata for the Hugging Face dataset \"{ds_name}\".\n\n"
@@ -640,6 +643,7 @@ def main() -> None:
     p.add_argument("--markdown-output", default="", help="Optional path to save fetched dataset Markdown card")
     p.add_argument("--cdif-output", default="", help="Optional path to save restored CDIF 1.1 JSON-LD")
     p.add_argument("--croissant-output", default="", help="Optional path to save ML-ready Semantic Croissant 1.1 JSON-LD (conformsTo croissant/1.1 + semantic_croissant/1.0)")
+    p.add_argument("--download", action="store_true", help="Download tabular distribution files (CSV/TSV) to extract all real column variables for Semantic Croissant 1.1")
     p.add_argument("--did", default=os.environ.get("CDIF_DID", ""), help="Optional W3C Decentralized Identifier (e.g. did:oyd:...) to anchor Semantic Croissant metadata")
     args = p.parse_args()
 
@@ -746,6 +750,73 @@ def main() -> None:
         md_text = format_hub_metadata_markdown(hub_meta) + md_body
         fields, ds_name, ds_url, src_meta = fetch_hf_croissant_fields(session, repo_id)
         hub_meta["source_croissant_meta"] = src_meta
+    if args.download:
+        # Download tabular distribution files (CSV/TSV) and extract all real column variables
+        import csv as _csv
+        import hashlib as _hl_dl
+
+        dl_cache = Path.home() / ".cache" / "sci-cdif" / "downloads"
+        dl_cache.mkdir(parents=True, exist_ok=True)
+        src_dists = (hub_meta.get("source_croissant_meta") or {}).get("distribution") or []
+        if isinstance(src_dists, dict):
+            src_dists = [src_dists]
+        dl_fields: List[Dict[str, Any]] = []
+        dv_tok = os.environ.get("DATAVERSE_TOKEN", "").strip()
+        dl_headers = {"X-Dataverse-key": dv_tok} if dv_tok else {}
+        for dist in src_dists:
+            if not isinstance(dist, dict):
+                continue
+            dname = str(dist.get("name") or "").strip()
+            durl = str(dist.get("contentUrl") or "").strip()
+            enc = str(dist.get("encodingFormat") or "").lower()
+            if not durl.startswith(("http://", "https://")):
+                continue
+            is_csv = ("csv" in enc) or dname.lower().endswith(".csv")
+            is_tsv = ("tab-separated" in enc) or dname.lower().endswith((".tsv", ".tab"))
+            if not (is_csv or is_tsv):
+                continue
+            try:
+                key_h = _hl_dl.sha256(durl.encode("utf-8")).hexdigest()[:12]
+                safe_fn = re.sub(r"[^a-zA-Z0-9._-]+", "_", dname or f"{key_h}.csv")
+                local_f = dl_cache / f"{key_h}_{safe_fn}"
+                if not local_f.exists() or local_f.stat().st_size == 0:
+                    r_dl = session.get(durl, headers=dl_headers, timeout=45)
+                    if not r_dl.ok:
+                        continue
+                    local_f.write_bytes(r_dl.content)
+                delim = "\t" if is_tsv else ","
+                with local_f.open(encoding="utf-8-sig", errors="replace", newline="") as tf:
+                    rdr = _csv.DictReader(tf, delimiter=delim)
+                    cols = [c.strip() for c in (rdr.fieldnames or []) if c and c.strip()]
+                    sample_rows = []
+                    for _ in range(50):
+                        try:
+                            sample_rows.append(next(rdr))
+                        except StopIteration:
+                            break
+                for c in cols:
+                    vals = [str(sr.get(c) or "").strip() for sr in sample_rows if str(sr.get(c) or "").strip() not in ("", "NA", "NaN", "NULL", "None")]
+                    if vals and all(re.fullmatch(r"-?\d+", v) for v in vals):
+                        xsd = "xsd:integer"
+                    elif vals and all(re.fullmatch(r"-?\d+(?:\.\d+)?", v) for v in vals):
+                        xsd = "xsd:double"
+                    elif vals and all(v.lower() in ("true", "false") for v in vals):
+                        xsd = "xsd:boolean"
+                    else:
+                        xsd = "xsd:string"
+                    dl_fields.append({
+                        "record_set": dname,
+                        "original_field": c,
+                        "data_type": xsd,
+                        "existing_description": f"Column `{c}` from `{dname}`.",
+                        "source_dataset": ds_url,
+                    })
+                print(f"  [DOWNLOAD] {dname} -> {len(cols)} columns extracted", flush=True)
+            except Exception as exc:
+                print(f"  [DOWNLOAD-SKIP] {dname}: {exc}", flush=True)
+        if dl_fields:
+            fields = dl_fields
+
     if not fields:
         # Never fail when Croissant recordSet is absent — fetch public page HTML if needed
         # and generate dataset-level Semantic Croissant 1.1 + CDIF metadata from context.
@@ -1030,6 +1101,25 @@ def main() -> None:
             orig_dists = [orig_dists]
         if orig_dists:
             cr_dist = list(orig_dists) + cr_dist
+        # Group fields by record_set so multi-file datasets (e.g. Dataverse --download) emit one cr:RecordSet per file
+        rs_groups: Dict[str, List[Dict[str, Any]]] = {}
+        for dv, fn in zip(design_vars, cr_fields):
+            rs_key = str(dv.get("group") or "restored_records").strip() or "restored_records"
+            fn["@id"] = f"{rs_key}/{dv['original_field']}"
+            fn["source"] = {"fileObject": {"@id": rs_key}, "extract": {"column": dv["original_field"]}}
+            rs_groups.setdefault(rs_key, []).append(fn)
+
+        record_sets_out = [
+            {
+                "@type": "cr:RecordSet",
+                "@id": rs_name,
+                "name": rs_name,
+                "description": f"Restored columns ({len(rs_flds)} fields) for `{rs_name}` with LLM descriptions and {gnn_model_id} GNN unit predictions.",
+                "field": rs_flds,
+            }
+            for rs_name, rs_flds in rs_groups.items()
+        ]
+
         croissant_doc = {
             "@context": {
                 "@language": "en",
@@ -1096,15 +1186,7 @@ def main() -> None:
                     }
                 ],
             },
-            "recordSet": [
-                {
-                    "@type": "cr:RecordSet",
-                    "@id": "restored_records",
-                    "name": "restored_records",
-                    "description": f"Restored columns ({len(cr_fields)} fields) with LLM descriptions and {gnn_model_id} GNN unit predictions.",
-                    "field": cr_fields,
-                }
-            ],
+            "recordSet": record_sets_out,
         }
         cr_path = Path(cr_out_str)
         cr_path.parent.mkdir(parents=True, exist_ok=True)
