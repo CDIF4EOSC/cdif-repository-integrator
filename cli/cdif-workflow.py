@@ -2146,9 +2146,16 @@ def main() -> None:
 
     t0 = time.perf_counter()
     pkg = load_package(Path(args.package))
-    out_dir = Path(args.output_dir) if args.output_dir else (pkg["dir"] / "integrated")
-    raw_dir = out_dir / "raw"
+    default_out = Path(args.output_dir) if args.output_dir else (pkg["dir"] / "integrated")
+    raw_dir = default_out / "raw"
+    if args.graph_dir:
+        pkg_arg_path = Path(args.package)
+        pkg_rel = pkg_arg_path if not pkg_arg_path.is_absolute() else Path(pkg_arg_path.name)
+        out_dir = Path(args.graph_dir) / pkg_rel
+    else:
+        out_dir = default_out
     out_dir.mkdir(parents=True, exist_ok=True)
+    raw_dir.mkdir(parents=True, exist_ok=True)
 
     cdif = pkg["cdif"]
     vms = cdif.get("schema:variableMeasured") or []
@@ -2349,8 +2356,7 @@ def main() -> None:
                         "description": prev.get("description") or r_desc,
                         "unit": prev.get("unit") or r_unit,
                     }
-        graph_dir = Path(args.graph_dir) if args.graph_dir else out_dir
-        graph_dir.mkdir(parents=True, exist_ok=True)
+        graph_dir = out_dir
         print(f"  Exporting RDF Turtle + running SPARQL integration across {len(loaded_tables)} datasets -> {graph_dir}...", flush=True)
         sparql_audit = export_rdf_and_sparql(
             loaded_tables, ds_to_cols, pkg.get("sssom") or [], graph_dir,
