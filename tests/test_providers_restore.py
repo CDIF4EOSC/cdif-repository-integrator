@@ -159,7 +159,36 @@ class TestProvidersRestoreAndWorkflow(unittest.TestCase):
         ollama_url = "https://ollama.com/library/deepseek-v4.1-flash"
         self.assertFalse(self.restore.is_kaggle_dataset(ollama_url))
         self.assertFalse(self.restore.is_openml_dataset(ollama_url))
+        self.assertFalse(self.restore.is_dataverse_dataset(ollama_url))
         self.assertTrue(ollama_url.startswith(("http://", "https://")) and "huggingface.co/" not in ollama_url)
+
+    def test_dataverse_croissant_first(self) -> None:
+        dv_url = "https://dataverse.nl/dataset.xhtml?persistentId=doi:10.34894/DYDG3K"
+        self.assertTrue(self.restore.is_dataverse_dataset(dv_url))
+        host, pid = self.restore.parse_dataverse_url(dv_url)
+        self.assertEqual(host, "https://dataverse.nl")
+        self.assertEqual(pid, "doi:10.34894/DYDG3K")
+
+        mock_sess = MagicMock()
+        mock_resp = MagicMock()
+        mock_resp.ok = True
+        mock_resp.json.return_value = {
+            "name": "Canary in the Coal Mine",
+            "url": "https://doi.org/10.34894/DYDG3K",
+            "creator": [{"@type": "Person", "givenName": "Frank", "familyName": "Tsiwah"}],
+            "temporalCoverage": ["2000/2025"],
+            "citation": [{"@type": "CreativeWork", "name": "Tsiwah et al."}],
+            "distribution": [{"@type": "cr:FileObject", "name": "All_data_scoping_review.csv", "encodingFormat": "text/csv"}],
+            "recordSet": [],
+        }
+        mock_sess.get.return_value = mock_resp
+        fields, ds_name, canon_url, _, src_meta = self.restore.fetch_dataverse_croissant(mock_sess, host, pid, dv_url)
+        self.assertEqual(ds_name, "Canary in the Coal Mine")
+        self.assertEqual(canon_url, "https://doi.org/10.34894/DYDG3K")
+        self.assertEqual(len(fields), 1)
+        self.assertEqual(fields[0]["original_field"], "All_data_scoping_review.csv")
+        self.assertEqual(src_meta["temporalCoverage"], ["2000/2025"])
+        self.assertEqual(src_meta["creator"][0]["familyName"], "Tsiwah")
 
     # ------------------------------------------------------------------
     # 5. Universal Geo Canonicalizer & Representation Detector

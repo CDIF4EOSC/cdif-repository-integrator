@@ -45,6 +45,93 @@ predict_units_from_hf_weights = _exp.predict_units_from_hf_weights
 enrich_variables_from_hf_weights = _exp.enrich_variables_from_hf_weights
 
 
+def is_dataverse_dataset(dataset_arg: str) -> bool:
+    s = (dataset_arg or "").lower()
+    return "persistentid=" in s or ("dataverse" in s and "dataset" in s)
+
+
+def parse_dataverse_url(dataset_arg: str) -> Tuple[str, str]:
+    """Extract (base_host, persistent_id) from a Dataverse dataset or export URL."""
+    from urllib.parse import unquote as _unquote
+    u = urlparse((dataset_arg or "").strip())
+    base_host = f"{u.scheme}://{u.netloc}" if u.scheme and u.netloc else os.environ.get("DATAVERSE_HOST", "https://dataverse.nl").rstrip("/")
+    m = re.search(r"persistentId=([^&]+)", u.query, re.I)
+    pid = _unquote(m.group(1)) if m else ""
+    return base_host, pid
+
+
+def fetch_dataverse_croissant(session: Any, base_host: str, pid: str, raw_url: str) -> Tuple[List[Dict[str, Any]], str, str, str, Dict[str, Any]]:
+    """Fetch Dataverse Croissant JSON-LD from <host>/api/datasets/export?exporter=croissant&persistentId=<pid>."""
+    from urllib.parse import quote as _quote
+    cr_url = f"{base_host.rstrip('/')}/api/datasets/export?exporter=croissant&persistentId={_quote(pid, safe='')}" if pid else raw_url
+    headers = {}
+    dv_tok = os.environ.get("DATAVERSE_TOKEN", "").strip()
+    if dv_tok:
+        headers["X-Dataverse-key"] = dv_tok
+    r = session.get(cr_url, headers=headers, timeout=25)
+    cr = r.json() if r.ok else {}
+    ds_name = str(cr.get("name") or pid or "dataverse_dataset").strip()
+    canon_url = str(cr.get("url") or raw_url).strip()
+    desc = str(cr.get("description") or "").strip()
+    md_text = f"# {ds_name}\n\nSource: {canon_url}\nCroissant: {cr_url}\n\n{desc}\n"
+
+    fields: List[Dict[str, Any]] = []
+    seen = set()
+    rsets = cr.get("recordSet") or []
+    if isinstance(rsets, dict):
+        rsets = [rsets]
+    for rs in rsets:
+        if not isinstance(rs, dict):
+            continue
+        rs_name = str(rs.get("name") or rs.get("@id") or "default")
+        flds = rs.get("field") or []
+        if isinstance(flds, dict):
+            flds = [flds]
+        for fl in flds:
+            if not isinstance(fl, dict):
+                continue
+            fname = str(fl.get("name") or fl.get("@id") or "").strip()
+            if "/" in fname:
+                fname = fname.rsplit("/", 1)[-1]
+            if not fname or fname in seen:
+                continue
+            seen.add(fname)
+            dt = fl.get("dataType") or "sc:Text"
+            if isinstance(dt, list):
+                dt = dt[0] if dt else "sc:Text"
+            fields.append({
+                "original_field": fname,
+                "data_type": str(dt),
+                "existing_description": str(fl.get("description") or ""),
+                "record_set": rs_name,
+                "source_dataset": canon_url,
+            })
+    if not fields:
+        for dist in (cr.get("distribution") or []):
+            if not isinstance(dist, dict):
+                continue
+            dname = str(dist.get("name") or dist.get("contentUrl") or "").strip()
+            if not dname:
+                continue
+            enc = str(dist.get("encodingFormat") or "")
+            fields.append({
+                "original_field": dname,
+                "data_type": "xsd:string",
+                "existing_description": str(dist.get("description") or f"Distribution file `{dname}` ({enc})"),
+                "record_set": "distribution_files",
+                "source_dataset": canon_url,
+            })
+    _PRESERVE_DV_KEYS = (
+        "creator", "author", "publisher", "citeAs", "citation", "keywords",
+        "sameAs", "dateCreated", "datePublished", "dateModified", "inLanguage",
+        "isAccessibleForFree", "license", "version", "alternateName",
+        "includedInDataCatalog", "thumbnailUrl", "temporalCoverage", "spatialCoverage",
+        "distribution",
+    )
+    src_meta = {k: cr[k] for k in _PRESERVE_DV_KEYS if cr.get(k) not in (None, "", [])}
+    return fields, ds_name, canon_url, md_text, src_meta
+
+
 def is_openml_dataset(dataset_arg: str) -> bool:
     return "openml.org/" in (dataset_arg or "").lower()
 
@@ -559,7 +646,12 @@ def main() -> None:
     session = make_session()
     t0 = time.perf_counter()
 
-    if is_openml_dataset(args.dataset):
+    if is_dataverse_dataset(args.dataset):
+        dv_host, dv_pid = parse_dataverse_url(args.dataset)
+        print(f"[1/4] Fetching Dataverse Croissant JSON-LD ({dv_host} | {dv_pid})...", flush=True)
+        fields, ds_name, ds_url, md_text, src_meta = fetch_dataverse_croissant(session, dv_host, dv_pid, args.dataset)
+        hub_meta = {"repo_id": dv_pid or ds_name, "provider": "dataverse", "source_croissant_meta": src_meta}
+    elif is_openml_dataset(args.dataset):
         repo_id = parse_openml_dataset_id(args.dataset)
         print(f"[1/4] Fetching OpenML Croissant JSON-LD (https://www.openml.org/croissant/dataset/{repo_id})...", flush=True)
         fields, ds_name, ds_url, md_text, src_meta = fetch_openml_croissant(session, repo_id, args.dataset)
@@ -977,6 +1069,9 @@ def main() -> None:
             **({"includedInDataCatalog": src_cr_meta["includedInDataCatalog"]} if src_cr_meta.get("includedInDataCatalog") else {}),
             **({"thumbnailUrl": src_cr_meta["thumbnailUrl"]} if src_cr_meta.get("thumbnailUrl") else {}),
             **({"citeAs": src_cr_meta["citeAs"]} if src_cr_meta.get("citeAs") else {}),
+            **({"citation": src_cr_meta["citation"]} if src_cr_meta.get("citation") else {}),
+            **({"temporalCoverage": src_cr_meta["temporalCoverage"]} if src_cr_meta.get("temporalCoverage") else {}),
+            **({"spatialCoverage": src_cr_meta["spatialCoverage"]} if src_cr_meta.get("spatialCoverage") else {}),
             **({"keywords": src_cr_meta["keywords"]} if src_cr_meta.get("keywords") else {}),
             **({"sameAs": src_cr_meta["sameAs"]} if src_cr_meta.get("sameAs") else {}),
             **({"inLanguage": src_cr_meta["inLanguage"]} if src_cr_meta.get("inLanguage") else {}),
