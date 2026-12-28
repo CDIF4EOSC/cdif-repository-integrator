@@ -656,8 +656,10 @@ def main() -> None:
                 "encodingFormat": "application/ld+json",
             })
 
-        # Extract real description & license from the fetched Markdown README (instead of generic placeholder)
+        # Extract real title (# Heading), description & license from the fetched Markdown README
         md_body_clean = re.sub(r"^---\s*\n.*?\n---\s*\n", "", md_text, flags=re.S)
+        m_title = re.search(r"(?m)^#\s+(.+)$", md_body_clean)
+        real_name = m_title.group(1).strip() if m_title else ds_name
         md_license = ""
         m_fm = re.match(r"^---\s*\n(.*?)\n---", md_text, flags=re.S)
         if m_fm:
@@ -695,7 +697,7 @@ def main() -> None:
                 "https://w3id.org/cdif/semantic_croissant/1.0",
             ],
             "version": "1.0.0",
-            "name": ds_name,
+            "name": real_name,
             "url": ds_url,
             "description": real_desc,
             "license": md_license or "https://creativecommons.org/licenses/by/4.0/",
