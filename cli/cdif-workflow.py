@@ -1992,7 +1992,6 @@ WHERE {{
   FILTER (STR(?ds1) < STR(?ds2))
 }}
 ORDER BY DESC(?ds2_obs)
-LIMIT 100
 """
     rq_path = out_dir / "integrate.rq"
     rq_path.write_text(sparql_query, encoding="utf-8")
