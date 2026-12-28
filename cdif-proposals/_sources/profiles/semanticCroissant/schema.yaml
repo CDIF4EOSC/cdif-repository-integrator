@@ -41,6 +41,46 @@ properties:
     description: MLCommons Croissant RecordSet definitions aligned with CDIF DataStructure.
     items:
       type: object
+  'cdif:did':
+    type: string
+    pattern: '^did:[a-z0-9]+:[A-Za-z0-9._:%-]+$'
+    description: W3C Decentralized Identifier (e.g. did:oyd:...) anchoring creator or dataset identity.
+  'cdif:unf':
+    type: string
+    pattern: '^(UNF:6:|UNF-6_)[A-Za-z0-9+/=_-]+$'
+    description: Universal Numeric Fingerprint v6 (UNF-6) deterministic content hash for tabular datasets or columns.
+  'schema:isBasedOn':
+    type: array
+    description: Source CreativeWorks and user/agent annotations (with annotationText and reviewStatus) underpinning this dataset.
+    items:
+      type: object
+      properties:
+        '@type':
+          type: string
+          const: CreativeWork
+        name:
+          type: string
+        url:
+          type: string
+        reviewStatus:
+          type: string
+          description: Review or annotation status (e.g. note, machine_predicted, source_verified, accepted, rejected).
+        annotationText:
+          type: string
+          description: Markdown or plain-text annotation, highlighted source excerpt, or agent task note tied to this CreativeWork.
+  'sec:proof':
+    type: object
+    description: Cryptographic digital signature tying the authenticated DID to the UNF-6 fingerprint.
+    properties:
+      type:
+        type: string
+      verificationMethod:
+        type: string
+      proofValue:
+        type: string
+      created:
+        type: string
+        format: date-time
   'cdif:sssomDimensionCrosswalk':
     type: object
     description: Canonical SSSOM dimension crosswalk (e.g. dim_geo.sssom.tsv) providing Foreign Keys.

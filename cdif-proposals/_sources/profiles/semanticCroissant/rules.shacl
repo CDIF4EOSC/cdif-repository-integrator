@@ -50,3 +50,19 @@ cdif:CurationStatusShape
     sh:in ( "machine_predicted" "source_verified" "expert_reviewed" "accepted" "rejected" ) ;
     sh:severity sh:Violation ;
     sh:message "Curation status must be one of: machine_predicted, source_verified, expert_reviewed, accepted, rejected." .
+
+cdif:DIDFormatShape
+    a sh:NodeShape ;
+    sh:targetObjectsOf cdif:did ;
+    sh:datatype xsd:string ;
+    sh:pattern "^did:[a-z0-9]+:[A-Za-z0-9._:%-]+$" ;
+    sh:severity sh:Violation ;
+    sh:message "cdif:did must be a valid W3C Decentralized Identifier (e.g. did:oyd:...)." .
+
+cdif:UNF6FormatShape
+    a sh:NodeShape ;
+    sh:targetObjectsOf cdif:unf ;
+    sh:datatype xsd:string ;
+    sh:pattern "^(UNF:6:|UNF-6_)[A-Za-z0-9+/=_-]+$" ;
+    sh:severity sh:Violation ;
+    sh:message "cdif:unf must be a valid Universal Numeric Fingerprint v6 (UNF:6:... or UNF-6_...)." .

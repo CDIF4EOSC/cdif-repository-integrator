@@ -15,6 +15,17 @@
       "@id": "urn:sha256:example_integrated_dataset",
       "@type": ["schema:Dataset"],
       "schema:identifier": "urn:sha256:example_integrated_dataset",
+      "cdif:did": "did:oyd:zQmExampleSemanticCroissantAnchor",
+      "cdif:unf": "UNF:6:Kq4bhbZB2z4Vz5lgSYzALA==",
+      "schema:isBasedOn": [
+        {
+          "@type": "CreativeWork",
+          "name": "source_note.md",
+          "url": "https://ai.now.museum/vault/429139902dea46df.jsonld",
+          "reviewStatus": "note",
+          "annotationText": "**User Note:** Source excerpt and analytical context linked via DID anchor."
+        }
+      ],
       "schema:name": "integrated_dataset.csv",
       "schema:dateModified": "2026-12-28T12:00:00Z",
       "schema:license": ["https://creativecommons.org/licenses/by/4.0/"],
