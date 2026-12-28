@@ -1,16 +1,132 @@
 # Semantic Croissant Profile (`semanticCroissant`)
 
-**Conformance URI:** `https://w3id.org/cdif/semantic_croissant/1.0`
+| Field | Value |
+|---|---|
+| **Profile Name** | Semantic Croissant Profile (`CDIF 2.0 + MLCommons Croissant + AI Provenance`) |
+| **Conformance URI** | `https://w3id.org/cdif/semantic_croissant/1.0` |
+| **Version / Maturity** | `1.0` (`draft`, `under-development`) |
+| **Building Block Register** | `cdif-building-block-register` |
+| **Composed CDIF 2.0 Modules** | `cdifCore/2.0`, `cdifDataDescription/2.0`, `cdifDataStructure/2.0`, `cdifCodelist/2.0`, `cdifProvenance/1.0` |
+| **External Standards** | MLCommons Croissant 1.0 (`cr:`), DDI-CDI 1.1 (`cdi:`), SSSOM (`sssom:`), W3C DID (`did:`), UNF-6 (`cdif:unf`), W3C Security (`sec:`) |
 
-## Purpose
-Bridges **CDIF 2.0** (`cdifCore/2.0`, `cdifDataDescription/2.0`, `cdifDataStructure/2.0`, `cdifCodelist/2.0`, `cdifProvenance/1.0`) with **MLCommons Croissant 1.0**, **SSSOM** canonical dimension crosswalks, and **AI/GNN prediction provenance** for trustworthy, reproducible cross-domain scientific data integration.
+---
 
-## Key Additions on top of CDIF 2.0
-1. **AI/GNN Prediction Provenance (`cdif:aiPrediction`):** Requires `cdif:modelIdentifier` and `cdif:scoreCalibrationStatus` (`uncalibrated_cosine_similarity_not_a_probability` or `calibrated_probability`), separating discovery scores from scientific evidence.
-2. **5-State Curation Status (`cdif:descriptionStatus`, `cdif:mappingStatus`):** Closed enum (`machine_predicted`, `source_verified`, `expert_reviewed`, `accepted`, `rejected`).
-3. **Value-Representation Detection (`cdif:valueRepresentation`):** Records observed value domain (`iso3166_alpha3`, `iso3166_alpha2`, `numeric_geo_code`, `country_or_place_name_text`) independently of column headers.
-4. **SSSOM Canonical Dimension Crosswalk (`cdif:sssomDimensionCrosswalk`):** Links `cdif:hasForeignKey` (`cdif_sssom_geo_fk`) to an auditable SSSOM TSV crosswalk (`dim_geo.sssom.tsv`).
-5. **MLCommons Croissant Alignment (`cr:recordSet`):** Enables dual consumption by ML pipelines (Croissant) and semantic/SPARQL/DDI-CDI pipelines (CDIF 2.0).
-6. **Decentralized Identity (`cdif:did` + `sec:proof`):** Anchors dataset and creator identity using W3C Decentralized Identifiers (e.g. `did:oyd:...`) with optional cryptographic signatures (`sec:proof`).
-7. **Universal Numeric Fingerprint v6 (`cdif:unf`):** Deterministic, format-independent UNF-6 hash (`UNF:6:...` / `UNF-6_...`) for verifying tabular dataset and column integrity across versions and formats.
-8. **Provenance Annotations (`schema:isBasedOn` + `annotationText` + `reviewStatus`):** Attaches user notes, highlighted source excerpts, and AI agent task annotations (`annotationText`) with `reviewStatus` directly to `CreativeWork` provenance items.
+## 1. Purpose
+
+The **Semantic Croissant** profile bridges **CDIF 2.0** (interoperable, SHACL-validated scientific metadata and DDI-CDI data structures) with **MLCommons Croissant 1.0** (ML-ready dataset packaging), adding four capabilities required for trustworthy AI-assisted scientific data integration:
+
+1. **AI & GNN Prediction Provenance (`cdif:aiPrediction`)** — Explicitly separates uncalibrated AI/GNN discovery scores from scientific evidence.
+2. **5-State Curation Lifecycle (`cdif:descriptionStatus`, `cdif:mappingStatus`)** — Tracks human review of machine-predicted descriptions and mappings.
+3. **Cryptographic Identity & Content Integrity (`cdif:did`, `sec:proof`, `cdif:unf`)** — Anchors creator/dataset identity via W3C Decentralized Identifiers (e.g. `did:oyd:...`) and deterministic **UNF-6** fingerprints.
+4. **Canonical Crosswalk & Provenance Annotations (`cdif:sssomDimensionCrosswalk`, `cdif:valueRepresentation`, `schema:isBasedOn` + `annotationText`)** — Connects star-schema foreign keys (`cdif_sssom_geo_fk`) to auditable SSSOM crosswalks and preserves user/agent notes on source `CreativeWork`s.
+
+---
+
+## 2. Namespaces
+
+| Prefix | Namespace URI | Usage |
+|---|---|---|
+| `schema:` | `https://schema.org/` | Core Dataset, DataDownload, PropertyValue, Action, CreativeWork |
+| `cdif:` | `https://w3id.org/cdif/core#` | All CDIF camelCase properties (no underscores) |
+| `cdi:` | `http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/` | DDI-CDI 1.1 **classes only** (`TabularTextDataSet`, `WideDataStructure`, `InstanceVariable`, `StatisticsCollection`, `Statistics`, `ComponentPosition`) |
+| `cr:` | `http://mlcommons.org/croissant/` | `cr:Dataset`, `cr:recordSet`, `cr:field` |
+| `dcterms:` | `http://purl.org/dc/terms/` | `dcterms:conformsTo` on `schema:subjectOf` CatalogRecord |
+| `dcat:` | `http://www.w3.org/ns/dcat#` | `dcat:CatalogRecord` |
+| `spdx:` | `http://spdx.org/rdf/terms#` | `spdx:Checksum` (`SHA-256`) |
+| `prov:` | `http://www.w3.org/ns/prov#` | `prov:Activity`, `prov:wasGeneratedBy`, `prov:wasDerivedFrom`, `prov:used` |
+| `skos:` | `http://www.w3.org/2004/02/skos/core#` | `skos:ConceptScheme`, `skos:Concept`, `skos:prefLabel`, `skos:altLabel` |
+| `sssom:` | `https://w3id.org/sssom/` | SSSOM canonical dimension crosswalks |
+| `did:` | `https://www.w3.org/ns/did/v1#` | W3C Decentralized Identifiers (`did:oyd:...`) |
+| `sec:` | `https://w3id.org/security#` | Digital signature proofs (`sec:proof`) |
+
+---
+
+## 3. Profile Properties & Validation Rules
+
+| Property | Attached To | Type / Pattern | SHACL Rule | Purpose |
+|---|---|---|---|---|
+| `dcterms:conformsTo` | `schema:subjectOf` (`dcat:CatalogRecord`) | Array containing `https://w3id.org/cdif/semantic_croissant/1.0` | `SemanticCroissantConformsToShape` (`Violation`) | Declares Semantic Croissant conformance alongside CDIF 2.0 profiles. |
+| `cdif:did` | `schema:Dataset` | `^did:[a-z0-9]+:[A-Za-z0-9._:%-]+$` | `DIDFormatShape` (`Violation`) | W3C Decentralized Identifier anchoring dataset/creator identity. |
+| `cdif:unf` | `schema:Dataset` / `cdi:InstanceVariable` | `^(UNF:6:\|UNF-6_)[A-Za-z0-9+/=_-]+$` | `UNF6FormatShape` (`Violation`) | Deterministic Universal Numeric Fingerprint v6 for content integrity. |
+| `sec:proof` | `schema:Dataset` | Object (`type`, `verificationMethod`, `proofValue`, `created`) | Schema-validated | Cryptographic signature tying the authenticated DID to the UNF-6 fingerprint. |
+| `schema:isBasedOn` | `schema:Dataset` | Array of `CreativeWork` (`name`, `url`, `reviewStatus`, `annotationText`) | Schema-validated | Provenance notes, highlighted source excerpts, and AI agent task annotations. |
+| `cdif:sssomDimensionCrosswalk` | `schema:Dataset` | Object (`sssom_path`, `sssom_sha256`, `foreign_key_column`) | Schema-validated | Links `cdif:hasForeignKey` (`cdif_sssom_geo_fk`) to `dim_geo.sssom.tsv`. |
+| `cdif:valueRepresentation` | `cdi:InstanceVariable` | Enum (`iso3166_alpha3`, `iso3166_alpha2`, `numeric_geo_code`, `country_or_place_name_text`, `unknown`) | Schema-validated | Observed value domain independent of column header name. |
+| `cdif:descriptionStatus` / `cdif:mappingStatus` | `cdi:InstanceVariable` | 5-state `CurationStatus` enum | `CurationStatusShape` (`Violation`) | Tracks curation lifecycle of variable descriptions and ontology mappings. |
+| `cdif:aiPrediction` | `cdi:InstanceVariable` | Object requiring `cdif:modelIdentifier` + `cdif:scoreCalibrationStatus` | `AIPredictionShape` (`Violation`) | Machine-queryable GNN/LLM provenance and calibration status. |
+
+---
+
+## 4. Curation Status Vocabulary (`CurationStatus`)
+
+| Status | Meaning |
+|---|---|
+| `machine_predicted` | Suggested by GNN or LLM; not yet verified against source docs |
+| `source_verified` | Confirmed against original dataset documentation or harvested data |
+| `expert_reviewed` | Reviewed by a domain expert |
+| `accepted` | Approved for curated production use |
+| `rejected` | Found to be incorrect |
+
+---
+
+## 5. Minimal Valid JSON-LD Example
+
+```json
+{
+  "@context": {
+    "schema": "https://schema.org/",
+    "cdif": "https://w3id.org/cdif/core#",
+    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
+    "cr": "http://mlcommons.org/croissant/",
+    "dcterms": "http://purl.org/dc/terms/",
+    "dcat": "http://www.w3.org/ns/dcat#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#"
+  },
+  "@id": "urn:sha256:346087688dbb243c",
+  "@type": ["schema:Dataset", "cr:Dataset"],
+  "schema:identifier": "urn:sha256:346087688dbb243c",
+  "cdif:did": "did:oyd:zQmQR5ApNE16CrVVeR8JKWSqiBJMaLKmZz6PfeoB6LcLLdk",
+  "cdif:unf": "UNF:6:Kq4bhbZB2z4Vz5lgSYzALA==",
+  "schema:name": "integrated_dataset.csv",
+  "schema:dateModified": "2026-12-28T12:00:00Z",
+  "schema:license": ["https://creativecommons.org/licenses/by/4.0/"],
+  "schema:subjectOf": {
+    "@id": "urn:sha256:346087688dbb243c#catalogRecord",
+    "@type": "schema:Dataset",
+    "schema:additionalType": ["dcat:CatalogRecord"],
+    "schema:about": {"@id": "urn:sha256:346087688dbb243c"},
+    "dcterms:conformsTo": [
+      "https://w3id.org/cdif/core/2.0",
+      "https://w3id.org/cdif/data_description/2.0",
+      "https://w3id.org/cdif/data_structure/2.0",
+      "https://w3id.org/cdif/provenance/1.0",
+      "https://w3id.org/cdif/semantic_croissant/1.0"
+    ]
+  },
+  "schema:isBasedOn": [
+    {
+      "@type": "CreativeWork",
+      "name": "ds1: world-health-indicators-dataset",
+      "url": "https://www.kaggle.com/datasets/bushraqurban/world-health-indicators-dataset/versions/1",
+      "reviewStatus": "source_verified",
+      "annotationText": "Joined as `ds1` (BASE, 6,600 rows, grain=1:1_panel)."
+    }
+  ]
+}
+```
+
+---
+
+## 6. Generating Semantic Croissant Packages via CLI
+
+```bash
+python3 cli/cdif-workflow.py \
+  --package "research/life expectancy, healthcare expenditure, income inequality" \
+  --restore-hf \
+  --sparql --sparql-all-rows \
+  --graph-dir /tmp/cdif \
+  --did "did:oyd:zQmQR5ApNE16CrVVeR8JKWSqiBJMaLKmZz6PfeoB6LcLLdk" \
+  --verbose
+```
+
+Outputs `integrated_dataset.cdif.jsonld`, `integrated_dataset.csv`, `dim_geo.sssom.tsv`, `graph.ttl`, `variables_catalog.md`, `workflow_report.md` (with Section 5 Package Consistency Audit), and `workflow_audit.json`.
