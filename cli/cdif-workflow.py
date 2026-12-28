@@ -1653,17 +1653,20 @@ def build_star_schema_integration(
         "shared_value_domains": shared_domains,
     }, indent=2, ensure_ascii=False), encoding="utf-8")
 
-    # 8. Emit official CDIF Building Blocks JSON-LD descriptor (integrated_dataset.cdif.jsonld)
-    #    reusing cdifCore, cdifDataDescription, cdifDataStructure, cdifCodelist, cdifProvenance
-    #    from the Cross-Domain-Interoperability-Framework/metadataBuildingBlocks submodule.
+    # 8. Emit official CDIF 2.0 Building Blocks JSON-LD descriptor (integrated_dataset.cdif.jsonld)
+    #    conforming to cdifCore/2.0, cdifDataDescription/2.0, cdifDataStructure/2.0,
+    #    cdifCodelist/2.0, and cdifProvenance/1.0 from metadataBuildingBlocks.
     bblocks_root = Path(__file__).resolve().parent.parent / "metadataBuildingBlocks"
     bblocks_present = bblocks_root.is_dir()
     pk_cols = ["cdif_sssom_geo_fk", "year"] if base_is_panel else ["cdif_sssom_geo_fk"]
+    csv_sha256 = sha256_file(integrated_path)
+    now_iso = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
     import statistics as _stats
 
     str_col_set = {sc["output_column"] for sc in string_columns}
     comp_positions: List[Dict[str, Any]] = []
+    phys_mappings: List[Dict[str, Any]] = []
     var_nodes: List[Dict[str, Any]] = []
     total_merged = len(merged_rows)
     for pos_1based, col_name in enumerate(fieldnames, 1):
@@ -1671,12 +1674,18 @@ def build_star_schema_integration(
         var_id = f"#var_{pos_1based}_{re.sub(r'[^a-zA-Z0-9_]+', '_', col_name).strip('_')}"
         if col_name == "year":
             phys_dt = "xsd:gYear"
-        elif col_name in str_col_set or col_name in ("cdif_sssom_geo_fk", "geo_label"):
+            cdif_role = "UnitIdentifier"
+        elif col_name in ("cdif_sssom_geo_fk", "geo_label"):
             phys_dt = "xsd:string"
+            cdif_role = "UnitIdentifier"
+        elif col_name in str_col_set:
+            phys_dt = "xsd:string"
+            cdif_role = "Dimension"
         else:
             phys_dt = "xsd:decimal"
+            cdif_role = "Measure"
 
-        # Compute real per-variable cdif:statistics from all merged rows
+        # Compute real per-variable statistics from all merged rows
         non_null_vals: List[str] = []
         num_vals: List[float] = []
         for r in merged_rows:
@@ -1691,28 +1700,39 @@ def build_star_schema_integration(
                     pass
         nn = len(non_null_vals)
         miss = total_merged - nn
-        var_stats: Dict[str, Any] = {
-            "nonNullCount": nn,
-            "missingCount": miss,
-            "percentMissing": round((miss / total_merged) * 100.0, 2) if total_merged else 0.0,
-            "distinctCount": len(set(non_null_vals)),
-        }
+        stat_items: List[Dict[str, Any]] = [
+            {"@type": "cdi:Statistics", "cdif:typeOfStatistic": "nonNullCount", "cdif:value": nn},
+            {"@type": "cdi:Statistics", "cdif:typeOfStatistic": "missingCount", "cdif:value": miss},
+            {"@type": "cdi:Statistics", "cdif:typeOfStatistic": "percentMissing", "cdif:value": round((miss / total_merged) * 100.0, 2) if total_merged else 0.0},
+            {"@type": "cdi:Statistics", "cdif:typeOfStatistic": "distinctCount", "cdif:value": len(set(non_null_vals))},
+        ]
         if num_vals:
-            var_stats["min"] = round(min(num_vals), 6)
-            var_stats["max"] = round(max(num_vals), 6)
-            var_stats["mean"] = round(_stats.fmean(num_vals), 6)
-            var_stats["median"] = round(_stats.median(num_vals), 6)
+            stat_items.extend([
+                {"@type": "cdi:Statistics", "cdif:typeOfStatistic": "minimum", "cdif:value": round(min(num_vals), 6)},
+                {"@type": "cdi:Statistics", "cdif:typeOfStatistic": "maximum", "cdif:value": round(max(num_vals), 6)},
+                {"@type": "cdi:Statistics", "cdif:typeOfStatistic": "mean", "cdif:value": round(_stats.fmean(num_vals), 6)},
+                {"@type": "cdi:Statistics", "cdif:typeOfStatistic": "median", "cdif:value": round(_stats.median(num_vals), 6)},
+            ])
             if len(num_vals) >= 2:
-                var_stats["stdev"] = round(_stats.stdev(num_vals), 6)
+                stat_items.append({"@type": "cdi:Statistics", "cdif:typeOfStatistic": "standardDeviation", "cdif:value": round(_stats.stdev(num_vals), 6)})
 
         var_nodes.append({
             "@id": var_id,
             "@type": ["cdi:InstanceVariable", "schema:PropertyValue"],
             "schema:name": col_name,
+            "cdif:role": cdif_role,
             "cdif:physicalDataType": phys_dt,
-            "cdif:variableRole": cp.get("role", "measurement"),
             "prov:wasDerivedFrom": cp.get("source_dataset", ""),
-            "cdif:statistics": var_stats,
+            "cdif:isDescribedByStatisticsCollection": {
+                "@type": "cdi:StatisticsCollection",
+                "cdif:hasStatistics": stat_items,
+            },
+        })
+        phys_mappings.append({
+            "@type": "cdif:TextMapping",
+            "cdif:index": pos_1based - 1,
+            "cdif:physicalDataType": phys_dt,
+            "cdif:formats": {"@id": var_id},
         })
         comp_positions.append({
             "@type": "cdi:ComponentPosition",
@@ -1762,24 +1782,34 @@ def build_star_schema_integration(
         "@context": {
             "schema": "https://schema.org/",
             "cdif": "https://w3id.org/cdif/core#",
-            "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+            "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
+            "dcterms": "http://purl.org/dc/terms/",
+            "dcat": "http://www.w3.org/ns/dcat#",
+            "spdx": "http://spdx.org/rdf/terms#",
             "prov": "http://www.w3.org/ns/prov#",
             "skos": "http://www.w3.org/2004/02/skos/core#",
             "dqv": "http://www.w3.org/ns/dqv#",
             "xsd": "http://www.w3.org/2001/XMLSchema#",
         },
-        "@id": f"file://{integrated_path}",
-        "@type": ["schema:Dataset", "cdi:TabularTextDataSet"],
+        "@id": f"urn:sha256:{csv_sha256}",
+        "@type": ["schema:Dataset"],
+        "schema:identifier": f"urn:sha256:{csv_sha256}",
         "schema:name": integrated_path.name,
-        "schema:encodingFormat": "text/csv",
-        "cdif:characterSet": "UTF-8",
-        "dcterms:conformsTo": [
-            "https://w3id.org/cdif/bblocks/cdifCore",
-            "https://w3id.org/cdif/bblocks/cdifDataDescription",
-            "https://w3id.org/cdif/bblocks/cdifDataStructure",
-            "https://w3id.org/cdif/bblocks/cdifCodelist",
-            "https://w3id.org/cdif/bblocks/cdifProvenance",
-        ],
+        "schema:description": f"Star-schema integrated dataset merging {len(source_aliases)} source datasets ({len(merged_rows):,} rows x {len(fieldnames)} columns).",
+        "schema:dateModified": now_iso,
+        "schema:license": ["https://creativecommons.org/licenses/by/4.0/"],
+        "schema:subjectOf": {
+            "@id": f"urn:sha256:{csv_sha256}#catalogRecord",
+            "@type": "schema:Dataset",
+            "schema:additionalType": ["dcat:CatalogRecord"],
+            "schema:about": {"@id": f"urn:sha256:{csv_sha256}"},
+            "dcterms:conformsTo": [
+                "https://w3id.org/cdif/core/2.0",
+                "https://w3id.org/cdif/data_description/2.0",
+                "https://w3id.org/cdif/data_structure/2.0",
+                "https://w3id.org/cdif/provenance/1.0",
+            ],
+        },
         "cdif:metadataBuildingBlocksSubmodule": str(bblocks_root) if bblocks_present else "not_initialized",
         "cdif:statistics": {
             "rowCount": len(merged_rows),
@@ -1788,29 +1818,52 @@ def build_star_schema_integration(
             "stringColumnsCount": len(string_columns),
             "dimensionCandidatesCount": len(codelist_schemes),
         },
-        "cdif:hasPrimaryKey": {
-            "@type": "cdif:PrimaryKey",
-            "cdif:keyColumns": pk_cols,
-        },
-        "cdif:hasForeignKey": fk_nodes,
-        "cdif:isStructuredBy": {
-            "@type": "cdi:WideDataStructure",
-            "cdi:has_DataStructureComponent": comp_positions,
-        },
+        "schema:distribution": [
+            {
+                "@id": f"file://{integrated_path}",
+                "@type": ["schema:DataDownload", "cdi:TabularTextDataSet"],
+                "schema:name": integrated_path.name,
+                "schema:contentUrl": f"file://{integrated_path}",
+                "schema:encodingFormat": ["text/csv"],
+                "cdif:characterSet": "UTF-8",
+                "cdif:delimiter": ",",
+                "cdif:hasHeader": True,
+                "cdif:headerRowCount": 1,
+                "spdx:checksum": {
+                    "@type": "spdx:Checksum",
+                    "spdx:algorithm": "spdx:checksumAlgorithm_sha256",
+                    "spdx:checksumValue": csv_sha256,
+                },
+                "cdif:hasPhysicalMapping": phys_mappings,
+                "cdif:isStructuredBy": {
+                    "@type": "cdi:WideDataStructure",
+                    "cdif:hasDataStructureComponent": comp_positions,
+                    "cdif:hasPrimaryKey": {
+                        "@type": "cdif:PrimaryKey",
+                        "cdif:keyColumns": pk_cols,
+                    },
+                    "cdif:hasForeignKey": fk_nodes,
+                },
+            }
+        ],
         "schema:variableMeasured": var_nodes,
         "cdif:codelists": codelist_schemes,
-        "prov:wasGeneratedBy": {
-            "@type": "prov:Activity",
-            "schema:name": "CDIF Star-Schema Multi-Table Integration",
-            "prov:used": [m["dataset"] for m in source_aliases.values()],
-        },
+        "prov:wasGeneratedBy": [
+            {
+                "@type": ["prov:Activity", "schema:Action"],
+                "schema:name": "CDIF Star-Schema Multi-Table Integration",
+                "schema:actionProcess": "cdif-workflow.py build_star_schema_integration",
+                "schema:object": [m["dataset"] for m in source_aliases.values()],
+                "prov:used": [m["dataset"] for m in source_aliases.values()],
+            }
+        ],
     }
     cdif_bblocks_path = out_dir / "integrated_dataset.cdif.jsonld"
     cdif_bblocks_path.write_text(json.dumps(cdif_bblocks_doc, indent=2, ensure_ascii=False), encoding="utf-8")
 
     return {
         "output_csv": str(integrated_path),
-        "output_sha256": sha256_file(integrated_path),
+        "output_sha256": csv_sha256,
         "column_provenance_json": str(prov_path),
         "integrated_values_json": str(values_path),
         "cdif_bblocks_jsonld": str(cdif_bblocks_path),
