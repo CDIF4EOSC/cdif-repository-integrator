@@ -2775,6 +2775,81 @@ def main() -> None:
                     f"(**{smv['agreement_pct']}%**)"
                 )
 
+    # 5. Automated Package Consistency Audit (SHA-256, row/col parity, CDIF 2.0 @id & PK, SSSOM FK)
+    consistency_checks: List[Dict[str, str]] = []
+    if integrated_path and integrated_path.exists():
+        try:
+            csv_sha_chk = sha256_file(integrated_path)
+            with integrated_path.open(encoding="utf-8") as cf:
+                crdr = csv.DictReader(cf)
+                c_cols = crdr.fieldnames or []
+                c_rows = list(crdr)
+            cdif_p = out_dir / "integrated_dataset.cdif.jsonld"
+            sssom_p = out_dir / "dim_geo.sssom.tsv"
+            audit_sha_chk = (audit.get("prov:generated") or {}).get("sha256", "")
+            if cdif_p.exists():
+                cdif_j = json.loads(cdif_p.read_text(encoding="utf-8"))
+                dist0 = (cdif_j.get("schema:distribution") or [{}])[0]
+                cdif_sha_chk = ((dist0.get("spdx:checksum") or {}).get("spdx:checksumValue") or "")
+                sha_ok = (csv_sha_chk == cdif_sha_chk == audit_sha_chk)
+                consistency_checks.append({
+                    "check": "SHA-256 Integrity",
+                    "status": "PASS" if sha_ok else "FAIL",
+                    "detail": f"CSV `{csv_sha_chk[:12]}...` matches CDIF `spdx:checksum` & `workflow_audit.json`.",
+                })
+                st = cdif_j.get("cdif:statistics") or {}
+                vm_n = len(cdif_j.get("schema:variableMeasured") or [])
+                pm_n = len(dist0.get("cdif:hasPhysicalMapping") or [])
+                sc_n = len(((dist0.get("cdif:isStructuredBy") or {}).get("cdif:hasDataStructureComponent")) or [])
+                cnt_ok = (st.get("rowCount") == len(c_rows)) and (st.get("columnCount") == len(c_cols) == vm_n == pm_n == sc_n)
+                consistency_checks.append({
+                    "check": "Row & Column Counts",
+                    "status": "PASS" if cnt_ok else "FAIL",
+                    "detail": f"{len(c_rows):,} rows × {len(c_cols)} cols across CSV, CDIF statistics, VariableMeasured ({vm_n}), PhysicalMapping ({pm_n}), StructureComponent ({sc_n}).",
+                })
+                vm_ids = {v.get("@id") for v in (cdif_j.get("schema:variableMeasured") or [])}
+                pm_unres = len({(m.get("cdif:formats") or {}).get("@id") for m in (dist0.get("cdif:hasPhysicalMapping") or [])} - vm_ids)
+                sc_unres = len({(c.get("cdif:indexes") or {}).get("@id") for c in (((dist0.get("cdif:isStructuredBy") or {}).get("cdif:hasDataStructureComponent")) or [])} - vm_ids)
+                consistency_checks.append({
+                    "check": "CDIF 2.0 `@id` Integrity",
+                    "status": "PASS" if (pm_unres == 0 and sc_unres == 0) else "FAIL",
+                    "detail": f"{pm_unres} unresolved TextMapping refs, {sc_unres} unresolved ComponentPosition refs.",
+                })
+                pk_cols = (((dist0.get("cdif:isStructuredBy") or {}).get("cdif:hasPrimaryKey") or {}).get("cdif:keyColumns")) or []
+                pk_tuples = [tuple(r.get(c, "") for c in pk_cols) for r in c_rows] if all(c in c_cols for c in pk_cols) else []
+                pk_dups = len(pk_tuples) - len(set(pk_tuples))
+                consistency_checks.append({
+                    "check": "Primary Key Uniqueness",
+                    "status": "PASS" if (pk_cols and pk_dups == 0 and len(pk_tuples) == len(c_rows)) else "FAIL",
+                    "detail": f"Key `{pk_cols}`: {len(set(pk_tuples)):,}/{len(c_rows):,} unique ({pk_dups} duplicates).",
+                })
+            if sssom_p.exists() and "cdif_sssom_geo_fk" in c_cols:
+                sssom_objs = set()
+                for line in sssom_p.read_text(encoding="utf-8").splitlines():
+                    if line.startswith("#"):
+                        continue
+                    parts = line.split("\t")
+                    if len(parts) >= 4 and parts[0] != "subject_id":
+                        sssom_objs.add(parts[3])
+                csv_fks = {r["cdif_sssom_geo_fk"] for r in c_rows if r.get("cdif_sssom_geo_fk")}
+                orphans = len(csv_fks - sssom_objs)
+                consistency_checks.append({
+                    "check": "SSSOM Foreign Key Integrity",
+                    "status": "PASS" if orphans == 0 else "FAIL",
+                    "detail": f"{len(csv_fks):,} distinct CSV `cdif_sssom_geo_fk` values resolved in `dim_geo.sssom.tsv` ({len(sssom_objs):,} `object_id`s, {orphans} orphan FKs).",
+                })
+        except Exception as exc:
+            consistency_checks.append({"check": "Consistency Audit", "status": "ERROR", "detail": str(exc)})
+
+    if consistency_checks:
+        audit["cdif:consistencyAudit"] = consistency_checks
+        audit_path.write_text(json.dumps(audit, indent=2, ensure_ascii=False), encoding="utf-8")
+        md.append("\n## 5. Package Consistency Audit\n")
+        md.append("| Check | Result | Detail |")
+        md.append("|---|---|---|")
+        for chk in consistency_checks:
+            md.append(f"| **{chk['check']}** | **{chk['status']}** | {chk['detail']} |")
+
     rep_path = out_dir / "workflow_report.md"
     rep_path.write_text("\n".join(md) + "\n", encoding="utf-8")
     print(f"\nSaved workflow report to {rep_path}")
