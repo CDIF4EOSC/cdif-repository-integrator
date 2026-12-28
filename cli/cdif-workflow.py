@@ -361,51 +361,63 @@ for _fips, _usps, _name in _US_STATES_TABLE:
     _US_STATE_TO_FIPS[_name] = f"us_state_{_fips}"
 
 
+import unicodedata
+
+try:
+    import pycountry  # type: ignore
+    HAS_PYCOUNTRY = True
+except Exception:
+    HAS_PYCOUNTRY = False
+
 _GEO_ALIAS_TO_CANONICAL: Dict[str, str] = {}
-for _canon, _aliases in {
-    "brazil": ["brazil", "brasil", "bra", "br"],
-    "united_kingdom": ["united kingdom", "uk", "gb", "gbr", "great britain", "großbritannien", "royaume-uni"],
-    "united_states": ["united states", "united states of america", "us", "usa", "états-unis", "estados unidos"],
-    "germany": ["germany", "deutschland", "allemagne", "alemania", "de", "deu"],
-    "france": ["france", "frankreich", "francia", "fr", "fra"],
-    "spain": ["spain", "españa", "espana", "spanien", "espagne", "es", "esp"],
-    "italy": ["italy", "italia", "italien", "italie", "it", "ita"],
-    "netherlands": ["netherlands", "the netherlands", "nederland", "holland", "pays-bas", "nl", "nld"],
-    "sweden": ["sweden", "sverige", "schweden", "suède", "se", "swe"],
-    "switzerland": ["switzerland", "schweiz", "suisse", "svizzera", "ch", "che"],
-    "slovenia": ["slovenia", "slovenija", "si", "svn"],
-    "slovakia": ["slovakia", "slovak republic", "slovensko", "sk", "svk"],
-    "poland": ["poland", "polska", "polen", "pologne", "pl", "pol"],
-    "belgium": ["belgium", "belgië", "belgie", "belgique", "belgien", "be", "bel"],
-    "austria": ["austria", "österreich", "osterreich", "autriche", "at", "aut"],
-    "norway": ["norway", "norge", "norwegen", "norvège", "no", "nor"],
-    "denmark": ["denmark", "danmark", "dänemark", "danemark", "dk", "dnk"],
-    "finland": ["finland", "suomi", "finnland", "finlande", "fi", "fin"],
-    "ireland": ["ireland", "éire", "eire", "irland", "irlande", "ie", "irl"],
-    "portugal": ["portugal", "pt", "prt"],
-    "greece": ["greece", "ελλάδα", "hellas", "griechenland", "grèce", "gr", "grc"],
-    "czechia": ["czechia", "czech republic", "česko", "tschechien", "cz", "cze"],
-    "hungary": ["hungary", "magyarország", "ungarn", "hongrie", "hu", "hun"],
-    "romania": ["romania", "românia", "rumänien", "roumanie", "ro", "rou"],
-    "bulgaria": ["bulgaria", "българия", "bulgarien", "bulgarie", "bg", "bgr"],
-    "croatia": ["croatia", "hrvatska", "kroatien", "croatie", "hr", "hrv"],
-    "serbia": ["serbia", "srbija", "serbien", "serbie", "rs", "srb"],
-    "ukraine": ["ukraine", "україна", "ukraina", "ua", "ukr"],
-    "egypt": ["egypt", "egypt, arab rep.", "egypt arab rep", "ägypten", "égypte", "eg", "egy"],
-    "russia": ["russia", "russian federation", "россия", "ru", "rus"],
-    "turkey": ["turkey", "türkiye", "turkiye", "türkei", "tr", "tur"],
-    "iran": ["iran", "iran, islamic rep.", "ir", "irn"],
-    "south_korea": ["south korea", "korea, rep.", "republic of korea", "kr", "kor"],
-    "north_korea": ["north korea", "korea, dem. people's rep.", "kp", "prk"],
-    "canada": ["canada", "kanada", "ca", "can"],
-    "japan": ["japan", "nippon", "japon", "jp", "jpn"],
-    "china": ["china", "people's republic of china", "cn", "chn"],
-    "india": ["india", "indien", "inde", "in", "ind"],
-    "australia": ["australia", "australien", "australie", "au", "aus"],
-}.items():
-    for _al in _aliases:
-        _GEO_ALIAS_TO_CANONICAL[_al.lower()] = _canon
-        _GEO_ALIAS_TO_CANONICAL[re.sub(r"[^a-z0-9_]+", "_", _al.lower()).strip("_")] = _canon
+_WB_SUFFIX_RE = re.compile(
+    r",?\s*\b(arab\s+rep\.?|islamic\s+rep\.?|dem\.?\s*people'?s\s+rep\.?|dem\.?\s+rep\.?|"
+    r"rep\.?|rb|fed\.?\s+sts\.?|sar,?\s*china|the)\s*$",
+    re.I,
+)
+
+
+def _ascii_fold(s: str) -> str:
+    """Fold Unicode diacritics to ASCII (e.g. 'España' -> 'espana', 'België' -> 'belgie')."""
+    nfkd = unicodedata.normalize("NFKD", s)
+    return "".join(ch for ch in nfkd if not unicodedata.combining(ch))
+
+
+def _slugify_geo(s: str) -> str:
+    return re.sub(r"[^a-z0-9_]+", "_", _ascii_fold(s).lower()).strip("_")
+
+
+# Populate universal ISO 3166-1 lookup (all 249 countries: alpha_2, alpha_3, name, official_name, common_name)
+if HAS_PYCOUNTRY:
+    for _c in pycountry.countries:
+        _canon_name = getattr(_c, "common_name", None) or _c.name
+        _canon_slug = _slugify_geo(_canon_name)
+        for _attr in ("alpha_2", "alpha_3", "name", "official_name", "common_name"):
+            _val = getattr(_c, _attr, None)
+            if _val:
+                _GEO_ALIAS_TO_CANONICAL[_ascii_fold(_val).lower()] = _canon_slug
+                _GEO_ALIAS_TO_CANONICAL[_slugify_geo(_val)] = _canon_slug
+
+
+def register_dynamic_geo_aliases(loaded_tables: List[Tuple[str, List[str], List[Dict[str, Any]]]]) -> None:
+    """Automatically learn ISO-code <-> country-name aliases from harvested tables that
+    contain both a country name column and an ISO code column (zero hardcoding)."""
+    _name_re = re.compile(r"^(country|country[\s_-]?name|entity)$", re.I)
+    _code_re = re.compile(r"^(iso3|iso_?3|country[\s_-]?iso3|country[\s_-]?code|code)$", re.I)
+    for _ds_url, cols, rows in loaded_tables:
+        nc = next((c for c in cols if _name_re.match(c.strip())), None)
+        cc = next((c for c in cols if _code_re.match(c.strip())), None)
+        if not nc or not cc:
+            continue
+        for r in rows:
+            nv = str(r.get(nc) or "").strip()
+            cv = str(r.get(cc) or "").strip()
+            if not nv or not cv or nv.upper() in ("NA", "NAN", "NULL") or cv.upper() in ("NA", "NAN", "NULL"):
+                continue
+            canon = _normalize_geo_value(nc, nv)
+            if canon:
+                _GEO_ALIAS_TO_CANONICAL[_ascii_fold(cv).lower()] = canon
+                _GEO_ALIAS_TO_CANONICAL[_slugify_geo(cv)] = canon
 
 
 def _detect_geo_representation(values: List[str]) -> str:
@@ -426,20 +438,40 @@ def _detect_geo_representation(values: List[str]) -> str:
 
 
 def _normalize_geo_value(col_name: str, val: Any) -> str:
-    """Normalize geographic key values using standard crosswalks:
-    - US State Name / USPS / FIPS -> us_state_<fips>
-    - ISO-2 / ISO-3 / World Bank / multilingual country names (e.g. 'Brasil', 'BRA', 'BR') -> canonical slug ('brazil')
+    """Universal geographic key normalizer:
+    1. US State Name / USPS / FIPS -> us_state_<fips>
+    2. ISO 3166-1 alpha-2/alpha-3/official/common names via pycountry (all 249 countries)
+       + dynamically learned code<->name pairs from harvested datasets
+    3. Unicode NFKD diacritic folding + algorithmic World Bank suffix stripping
+       (e.g. 'Egypt, Arab Rep.' -> 'egypt', 'Venezuela, RB' -> 'venezuela')
     """
-    s = str(val if val is not None else "").strip().lower()
-    if not s or s in ("na", "nan", "none", "null"):
+    raw = str(val if val is not None else "").strip()
+    if not raw or raw.lower() in ("na", "nan", "none", "null"):
         return ""
+    folded = _ascii_fold(raw).lower()
     if re.search(r"\bstate\b", col_name or "", re.I):
-        if s in _US_STATE_TO_FIPS:
-            return _US_STATE_TO_FIPS[s]
-    if s in _GEO_ALIAS_TO_CANONICAL:
-        return _GEO_ALIAS_TO_CANONICAL[s]
-    slug = re.sub(r"[^a-z0-9_]+", "_", s).strip("_")
-    return _GEO_ALIAS_TO_CANONICAL.get(slug, slug)
+        if folded in _US_STATE_TO_FIPS:
+            return _US_STATE_TO_FIPS[folded]
+    if folded in _GEO_ALIAS_TO_CANONICAL:
+        return _GEO_ALIAS_TO_CANONICAL[folded]
+    # Algorithmic World Bank suffix stripping
+    stripped = _WB_SUFFIX_RE.sub("", folded).strip(" ,")
+    if stripped and stripped in _GEO_ALIAS_TO_CANONICAL:
+        return _GEO_ALIAS_TO_CANONICAL[stripped]
+    slug = _slugify_geo(stripped or folded)
+    if slug in _GEO_ALIAS_TO_CANONICAL:
+        return _GEO_ALIAS_TO_CANONICAL[slug]
+    # Fallback to pycountry fuzzy lookup for multilingual/variant spellings (cached in _GEO_ALIAS_TO_CANONICAL)
+    if HAS_PYCOUNTRY and len(raw) >= 4 and not re.search(r"(income|world|region|area|oecd|ibrd|ida|excluding|europe &|sub-saharan|latin america)", folded):
+        try:
+            hit = pycountry.countries.search_fuzzy(raw)
+            if hit:
+                canon = _slugify_geo(getattr(hit[0], "common_name", None) or hit[0].name)
+                _GEO_ALIAS_TO_CANONICAL[folded] = canon
+                return canon
+        except Exception:
+            pass
+    return slug
 
 
 def build_sssom_dimension_crosswalk(
@@ -2302,6 +2334,8 @@ def main() -> None:
         harvest_results.append(hres)
 
     print(f"[3/3] Validating & executing joins across {len(loaded_tables)} harvested tables...", flush=True)
+    if loaded_tables:
+        register_dynamic_geo_aliases(loaded_tables)
     sssom_dim = build_sssom_dimension_crosswalk(loaded_tables, out_dir) if loaded_tables else None
     if sssom_dim:
         print(
