@@ -463,6 +463,36 @@ def main() -> None:
                     "existing_description": f"Repository artifact `{s}` in {repo_id}",
                     "source_dataset": ds_url,
                 })
+    elif args.dataset.startswith(("http://", "https://")) and "huggingface.co/" not in args.dataset:
+        # Generic web resource / Ollama library page (e.g. https://ollama.com/library/deepseek-v4.1-flash)
+        ds_url = args.dataset.strip()
+        ds_name = ds_url.rstrip("/").rsplit("/", 1)[-1] or "web_resource"
+        print(f"[1/4] Fetching webpage & extracting Markdown for '{ds_url}'...", flush=True)
+        resp = session.get(ds_url, timeout=20)
+        resp.raise_for_status()
+        raw_html = resp.text
+        m_t = re.search(r"<title[^>]*>(.*?)</title>", raw_html, re.I | re.S)
+        page_title = re.sub(r"\s+", " ", m_t.group(1)).strip() if m_t else ds_name
+        cleaned = re.sub(r"(?is)<(script|style|noscript|svg)[^>]*>.*?</\1>", " ", raw_html)
+        cleaned = re.sub(r"(?is)<br\s*/?>|</(p|div|li|h[1-6]|tr)>", "\n", cleaned)
+        cleaned = re.sub(r"(?is)<[^>]+>", " ", cleaned)
+        cleaned = re.sub(r"[ \t]+", " ", cleaned)
+        cleaned = re.sub(r"\n{3,}", "\n\n", cleaned).strip()
+        md_text = f"# {page_title}\n\nSource: {ds_url}\n\n{cleaned[:12000]}\n"
+        hub_meta = {"repo_id": ds_name, "provider": "web", "url": ds_url}
+        # Standard structured fields for model/web cards (enriched by LLM from the page Markdown)
+        fields = [
+            {"record_set": "model_card", "original_field": fname, "data_type": fdt, "existing_description": "", "source_dataset": ds_url}
+            for fname, fdt in [
+                ("model_name", "xsd:string"),
+                ("parameter_count", "xsd:string"),
+                ("context_length", "xsd:integer"),
+                ("architecture", "xsd:string"),
+                ("capabilities", "xsd:string"),
+                ("license", "xsd:string"),
+                ("release_notes", "xsd:string"),
+            ]
+        ]
     else:
         repo_id = parse_hf_dataset_id(args.dataset)
         print(f"[1/4] Fetching Hub metadata, Markdown card & Croissant JSON-LD for '{repo_id}'...", flush=True)
