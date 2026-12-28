@@ -1900,12 +1900,99 @@ def build_star_schema_integration(
     cdif_bblocks_path = out_dir / "integrated_dataset.cdif.jsonld"
     cdif_bblocks_path.write_text(json.dumps(cdif_bblocks_doc, indent=2, ensure_ascii=False), encoding="utf-8")
 
+    # 9. Emit ML-ready Semantic Croissant 1.0 (integrated_dataset.croissant.jsonld)
+    #    directly loadable by mlcroissant / PyTorch / Hugging Face datasets for model training.
+    cr_fields: List[Dict[str, Any]] = []
+    for vn in var_nodes:
+        cname = vn["schema:name"]
+        pdt = vn.get("cdif:physicalDataType", "xsd:string")
+        cr_dt = "sc:Integer" if pdt == "xsd:gYear" else ("sc:Float" if pdt == "xsd:decimal" else "sc:Text")
+        prov_obj = vn.get("prov:wasDerivedFrom") if isinstance(vn.get("prov:wasDerivedFrom"), dict) else {}
+        cr_fields.append({
+            "@type": "cr:Field",
+            "@id": f"integrated_records/{cname}",
+            "name": cname,
+            "description": f"{vn.get('cdif:role', 'Measure')} from {prov_obj.get('cdif:sourceAlias', 'integrated')} (original column: {prov_obj.get('cdif:originalColumn', cname)}).",
+            "dataType": cr_dt,
+            "source": {
+                "fileObject": {"@id": "integrated_csv_file"},
+                "extract": {"column": cname},
+            },
+            "cdif:role": vn.get("cdif:role", "Measure"),
+            "cdif:physicalDataType": pdt,
+            "cdif:sourceAlias": prov_obj.get("cdif:sourceAlias", ""),
+            "cdif:originalColumn": prov_obj.get("cdif:originalColumn", cname),
+            "prov:wasDerivedFrom": prov_obj.get("@id", ""),
+        })
+
+    croissant_doc: Dict[str, Any] = {
+        "@context": {
+            "@language": "en",
+            "@vocab": "https://schema.org/",
+            "sc": "https://schema.org/",
+            "cr": "http://mlcommons.org/croissant/",
+            "cdif": "https://w3id.org/cdif/core#",
+            "dct": "http://purl.org/dc/terms/",
+            "prov": "http://www.w3.org/ns/prov#",
+            "conformsTo": "dct:conformsTo",
+            "dataType": {"@id": "cr:dataType", "@type": "@vocab"},
+            "extract": "cr:extract",
+            "field": "cr:field",
+            "fileObject": "cr:fileObject",
+            "key": "cr:key",
+            "recordSet": "cr:recordSet",
+            "source": "cr:source",
+        },
+        "@type": "sc:Dataset",
+        "conformsTo": [
+            "http://mlcommons.org/croissant/1.0",
+            "https://w3id.org/cdif/semantic_croissant/1.0",
+        ],
+        "name": f"integrated_{integrated_path.parent.name}",
+        "description": f"ML-ready Semantic Croissant dataset merging {len(source_aliases)} sources ({len(merged_rows):,} rows x {len(fieldnames)} columns), anchored on canonical SSSOM foreign keys.",
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "datePublished": now_iso,
+        "cdif:unf": unf6_str,
+        **({"cdif:did": did_anchor} if did_anchor else {}),
+        "distribution": [
+            {
+                "@type": "cr:FileObject",
+                "@id": "integrated_csv_file",
+                "name": integrated_path.name,
+                "contentUrl": integrated_path.name,
+                "encodingFormat": "text/csv",
+                "sha256": csv_sha256,
+            },
+            {
+                "@type": "cr:FileObject",
+                "@id": "dim_geo_sssom_file",
+                "name": "dim_geo.sssom.tsv",
+                "contentUrl": "dim_geo.sssom.tsv",
+                "encodingFormat": "text/tab-separated-values",
+                "sha256": sssom_dim.get("sssom_sha256", ""),
+            },
+        ],
+        "recordSet": [
+            {
+                "@type": "cr:RecordSet",
+                "@id": "integrated_records",
+                "name": "integrated_records",
+                "description": f"Integrated star-schema table ({len(merged_rows):,} rows x {len(fieldnames)} features) ready for ML model training.",
+                "key": [{"@id": f"integrated_records/{k}"} for k in pk_cols],
+                "field": cr_fields,
+            }
+        ],
+    }
+    croissant_path = out_dir / "integrated_dataset.croissant.jsonld"
+    croissant_path.write_text(json.dumps(croissant_doc, indent=2, ensure_ascii=False), encoding="utf-8")
+
     return {
         "output_csv": str(integrated_path),
         "output_sha256": csv_sha256,
         "column_provenance_json": str(prov_path),
         "integrated_values_json": str(values_path),
         "cdif_bblocks_jsonld": str(cdif_bblocks_path),
+        "semantic_croissant_jsonld": str(croissant_path),
         "row_count": len(merged_rows),
         "column_count": len(fieldnames),
         "merged_datasets_count": len(source_aliases),
