@@ -515,18 +515,16 @@ def main() -> None:
         unf6_str = "UNF:6:" + _b64.b64encode(bytes.fromhex(schema_digest)[:16]).decode("ascii")
         gnn_model_id = args.hf_repo or args.weights_dir or "codata/cdif-leppard"
 
-        # Load bundled offline QUDT units cache (2,951 units) to resolve unitText -> official QUDT URI
-        qudt_lookup: Dict[str, str] = {}
+        # Load bundled offline QUDT units cache (2,951 units: {"exact": {...}, "lower": {...}})
+        qudt_exact: Dict[str, str] = {}
+        qudt_lower: Dict[str, str] = {}
         qudt_cache_p = Path(__file__).resolve().parent / "qudt_units_cache.json"
         if qudt_cache_p.exists():
             try:
                 qdata = json.loads(qudt_cache_p.read_text(encoding="utf-8"))
                 if isinstance(qdata, dict):
-                    for k, v in qdata.items():
-                        uri = v.get("uri") if isinstance(v, dict) else (v if isinstance(v, str) else "")
-                        if uri:
-                            qudt_lookup[k] = uri
-                            qudt_lookup[k.lower()] = uri
+                    qudt_exact = qdata.get("exact") or {}
+                    qudt_lower = qdata.get("lower") or {}
             except Exception:
                 pass
 
@@ -539,7 +537,7 @@ def main() -> None:
                       else ("sc:Boolean" if "bool" in dt.lower() else "sc:Text"))
             )
             u_txt = str(dv.get("unit") or "").strip()
-            u_uri = qudt_lookup.get(u_txt) or qudt_lookup.get(u_txt.lower()) or ""
+            u_uri = qudt_exact.get(u_txt) or qudt_lower.get(u_txt.lower()) or ""
             f_node = {
                 "@type": "cr:Field",
                 "@id": f"restored_records/{dv['original_field']}",
