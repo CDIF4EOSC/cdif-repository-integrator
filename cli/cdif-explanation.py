@@ -208,7 +208,8 @@ def main() -> None:
         description="Explain CDIF workflow integration & empirical results using Ollama LLM."
     )
     p.add_argument("--integrated-dir", "-i", default="", help="Path to integrated/ folder (e.g. 'research/.../integrated')")
-    p.add_argument("--package", "-p", default="", help="Path to parent research package folder (resolves <package>/integrated)")
+    p.add_argument("--package", "-p", default="", help="Path to parent research package folder (resolves <package>/integrated, or <graph-dir>/<package> when --graph-dir is set)")
+    p.add_argument("--graph-dir", default="", help="Base graph/integration directory used with cdif-workflow.py --graph-dir (e.g. '/tmp/cdif')")
     p.add_argument("--ollama-url", default=os.environ.get("OLLAMA_HOST", "http://10.147.18.24:11434"), help="Ollama endpoint URL (default: $OLLAMA_HOST)")
     p.add_argument("--model", default="gemma4:31b-cloud", help="Ollama model (default: gemma4:31b-cloud)")
     p.add_argument("--output", "-o", default="", help="Output Markdown path (default: <integrated-dir>/explanation.md)")
@@ -216,10 +217,16 @@ def main() -> None:
 
     if args.integrated_dir:
         int_dir = Path(args.integrated_dir)
+    elif args.graph_dir and args.package:
+        pkg_arg = Path(args.package)
+        pkg_rel = pkg_arg if not pkg_arg.is_absolute() else Path(pkg_arg.name)
+        int_dir = Path(args.graph_dir) / pkg_rel
+    elif args.graph_dir:
+        int_dir = Path(args.graph_dir)
     elif args.package:
         int_dir = Path(args.package) / "integrated"
     else:
-        p.error("Provide --integrated-dir or --package")
+        p.error("Provide --integrated-dir, --graph-dir, or --package")
 
     audit_path = int_dir / "workflow_audit.json"
     if not audit_path.exists():
@@ -228,7 +235,7 @@ def main() -> None:
 
     t0 = time.perf_counter()
     audit = json.loads(audit_path.read_text(encoding="utf-8"))
-    pkg_dir = int_dir.parent
+    pkg_dir = Path(args.package) if args.package else (Path(audit["package"]) if audit.get("package") and Path(audit["package"]).exists() else int_dir.parent)
     question = extract_research_question(pkg_dir)
 
     harvested = []
@@ -270,7 +277,10 @@ def main() -> None:
             "status": sparql_info.get("status"),
             "approx_triples": sparql_info.get("approx_triples"),
             "result_row_count": sparql_info.get("result_row_count"),
+            "star_merge_verification": sparql_info.get("star_merge_verification"),
         } if sparql_info else None,
+        "star_schema_merge": audit.get("cdif:starSchemaMerge"),
+        "consistency_audit": audit.get("cdif:consistencyAudit"),
         "empirical_summary": csv_stats,
     }
 
