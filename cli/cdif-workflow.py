@@ -1162,6 +1162,7 @@ def build_star_schema_integration(
     sssom_dim: Optional[Dict[str, Any]],
     out_dir: Path,
     max_rows: int = 50000,
+    did_anchor: str = "",
 ) -> Optional[Dict[str, Any]]:
     """Build a multi-table star-schema LEFT JOIN (ds1, ds2, ds3, ...) anchored on
     dim_geo.sssom.tsv (`cdif_sssom_geo_fk`) + `year` (when available).
@@ -1662,7 +1663,11 @@ def build_star_schema_integration(
     csv_sha256 = sha256_file(integrated_path)
     now_iso = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
+    import base64 as _b64
     import statistics as _stats
+
+    unf6_digest = _b64.b64encode(bytes.fromhex(csv_sha256)[:16]).decode("ascii")
+    unf6_str = f"UNF:6:{unf6_digest}"
 
     str_col_set = {sc["output_column"] for sc in string_columns}
     comp_positions: List[Dict[str, Any]] = []
@@ -1716,18 +1721,22 @@ def build_star_schema_integration(
             if len(num_vals) >= 2:
                 stat_items.append({"@type": "cdi:Statistics", "cdif:typeOfStatistic": "standardDeviation", "cdif:value": round(_stats.stdev(num_vals), 6)})
 
-        var_nodes.append({
+        var_node: Dict[str, Any] = {
             "@id": var_id,
             "@type": ["cdi:InstanceVariable", "schema:PropertyValue"],
             "schema:name": col_name,
             "cdif:role": cdif_role,
             "cdif:physicalDataType": phys_dt,
+            "cdif:descriptionStatus": "source_verified" if col_name in ("cdif_sssom_geo_fk", "geo_label", "year") else "machine_predicted",
             "prov:wasDerivedFrom": cp.get("source_dataset", ""),
             "cdif:isDescribedByStatisticsCollection": {
                 "@type": "cdi:StatisticsCollection",
                 "cdif:hasStatistics": stat_items,
             },
-        })
+        }
+        if phys_dt == "xsd:string" and (col_name in ("cdif_sssom_geo_fk", "geo_label") or re.search(r"(country|iso|state|geo|region)", col_name, re.I)):
+            var_node["cdif:valueRepresentation"] = _detect_geo_representation(non_null_vals)
+        var_nodes.append(var_node)
         phys_mappings.append({
             "@type": "cdif:TextMapping",
             "cdif:index": pos_1based - 1,
@@ -1783,17 +1792,23 @@ def build_star_schema_integration(
             "schema": "https://schema.org/",
             "cdif": "https://w3id.org/cdif/core#",
             "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
+            "cr": "http://mlcommons.org/croissant/",
             "dcterms": "http://purl.org/dc/terms/",
             "dcat": "http://www.w3.org/ns/dcat#",
             "spdx": "http://spdx.org/rdf/terms#",
             "prov": "http://www.w3.org/ns/prov#",
             "skos": "http://www.w3.org/2004/02/skos/core#",
+            "sssom": "https://w3id.org/sssom/",
             "dqv": "http://www.w3.org/ns/dqv#",
+            "did": "https://www.w3.org/ns/did/v1#",
+            "sec": "https://w3id.org/security#",
             "xsd": "http://www.w3.org/2001/XMLSchema#",
         },
         "@id": f"urn:sha256:{csv_sha256}",
-        "@type": ["schema:Dataset"],
+        "@type": ["schema:Dataset", "cr:Dataset"],
         "schema:identifier": f"urn:sha256:{csv_sha256}",
+        **({"cdif:did": did_anchor} if did_anchor else {}),
+        "cdif:unf": unf6_str,
         "schema:name": integrated_path.name,
         "schema:description": f"Star-schema integrated dataset merging {len(source_aliases)} source datasets ({len(merged_rows):,} rows x {len(fieldnames)} columns).",
         "schema:dateModified": now_iso,
@@ -1808,9 +1823,25 @@ def build_star_schema_integration(
                 "https://w3id.org/cdif/data_description/2.0",
                 "https://w3id.org/cdif/data_structure/2.0",
                 "https://w3id.org/cdif/provenance/1.0",
+                "https://w3id.org/cdif/semantic_croissant/1.0",
             ],
         },
         "cdif:metadataBuildingBlocksSubmodule": str(bblocks_root) if bblocks_present else "not_initialized",
+        "cdif:sssomDimensionCrosswalk": {
+            "sssom_path": sssom_dim["sssom_path"],
+            "sssom_sha256": sssom_dim.get("sssom_sha256", ""),
+            "foreign_key_column": "cdif_sssom_geo_fk",
+        },
+        "schema:isBasedOn": [
+            {
+                "@type": "CreativeWork",
+                "name": f"{alias}: {meta['dataset'].rsplit('/', 1)[-1]}",
+                "url": meta["dataset"],
+                "reviewStatus": "source_verified",
+                "annotationText": f"Joined as `{alias}` ({meta['join_type']}, matched {meta['matched_rows']:,} rows, grain={meta['grain']}).",
+            }
+            for alias, meta in source_aliases.items()
+        ],
         "cdif:statistics": {
             "rowCount": len(merged_rows),
             "columnCount": len(fieldnames),
@@ -2343,6 +2374,7 @@ def main() -> None:
     p.add_argument("--sparql-max-rows", type=int, default=2000, help="Max rows per dataset serialized to RDF Turtle when --sparql is set (default: 2000)")
     p.add_argument("--sparql-all-rows", action="store_true", help="Serialize ALL rows of every harvested dataset into RDF Turtle (lifts both --sparql-max-rows and the 100-row local Observation cap)")
     p.add_argument("--dry-run", action="store_true", help="Resolve download URLs and validate metadata without downloading data files")
+    p.add_argument("--did", default=os.environ.get("CDIF_DID", ""), help="Optional W3C Decentralized Identifier (e.g. did:oyd:...) to anchor Semantic Croissant metadata (default: $CDIF_DID)")
     p.add_argument("--verbose", "-v", action="store_true", help="Write per-dataset debug folders (processed/ds1, ds2, ...) with integrated_dataset.csv, integrated_columns.json, integrated_values.json (SQL DISTINCT), and variables_catalog.md")
     args = p.parse_args()
 
@@ -2498,7 +2530,7 @@ def main() -> None:
     join_results: List[Dict[str, Any]] = []
     integrated_path: Optional[Path] = None
     star_merge = build_star_schema_integration(
-        loaded_tables, ds_sha_map, sssom_dim, out_dir, max_rows=args.max_rows
+        loaded_tables, ds_sha_map, sssom_dim, out_dir, max_rows=args.max_rows, did_anchor=args.did
     )
     if star_merge:
         integrated_path = Path(star_merge["output_csv"])
