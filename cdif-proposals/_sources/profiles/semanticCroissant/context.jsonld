@@ -1,0 +1,16 @@
+{
+  "@context": {
+    "schema": "https://schema.org/",
+    "cdif": "https://w3id.org/cdif/core#",
+    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
+    "cr": "http://mlcommons.org/croissant/",
+    "dcterms": "http://purl.org/dc/terms/",
+    "dcat": "http://www.w3.org/ns/dcat#",
+    "spdx": "http://spdx.org/rdf/terms#",
+    "prov": "http://www.w3.org/ns/prov#",
+    "skos": "http://www.w3.org/2004/02/skos/core#",
+    "sssom": "https://w3id.org/sssom/",
+    "dqv": "http://www.w3.org/ns/dqv#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#"
+  }
+}

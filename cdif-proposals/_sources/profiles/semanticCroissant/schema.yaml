@@ -1,0 +1,116 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+title: Semantic Croissant Profile (CDIF 2.0 + Croissant + AI Provenance)
+description: >-
+  Extends CDIF 2.0 (cdifCore, cdifDataDescription, cdifDataStructure, cdifCodelist,
+  cdifProvenance) with MLCommons Croissant recordSet/field semantics, structured AI
+  prediction provenance (cdif:aiPrediction), 5-state curation status, and SSSOM
+  canonical dimension crosswalk linkage.
+type: object
+properties:
+  '@type':
+    type: array
+    contains:
+      const: schema:Dataset
+  'schema:identifier':
+    type: string
+  'schema:name':
+    type: string
+  'schema:dateModified':
+    type: string
+    format: date-time
+  'schema:license':
+    type: array
+    items:
+      type: string
+    minItems: 1
+  'schema:subjectOf':
+    type: object
+    required:
+      - dcterms:conformsTo
+    properties:
+      'schema:additionalType':
+        type: array
+        contains:
+          const: dcat:CatalogRecord
+      'dcterms:conformsTo':
+        type: array
+        contains:
+          const: https://w3id.org/cdif/semantic_croissant/1.0
+  'cr:recordSet':
+    type: array
+    description: MLCommons Croissant RecordSet definitions aligned with CDIF DataStructure.
+    items:
+      type: object
+  'cdif:sssomDimensionCrosswalk':
+    type: object
+    description: Canonical SSSOM dimension crosswalk (e.g. dim_geo.sssom.tsv) providing Foreign Keys.
+    properties:
+      sssom_path:
+        type: string
+      sssom_sha256:
+        type: string
+      foreign_key_column:
+        type: string
+  'schema:variableMeasured':
+    type: array
+    items:
+      type: object
+      properties:
+        'cdif:role':
+          type: string
+          enum:
+            - UnitIdentifier
+            - Measure
+            - Attribute
+            - Dimension
+            - Descriptor
+            - ReferenceVariable
+        'cdif:valueRepresentation':
+          type: string
+          enum:
+            - iso3166_alpha3
+            - iso3166_alpha2
+            - numeric_geo_code
+            - country_or_place_name_text
+            - unknown
+        'cdif:descriptionStatus':
+          $ref: '#/$defs/CurationStatus'
+        'cdif:mappingStatus':
+          $ref: '#/$defs/CurationStatus'
+        'cdif:aiPrediction':
+          $ref: '#/$defs/AIPrediction'
+$defs:
+  CurationStatus:
+    type: string
+    enum:
+      - machine_predicted
+      - source_verified
+      - expert_reviewed
+      - accepted
+      - rejected
+  AIPrediction:
+    type: object
+    required:
+      - cdif:modelIdentifier
+      - cdif:scoreCalibrationStatus
+    properties:
+      'cdif:modelIdentifier':
+        type: string
+      'cdif:modelVersion':
+        type: string
+      'cdif:bridgeScore':
+        type: number
+      'cdif:scoreCalibrationStatus':
+        type: string
+        enum:
+          - uncalibrated_cosine_similarity_not_a_probability
+          - calibrated_probability
+      'cdif:evaluationTimestamp':
+        type: string
+        format: date-time
+required:
+  - '@type'
+  - schema:identifier
+  - schema:name
+  - schema:license
+  - schema:subjectOf

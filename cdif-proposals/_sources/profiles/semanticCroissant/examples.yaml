@@ -1,0 +1,59 @@
+- title: Semantic Croissant Integrated Dataset Example (CDIF 2.0 + Croissant + AI Provenance)
+  content: |-
+    {
+      "@context": {
+        "schema": "https://schema.org/",
+        "cdif": "https://w3id.org/cdif/core#",
+        "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
+        "cr": "http://mlcommons.org/croissant/",
+        "dcterms": "http://purl.org/dc/terms/",
+        "dcat": "http://www.w3.org/ns/dcat#",
+        "spdx": "http://spdx.org/rdf/terms#",
+        "prov": "http://www.w3.org/ns/prov#",
+        "xsd": "http://www.w3.org/2001/XMLSchema#"
+      },
+      "@id": "urn:sha256:example_integrated_dataset",
+      "@type": ["schema:Dataset"],
+      "schema:identifier": "urn:sha256:example_integrated_dataset",
+      "schema:name": "integrated_dataset.csv",
+      "schema:dateModified": "2026-12-28T12:00:00Z",
+      "schema:license": ["https://creativecommons.org/licenses/by/4.0/"],
+      "schema:subjectOf": {
+        "@id": "urn:sha256:example_integrated_dataset#catalogRecord",
+        "@type": "schema:Dataset",
+        "schema:additionalType": ["dcat:CatalogRecord"],
+        "schema:about": {"@id": "urn:sha256:example_integrated_dataset"},
+        "dcterms:conformsTo": [
+          "https://w3id.org/cdif/core/2.0",
+          "https://w3id.org/cdif/data_description/2.0",
+          "https://w3id.org/cdif/data_structure/2.0",
+          "https://w3id.org/cdif/provenance/1.0",
+          "https://w3id.org/cdif/semantic_croissant/1.0"
+        ]
+      },
+      "schema:variableMeasured": [
+        {
+          "@id": "#var_1_cdif_sssom_geo_fk",
+          "@type": ["cdi:InstanceVariable", "schema:PropertyValue"],
+          "schema:name": "cdif_sssom_geo_fk",
+          "cdif:role": "UnitIdentifier",
+          "cdif:physicalDataType": "xsd:string",
+          "cdif:valueRepresentation": "country_or_place_name_text",
+          "cdif:descriptionStatus": "source_verified"
+        },
+        {
+          "@id": "#var_2_ds1__life_expect",
+          "@type": ["cdi:InstanceVariable", "schema:PropertyValue"],
+          "schema:name": "ds1__life_expect",
+          "cdif:role": "Measure",
+          "cdif:physicalDataType": "xsd:decimal",
+          "cdif:descriptionStatus": "machine_predicted",
+          "cdif:aiPrediction": {
+            "cdif:modelIdentifier": "codata/cdif-leppard",
+            "cdif:bridgeScore": 0.87,
+            "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability",
+            "cdif:evaluationTimestamp": "2026-12-28T12:00:00Z"
+          }
+        }
+      ]
+    }

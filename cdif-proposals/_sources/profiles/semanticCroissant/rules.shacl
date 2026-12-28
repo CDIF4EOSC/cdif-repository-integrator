@@ -1,0 +1,52 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix schema: <https://schema.org/> .
+@prefix cdif: <https://w3id.org/cdif/core#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+cdif:SemanticCroissantConformsToShape
+    a sh:NodeShape ;
+    sh:target [
+        a sh:SPARQLTarget ;
+        sh:select """
+            PREFIX schema: <https://schema.org/>
+            PREFIX dcat: <http://www.w3.org/ns/dcat#>
+            SELECT ?this WHERE {
+                ?ds a schema:Dataset ;
+                    schema:subjectOf ?this .
+                ?this schema:additionalType dcat:CatalogRecord .
+            }
+        """ ;
+    ] ;
+    sh:property [
+        sh:path dcterms:conformsTo ;
+        sh:hasValue <https://w3id.org/cdif/semantic_croissant/1.0> ;
+        sh:severity sh:Violation ;
+        sh:message "A Semantic Croissant catalog record must declare dcterms:conformsTo <https://w3id.org/cdif/semantic_croissant/1.0>." ;
+    ] .
+
+cdif:AIPredictionShape
+    a sh:NodeShape ;
+    sh:targetObjectsOf cdif:aiPrediction ;
+    sh:property [
+        sh:path cdif:modelIdentifier ;
+        sh:minCount 1 ;
+        sh:datatype xsd:string ;
+        sh:severity sh:Violation ;
+        sh:message "cdif:aiPrediction must declare cdif:modelIdentifier." ;
+    ] ;
+    sh:property [
+        sh:path cdif:scoreCalibrationStatus ;
+        sh:minCount 1 ;
+        sh:in ( "uncalibrated_cosine_similarity_not_a_probability" "calibrated_probability" ) ;
+        sh:severity sh:Violation ;
+        sh:message "cdif:aiPrediction must declare cdif:scoreCalibrationStatus." ;
+    ] .
+
+cdif:CurationStatusShape
+    a sh:NodeShape ;
+    sh:targetObjectsOf cdif:descriptionStatus, cdif:mappingStatus ;
+    sh:in ( "machine_predicted" "source_verified" "expert_reviewed" "accepted" "rejected" ) ;
+    sh:severity sh:Violation ;
+    sh:message "Curation status must be one of: machine_predicted, source_verified, expert_reviewed, accepted, rejected." .

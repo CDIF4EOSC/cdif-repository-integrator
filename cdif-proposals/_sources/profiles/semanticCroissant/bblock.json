@@ -1,0 +1,36 @@
+{
+  "$schema": "metaschema.yaml",
+  "name": "Semantic Croissant Profile (CDIF + MLCommons Croissant + AI Provenance)",
+  "abstract": "CDIF 2.0 profile extending cdifCore, cdifDataDescription, cdifDataStructure, cdifCodelist, and cdifProvenance with MLCommons Croissant ML-ready dataset fields, structured AI/GNN prediction provenance (cdif:aiPrediction), 5-state curation status, and SSSOM canonical crosswalk linkage.",
+  "status": "under-development",
+  "dateTimeAddition": "2026-12-28T00:00:00Z",
+  "itemClass": "schema",
+  "register": "cdif-building-block-register",
+  "version": "1.0",
+  "dateOfLastChange": "2026-12-28",
+  "link": "https://github.com/CDIF4EOSC/cdif-repository-integrator",
+  "sources": [
+    {
+      "title": "CDIF Metadata Building Blocks",
+      "link": "https://github.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks"
+    },
+    {
+      "title": "MLCommons Croissant 1.0 Specification",
+      "link": "https://docs.mlcommons.org/croissant/docs/croissant-spec.html"
+    },
+    {
+      "title": "SSSOM — Simple Standard for Sharing Ontological Mappings",
+      "link": "https://mapping-commons.github.io/sssom/"
+    }
+  ],
+  "maturity": "draft",
+  "scope": "unstable",
+  "tags": [
+    "CDIF",
+    "Semantic Croissant",
+    "Croissant",
+    "AI",
+    "SSSOM",
+    "DDI-CDI"
+  ]
+}
