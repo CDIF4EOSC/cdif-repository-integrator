@@ -20,20 +20,20 @@ This tool allows building and ingesting detailed CDIF graphs with linked vocabul
 
 Each use case has its own dedicated documentation and CLI examples in [`use-cases/`](use-cases/):
 
-| # | Use Case | Primary CLI Tool | Documentation |
+| # | Use Case | Tool | Summary |
 |---:|---|---|---|
-| 1 | Automated Schema Harmonization & Join Discovery | `cli/cdif-explorer.py` | [use-cases/01-schema-harmonization](use-cases/01-schema-harmonization/README.md) |
-| 2 | Dataset Discovery by Variable Profile | `cli/cdif-discovery.py` | [use-cases/02-dataset-discovery](use-cases/02-dataset-discovery/README.md) |
-| 3 | Co-Measured Variable Recommendation (Gap Analysis) | `cli/cdif-gaps.py` | [use-cases/03-gap-analysis](use-cases/03-gap-analysis/README.md) |
-| 4 | FAIR Metadata & Unit Auditing | `cli/cdif-audit.py` | [use-cases/04-fair-metadata-auditing](use-cases/04-fair-metadata-auditing/README.md) |
-| 5 | Controlled Vocabulary & Ontology Grounding | `cli/cdif-vocabularies.py` | [use-cases/05-vocabulary-grounding](use-cases/05-vocabulary-grounding/README.md) |
-| 6 | Literature / Methods-to-Dataset Linking | `cli/cdif-explorer.py` | [use-cases/06-literature-to-dataset-linking](use-cases/06-literature-to-dataset-linking/README.md) |
-| 7 | Interactive Study & Data-Collection Designer | `cli/cdif-hypothesis.py` | [use-cases/07-study-designer](use-cases/07-study-designer/README.md) |
-| 8 | Cross-Lingual Scientific Variable Harmonization | `cli/cdif-multilingual.py` | [use-cases/08-multilingual-harmonization](use-cases/08-multilingual-harmonization/README.md) |
-| 9 | Cross-Domain Hypothesis & Confounder Discovery | `cli/cdif-bridge.py` | [use-cases/09-cross-domain-bridges](use-cases/09-cross-domain-bridges/README.md) |
-| 10 | Hugging Face & Kaggle Dataset Restoration | `cli/cdif-hf-restore.py` | [use-cases/10-dataset-restoration](use-cases/10-dataset-restoration/README.md) |
-| 11 | Automated Data Harvesting, Star-Schema Integration & SPARQL Verification | `cli/cdif-workflow.py` | [use-cases/11-workflow-integration-sparql](use-cases/11-workflow-integration-sparql/README.md) |
-| 12 | Semantic Croissant 1.1 Profile & Evidence Explanation | `cli/cdif-explanation.py` | [use-cases/12-semantic-croissant-and-explanation](use-cases/12-semantic-croissant-and-explanation/README.md) |
+| 1 | [Schema Harmonization & Join Discovery](https://github.com/CDIF4EOSC/cdif-repository-integrator/tree/main/use-cases/01-schema-harmonization) | `cdif-explorer.py` | Match heterogeneous column names across CSV/CDIF datasets via `H_gnn` + `H_raw` and generate a merged CDIF schema with `pint` unit conversions. |
+| 2 | [Dataset Discovery by Variable Profile](https://github.com/CDIF4EOSC/cdif-repository-integrator/tree/main/use-cases/02-dataset-discovery) | `cdif-discovery.py` | Find similar datasets in `codata/cdif-leppard` by variable profile (MaxSim or pooled `H_gnn` fingerprints), even when titles and abstracts differ. |
+| 3 | [Co-Measured Variable Recommendation (Gap Analysis)](https://github.com/CDIF4EOSC/cdif-repository-integrator/tree/main/use-cases/03-gap-analysis) | `cdif-gaps.py` | Mine dataset co-occurrence edges in `H_gnn` to recommend commonly co-measured scientific covariates missing from your study. |
+| 4 | [FAIR Metadata & Unit Auditing](https://github.com/CDIF4EOSC/cdif-repository-integrator/tree/main/use-cases/04-fair-metadata-auditing) | `cdif-audit.py` | Compare declared datatypes, units, and descriptions against GNN neighbors + `pint` + QUDT to flag `TYPE_MISMATCH` and `UNIT_INCOMPATIBLE` anomalies. |
+| 5 | [Controlled Vocabulary & Ontology Grounding](https://github.com/CDIF4EOSC/cdif-repository-integrator/tree/main/use-cases/05-vocabulary-grounding) | `cdif-vocabularies.py` | Ground raw CSV/CDIF/webpage variables to QUDT QuantityKinds, CF Standard Names, and Darwin Core (`schema:propertyID` / `schema:sameAs`). |
+| 6 | [Literature / Methods-to-Dataset Linking](https://github.com/CDIF4EOSC/cdif-repository-integrator/tree/main/use-cases/06-literature-to-dataset-linking) | `cdif-explorer.py` | Extract measured variables from a paper's Methods text and retrieve matching real datasets from `codata/cdif-leppard`. |
+| 7 | [Interactive Study & Data-Collection Designer](https://github.com/CDIF4EOSC/cdif-repository-integrator/tree/main/use-cases/07-study-designer) | `cdif-hypothesis.py` | Decompose a research question via LLM + GNN to retrieve real DOIs and co-measured covariates and draft a CDIF schema + sampling protocol. |
+| 8 | [Cross-Lingual Variable Harmonization](https://github.com/CDIF4EOSC/cdif-repository-integrator/tree/main/use-cases/08-multilingual-harmonization) | `cdif-multilingual.py` | Harmonize non-English headers (`Wassertemperatur`, `Température de l'eau`, `Температура воды`) into English CDIF definitions with multilingual `schema:alternateName`. |
+| 9 | [Cross-Domain Hypothesis & Confounder Discovery](https://github.com/CDIF4EOSC/cdif-repository-integrator/tree/main/use-cases/09-cross-domain-bridges) | `cdif-bridge.py` | Discover intermediate bridging variables across 2+ scientific domains with 7-dimension join compatibility gates, gold-standard GNN validation, and SSSOM mappings. |
+| 10 | [Hugging Face & Kaggle Dataset Restoration](https://github.com/CDIF4EOSC/cdif-repository-integrator/tree/main/use-cases/10-dataset-restoration) | `cdif-hf-restore.py` | Fetch Hub/Kaggle metadata, Markdown cards, and Croissant JSON-LD to restore missing column descriptions via LLM and predict QUDT units via GNN. |
+| 11 | [Automated Data Harvesting, Star-Schema Integration & SPARQL](https://github.com/CDIF4EOSC/cdif-repository-integrator/tree/main/use-cases/11-workflow-integration-sparql) | `cdif-workflow.py` | Harvest raw datasets, canonicalize geo keys (`dim_geo.sssom.tsv`), run validated multi-table `LEFT JOIN`s, emit CDIF 2.0 + Semantic Croissant 1.1 + RDF `graph.ttl` (QLever/`rdflib`), and audit consistency. |
+| 12 | [Semantic Croissant 1.1 Profile & Evidence Explanation](https://github.com/CDIF4EOSC/cdif-repository-integrator/tree/main/use-cases/12-semantic-croissant-and-explanation) | `cdif-explanation.py` | Package ML-ready Semantic Croissant 1.1 with W3C DID, UNF-6, ODRL 2.2, and `annotationText`, and generate Ollama explanations + DataLegend/grlc `.rq` queries. |
 
 ---
 

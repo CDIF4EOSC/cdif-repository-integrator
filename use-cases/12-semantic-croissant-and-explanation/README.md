@@ -1,3 +1,5 @@
+[← Back to CDIF Repository Integrator README](https://github.com/CDIF4EOSC/cdif-repository-integrator/blob/main/README.md)
+
 # Use Case 12: Semantic Croissant Profile (`https://w3id.org/cdif/semantic_croissant/1.0`) & Evidence Explanation (`cdif-explanation.py`)
 
 `cdif-repository-integrator` ships an official OGC/CDIF Building Block profile for **Semantic Croissant** in [`cdif-proposals/_sources/profiles/semanticCroissant/`](cdif-proposals/_sources/profiles/semanticCroissant/description.md) (aligned with the [`metadataBuildingBlocks`](metadataBuildingBlocks/) submodule), composing `cdifCore/2.0`, `cdifDataDescription/2.0`, `cdifDataStructure/2.0`, `cdifCodelist/2.0`, and `cdifProvenance/1.0` with:

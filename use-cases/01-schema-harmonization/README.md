@@ -1,3 +1,5 @@
+[← Back to CDIF Repository Integrator README](https://github.com/CDIF4EOSC/cdif-repository-integrator/blob/main/README.md)
+
 # Use Case 1: Automated Schema Harmonization & Join Discovery
 
 Given two or more CSV/CDIF datasets with different column names (`T_air`, `temp_2m`, `AirTemp_C`), match equivalent variables via `H_gnn` + `H_raw` and auto-generate a merged CDIF schema + `pint` unit-conversion script.

@@ -1,3 +1,5 @@
+[← Back to CDIF Repository Integrator README](https://github.com/CDIF4EOSC/cdif-repository-integrator/blob/main/README.md)
+
 # Use Case 9: Cross-Domain Hypothesis & Confounder Discovery (`cdif-bridge.py`)
 
 **CDIF bridges** is a system for trustworthy, AI-assisted scientific data integration helping to answer questions like:

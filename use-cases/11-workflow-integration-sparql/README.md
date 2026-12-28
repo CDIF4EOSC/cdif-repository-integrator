@@ -1,3 +1,5 @@
+[← Back to CDIF Repository Integrator README](https://github.com/CDIF4EOSC/cdif-repository-integrator/blob/main/README.md)
+
 # Use Case 11: Automated Data Harvesting, Star-Schema Integration & SPARQL Verification (`cdif-workflow.py`)
 
 Takes a CDIF Bridges research package (`schema.cdif.jsonld` + `mappings.sssom.tsv`) and executes an end-to-end, auditable data integration pipeline:
