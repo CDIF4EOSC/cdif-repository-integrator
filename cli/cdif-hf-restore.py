@@ -473,7 +473,7 @@ def main() -> None:
         raw_html = resp.text
         m_t = re.search(r"<title[^>]*>(.*?)</title>", raw_html, re.I | re.S)
         page_title = re.sub(r"\s+", " ", m_t.group(1)).strip() if m_t else ds_name
-        cleaned = re.sub(r"(?is)<(script|style|noscript|svg)[^>]*>.*?</\1>", " ", raw_html)
+        cleaned = re.sub(r"(?is)<(script|style|noscript|svg|nav|header|footer)[^>]*>.*?</\1>", " ", raw_html)
         cleaned = re.sub(r"(?is)<br\s*/?>|</(p|div|li|h[1-6]|tr)>", "\n", cleaned)
         cleaned = re.sub(r"(?is)<[^>]+>", " ", cleaned)
         cleaned = re.sub(r"[ \t]+", " ", cleaned)
@@ -705,6 +705,37 @@ def main() -> None:
             if len(" ".join(md_desc_paras)) >= 200:
                 break
         real_desc = (" ".join(md_desc_paras))[:600] if md_desc_paras else f"Semantic Croissant 1.1 restored from {ds_url} via {args.model} and GNN ({gnn_model_id})."
+        # For web/ollama.com pages, synthesize a clean name & description via Ollama so nav chrome is never used
+        if hub_meta.get("provider") == "web" or "ollama.com" in ds_url:
+            try:
+                sum_r = session.post(
+                    f"{args.ollama_url.rstrip('/')}/api/chat",
+                    json={
+                        "model": args.model,
+                        "think": False,
+                        "stream": False,
+                        "messages": [{
+                            "role": "user",
+                            "content": (
+                                f"From the webpage text below ({ds_url}), return ONLY a JSON object with keys "
+                                '"name" (concise model/resource title) and "description" (clean 1-2 sentence technical summary, no nav/menu text).\n\n'
+                                f"{md_text[:4000]}"
+                            ),
+                        }],
+                    },
+                    timeout=(10, 60),
+                )
+                if sum_r.ok:
+                    raw_s = sum_r.json().get("message", {}).get("content", "")
+                    m_obj = re.search(r"\{.*\}", raw_s, re.S)
+                    if m_obj:
+                        obj = json.loads(m_obj.group(0))
+                        if obj.get("name"):
+                            real_name = str(obj["name"]).strip()
+                        if obj.get("description"):
+                            real_desc = str(obj["description"]).strip()
+            except Exception:
+                pass
 
         croissant_doc = {
             "@context": {
