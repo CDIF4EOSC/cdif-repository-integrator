@@ -169,22 +169,74 @@ def fetch_kaggle_croissant(session: Any, slug: str, ds_url: str) -> Tuple[List[D
                 "record_set": rs_name,
                 "source_dataset": canon_url,
             })
-    # Fallback for non-CSV Kaggle datasets (e.g. SQLite like hugomathien/soccer, JSON, images)
+    # Fallback for non-CSV Kaggle datasets (e.g. SQLite like hugomathien/soccer):
+    # 1. If a .sqlite/.db distribution exists and KAGGLE_KEY is set, download & inspect all tables/columns via sqlite3.
     if not fields and isinstance(cr, dict):
-        for dist in (cr.get("distribution") or []):
-            if not isinstance(dist, dict):
-                continue
-            dname = str(dist.get("name") or dist.get("contentUrl") or "").strip()
-            if not dname:
-                continue
-            enc = str(dist.get("encodingFormat") or "")
-            fields.append({
-                "original_field": dname,
-                "data_type": "xsd:string",
-                "existing_description": str(dist.get("description") or f"Distribution file `{dname}` ({enc})"),
-                "record_set": "distribution_files",
-                "source_dataset": canon_url,
-            })
+        dists = [d for d in (cr.get("distribution") or []) if isinstance(d, dict)]
+        has_sqlite = any(
+            str(d.get("name") or d.get("contentUrl") or "").lower().endswith((".sqlite", ".sqlite3", ".db"))
+            for d in dists
+        )
+        k_key = os.environ.get("KAGGLE_KEY", "").strip()
+        k_user = os.environ.get("KAGGLE_USERNAME", "").strip()
+        if has_sqlite and k_key:
+            try:
+                import sqlite3
+                import zipfile
+                cache_dir = Path.home() / ".cache" / "sci-cdif" / "kaggle_sqlite" / repo_id.replace("/", "__")
+                cache_dir.mkdir(parents=True, exist_ok=True)
+                sqlite_files = list(cache_dir.rglob("*.sqlite")) + list(cache_dir.rglob("*.sqlite3")) + list(cache_dir.rglob("*.db"))
+                if not sqlite_files:
+                    dl_url = f"https://www.kaggle.com/api/v1/datasets/download/{repo_id}"
+                    headers = {"Authorization": f"Bearer {k_key}"} if k_key.startswith("KGAT_") else {}
+                    auth = None if k_key.startswith("KGAT_") else (k_user, k_key)
+                    zpath = cache_dir / "dataset.zip"
+                    with session.get(dl_url, headers=headers, auth=auth, stream=True, timeout=180) as dr:
+                        if dr.ok:
+                            with zpath.open("wb") as zf:
+                                for chunk in dr.iter_content(chunk_size=1024 * 1024):
+                                    if chunk:
+                                        zf.write(chunk)
+                            with zipfile.ZipFile(zpath, "r") as z:
+                                z.extractall(cache_dir)
+                            zpath.unlink(missing_ok=True)
+                    sqlite_files = list(cache_dir.rglob("*.sqlite")) + list(cache_dir.rglob("*.sqlite3")) + list(cache_dir.rglob("*.db"))
+                if sqlite_files:
+                    conn = sqlite3.connect(str(sqlite_files[0]))
+                    cur = conn.cursor()
+                    tables = [
+                        r[0] for r in cur.execute(
+                            "SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%' ORDER BY name"
+                        ).fetchall()
+                    ]
+                    for tbl in tables:
+                        for _cid, cname, ctype, _nn, _dflt, _pk in cur.execute(f'PRAGMA table_info("{tbl}")').fetchall():
+                            ct = (ctype or "").upper()
+                            xsd = "xsd:integer" if "INT" in ct else ("xsd:double" if any(x in ct for x in ("REAL", "FLOA", "DOUB", "NUM", "DEC")) else "xsd:string")
+                            fields.append({
+                                "original_field": f"{tbl}.{cname}",
+                                "data_type": xsd,
+                                "existing_description": f"Column `{cname}` ({ctype or 'TEXT'}) in SQLite table `{tbl}`.",
+                                "record_set": tbl,
+                                "source_dataset": canon_url,
+                            })
+                    conn.close()
+            except Exception:
+                pass
+        # 2. Otherwise fall back to listing distribution files
+        if not fields:
+            for dist in dists:
+                dname = str(dist.get("name") or dist.get("contentUrl") or "").strip()
+                if not dname:
+                    continue
+                enc = str(dist.get("encodingFormat") or "")
+                fields.append({
+                    "original_field": dname,
+                    "data_type": "xsd:string",
+                    "existing_description": str(dist.get("description") or f"Distribution file `{dname}` ({enc})"),
+                    "record_set": "distribution_files",
+                    "source_dataset": canon_url,
+                })
     return fields, ds_name, canon_url, md_text
 
 
