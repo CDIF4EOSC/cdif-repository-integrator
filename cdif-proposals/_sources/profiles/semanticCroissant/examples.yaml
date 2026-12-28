@@ -20,10 +20,12 @@
       "schema:isBasedOn": [
         {
           "@type": "CreativeWork",
-          "name": "source_note.md",
+          "name": "README.md",
+          "contentUrl": "README.md",
+          "encodingFormat": "text/markdown",
           "url": "https://ai.now.museum/vault/429139902dea46df.jsonld",
           "reviewStatus": "note",
-          "annotationText": "**User Note:** Source excerpt and analytical context linked via DID anchor."
+          "annotationText": "**User Note:** Source Markdown documentation card and analytical context linked via DID anchor."
         }
       ],
       "schema:name": "integrated_dataset.csv",

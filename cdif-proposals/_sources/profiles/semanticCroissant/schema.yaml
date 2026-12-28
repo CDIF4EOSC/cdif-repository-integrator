@@ -62,6 +62,15 @@ properties:
           type: string
         url:
           type: string
+        contentUrl:
+          type: string
+        encodingFormat:
+          oneOf:
+            - type: string
+            - type: array
+              items:
+                type: string
+          description: Media type of the linked source artifact (e.g. "text/markdown" for README cards).
         reviewStatus:
           type: string
           description: Review or annotation status (e.g. note, machine_predicted, source_verified, accepted, rejected).
