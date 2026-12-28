@@ -512,7 +512,21 @@ def main() -> None:
         print(f"    {dv['definition']}")
 
     if args.cdif_output:
+        from datetime import datetime as _dt_c, timezone as _tz_c
+        now_iso_c = _dt_c.now(_tz_c.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        gnn_id_c = args.hf_repo or args.weights_dir or "codata/cdif-leppard"
         cdif_doc = build_cdif_jsonld({"query": ds_name, "study_design_variables": design_vars})
+        for vm in (cdif_doc.get("schema:variableMeasured") or []):
+            if isinstance(vm, dict):
+                vm["cdif:descriptionStatus"] = "machine_predicted"
+                vm["cdif:aiPrediction"] = {
+                    "cdif:modelIdentifier": [args.model, gnn_id_c],
+                    "cdif:evaluationTimestamp": now_iso_c,
+                }
+                if isinstance(vm.get("prov:wasDerivedFrom"), dict):
+                    vm["prov:wasDerivedFrom"]["transformation"] = (
+                        f"Restored from HF README + Croissant via {args.model} and GNN ({gnn_id_c})"
+                    )
         # Attach dynamic HF Hub metadata (downloads, rows, file size, linked papers) to CDIF 1.1 root
         if hub_meta.get("downloads") is not None:
             cdif_doc["schema:interactionStatistic"] = [
