@@ -103,8 +103,9 @@ def fetch_openml_croissant(session: Any, dataset_id: str, raw_url: str) -> Tuple
             })
     _PRESERVE_CR_KEYS = (
         "creator", "author", "publisher", "citeAs", "citation", "keywords",
-        "sameAs", "dateCreated", "datePublished", "inLanguage",
-        "isAccessibleForFree", "license", "version",
+        "sameAs", "dateCreated", "datePublished", "dateModified", "inLanguage",
+        "isAccessibleForFree", "license", "version", "alternateName",
+        "includedInDataCatalog", "thumbnailUrl", "distribution",
     )
     src_meta = {k: cr[k] for k in _PRESERVE_CR_KEYS if cr.get(k) not in (None, "", [])}
     return fields, ds_name, canon_url, md_text, src_meta
@@ -304,8 +305,9 @@ def fetch_kaggle_croissant(session: Any, slug: str, ds_url: str) -> Tuple[List[D
                 })
     _PRESERVE_CR_KEYS = (
         "creator", "author", "publisher", "citeAs", "citation", "keywords",
-        "sameAs", "dateCreated", "datePublished", "inLanguage",
-        "isAccessibleForFree", "license", "version",
+        "sameAs", "dateCreated", "datePublished", "dateModified", "inLanguage",
+        "isAccessibleForFree", "license", "version", "alternateName",
+        "includedInDataCatalog", "thumbnailUrl", "distribution",
     )
     src_meta = {k: cr[k] for k in _PRESERVE_CR_KEYS if cr.get(k) not in (None, "", [])}
     return fields, ds_name, canon_url, md_text, src_meta
@@ -922,6 +924,12 @@ def main() -> None:
                 pass
 
         src_cr_meta = hub_meta.get("source_croissant_meta") or {}
+        # Preserve original distribution FileObjects / FileSets (e.g. archive.zip, FileSet globs)
+        orig_dists = src_cr_meta.get("distribution") or []
+        if isinstance(orig_dists, dict):
+            orig_dists = [orig_dists]
+        if orig_dists:
+            cr_dist = list(orig_dists) + cr_dist
         croissant_doc = {
             "@context": {
                 "@language": "en",
@@ -935,6 +943,8 @@ def main() -> None:
                 "conformsTo": "dct:conformsTo",
                 "citeAs": "cr:citeAs",
                 "isLiveDataset": "cr:isLiveDataset",
+                "containedIn": "cr:containedIn",
+                "includes": "cr:includes",
                 "dataType": {"@id": "cr:dataType", "@type": "@vocab"},
                 "field": "cr:field",
                 "recordSet": "cr:recordSet",
@@ -946,14 +956,18 @@ def main() -> None:
             ],
             "version": str(src_cr_meta.get("version") or "1.0.0"),
             "name": real_name,
+            **({"alternateName": src_cr_meta["alternateName"]} if src_cr_meta.get("alternateName") else {}),
             "url": ds_url,
             "description": real_desc,
             "license": src_cr_meta.get("license") or md_license or "https://creativecommons.org/licenses/by/4.0/",
             "datePublished": src_cr_meta.get("datePublished") or now_iso,
             **({"dateCreated": src_cr_meta["dateCreated"]} if src_cr_meta.get("dateCreated") else {}),
+            **({"dateModified": src_cr_meta["dateModified"]} if src_cr_meta.get("dateModified") else {}),
             **({"creator": src_cr_meta["creator"]} if src_cr_meta.get("creator") else {}),
             **({"author": src_cr_meta["author"]} if src_cr_meta.get("author") else {}),
             **({"publisher": src_cr_meta["publisher"]} if src_cr_meta.get("publisher") else {}),
+            **({"includedInDataCatalog": src_cr_meta["includedInDataCatalog"]} if src_cr_meta.get("includedInDataCatalog") else {}),
+            **({"thumbnailUrl": src_cr_meta["thumbnailUrl"]} if src_cr_meta.get("thumbnailUrl") else {}),
             **({"citeAs": src_cr_meta["citeAs"]} if src_cr_meta.get("citeAs") else {}),
             **({"keywords": src_cr_meta["keywords"]} if src_cr_meta.get("keywords") else {}),
             **({"sameAs": src_cr_meta["sameAs"]} if src_cr_meta.get("sameAs") else {}),
