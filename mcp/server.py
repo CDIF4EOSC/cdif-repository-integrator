@@ -196,8 +196,11 @@ def cdif_restore_dataset(
     markdown_output: str = "",
     cdif_output: str = "",
 ) -> str:
-    """Restore rich column descriptions, QUDT units, and CDIF 1.1 JSON-LD for any Hugging Face or Kaggle dataset.
-    Returns a complete 9-column Markdown table of ALL restored variables — output the entire table verbatim without omitting any rows or columns."""
+    """Restore rich metadata, column/model-card descriptions, QUDT units, CDIF 1.1 JSON-LD, and Semantic Croissant 1.1
+    for ANY supported URL: Hugging Face datasets (huggingface.co/datasets/...), Hugging Face models (huggingface.co/<org>/<model>),
+    Kaggle datasets (kaggle.com/datasets/...), Ollama library models (ollama.com/library/...), or any web URL.
+    ALWAYS call this tool when the user asks to restore any of these URLs.
+    Returns a complete 9-column Markdown table of ALL restored fields — output the entire table verbatim without omitting any rows or columns."""
     tmp_cdif = cdif_output or "/tmp/mcp_restore_last.cdif.jsonld"
     args = ["--dataset", dataset_url, "--hf-repo", hf_repo, "--model", model, "--cdif-output", tmp_cdif]
     if markdown_output:
