@@ -475,8 +475,18 @@ def main() -> None:
         sys.exit(1)
     print(f"  Fetched README ({len(md_text):,} chars) + {len(fields)} Croissant columns in {time.perf_counter()-t0:.2f}s", flush=True)
 
-    if args.markdown_output:
-        m_path = Path(args.markdown_output)
+    # Always keep Markdown card alongside CDIF / Semantic Croissant output (auto-derive path if omitted)
+    md_out_str = args.markdown_output
+    if not md_out_str and (args.cdif_output or args.croissant_output):
+        ref_p = Path(args.cdif_output or args.croissant_output)
+        base_s = ref_p.name
+        for suf in (".cdif.jsonld", ".croissant.jsonld", ".jsonld"):
+            if base_s.endswith(suf):
+                base_s = base_s[:-len(suf)]
+                break
+        md_out_str = str(ref_p.with_name(f"{base_s}.md"))
+    if md_out_str:
+        m_path = Path(md_out_str)
         m_path.parent.mkdir(parents=True, exist_ok=True)
         m_path.write_text(md_text, encoding="utf-8")
         print(f"  Saved Markdown card to {m_path}", flush=True)
@@ -553,8 +563,8 @@ def main() -> None:
                 }
                 for p in hub_meta["papers"]
             ]
-        if args.markdown_output:
-            mp = Path(args.markdown_output)
+        if md_out_str:
+            mp = Path(md_out_str)
             cdif_doc["schema:isBasedOn"] = [
                 {
                     "@type": "schema:CreativeWork",
@@ -627,8 +637,8 @@ def main() -> None:
             cr_fields.append(f_node)
 
         cr_dist: List[Dict[str, Any]] = []
-        if args.markdown_output:
-            mp = Path(args.markdown_output)
+        if md_out_str:
+            mp = Path(md_out_str)
             cr_dist.append({
                 "@type": "cr:FileObject",
                 "@id": "readme_markdown_card",
@@ -675,7 +685,7 @@ def main() -> None:
             "cdif:unf": unf6_str,
             **({"cdif:did": args.did} if args.did else {}),
             **({"distribution": cr_dist} if cr_dist else {}),
-            **({"isBasedOn": [{"@type": "CreativeWork", "name": Path(args.markdown_output).name, "url": str(Path(args.markdown_output))}]} if args.markdown_output else {}),
+            **({"isBasedOn": [{"@type": "CreativeWork", "name": Path(md_out_str).name, "contentUrl": str(Path(md_out_str)), "encodingFormat": "text/markdown"}]} if md_out_str else {}),
             "odrl:hasPolicy": {
                 "@type": "odrl:Set",
                 "odrl:uid": f"urn:odrl:policy:{schema_digest[:16]}",
@@ -707,9 +717,9 @@ def main() -> None:
         cr_path.write_text(json.dumps(croissant_doc, indent=2, ensure_ascii=False), encoding="utf-8")
         print(f"Saved Semantic Croissant 1.1 ({len(cr_fields)} fields) to {cr_path}")
 
-    # Append cross-links to the saved Markdown card (if --markdown-output was provided)
-    if args.markdown_output and (args.cdif_output or cr_out_str):
-        mp = Path(args.markdown_output)
+    # Append cross-links to the saved Markdown card
+    if md_out_str and (args.cdif_output or cr_out_str):
+        mp = Path(md_out_str)
         if mp.exists():
             footer = ["\n\n---\n\n## Generated Metadata Artifacts\n"]
             if args.cdif_output:

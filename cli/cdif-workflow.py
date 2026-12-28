@@ -2017,6 +2017,20 @@ def build_star_schema_integration(
                 "encodingFormat": "text/tab-separated-values",
                 "sha256": sssom_dim.get("sssom_sha256", ""),
             },
+            {
+                "@type": "cr:FileObject",
+                "@id": "workflow_report_markdown",
+                "name": "workflow_report.md",
+                "contentUrl": "workflow_report.md",
+                "encodingFormat": "text/markdown",
+            },
+            {
+                "@type": "cr:FileObject",
+                "@id": "variables_catalog_markdown",
+                "name": "variables_catalog.md",
+                "contentUrl": "variables_catalog.md",
+                "encodingFormat": "text/markdown",
+            },
         ],
         "recordSet": [
             {
