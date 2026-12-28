@@ -61,7 +61,7 @@ class TestProvidersRestoreAndWorkflow(unittest.TestCase):
         }
         mock_sess.get.return_value = mock_resp
         with patch.dict(os.environ, {"KAGGLE_API_TOKEN": "KGAT_dummy_token"}, clear=False):
-            fields, ds_name, canon_url, md_text = self.restore.fetch_kaggle_croissant(
+            fields, ds_name, canon_url, md_text, _src_meta = self.restore.fetch_kaggle_croissant(
                 mock_sess, "bushraqurban/world-health-indicators-dataset",
                 "https://www.kaggle.com/datasets/bushraqurban/world-health-indicators-dataset",
             )
@@ -83,7 +83,7 @@ class TestProvidersRestoreAndWorkflow(unittest.TestCase):
         }
         mock_sess.get.return_value = mock_resp2
         with patch.dict(os.environ, {"KAGGLE_API_TOKEN": "", "KAGGLE_KEY": ""}, clear=False):
-            fields2, ds_name2, _, _ = self.restore.fetch_kaggle_croissant(
+            fields2, ds_name2, _, _, _ = self.restore.fetch_kaggle_croissant(
                 mock_sess, "hugomathien/soccer", "https://www.kaggle.com/datasets/hugomathien/soccer"
             )
         self.assertEqual(ds_name2, "European Soccer Database")
@@ -129,6 +129,12 @@ class TestProvidersRestoreAndWorkflow(unittest.TestCase):
         mock_resp.json.return_value = {
             "name": "credit-g",
             "description": "German Credit dataset (OpenML 31).",
+            "creator": [{"@type": "sc:Person", "name": "Dr. Hans Hofmann"}],
+            "citeAs": "https://dl.acm.org/doi/abs/10.1145/967900.968104",
+            "keywords": ["credit_scoring", "Economics"],
+            "sameAs": "https://archive.ics.uci.edu/ml/datasets/statlog+(german+credit+data)",
+            "inLanguage": "en",
+            "isAccessibleForFree": True,
             "recordSet": [{
                 "name": "credit-g",
                 "field": [
@@ -139,11 +145,15 @@ class TestProvidersRestoreAndWorkflow(unittest.TestCase):
             }],
         }
         mock_sess.get.return_value = mock_resp
-        fields, ds_name, canon_url, md_text = self.restore.fetch_openml_croissant(mock_sess, "31", openml_url)
+        fields, ds_name, canon_url, md_text, src_meta = self.restore.fetch_openml_croissant(mock_sess, "31", openml_url)
         mock_sess.get.assert_called_once_with("https://www.openml.org/croissant/dataset/31", timeout=25)
         self.assertEqual(ds_name, "credit-g")
         self.assertEqual(canon_url, "https://www.openml.org/d/31")
         self.assertEqual(len(fields), 3)
+        self.assertEqual(src_meta["creator"][0]["name"], "Dr. Hans Hofmann")
+        self.assertEqual(src_meta["citeAs"], "https://dl.acm.org/doi/abs/10.1145/967900.968104")
+        self.assertEqual(src_meta["inLanguage"], "en")
+        self.assertTrue(src_meta["isAccessibleForFree"])
         self.assertIn("https://www.openml.org/croissant/dataset/31", md_text)
 
         ollama_url = "https://ollama.com/library/deepseek-v4.1-flash"

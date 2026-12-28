@@ -101,7 +101,13 @@ def fetch_openml_croissant(session: Any, dataset_id: str, raw_url: str) -> Tuple
                 "record_set": rs_name,
                 "source_dataset": canon_url,
             })
-    return fields, ds_name, canon_url, md_text
+    _PRESERVE_CR_KEYS = (
+        "creator", "author", "publisher", "citeAs", "citation", "keywords",
+        "sameAs", "dateCreated", "datePublished", "inLanguage",
+        "isAccessibleForFree", "license", "version",
+    )
+    src_meta = {k: cr[k] for k in _PRESERVE_CR_KEYS if cr.get(k) not in (None, "", [])}
+    return fields, ds_name, canon_url, md_text, src_meta
 
 
 def is_kaggle_dataset(dataset_arg: str) -> bool:
@@ -296,7 +302,13 @@ def fetch_kaggle_croissant(session: Any, slug: str, ds_url: str) -> Tuple[List[D
                     "record_set": "distribution_files",
                     "source_dataset": canon_url,
                 })
-    return fields, ds_name, canon_url, md_text
+    _PRESERVE_CR_KEYS = (
+        "creator", "author", "publisher", "citeAs", "citation", "keywords",
+        "sameAs", "dateCreated", "datePublished", "inLanguage",
+        "isAccessibleForFree", "license", "version",
+    )
+    src_meta = {k: cr[k] for k in _PRESERVE_CR_KEYS if cr.get(k) not in (None, "", [])}
+    return fields, ds_name, canon_url, md_text, src_meta
 
 
 def parse_hf_dataset_id(dataset_arg: str) -> str:
@@ -541,13 +553,13 @@ def main() -> None:
     if is_openml_dataset(args.dataset):
         repo_id = parse_openml_dataset_id(args.dataset)
         print(f"[1/4] Fetching OpenML Croissant JSON-LD (https://www.openml.org/croissant/dataset/{repo_id})...", flush=True)
-        hub_meta = {"repo_id": f"openml/{repo_id}", "provider": "openml"}
-        fields, ds_name, ds_url, md_text = fetch_openml_croissant(session, repo_id, args.dataset)
+        fields, ds_name, ds_url, md_text, src_meta = fetch_openml_croissant(session, repo_id, args.dataset)
+        hub_meta = {"repo_id": f"openml/{repo_id}", "provider": "openml", "source_croissant_meta": src_meta}
     elif is_kaggle_dataset(args.dataset):
         repo_id = parse_kaggle_dataset_id(args.dataset)
         print(f"[1/4] Fetching Kaggle Croissant JSON-LD & metadata for '{repo_id}'...", flush=True)
-        hub_meta = {"repo_id": repo_id, "provider": "kaggle"}
-        fields, ds_name, ds_url, md_text = fetch_kaggle_croissant(session, repo_id, args.dataset)
+        fields, ds_name, ds_url, md_text, src_meta = fetch_kaggle_croissant(session, repo_id, args.dataset)
+        hub_meta = {"repo_id": repo_id, "provider": "kaggle", "source_croissant_meta": src_meta}
     elif "huggingface.co/" in args.dataset and "/datasets/" not in args.dataset:
         # Hugging Face Model repo (e.g. https://huggingface.co/codata/cdif-leppard)
         repo_id = args.dataset.split("huggingface.co/", 1)[1].strip("/").split("/tree/")[0].split("/blob/")[0]
@@ -747,6 +759,15 @@ def main() -> None:
                 }
                 for p in hub_meta["papers"]
             ]
+        src_cr_meta = hub_meta.get("source_croissant_meta") or {}
+        if src_cr_meta.get("creator") or src_cr_meta.get("author"):
+            cdif_doc["schema:creator"] = src_cr_meta.get("creator") or src_cr_meta.get("author")
+        if src_cr_meta.get("keywords"):
+            cdif_doc["schema:keywords"] = src_cr_meta["keywords"]
+        if src_cr_meta.get("sameAs"):
+            cdif_doc["schema:sameAs"] = src_cr_meta["sameAs"]
+        if src_cr_meta.get("citeAs"):
+            cdif_doc["schema:citation"] = src_cr_meta["citeAs"]
         if md_out_str:
             mp = Path(md_out_str)
             cdif_doc["schema:isBasedOn"] = [
@@ -821,6 +842,15 @@ def main() -> None:
             cr_fields.append(f_node)
 
         cr_dist: List[Dict[str, Any]] = []
+        src_cr_meta = hub_meta.get("source_croissant_meta") or {}
+        if src_cr_meta.get("creator") or src_cr_meta.get("author"):
+            cdif_doc["schema:creator"] = src_cr_meta.get("creator") or src_cr_meta.get("author")
+        if src_cr_meta.get("keywords"):
+            cdif_doc["schema:keywords"] = src_cr_meta["keywords"]
+        if src_cr_meta.get("sameAs"):
+            cdif_doc["schema:sameAs"] = src_cr_meta["sameAs"]
+        if src_cr_meta.get("citeAs"):
+            cdif_doc["schema:citation"] = src_cr_meta["citeAs"]
         if md_out_str:
             mp = Path(md_out_str)
             cr_dist.append({
@@ -891,6 +921,7 @@ def main() -> None:
             except Exception:
                 pass
 
+        src_cr_meta = hub_meta.get("source_croissant_meta") or {}
         croissant_doc = {
             "@context": {
                 "@language": "en",
@@ -902,6 +933,8 @@ def main() -> None:
                 "prov": "http://www.w3.org/ns/prov#",
                 "odrl": "http://www.w3.org/ns/odrl/2/",
                 "conformsTo": "dct:conformsTo",
+                "citeAs": "cr:citeAs",
+                "isLiveDataset": "cr:isLiveDataset",
                 "dataType": {"@id": "cr:dataType", "@type": "@vocab"},
                 "field": "cr:field",
                 "recordSet": "cr:recordSet",
@@ -911,12 +944,21 @@ def main() -> None:
                 "http://mlcommons.org/croissant/1.1",
                 "https://w3id.org/cdif/semantic_croissant/1.0",
             ],
-            "version": "1.0.0",
+            "version": str(src_cr_meta.get("version") or "1.0.0"),
             "name": real_name,
             "url": ds_url,
             "description": real_desc,
-            "license": md_license or "https://creativecommons.org/licenses/by/4.0/",
-            "datePublished": now_iso,
+            "license": src_cr_meta.get("license") or md_license or "https://creativecommons.org/licenses/by/4.0/",
+            "datePublished": src_cr_meta.get("datePublished") or now_iso,
+            **({"dateCreated": src_cr_meta["dateCreated"]} if src_cr_meta.get("dateCreated") else {}),
+            **({"creator": src_cr_meta["creator"]} if src_cr_meta.get("creator") else {}),
+            **({"author": src_cr_meta["author"]} if src_cr_meta.get("author") else {}),
+            **({"publisher": src_cr_meta["publisher"]} if src_cr_meta.get("publisher") else {}),
+            **({"citeAs": src_cr_meta["citeAs"]} if src_cr_meta.get("citeAs") else {}),
+            **({"keywords": src_cr_meta["keywords"]} if src_cr_meta.get("keywords") else {}),
+            **({"sameAs": src_cr_meta["sameAs"]} if src_cr_meta.get("sameAs") else {}),
+            **({"inLanguage": src_cr_meta["inLanguage"]} if src_cr_meta.get("inLanguage") else {}),
+            **({"isAccessibleForFree": src_cr_meta["isAccessibleForFree"]} if "isAccessibleForFree" in src_cr_meta else {}),
             "cdif:unf": unf6_str,
             **({"cdif:did": args.did} if args.did else {}),
             **({"distribution": cr_dist} if cr_dist else {}),
