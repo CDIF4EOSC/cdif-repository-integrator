@@ -115,15 +115,41 @@ class TestProvidersRestoreAndWorkflow(unittest.TestCase):
         self.assertEqual(qcache["exact"].get("ms"), "http://qudt.org/vocab/unit/MilliSEC")
 
     # ------------------------------------------------------------------
-    # 3. OpenML & 4. Ollama library URLs (generic web URL routing)
+    # 3. OpenML (Croissant-first: /croissant/dataset/<id>) & 4. Ollama
     # ------------------------------------------------------------------
-    def test_openml_and_ollama_url_routing(self) -> None:
-        for url in (
-            "https://www.openml.org/d/31",
-            "https://ollama.com/library/deepseek-v4.1-flash",
-        ):
-            self.assertFalse(self.restore.is_kaggle_dataset(url))
-            self.assertTrue(url.startswith(("http://", "https://")) and "huggingface.co/" not in url)
+    def test_openml_croissant_first_and_ollama_routing(self) -> None:
+        openml_url = "https://www.openml.org/search?type=data&sort=runs&status=active&id=31"
+        self.assertTrue(self.restore.is_openml_dataset(openml_url))
+        self.assertEqual(self.restore.parse_openml_dataset_id(openml_url), "31")
+        self.assertEqual(self.restore.parse_openml_dataset_id("https://www.openml.org/d/31"), "31")
+
+        mock_sess = MagicMock()
+        mock_resp = MagicMock()
+        mock_resp.ok = True
+        mock_resp.json.return_value = {
+            "name": "credit-g",
+            "description": "German Credit dataset (OpenML 31).",
+            "recordSet": [{
+                "name": "credit-g",
+                "field": [
+                    {"name": "duration", "dataType": "sc:Float", "description": "Duration in month"},
+                    {"name": "credit_amount", "dataType": "sc:Float", "description": "Credit amount"},
+                    {"name": "class", "dataType": "sc:Text", "description": "Good or bad credit"},
+                ],
+            }],
+        }
+        mock_sess.get.return_value = mock_resp
+        fields, ds_name, canon_url, md_text = self.restore.fetch_openml_croissant(mock_sess, "31", openml_url)
+        mock_sess.get.assert_called_once_with("https://www.openml.org/croissant/dataset/31", timeout=25)
+        self.assertEqual(ds_name, "credit-g")
+        self.assertEqual(canon_url, "https://www.openml.org/d/31")
+        self.assertEqual(len(fields), 3)
+        self.assertIn("https://www.openml.org/croissant/dataset/31", md_text)
+
+        ollama_url = "https://ollama.com/library/deepseek-v4.1-flash"
+        self.assertFalse(self.restore.is_kaggle_dataset(ollama_url))
+        self.assertFalse(self.restore.is_openml_dataset(ollama_url))
+        self.assertTrue(ollama_url.startswith(("http://", "https://")) and "huggingface.co/" not in ollama_url)
 
     # ------------------------------------------------------------------
     # 5. Universal Geo Canonicalizer & Representation Detector

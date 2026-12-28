@@ -45,6 +45,65 @@ predict_units_from_hf_weights = _exp.predict_units_from_hf_weights
 enrich_variables_from_hf_weights = _exp.enrich_variables_from_hf_weights
 
 
+def is_openml_dataset(dataset_arg: str) -> bool:
+    return "openml.org/" in (dataset_arg or "").lower()
+
+
+def parse_openml_dataset_id(dataset_arg: str) -> str:
+    """Extract numeric OpenML dataset ID from /d/<id>, /croissant/dataset/<id>, or ?id=<id>."""
+    s = (dataset_arg or "").strip()
+    m = re.search(r"/(?:d|croissant/dataset)/(\d+)", s)
+    if m:
+        return m.group(1)
+    m2 = re.search(r"[?&]id=(\d+)", s)
+    if m2:
+        return m2.group(1)
+    return s.rstrip("/").rsplit("/", 1)[-1]
+
+
+def fetch_openml_croissant(session: Any, dataset_id: str, raw_url: str) -> Tuple[List[Dict[str, Any]], str, str, str]:
+    """Fetch OpenML Croissant JSON-LD from https://www.openml.org/croissant/dataset/<id>."""
+    cr_url = f"https://www.openml.org/croissant/dataset/{dataset_id}"
+    canon_url = f"https://www.openml.org/d/{dataset_id}"
+    r = session.get(cr_url, timeout=25)
+    cr = r.json() if r.ok else {}
+    ds_name = str(cr.get("name") or f"openml_{dataset_id}").strip()
+    desc = str(cr.get("description") or "").strip()
+    md_text = f"# {ds_name}\n\nSource: {canon_url}\nCroissant: {cr_url}\n\n{desc}\n"
+    fields: List[Dict[str, Any]] = []
+    seen = set()
+    rsets = cr.get("recordSet") or []
+    if isinstance(rsets, dict):
+        rsets = [rsets]
+    for rs in rsets:
+        if not isinstance(rs, dict):
+            continue
+        rs_name = str(rs.get("name") or rs.get("@id") or "default")
+        flds = rs.get("field") or []
+        if isinstance(flds, dict):
+            flds = [flds]
+        for fl in flds:
+            if not isinstance(fl, dict):
+                continue
+            fname = str(fl.get("name") or fl.get("@id") or "").strip()
+            if "/" in fname:
+                fname = fname.rsplit("/", 1)[-1]
+            if not fname or fname in seen:
+                continue
+            seen.add(fname)
+            dt = fl.get("dataType") or "sc:Text"
+            if isinstance(dt, list):
+                dt = dt[0] if dt else "sc:Text"
+            fields.append({
+                "original_field": fname,
+                "data_type": str(dt),
+                "existing_description": str(fl.get("description") or ""),
+                "record_set": rs_name,
+                "source_dataset": canon_url,
+            })
+    return fields, ds_name, canon_url, md_text
+
+
 def is_kaggle_dataset(dataset_arg: str) -> bool:
     return "kaggle.com/datasets/" in (dataset_arg or "").lower()
 
@@ -479,7 +538,12 @@ def main() -> None:
     session = make_session()
     t0 = time.perf_counter()
 
-    if is_kaggle_dataset(args.dataset):
+    if is_openml_dataset(args.dataset):
+        repo_id = parse_openml_dataset_id(args.dataset)
+        print(f"[1/4] Fetching OpenML Croissant JSON-LD (https://www.openml.org/croissant/dataset/{repo_id})...", flush=True)
+        hub_meta = {"repo_id": f"openml/{repo_id}", "provider": "openml"}
+        fields, ds_name, ds_url, md_text = fetch_openml_croissant(session, repo_id, args.dataset)
+    elif is_kaggle_dataset(args.dataset):
         repo_id = parse_kaggle_dataset_id(args.dataset)
         print(f"[1/4] Fetching Kaggle Croissant JSON-LD & metadata for '{repo_id}'...", flush=True)
         hub_meta = {"repo_id": repo_id, "provider": "kaggle"}
