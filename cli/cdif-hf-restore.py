@@ -404,6 +404,8 @@ def main() -> None:
     p.add_argument("--link-threshold", type=float, default=0.72)
     p.add_argument("--markdown-output", default="", help="Optional path to save fetched dataset Markdown card")
     p.add_argument("--cdif-output", default="", help="Optional path to save restored CDIF 1.1 JSON-LD")
+    p.add_argument("--croissant-output", default="", help="Optional path to save ML-ready Semantic Croissant 1.1 JSON-LD (conformsTo croissant/1.1 + semantic_croissant/1.0)")
+    p.add_argument("--did", default=os.environ.get("CDIF_DID", ""), help="Optional W3C Decentralized Identifier (e.g. did:oyd:...) to anchor Semantic Croissant metadata")
     args = p.parse_args()
 
     session = make_session()
@@ -494,6 +496,108 @@ def main() -> None:
         c_path.parent.mkdir(parents=True, exist_ok=True)
         c_path.write_text(json.dumps(cdif_doc, indent=2, ensure_ascii=False), encoding="utf-8")
         print(f"\nSaved restored CDIF 1.1 JSON-LD ({len(design_vars)} variables) to {c_path}")
+
+    # Emit ML-ready Semantic Croissant 1.1 (http://mlcommons.org/croissant/1.1 + semantic_croissant/1.0)
+    cr_out_str = args.croissant_output
+    if not cr_out_str and args.cdif_output:
+        cp0 = Path(args.cdif_output)
+        base_stem = cp0.name[:-len(".cdif.jsonld")] if cp0.name.endswith(".cdif.jsonld") else cp0.stem
+        cr_out_str = str(cp0.with_name(f"{base_stem}.croissant.jsonld"))
+    if cr_out_str:
+        import base64 as _b64
+        import hashlib as _hl
+        from datetime import datetime as _dt, timezone as _tz
+
+        now_iso = _dt.now(_tz.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        schema_digest = _hl.sha256(
+            json.dumps([dv["original_field"] for dv in design_vars], ensure_ascii=False).encode("utf-8")
+        ).hexdigest()
+        unf6_str = "UNF:6:" + _b64.b64encode(bytes.fromhex(schema_digest)[:16]).decode("ascii")
+        gnn_model_id = args.hf_repo or args.weights_dir or "codata/cdif-leppard"
+
+        cr_fields = []
+        for dv in design_vars:
+            dt = str(dv.get("data_type") or "xsd:string")
+            cr_dt = (
+                "sc:Integer" if "int" in dt.lower() or "year" in dt.lower()
+                else ("sc:Float" if any(x in dt.lower() for x in ("float", "double", "decimal"))
+                      else ("sc:Boolean" if "bool" in dt.lower() else "sc:Text"))
+            )
+            f_node = {
+                "@type": "cr:Field",
+                "@id": f"restored_records/{dv['original_field']}",
+                "name": dv["original_field"],
+                "description": dv.get("definition") or "",
+                "dataType": cr_dt,
+                "schema:alternateName": [dv["canonical_variable"]] if dv.get("canonical_variable") else [],
+                **({"schema:unitText": dv["unit"]} if dv.get("unit") else {}),
+                "cdif:descriptionStatus": "machine_predicted",
+                "cdif:aiPrediction": {
+                    "cdif:modelIdentifier": f"{args.model} + {gnn_model_id}",
+                    "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability",
+                    "cdif:evaluationTimestamp": now_iso,
+                },
+            }
+            cr_fields.append(f_node)
+
+        croissant_doc = {
+            "@context": {
+                "@language": "en",
+                "@vocab": "https://schema.org/",
+                "sc": "https://schema.org/",
+                "cr": "http://mlcommons.org/croissant/",
+                "cdif": "https://w3id.org/cdif/core#",
+                "dct": "http://purl.org/dc/terms/",
+                "prov": "http://www.w3.org/ns/prov#",
+                "odrl": "http://www.w3.org/ns/odrl/2/",
+                "conformsTo": "dct:conformsTo",
+                "dataType": {"@id": "cr:dataType", "@type": "@vocab"},
+                "field": "cr:field",
+                "recordSet": "cr:recordSet",
+            },
+            "@type": "sc:Dataset",
+            "conformsTo": [
+                "http://mlcommons.org/croissant/1.1",
+                "https://w3id.org/cdif/semantic_croissant/1.0",
+            ],
+            "version": "1.0.0",
+            "name": ds_name,
+            "url": ds_url,
+            "description": f"Semantic Croissant 1.1 restored from {ds_url} via {args.model} and GNN ({gnn_model_id}).",
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "datePublished": now_iso,
+            "cdif:unf": unf6_str,
+            **({"cdif:did": args.did} if args.did else {}),
+            "odrl:hasPolicy": {
+                "@type": "odrl:Set",
+                "odrl:uid": f"urn:odrl:policy:{schema_digest[:16]}",
+                "odrl:permission": [
+                    {
+                        "odrl:target": ds_url,
+                        "odrl:action": ["odrl:use", "odrl:derive", "odrl:reproduce"],
+                        "odrl:duty": [
+                            {
+                                "odrl:action": "odrl:attribute",
+                                "odrl:attributedParty": args.did or ds_url,
+                            }
+                        ],
+                    }
+                ],
+            },
+            "recordSet": [
+                {
+                    "@type": "cr:RecordSet",
+                    "@id": "restored_records",
+                    "name": "restored_records",
+                    "description": f"Restored columns ({len(cr_fields)} fields) with LLM descriptions and {gnn_model_id} GNN unit predictions.",
+                    "field": cr_fields,
+                }
+            ],
+        }
+        cr_path = Path(cr_out_str)
+        cr_path.parent.mkdir(parents=True, exist_ok=True)
+        cr_path.write_text(json.dumps(croissant_doc, indent=2, ensure_ascii=False), encoding="utf-8")
+        print(f"Saved Semantic Croissant 1.1 ({len(cr_fields)} fields) to {cr_path}")
 
 
 if __name__ == "__main__":
