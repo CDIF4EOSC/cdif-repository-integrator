@@ -7,7 +7,7 @@
 | **Version / Maturity** | `1.0` (`draft`, `under-development`) |
 | **Building Block Register** | `cdif-building-block-register` |
 | **Composed CDIF 2.0 Modules** | `cdifCore/2.0`, `cdifDataDescription/2.0`, `cdifDataStructure/2.0`, `cdifCodelist/2.0`, `cdifProvenance/1.0` |
-| **External Standards** | MLCommons Croissant 1.0 (`cr:`), DDI-CDI 1.1 (`cdi:`), SSSOM (`sssom:`), W3C DID (`did:`), UNF-6 (`cdif:unf`), W3C Security (`sec:`) |
+| **External Standards** | MLCommons Croissant 1.1 (`cr:`), DDI-CDI 1.1 (`cdi:`), SSSOM (`sssom:`), W3C DID (`did:`), UNF-6 (`cdif:unf`), W3C Security (`sec:`) |
 
 ---
 

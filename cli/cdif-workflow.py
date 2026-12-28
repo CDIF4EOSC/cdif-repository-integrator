@@ -1945,9 +1945,10 @@ def build_star_schema_integration(
         },
         "@type": "sc:Dataset",
         "conformsTo": [
-            "http://mlcommons.org/croissant/1.0",
+            "http://mlcommons.org/croissant/1.1",
             "https://w3id.org/cdif/semantic_croissant/1.0",
         ],
+        "version": "1.0.0",
         "name": f"integrated_{integrated_path.parent.name}",
         "description": f"ML-ready Semantic Croissant dataset merging {len(source_aliases)} sources ({len(merged_rows):,} rows x {len(fieldnames)} columns), anchored on canonical SSSOM foreign keys.",
         "license": "https://creativecommons.org/licenses/by/4.0/",
