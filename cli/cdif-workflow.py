@@ -1721,14 +1721,22 @@ def build_star_schema_integration(
             if len(num_vals) >= 2:
                 stat_items.append({"@type": "cdi:Statistics", "cdif:typeOfStatistic": "standardDeviation", "cdif:value": round(_stats.stdev(num_vals), 6)})
 
+        orig_col_name = cp.get("original_column") or col_name
+        src_ds_url = cp.get("source_dataset", "")
+        src_alias_str = cp.get("source_alias", "")
         var_node: Dict[str, Any] = {
             "@id": var_id,
             "@type": ["cdi:InstanceVariable", "schema:PropertyValue"],
             "schema:name": col_name,
+            **({"schema:alternateName": [orig_col_name]} if orig_col_name and orig_col_name != col_name else {}),
             "cdif:role": cdif_role,
             "cdif:physicalDataType": phys_dt,
             "cdif:descriptionStatus": "source_verified" if col_name in ("cdif_sssom_geo_fk", "geo_label", "year") else "machine_predicted",
-            "prov:wasDerivedFrom": cp.get("source_dataset", ""),
+            "prov:wasDerivedFrom": {
+                "@id": src_ds_url,
+                "cdif:sourceAlias": src_alias_str,
+                "cdif:originalColumn": orig_col_name,
+            } if src_ds_url else "",
             "cdif:isDescribedByStatisticsCollection": {
                 "@type": "cdi:StatisticsCollection",
                 "cdif:hasStatistics": stat_items,
