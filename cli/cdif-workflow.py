@@ -1978,6 +1978,7 @@ def main() -> None:
     p.add_argument("--ollama-url", default=os.environ.get("OLLAMA_HOST", "http://10.147.18.24:11434"), help="Ollama endpoint URL for --restore-hf (default: $OLLAMA_HOST)")
     p.add_argument("--sparql", action="store_true", help="Export harvested datasets + SSSOM mappings as RDF Turtle (graph.ttl), generate SPARQL query (integrate.rq), and execute it")
     p.add_argument("--sparql-endpoint", default="", help="Optional remote SPARQL endpoint URL (e.g. QLever/Fuseki) to execute integrate.rq against")
+    p.add_argument("--graph-dir", default="", help="Optional directory to write RDF/SPARQL integration outputs (graph.ttl, integrate.rq, verify_star_merge.rq, observations_with_descriptions.rq, sparql_results.json, sparql_integrated.csv); defaults to --output-dir")
     p.add_argument("--qlever-endpoint", default=os.environ.get("QLEVER_ENDPOINT", ""), help="QLever SPARQL endpoint URL (e.g. http://localhost:7001); uploads graph.ttl via Graph Store Protocol and runs SPARQL verification against QLever")
     p.add_argument("--qlever-graph", default="https://w3id.org/cdif/graph/integrated", help="Named graph URI when loading graph.ttl into QLever (default: https://w3id.org/cdif/graph/integrated)")
     p.add_argument("--qlever-token", default=os.environ.get("QLEVER_ACCESS_TOKEN", ""), help="Optional QLever access token for write/update operations (default: $QLEVER_ACCESS_TOKEN)")
@@ -2209,9 +2210,11 @@ def main() -> None:
                         "description": prev.get("description") or r_desc,
                         "unit": prev.get("unit") or r_unit,
                     }
-        print(f"  Exporting RDF Turtle + running SPARQL integration across {len(loaded_tables)} datasets...", flush=True)
+        graph_dir = Path(args.graph_dir) if args.graph_dir else out_dir
+        graph_dir.mkdir(parents=True, exist_ok=True)
+        print(f"  Exporting RDF Turtle + running SPARQL integration across {len(loaded_tables)} datasets -> {graph_dir}...", flush=True)
         sparql_audit = export_rdf_and_sparql(
-            loaded_tables, ds_to_cols, pkg.get("sssom") or [], out_dir,
+            loaded_tables, ds_to_cols, pkg.get("sssom") or [], graph_dir,
             sparql_endpoint=args.sparql_endpoint,
             max_rdf_rows=args.sparql_max_rows,
             star_merge=star_merge,
