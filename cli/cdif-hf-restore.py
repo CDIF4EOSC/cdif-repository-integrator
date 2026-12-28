@@ -468,7 +468,14 @@ def fetch_hf_croissant_fields(session: Any, repo_id: str) -> Tuple[List[Dict[str
                 "existing_description": desc,
                 "source_dataset": ds_url,
             })
-    return fields_out, ds_name, ds_url
+    _PRESERVE_HF_KEYS = (
+        "creator", "author", "publisher", "citeAs", "citation", "keywords",
+        "sameAs", "dateCreated", "datePublished", "dateModified", "inLanguage",
+        "isAccessibleForFree", "license", "version", "alternateName",
+        "includedInDataCatalog", "thumbnailUrl", "distribution",
+    )
+    src_meta = {k: doc[k] for k in _PRESERVE_HF_KEYS if doc.get(k) not in (None, "", [])}
+    return fields_out, ds_name, ds_url, src_meta
 
 
 def restore_descriptions_with_llm(
@@ -645,7 +652,8 @@ def main() -> None:
         hub_meta = fetch_hf_hub_metadata(session, repo_id)
         md_body = fetch_hf_markdown(session, repo_id)
         md_text = format_hub_metadata_markdown(hub_meta) + md_body
-        fields, ds_name, ds_url = fetch_hf_croissant_fields(session, repo_id)
+        fields, ds_name, ds_url, src_meta = fetch_hf_croissant_fields(session, repo_id)
+        hub_meta["source_croissant_meta"] = src_meta
     if not fields:
         # Never fail when Croissant recordSet is absent — fetch public page HTML if needed
         # and generate dataset-level Semantic Croissant 1.1 + CDIF metadata from context.
