@@ -1660,9 +1660,12 @@ def build_star_schema_integration(
     bblocks_present = bblocks_root.is_dir()
     pk_cols = ["cdif_sssom_geo_fk", "year"] if base_is_panel else ["cdif_sssom_geo_fk"]
 
+    import statistics as _stats
+
     str_col_set = {sc["output_column"] for sc in string_columns}
     comp_positions: List[Dict[str, Any]] = []
     var_nodes: List[Dict[str, Any]] = []
+    total_merged = len(merged_rows)
     for pos_1based, col_name in enumerate(fieldnames, 1):
         cp = prov_by_col.get(col_name, {})
         var_id = f"#var_{pos_1based}_{re.sub(r'[^a-zA-Z0-9_]+', '_', col_name).strip('_')}"
@@ -1672,6 +1675,36 @@ def build_star_schema_integration(
             phys_dt = "xsd:string"
         else:
             phys_dt = "xsd:decimal"
+
+        # Compute real per-variable cdif:statistics from all merged rows
+        non_null_vals: List[str] = []
+        num_vals: List[float] = []
+        for r in merged_rows:
+            v = str(r.get(col_name) if r.get(col_name) is not None else "").strip()
+            if not v or v.upper() in ("NA", "NULL", "NONE", "NAN"):
+                continue
+            non_null_vals.append(v)
+            if phys_dt in ("xsd:decimal", "xsd:gYear"):
+                try:
+                    num_vals.append(float(v.replace(",", "")))
+                except ValueError:
+                    pass
+        nn = len(non_null_vals)
+        miss = total_merged - nn
+        var_stats: Dict[str, Any] = {
+            "nonNullCount": nn,
+            "missingCount": miss,
+            "percentMissing": round((miss / total_merged) * 100.0, 2) if total_merged else 0.0,
+            "distinctCount": len(set(non_null_vals)),
+        }
+        if num_vals:
+            var_stats["min"] = round(min(num_vals), 6)
+            var_stats["max"] = round(max(num_vals), 6)
+            var_stats["mean"] = round(_stats.fmean(num_vals), 6)
+            var_stats["median"] = round(_stats.median(num_vals), 6)
+            if len(num_vals) >= 2:
+                var_stats["stdev"] = round(_stats.stdev(num_vals), 6)
+
         var_nodes.append({
             "@id": var_id,
             "@type": ["cdi:InstanceVariable", "schema:PropertyValue"],
@@ -1679,6 +1712,7 @@ def build_star_schema_integration(
             "cdif:physicalDataType": phys_dt,
             "cdif:variableRole": cp.get("role", "measurement"),
             "prov:wasDerivedFrom": cp.get("source_dataset", ""),
+            "cdif:statistics": var_stats,
         })
         comp_positions.append({
             "@type": "cdi:ComponentPosition",
