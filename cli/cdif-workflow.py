@@ -950,13 +950,14 @@ def preprocess_dataset_for_integration(
     sha256: str,
     sssom_dim: Optional[Dict[str, Any]],
     out_dir: Path,
+    col_to_meta: Optional[Dict[str, Dict[str, str]]] = None,
 ) -> Dict[str, Any]:
-    """Pre-process an individual harvested dataset BEFORE cross-table integration:
-    1. Writes per-dataset `integrated_columns.json` (schema, datatypes, missingness).
-    2. Writes per-dataset `integrated_values.json` (all string/categorical values with
-       `xsd:string` datatype, `alternative_names`, and proposed dimension keys).
-    3. Materializes canonical keys (`cdif_sssom_geo_fk` + proposed categorical `cdif_<slug>_fk`
-       keys) directly into `processed.csv` for downstream joins.
+    """Pre-process an individual harvested dataset (--verbose debug mode) BEFORE integration:
+    Creates `processed/ds<N>/` containing:
+    1. `integrated_columns.json` (schema, XSD datatypes, cdif:valueRepresentation, missingness).
+    2. `integrated_values.json` (SQL DISTINCT unique string values, xsd:string, alternative_names, proposed keys).
+    3. `integrated_dataset.csv` (dataset enriched with canonical keys prepended).
+    4. `variables_catalog.md` (human-readable table of all columns, units, descriptions, distinct counts).
     """
     _geo_col_re = re.compile(
         r"^(country[\s_-]?name|country|entity|state[\s_-]?name|state|county|geoid|fips|municipality)$",
@@ -964,8 +965,7 @@ def preprocess_dataset_for_integration(
     )
     _yr_col_re = re.compile(r"^(year|yr|survey[\s_-]?year|obs[\s_-]?year)$", re.I)
 
-    ds_tail = re.sub(r"[^a-zA-Z0-9_-]+", "_", ds_url.rstrip("/").rsplit("/", 1)[-1]).strip("_")[:60] or f"dataset_{ds_index}"
-    ds_dir = out_dir / "processed" / f"ds{ds_index}_{ds_tail}"
+    ds_dir = out_dir / "processed" / f"ds{ds_index}"
     ds_dir.mkdir(parents=True, exist_ok=True)
 
     fk_map: Dict[str, str] = (sssom_dim or {}).get("val_to_fk") or {}
@@ -1045,15 +1045,18 @@ def preprocess_dataset_for_integration(
             if dim_candidate and fk_col and col != geo_col:
                 added_fk_specs.append((fk_col, col, slug))
             sorted_vals = sorted(counts.items(), key=lambda kv: (-kv[1], kv[0]))
+            distinct_sorted = sorted(counts.keys())
             string_columns.append({
                 "column": col,
                 "datatype": "xsd:string",
+                "sql_equivalent": f"SELECT DISTINCT \"{col}\" FROM ds{ds_index}",
                 "total_non_null": non_null,
-                "unique_count": uniq_cnt,
+                "distinct_count": uniq_cnt,
                 "cardinality_ratio": card_ratio,
                 "dimension_table_candidate": dim_candidate,
                 "proposed_dimension_table": f"dim_{slug}" if dim_candidate else None,
                 "proposed_key_column": fk_col,
+                "distinct_values": distinct_sorted[:500],
                 "values": [
                     {
                         "value": val,
@@ -1064,10 +1067,10 @@ def preprocess_dataset_for_integration(
                     }
                     for val, cnt in sorted_vals[:200]
                 ],
-                "truncated": uniq_cnt > 200,
+                "truncated": uniq_cnt > 500,
             })
 
-    # Materialize keys into processed.csv
+    # Materialize keys into integrated_dataset.csv
     added_key_cols: List[str] = []
     if geo_col and fk_map:
         added_key_cols.append("cdif_sssom_geo_fk")
@@ -1075,7 +1078,7 @@ def preprocess_dataset_for_integration(
         if fk_col not in added_key_cols and fk_col not in cols:
             added_key_cols.append(fk_col)
 
-    proc_csv_path = ds_dir / "processed.csv"
+    proc_csv_path = ds_dir / "integrated_dataset.csv"
     out_fieldnames = added_key_cols + list(cols)
     with proc_csv_path.open("w", encoding="utf-8", newline="") as f:
         w = csv.DictWriter(f, fieldnames=out_fieldnames)
@@ -1098,7 +1101,7 @@ def preprocess_dataset_for_integration(
     cols_json_path.write_text(json.dumps({
         "dataset": ds_url,
         "sha256": sha256,
-        "processed_csv": str(proc_csv_path),
+        "integrated_csv": str(proc_csv_path),
         "total_rows": total_rows,
         "added_key_columns": added_key_cols,
         "columns": col_entries,
@@ -1108,20 +1111,45 @@ def preprocess_dataset_for_integration(
     vals_json_path.write_text(json.dumps({
         "dataset": ds_url,
         "sha256": sha256,
-        "processed_csv": str(proc_csv_path),
+        "integrated_csv": str(proc_csv_path),
         "total_rows": total_rows,
         "string_columns_count": len(string_columns),
         "dimension_candidates_count": sum(1 for sc in string_columns if sc["dimension_table_candidate"]),
         "string_columns": string_columns,
     }, indent=2, ensure_ascii=False), encoding="utf-8")
 
+    # Write per-dataset variables_catalog.md
+    norm_meta = {_norm_col(k): v for k, v in (col_to_meta or {}).items()}
+    cat_lines = [
+        f"# Variable Catalog — `ds{ds_index}` (`{ds_url.rsplit('/', 1)[-1]}`)\n",
+        f"- **Source:** `{ds_url}`",
+        f"- **Rows:** {total_rows:,} | **Columns:** {len(col_entries)} | **Added Keys:** `{', '.join(added_key_cols) or '—'}`\n",
+        "| # | Predicate | Column | Datatype | Representation | Unit | Distinct | % Missing | Description |",
+        "|---:|---|---|---|---|---|---:|---:|---|",
+    ]
+    for ci, ce in enumerate(col_entries, 1):
+        cname = ce["column"]
+        pslug = _norm_col(cname) or "val"
+        m = norm_meta.get(pslug) or {}
+        unit_s = m.get("unit") or "—"
+        desc_s = (m.get("description") or f"Observed variable '{cname}'.").replace("|", "\\|")
+        rep_s = ce.get("cdif:valueRepresentation") or "—"
+        cat_lines.append(
+            f"| {ci} | `cdif:var_{pslug}` | `{cname.replace('|', '\\|')}` | `{ce['datatype']}` | "
+            f"`{rep_s}` | `{unit_s}` | {ce['unique_count']:,} | {ce['percent_missing']:.1f}% | {desc_s} |"
+        )
+    cat_md_path = ds_dir / "variables_catalog.md"
+    cat_md_path.write_text("\n".join(cat_lines) + "\n", encoding="utf-8")
+
     return {
+        "alias": f"ds{ds_index}",
         "dataset": ds_url,
         "sha256": sha256,
         "processed_dir": str(ds_dir),
-        "processed_csv": str(proc_csv_path),
+        "integrated_dataset_csv": str(proc_csv_path),
         "integrated_columns_json": str(cols_json_path),
         "integrated_values_json": str(vals_json_path),
+        "variables_catalog_md": str(cat_md_path),
         "added_key_columns": added_key_cols,
         "string_columns_count": len(string_columns),
         "row_count": total_rows,
@@ -2228,6 +2256,7 @@ def main() -> None:
     p.add_argument("--sparql-max-rows", type=int, default=2000, help="Max rows per dataset serialized to RDF Turtle when --sparql is set (default: 2000)")
     p.add_argument("--sparql-all-rows", action="store_true", help="Serialize ALL rows of every harvested dataset into RDF Turtle (lifts both --sparql-max-rows and the 100-row local Observation cap)")
     p.add_argument("--dry-run", action="store_true", help="Resolve download URLs and validate metadata without downloading data files")
+    p.add_argument("--verbose", "-v", action="store_true", help="Write per-dataset debug folders (processed/ds1, ds2, ...) with integrated_dataset.csv, integrated_columns.json, integrated_values.json (SQL DISTINCT), and variables_catalog.md")
     args = p.parse_args()
 
     vocab_info: Dict[str, Any] = {}
@@ -2343,19 +2372,41 @@ def main() -> None:
             flush=True,
         )
 
-    # Pre-process every dataset individually BEFORE cross-table integration:
-    # creates per-dataset integrated_columns.json, integrated_values.json, and processed.csv with keys.
+    # Pre-process every dataset individually when --verbose is set:
+    # creates processed/ds1, ds2, ... with integrated_dataset.csv, integrated_columns.json,
+    # integrated_values.json (SQL DISTINCT), and variables_catalog.md.
     preprocessed_datasets: List[Dict[str, Any]] = []
-    for ds_i, (ds_url, ds_cols, ds_rows) in enumerate(loaded_tables, 1):
-        pp = preprocess_dataset_for_integration(
-            ds_i, ds_url, ds_cols, ds_rows, ds_sha_map.get(ds_url, ""), sssom_dim, out_dir
-        )
-        preprocessed_datasets.append(pp)
-        print(
-            f"  [PRE-PROCESS] ds{ds_i} ({ds_url.rsplit('/', 1)[-1]}) -> "
-            f"added keys={pp['added_key_columns']} | {pp['processed_dir']}",
-            flush=True,
-        )
+    if args.verbose and loaded_tables:
+        col_to_meta_pp: Dict[str, Dict[str, str]] = {}
+        for v in vms:
+            u_txt = str(v.get("schema:unitText") or v.get("qudt:unit") or "").strip()
+            d_txt = str(v.get("schema:description") or "").strip()
+            if u_txt or d_txt:
+                for k_name in (v.get("schema:alternateName"), v.get("schema:name")):
+                    if k_name:
+                        col_to_meta_pp[str(k_name).strip()] = {"description": d_txt, "unit": u_txt}
+        for h in harvest_results:
+            for rv in ((h.get("hf_restore") or {}).get("restored_variables") or []):
+                r_name = str(rv.get("name") or "").strip()
+                r_desc = str(rv.get("description") or "").strip()
+                r_unit = str(rv.get("unit") or "").strip()
+                if r_name and (r_desc or r_unit):
+                    prev = col_to_meta_pp.get(r_name) or {}
+                    col_to_meta_pp[r_name] = {
+                        "description": prev.get("description") or r_desc,
+                        "unit": prev.get("unit") or r_unit,
+                    }
+        for ds_i, (ds_url, ds_cols, ds_rows) in enumerate(loaded_tables, 1):
+            pp = preprocess_dataset_for_integration(
+                ds_i, ds_url, ds_cols, ds_rows, ds_sha_map.get(ds_url, ""), sssom_dim, out_dir,
+                col_to_meta=col_to_meta_pp,
+            )
+            preprocessed_datasets.append(pp)
+            print(
+                f"  [PRE-PROCESS] ds{ds_i} ({ds_url.rsplit('/', 1)[-1]}) -> "
+                f"added keys={pp['added_key_columns']} | {pp['processed_dir']}",
+                flush=True,
+            )
 
     join_results: List[Dict[str, Any]] = []
     integrated_path: Optional[Path] = None
