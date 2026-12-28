@@ -656,6 +656,24 @@ def main() -> None:
                 "encodingFormat": "application/ld+json",
             })
 
+        # Extract real description & license from the fetched Markdown README (instead of generic placeholder)
+        md_body_clean = re.sub(r"^---\s*\n.*?\n---\s*\n", "", md_text, flags=re.S)
+        md_license = ""
+        m_fm = re.match(r"^---\s*\n(.*?)\n---", md_text, flags=re.S)
+        if m_fm:
+            m_lic = re.search(r"(?m)^license:\s*['\"]?([^\s'\"]+)", m_fm.group(1))
+            if m_lic:
+                md_license = m_lic.group(1).strip()
+        md_desc_paras = []
+        for block in re.split(r"\n\s*\n", md_body_clean):
+            b = block.strip()
+            if not b or b.startswith("#") or b.startswith("```") or b.startswith("|") or b.startswith("![") or b.startswith("[![") or b.startswith("---"):
+                continue
+            md_desc_paras.append(re.sub(r"\s+", " ", b))
+            if len(" ".join(md_desc_paras)) >= 200:
+                break
+        real_desc = (" ".join(md_desc_paras))[:600] if md_desc_paras else f"Semantic Croissant 1.1 restored from {ds_url} via {args.model} and GNN ({gnn_model_id})."
+
         croissant_doc = {
             "@context": {
                 "@language": "en",
@@ -679,8 +697,8 @@ def main() -> None:
             "version": "1.0.0",
             "name": ds_name,
             "url": ds_url,
-            "description": f"Semantic Croissant 1.1 restored from {ds_url} via {args.model} and GNN ({gnn_model_id}).",
-            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "description": real_desc,
+            "license": md_license or "https://creativecommons.org/licenses/by/4.0/",
             "datePublished": now_iso,
             "cdif:unf": unf6_str,
             **({"cdif:did": args.did} if args.did else {}),
