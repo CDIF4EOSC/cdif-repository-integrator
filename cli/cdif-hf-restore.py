@@ -533,7 +533,7 @@ def main() -> None:
                 **({"schema:unitText": dv["unit"]} if dv.get("unit") else {}),
                 "cdif:descriptionStatus": "machine_predicted",
                 "cdif:aiPrediction": {
-                    "cdif:modelIdentifier": f"{args.model} + {gnn_model_id}",
+                    "cdif:modelIdentifier": [args.model, gnn_model_id],
                     "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability",
                     "cdif:evaluationTimestamp": now_iso,
                 },

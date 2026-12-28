@@ -148,7 +148,12 @@ $defs:
       - cdif:scoreCalibrationStatus
     properties:
       'cdif:modelIdentifier':
-        type: string
+        oneOf:
+          - type: string
+          - type: array
+            items:
+              type: string
+            minItems: 1
       'cdif:modelVersion':
         type: string
       'cdif:bridgeScore':
