@@ -75,7 +75,7 @@ def main() -> None:
     p.add_argument("--model", default="gemma4:31b-cloud", help="Ollama model (default: gemma4:31b-cloud)")
     p.add_argument("--ollama-url", default=os.environ.get("OLLAMA_HOST", "http://10.147.18.19:11435"), help="Ollama endpoint URL (default: $OLLAMA_HOST)")
     p.add_argument("--did", default=os.environ.get("CDIF_DID", ""), help="Optional W3C DID anchor")
-    p.add_argument("--resume", action="store_true", help="Skip datasets whose .croissant.jsonld already exists in --output")
+    p.add_argument("--overwrite", action="store_true", help="Re-process datasets even if .croissant.jsonld already exists in --output (default: skip existing)")
     args = p.parse_args()
 
     out_dir = Path(args.output)
@@ -95,7 +95,7 @@ def main() -> None:
         cr_out = out_dir / f"{slug}.croissant.jsonld"
         md_out = out_dir / f"{slug}.md"
 
-        if args.resume and cr_out.exists():
+        if (not args.overwrite) and cr_out.exists():
             print(f"[{idx}/{len(ds_urls)}] [SKIP] {slug} (already exists)", flush=True)
             summary.append({"url": url, "slug": slug, "status": "skipped_existing", "croissant": str(cr_out)})
             continue
