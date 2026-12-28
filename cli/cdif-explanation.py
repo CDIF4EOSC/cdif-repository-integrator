@@ -197,9 +197,10 @@ def explain_with_ollama(
             "stream": False,
             "options": {"temperature": 0.15},
         },
-        timeout=90,
+        timeout=120,
     )
-    r.raise_for_status()
+    if not r.ok:
+        raise RuntimeError(f"Ollama HTTP {r.status_code}: {r.text[:400]}")
     return ((r.json().get("message") or {}).get("content") or "").strip()
 
 
@@ -256,9 +257,29 @@ def main() -> None:
         else:
             failed.append(entry)
 
-    joins_ok = [j for j in (audit.get("join_validations") or []) if j.get("status") == "JOIN_SUCCEEDED"]
+    joins_ok = [
+        {
+            "left": j.get("left"),
+            "right": j.get("right"),
+            "join_key": j.get("join_key"),
+            "cardinality": j.get("cardinality"),
+            "overlap_count": j.get("overlap_count"),
+            "overlap_pct": j.get("overlap_pct"),
+            "reason": j.get("reason"),
+        }
+        for j in (audit.get("join_validations") or [])
+        if j.get("status") == "JOIN_SUCCEEDED"
+    ]
     joins_refused = [j for j in (audit.get("join_validations") or []) if j.get("status") != "JOIN_SUCCEEDED"]
     sparql_info = audit.get("cdif:sparqlIntegration") or {}
+    sm = audit.get("cdif:starSchemaMerge") or {}
+    sm_compact = {
+        "row_count": sm.get("row_count"),
+        "column_count": sm.get("column_count"),
+        "merged_datasets_count": sm.get("merged_datasets_count"),
+        "source_aliases": sm.get("source_aliases"),
+        "overlapping_concept_warnings_count": sm.get("overlapping_concept_warnings_count"),
+    } if sm else None
 
     print(f"[1/2] Summarizing workflow audit & integrated data in '{int_dir}'...", flush=True)
     csv_stats = summarize_integrated_csv(int_dir / "integrated_dataset.csv")
@@ -277,9 +298,12 @@ def main() -> None:
             "status": sparql_info.get("status"),
             "approx_triples": sparql_info.get("approx_triples"),
             "result_row_count": sparql_info.get("result_row_count"),
-            "star_merge_verification": sparql_info.get("star_merge_verification"),
+            "star_merge_verification": {
+                k: v for k, v in (sparql_info.get("star_merge_verification") or {}).items()
+                if k != "sample_verified"
+            },
         } if sparql_info else None,
-        "star_schema_merge": audit.get("cdif:starSchemaMerge"),
+        "star_schema_merge": sm_compact,
         "consistency_audit": audit.get("cdif:consistencyAudit"),
         "empirical_summary": csv_stats,
     }
