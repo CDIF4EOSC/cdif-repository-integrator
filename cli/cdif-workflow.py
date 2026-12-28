@@ -1520,11 +1520,133 @@ def build_star_schema_integration(
         "shared_value_domains": shared_domains,
     }, indent=2, ensure_ascii=False), encoding="utf-8")
 
+    # 8. Emit official CDIF Building Blocks JSON-LD descriptor (integrated_dataset.cdif.jsonld)
+    #    reusing cdifCore, cdifDataDescription, cdifDataStructure, cdifCodelist, cdifProvenance
+    #    from the Cross-Domain-Interoperability-Framework/metadataBuildingBlocks submodule.
+    bblocks_root = Path(__file__).resolve().parent.parent / "metadataBuildingBlocks"
+    bblocks_present = bblocks_root.is_dir()
+    pk_cols = ["cdif_sssom_geo_fk", "year"] if base_is_panel else ["cdif_sssom_geo_fk"]
+
+    str_col_set = {sc["output_column"] for sc in string_columns}
+    comp_positions: List[Dict[str, Any]] = []
+    var_nodes: List[Dict[str, Any]] = []
+    for pos_1based, col_name in enumerate(fieldnames, 1):
+        cp = prov_by_col.get(col_name, {})
+        var_id = f"#var_{pos_1based}_{re.sub(r'[^a-zA-Z0-9_]+', '_', col_name).strip('_')}"
+        if col_name == "year":
+            phys_dt = "xsd:gYear"
+        elif col_name in str_col_set or col_name in ("cdif_sssom_geo_fk", "geo_label"):
+            phys_dt = "xsd:string"
+        else:
+            phys_dt = "xsd:decimal"
+        var_nodes.append({
+            "@id": var_id,
+            "@type": ["cdi:InstanceVariable", "schema:PropertyValue"],
+            "schema:name": col_name,
+            "cdif:physicalDataType": phys_dt,
+            "cdif:variableRole": cp.get("role", "measurement"),
+            "prov:wasDerivedFrom": cp.get("source_dataset", ""),
+        })
+        comp_positions.append({
+            "@type": "cdi:ComponentPosition",
+            "cdif:indexes": {"@id": var_id},
+            "cdif:value": pos_1based,
+        })
+
+    # Build cdif:hasForeignKey entries (geo FK -> dim_geo.sssom.tsv + categorical dim candidates)
+    fk_nodes: List[Dict[str, Any]] = [
+        {
+            "@type": "cdif:PrimaryKey",
+            "schema:name": "cdif_sssom_geo_fk",
+            "cdif:references": sssom_dim["sssom_path"],
+            "cdif:keyColumns": ["cdif_sssom_geo_fk"],
+        }
+    ]
+    codelist_schemes: List[Dict[str, Any]] = []
+    for sc in string_columns:
+        if not sc.get("dimension_table_candidate"):
+            continue
+        scheme_id = f"#{sc['proposed_dimension_table']}"
+        if sc["output_column"] != "cdif_sssom_geo_fk":
+            fk_nodes.append({
+                "@type": "cdif:PrimaryKey",
+                "schema:name": sc["proposed_key_column"],
+                "cdif:references": scheme_id,
+                "cdif:keyColumns": [sc["output_column"]],
+            })
+        codelist_schemes.append({
+            "@id": scheme_id,
+            "@type": "skos:ConceptScheme",
+            "schema:name": sc["proposed_dimension_table"],
+            "cdif:sourceColumn": sc["output_column"],
+            "skos:hasTopConcept": [
+                {
+                    "@id": v["proposed_key"],
+                    "@type": "skos:Concept",
+                    "skos:prefLabel": v["value"],
+                    **({"skos:altLabel": v["alternative_names"]} if v.get("alternative_names") else {}),
+                    "cdif:statistics": {"observationCount": v["count"]},
+                }
+                for v in sc["values"][:50]
+            ],
+        })
+
+    cdif_bblocks_doc = {
+        "@context": {
+            "schema": "https://schema.org/",
+            "cdif": "https://w3id.org/cdif/core#",
+            "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+            "prov": "http://www.w3.org/ns/prov#",
+            "skos": "http://www.w3.org/2004/02/skos/core#",
+            "dqv": "http://www.w3.org/ns/dqv#",
+            "xsd": "http://www.w3.org/2001/XMLSchema#",
+        },
+        "@id": f"file://{integrated_path}",
+        "@type": ["schema:Dataset", "cdi:TabularTextDataSet"],
+        "schema:name": integrated_path.name,
+        "schema:encodingFormat": "text/csv",
+        "cdif:characterSet": "UTF-8",
+        "dcterms:conformsTo": [
+            "https://w3id.org/cdif/bblocks/cdifCore",
+            "https://w3id.org/cdif/bblocks/cdifDataDescription",
+            "https://w3id.org/cdif/bblocks/cdifDataStructure",
+            "https://w3id.org/cdif/bblocks/cdifCodelist",
+            "https://w3id.org/cdif/bblocks/cdifProvenance",
+        ],
+        "cdif:metadataBuildingBlocksSubmodule": str(bblocks_root) if bblocks_present else "not_initialized",
+        "cdif:statistics": {
+            "rowCount": len(merged_rows),
+            "columnCount": len(fieldnames),
+            "mergedDatasetsCount": len(source_aliases),
+            "stringColumnsCount": len(string_columns),
+            "dimensionCandidatesCount": len(codelist_schemes),
+        },
+        "cdif:hasPrimaryKey": {
+            "@type": "cdif:PrimaryKey",
+            "cdif:keyColumns": pk_cols,
+        },
+        "cdif:hasForeignKey": fk_nodes,
+        "cdif:isStructuredBy": {
+            "@type": "cdi:WideDataStructure",
+            "cdi:has_DataStructureComponent": comp_positions,
+        },
+        "schema:variableMeasured": var_nodes,
+        "cdif:codelists": codelist_schemes,
+        "prov:wasGeneratedBy": {
+            "@type": "prov:Activity",
+            "schema:name": "CDIF Star-Schema Multi-Table Integration",
+            "prov:used": [m["dataset"] for m in source_aliases.values()],
+        },
+    }
+    cdif_bblocks_path = out_dir / "integrated_dataset.cdif.jsonld"
+    cdif_bblocks_path.write_text(json.dumps(cdif_bblocks_doc, indent=2, ensure_ascii=False), encoding="utf-8")
+
     return {
         "output_csv": str(integrated_path),
         "output_sha256": sha256_file(integrated_path),
         "column_provenance_json": str(prov_path),
         "integrated_values_json": str(values_path),
+        "cdif_bblocks_jsonld": str(cdif_bblocks_path),
         "row_count": len(merged_rows),
         "column_count": len(fieldnames),
         "merged_datasets_count": len(source_aliases),
