@@ -416,6 +416,53 @@ def main() -> None:
         print(f"[1/4] Fetching Kaggle Croissant JSON-LD & metadata for '{repo_id}'...", flush=True)
         hub_meta = {"repo_id": repo_id, "provider": "kaggle"}
         fields, ds_name, ds_url, md_text = fetch_kaggle_croissant(session, repo_id, args.dataset)
+    elif "huggingface.co/" in args.dataset and "/datasets/" not in args.dataset:
+        # Hugging Face Model repo (e.g. https://huggingface.co/codata/cdif-leppard)
+        repo_id = args.dataset.split("huggingface.co/", 1)[1].strip("/").split("/tree/")[0].split("/blob/")[0]
+        print(f"[1/4] Fetching HF Model metadata, README & Parquet/file schema for '{repo_id}'...", flush=True)
+        m_api = session.get(f"https://huggingface.co/api/models/{repo_id}", timeout=20)
+        m_api.raise_for_status()
+        m_info = m_api.json() or {}
+        ds_name = repo_id.split("/")[-1]
+        ds_url = f"https://huggingface.co/{repo_id}"
+        hub_meta = {
+            "repo_id": repo_id,
+            "provider": "huggingface_model",
+            "downloads": m_info.get("downloads"),
+            "likes": m_info.get("likes"),
+        }
+        rm = session.get(f"https://huggingface.co/{repo_id}/raw/main/README.md", timeout=20)
+        md_text = rm.text if rm.ok else f"# {repo_id}\n"
+        siblings = [s.get("rfilename", "") for s in (m_info.get("siblings") or []) if isinstance(s, dict)]
+        fields = []
+        pq_file = next((s for s in siblings if s.endswith(".parquet")), None)
+        if pq_file:
+            try:
+                from huggingface_hub import hf_hub_download  # type: ignore
+                import pyarrow.parquet as pq  # type: ignore
+                local_pq = hf_hub_download(repo_id=repo_id, filename=pq_file, repo_type="model")
+                schema = pq.read_schema(local_pq)
+                for fld in schema:
+                    dt = str(fld.type)
+                    xsd = "xsd:integer" if "int" in dt else ("xsd:double" if ("float" in dt or "double" in dt) else ("xsd:boolean" if "bool" in dt else "xsd:string"))
+                    fields.append({
+                        "record_set": pq_file,
+                        "original_field": fld.name,
+                        "data_type": xsd,
+                        "existing_description": "",
+                        "source_dataset": ds_url,
+                    })
+            except Exception:
+                pass
+        if not fields:
+            for s in siblings[:30]:
+                fields.append({
+                    "record_set": "model_files",
+                    "original_field": s,
+                    "data_type": "xsd:string",
+                    "existing_description": f"Repository artifact `{s}` in {repo_id}",
+                    "source_dataset": ds_url,
+                })
     else:
         repo_id = parse_hf_dataset_id(args.dataset)
         print(f"[1/4] Fetching Hub metadata, Markdown card & Croissant JSON-LD for '{repo_id}'...", flush=True)
