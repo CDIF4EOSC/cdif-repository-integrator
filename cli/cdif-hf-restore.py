@@ -553,6 +553,16 @@ def main() -> None:
                 }
                 for p in hub_meta["papers"]
             ]
+        if args.markdown_output:
+            mp = Path(args.markdown_output)
+            cdif_doc["schema:isBasedOn"] = [
+                {
+                    "@type": "schema:CreativeWork",
+                    "schema:name": mp.name,
+                    "schema:contentUrl": str(mp),
+                    "schema:encodingFormat": ["text/markdown"],
+                }
+            ]
         c_path = Path(args.cdif_output)
         c_path.parent.mkdir(parents=True, exist_ok=True)
         c_path.write_text(json.dumps(cdif_doc, indent=2, ensure_ascii=False), encoding="utf-8")
@@ -616,6 +626,26 @@ def main() -> None:
             }
             cr_fields.append(f_node)
 
+        cr_dist: List[Dict[str, Any]] = []
+        if args.markdown_output:
+            mp = Path(args.markdown_output)
+            cr_dist.append({
+                "@type": "cr:FileObject",
+                "@id": "readme_markdown_card",
+                "name": mp.name,
+                "contentUrl": str(mp),
+                "encodingFormat": "text/markdown",
+            })
+        if args.cdif_output:
+            cp_link = Path(args.cdif_output)
+            cr_dist.append({
+                "@type": "cr:FileObject",
+                "@id": "cdif_metadata_jsonld",
+                "name": cp_link.name,
+                "contentUrl": str(cp_link),
+                "encodingFormat": "application/ld+json",
+            })
+
         croissant_doc = {
             "@context": {
                 "@language": "en",
@@ -644,6 +674,8 @@ def main() -> None:
             "datePublished": now_iso,
             "cdif:unf": unf6_str,
             **({"cdif:did": args.did} if args.did else {}),
+            **({"distribution": cr_dist} if cr_dist else {}),
+            **({"isBasedOn": [{"@type": "CreativeWork", "name": Path(args.markdown_output).name, "url": str(Path(args.markdown_output))}]} if args.markdown_output else {}),
             "odrl:hasPolicy": {
                 "@type": "odrl:Set",
                 "odrl:uid": f"urn:odrl:policy:{schema_digest[:16]}",
@@ -674,6 +706,17 @@ def main() -> None:
         cr_path.parent.mkdir(parents=True, exist_ok=True)
         cr_path.write_text(json.dumps(croissant_doc, indent=2, ensure_ascii=False), encoding="utf-8")
         print(f"Saved Semantic Croissant 1.1 ({len(cr_fields)} fields) to {cr_path}")
+
+    # Append cross-links to the saved Markdown card (if --markdown-output was provided)
+    if args.markdown_output and (args.cdif_output or cr_out_str):
+        mp = Path(args.markdown_output)
+        if mp.exists():
+            footer = ["\n\n---\n\n## Generated Metadata Artifacts\n"]
+            if args.cdif_output:
+                footer.append(f"- **CDIF JSON-LD:** `{args.cdif_output}`")
+            if cr_out_str:
+                footer.append(f"- **Semantic Croissant 1.1:** `{cr_out_str}`")
+            mp.write_text(mp.read_text(encoding="utf-8") + "\n".join(footer) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
