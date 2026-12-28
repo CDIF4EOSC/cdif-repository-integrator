@@ -1,0 +1,149 @@
+#!/usr/bin/env python3
+"""Batch-restore Dataverse datasets from a sitemap.xml using cli/cdif-hf-restore.py --download,
+emitting CDIF 1.1 JSON-LD, Semantic Croissant 1.1, and linked Markdown cards into --output."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import re
+import subprocess
+import sys
+import time
+import xml.etree.ElementTree as ET
+from pathlib import Path
+from typing import Any, Dict, List
+from urllib.parse import unquote
+
+import requests
+
+
+def fetch_sitemap_dataset_urls(sitemap_url: str, limit: int = 10) -> List[str]:
+    """Parse a Dataverse sitemap.xml (or sitemapindex) and return up to `limit` dataset URLs."""
+    sess = requests.Session()
+    sess.headers.update({"User-Agent": "cdif-sitemap-batch/1.0"})
+    r = sess.get(sitemap_url, timeout=30)
+    r.raise_for_status()
+    root = ET.fromstring(r.content)
+
+    # Handle sitemapindex -> child sitemaps if present
+    ns_strip = lambda tag: tag.split("}", 1)[-1]
+    urls: List[str] = []
+
+    def _collect(xml_root: ET.Element) -> None:
+        for elem in xml_root.iter():
+            if ns_strip(elem.tag) == "loc" and elem.text:
+                u = elem.text.strip()
+                if "dataset.xhtml" in u and "persistentId=" in u:
+                    urls.append(u)
+                    if len(urls) >= limit:
+                        return
+
+    if ns_strip(root.tag) == "sitemapindex":
+        child_sitemaps = [
+            elem.text.strip()
+            for elem in root.iter()
+            if ns_strip(elem.tag) == "loc" and elem.text
+        ]
+        for sm in child_sitemaps:
+            if len(urls) >= limit:
+                break
+            cr = sess.get(sm, timeout=30)
+            if cr.ok:
+                _collect(ET.fromstring(cr.content))
+    else:
+        _collect(root)
+
+    return urls[:limit]
+
+
+def _slug_from_url(url: str, idx: int) -> str:
+    m = re.search(r"persistentId=([^&]+)", url, re.I)
+    raw = unquote(m.group(1)) if m else f"dataset_{idx}"
+    return re.sub(r"[^a-zA-Z0-9._-]+", "_", raw).strip("_") or f"dataset_{idx}"
+
+
+def main() -> None:
+    p = argparse.ArgumentParser(
+        description="Batch-restore Dataverse datasets from sitemap.xml with --download into Semantic Croissant 1.1 + CDIF."
+    )
+    p.add_argument("--sitemap", default="https://dataverse.nl/sitemap.xml", help="Dataverse sitemap.xml URL (default: https://dataverse.nl/sitemap.xml)")
+    p.add_argument("--limit", "-n", type=int, default=10, help="Max datasets to process from sitemap (default: 10)")
+    p.add_argument("--output", "-o", default="/tmp/1.1", help="Output directory for .croissant.jsonld, .cdif.jsonld, and .md files (default: /tmp/1.1)")
+    p.add_argument("--hf-repo", default="codata/cdif-leppard", help="GNN HF repo (default: codata/cdif-leppard)")
+    p.add_argument("--model", default="gemma4:31b-cloud", help="Ollama model (default: gemma4:31b-cloud)")
+    p.add_argument("--ollama-url", default=os.environ.get("OLLAMA_HOST", "http://10.147.18.19:11435"), help="Ollama endpoint URL (default: $OLLAMA_HOST)")
+    p.add_argument("--did", default=os.environ.get("CDIF_DID", ""), help="Optional W3C DID anchor")
+    p.add_argument("--resume", action="store_true", help="Skip datasets whose .croissant.jsonld already exists in --output")
+    args = p.parse_args()
+
+    out_dir = Path(args.output)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    restore_script = Path(__file__).resolve().parent / "cdif-hf-restore.py"
+
+    print(f"[1/2] Fetching dataset URLs from {args.sitemap} (limit={args.limit})...", flush=True)
+    ds_urls = fetch_sitemap_dataset_urls(args.sitemap, limit=args.limit)
+    print(f"  Found {len(ds_urls)} dataset URL(s).", flush=True)
+
+    summary: List[Dict[str, Any]] = []
+    t_all = time.perf_counter()
+
+    for idx, url in enumerate(ds_urls, 1):
+        slug = _slug_from_url(url, idx)
+        cdif_out = out_dir / f"{slug}.cdif.jsonld"
+        cr_out = out_dir / f"{slug}.croissant.jsonld"
+        md_out = out_dir / f"{slug}.md"
+
+        if args.resume and cr_out.exists():
+            print(f"[{idx}/{len(ds_urls)}] [SKIP] {slug} (already exists)", flush=True)
+            summary.append({"url": url, "slug": slug, "status": "skipped_existing", "croissant": str(cr_out)})
+            continue
+
+        print(f"[{idx}/{len(ds_urls)}] Processing {url} -> {cr_out.name}", flush=True)
+        t0 = time.perf_counter()
+        cmd = [
+            sys.executable, str(restore_script),
+            "--dataset", url,
+            "--download",
+            "--hf-repo", args.hf_repo,
+            "--model", args.model,
+            "--ollama-url", args.ollama_url,
+            "--cdif-output", str(cdif_out),
+            "--croissant-output", str(cr_out),
+            "--markdown-output", str(md_out),
+        ]
+        if args.did:
+            cmd += ["--did", args.did]
+        proc = subprocess.run(cmd, capture_output=True, text=True)
+        dt = round(time.perf_counter() - t0, 2)
+        ok = (proc.returncode == 0) and cr_out.exists()
+        status = "ok" if ok else "failed"
+        err_tail = (proc.stderr or proc.stdout or "").strip().splitlines()[-1] if not ok else ""
+        print(f"  -> [{status.upper()}] {slug} ({dt}s)" + (f" | {err_tail}" if err_tail else ""), flush=True)
+        summary.append({
+            "url": url,
+            "slug": slug,
+            "status": status,
+            "duration_seconds": dt,
+            "croissant": str(cr_out) if cr_out.exists() else "",
+            "cdif": str(cdif_out) if cdif_out.exists() else "",
+            "markdown": str(md_out) if md_out.exists() else "",
+            "error": err_tail,
+        })
+
+    sum_path = out_dir / "batch_summary.json"
+    sum_path.write_text(json.dumps({
+        "sitemap": args.sitemap,
+        "limit": args.limit,
+        "output_dir": str(out_dir),
+        "total_duration_seconds": round(time.perf_counter() - t_all, 2),
+        "succeeded": sum(1 for s in summary if s["status"] == "ok"),
+        "failed": sum(1 for s in summary if s["status"] == "failed"),
+        "results": summary,
+    }, indent=2, ensure_ascii=False), encoding="utf-8")
+    print(f"\n[2/2] Batch complete: {sum(1 for s in summary if s['status'] == 'ok')}/{len(summary)} succeeded -> {sum_path}")
+
+
+if __name__ == "__main__":
+    main()
