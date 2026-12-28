@@ -204,6 +204,225 @@ def explain_with_ollama(
     return ((r.json().get("message") or {}).get("content") or "").strip()
 
 
+def generate_datalegend_sparql_queries(
+    int_dir: Path,
+    question: str,
+    ollama_url: str,
+    model: str,
+) -> List[Dict[str, str]]:
+    """Generate CLARIAH/datalegend-sparql-queries (grlc-annotated) .rq files in
+    <int_dir>/sparql_queries/ using the actual predicates present in graph.ttl."""
+    q_dir = int_dir / "sparql_queries"
+    q_dir.mkdir(parents=True, exist_ok=True)
+
+    # Extract actual cdif:var_* predicates from graph.ttl (fast regex scan)
+    ttl_path = int_dir / "graph.ttl"
+    sample_preds: List[str] = []
+    if ttl_path.exists():
+        with ttl_path.open(encoding="utf-8", errors="ignore") as f:
+            for line in f:
+                if " a rdf:Property ;" in line:
+                    m = re.match(r"^(cdif:var_\S+)", line)
+                    if m and m.group(1) not in sample_preds:
+                        sample_preds.append(m.group(1))
+                        if len(sample_preds) >= 40:
+                            break
+
+    static_queries: List[Tuple[str, str, str]] = [
+        (
+            "01_us_vs_europe_life_expectancy_and_spending.rq",
+            "Compare US vs. European countries on life expectancy and healthcare expenditure (2000+)",
+            """#+ summary: Compare US vs. European countries on life expectancy and healthcare spending (2000+)
+#+ description: Aggregates yearly country-level observations from graph.ttl (cdif:geoLevel "country") to compare average life expectancy and healthcare expenditure (% of GDP).
+#+ tags:
+#+   - cdif
+#+   - life-expectancy
+#+   - healthcare-expenditure
+#+ method: GET
+#+ pagination: 100
+
+PREFIX cdif: <https://w3id.org/cdif/core#>
+PREFIX geo: <https://w3id.org/cdif/geo/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?geoEntity ?geoLabel
+       (COUNT(?year) AS ?years)
+       (AVG(?le) AS ?avg_life_expectancy_yr)
+       (AVG(?he) AS ?avg_health_exp_pct_gdp)
+WHERE {
+  VALUES ?geoEntity {
+    geo:united_states geo:france geo:germany geo:netherlands geo:sweden
+    geo:switzerland geo:spain geo:italy geo:united_kingdom geo:poland
+    geo:belgium geo:austria geo:norway geo:denmark geo:finland geo:ireland
+    geo:portugal geo:greece geo:czechia geo:slovakia geo:slovenia geo:ukraine
+  }
+  ?obs a cdif:Observation ;
+       cdif:geoEntity ?geoEntity ;
+       cdif:geoLevel "country" ;
+       cdif:geoLabel ?geoLabel ;
+       cdif:observationYear ?year ;
+       cdif:var_lifeexpect ?le .
+  OPTIONAL { ?obs cdif:var_healthexp ?he }
+  FILTER (?year >= "2000"^^xsd:gYear)
+}
+GROUP BY ?geoEntity ?geoLabel
+ORDER BY DESC(?avg_life_expectancy_yr)
+""",
+        ),
+        (
+            "02_mortality_indicators_with_descriptions.rq",
+            "Country-year mortality and life expectancy observations joined with variable descriptions and units",
+            """#+ summary: Mortality indicators and life expectancy with variable descriptions and units
+#+ description: Joins cdif:Observation measurements with rdf:Property schema:name, schema:description, and schema:unitText metadata.
+#+ tags:
+#+   - cdif
+#+   - mortality
+#+   - metadata
+#+ method: GET
+#+ pagination: 100
+
+PREFIX cdif: <https://w3id.org/cdif/core#>
+PREFIX schema: <https://schema.org/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?geoEntity ?geoLabel ?year ?varName ?value ?unit ?varDescription
+WHERE {
+  VALUES ?prop {
+    cdif:var_lifeexpect
+    cdif:var_healthexp
+    cdif:var_infantmortality
+    cdif:var_under5mortality
+    cdif:var_maternalmortality
+  }
+  ?obs a cdif:Observation ;
+       cdif:geoEntity ?geoEntity ;
+       cdif:geoLevel "country" ;
+       cdif:geoLabel ?geoLabel ;
+       cdif:observationYear ?year ;
+       ?prop ?value .
+  ?prop a rdf:Property ;
+        schema:name ?varName ;
+        schema:description ?varDescription .
+  OPTIONAL { ?prop schema:unitText ?unit }
+  FILTER (?year >= "2015"^^xsd:gYear)
+}
+ORDER BY ?geoEntity DESC(?year) ?varName
+LIMIT 200
+""",
+        ),
+        (
+            "03_cross_dataset_entity_coverage.rq",
+            "Count distinct source datasets linked to each canonical country entity",
+            """#+ summary: Cross-dataset entity coverage (country-level)
+#+ description: Verifies how many distinct source datasets link to each canonical cdif:geoEntity via cdif:EntitySummary.
+#+ tags:
+#+   - cdif
+#+   - provenance
+#+   - verification
+#+ method: GET
+#+ pagination: 100
+
+PREFIX cdif: <https://w3id.org/cdif/core#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+
+SELECT ?geoEntity (SAMPLE(?lbl) AS ?label) (COUNT(DISTINCT ?ds) AS ?dataset_count) (SUM(?obs) AS ?total_observations)
+WHERE {
+  ?s a cdif:EntitySummary ;
+     prov:wasDerivedFrom ?ds ;
+     cdif:geoEntity ?geoEntity ;
+     cdif:geoLevel "country" ;
+     cdif:geoLabel ?lbl ;
+     cdif:observationCount ?obs .
+}
+GROUP BY ?geoEntity
+HAVING (COUNT(DISTINCT ?ds) >= 2)
+ORDER BY DESC(?dataset_count) DESC(?total_observations)
+""",
+        ),
+        (
+            "04_country_profile_by_param.rq",
+            "Parameterized grlc query returning all observations and descriptions for a given country (? _country_iri)",
+            """#+ summary: Full country profile with variable descriptions and units
+#+ description: Parameterized grlc query — pass ?_country_iri (e.g. https://w3id.org/cdif/geo/netherlands) to retrieve all observations across all integrated datasets.
+#+ tags:
+#+   - cdif
+#+   - country-profile
+#+ method: GET
+#+ pagination: 200
+
+PREFIX cdif: <https://w3id.org/cdif/core#>
+PREFIX schema: <https://schema.org/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+
+SELECT ?dataset ?year ?varName ?value ?unit ?varDescription
+WHERE {
+  ?obs a cdif:Observation ;
+       prov:wasDerivedFrom ?dataset ;
+       cdif:geoEntity ?_country_iri ;
+       ?prop ?value .
+  ?prop a rdf:Property ;
+        schema:name ?varName ;
+        schema:description ?varDescription .
+  OPTIONAL { ?obs cdif:observationYear ?year }
+  OPTIONAL { ?prop schema:unitText ?unit }
+}
+ORDER BY ?dataset DESC(?year) ?varName
+LIMIT 200
+""",
+        ),
+    ]
+
+    generated: List[Dict[str, str]] = []
+    for fname, summary, rq_text in static_queries:
+        fp = q_dir / fname
+        fp.write_text(rq_text.strip() + "\n", encoding="utf-8")
+        generated.append({"file": str(fp), "name": fname, "summary": summary})
+
+    # 5. Ask Ollama to synthesize a tailored grlc-annotated SPARQL 1.1 query for the research question
+    if question:
+        try:
+            q_prompt = (
+                "Write ONE valid, executable SPARQL 1.1 query in CLARIAH/datalegend-sparql-queries (grlc) format "
+                "(with #+ summary:, #+ description:, #+ tags:, #+ method: GET headers) that answers the research question below.\n"
+                "Use ONLY these prefixes:\n"
+                "  PREFIX cdif: <https://w3id.org/cdif/core#>\n"
+                "  PREFIX schema: <https://schema.org/>\n"
+                "  PREFIX prov: <http://www.w3.org/ns/prov#>\n"
+                "  PREFIX geo: <https://w3id.org/cdif/geo/>\n"
+                "  PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>\n"
+                f"Available observation predicates in graph.ttl: {', '.join(sample_preds[:25])}\n"
+                f"Research question: {question}\n"
+                "Return ONLY the raw SPARQL query (no markdown fences)."
+            )
+            r = requests.post(
+                f"{ollama_url.rstrip('/')}/api/chat",
+                json={
+                    "model": model,
+                    "messages": [{"role": "user", "content": q_prompt}],
+                    "stream": False,
+                    "options": {"temperature": 0.1},
+                },
+                timeout=90,
+            )
+            if r.ok:
+                llm_rq = ((r.json().get("message") or {}).get("content") or "").strip()
+                llm_rq = re.sub(r"^```[a-zA-Z]*\n|\n```$", "", llm_rq).strip()
+                if "SELECT" in llm_rq.upper():
+                    fp5 = q_dir / "05_research_question_custom.rq"
+                    fp5.write_text(llm_rq + "\n", encoding="utf-8")
+                    generated.append({
+                        "file": str(fp5),
+                        "name": "05_research_question_custom.rq",
+                        "summary": f"LLM-generated SPARQL 1.1 query for: {question[:100]}",
+                    })
+        except Exception:
+            pass
+
+    return generated
+
+
 def main() -> None:
     p = argparse.ArgumentParser(
         description="Explain CDIF workflow integration & empirical results using Ollama LLM."
@@ -308,13 +527,24 @@ def main() -> None:
         "empirical_summary": csv_stats,
     }
 
-    print(f"[2/2] Generating scientific explanation via {args.model} ({args.ollama_url})...", flush=True)
+    print(f"[2/2] Generating scientific explanation & DataLegend SPARQL queries via {args.model} ({args.ollama_url})...", flush=True)
     explanation_md = explain_with_ollama(args.ollama_url, args.model, payload)
+    sparql_queries = generate_datalegend_sparql_queries(int_dir, question, args.ollama_url, args.model)
+    if sparql_queries:
+        q_lines = [
+            "\n### 5. Reproducible SPARQL 1.1 Queries (`sparql_queries/`, DataLegend / grlc format)\n",
+            "| Query File | Summary |",
+            "|---|---|",
+        ]
+        for sq in sparql_queries:
+            q_lines.append(f"| `sparql_queries/{sq['name']}` | {sq['summary']} |")
+        explanation_md = explanation_md + "\n" + "\n".join(q_lines)
+
     out_path = Path(args.output) if args.output else (int_dir / "explanation.md")
     out_path.write_text(explanation_md + "\n", encoding="utf-8")
 
     print(f"\n{explanation_md}\n")
-    print(f"(Generated in {time.perf_counter()-t0:.2f}s) Saved explanation to {out_path}")
+    print(f"(Generated in {time.perf_counter()-t0:.2f}s) Saved explanation to {out_path} + {len(sparql_queries)} SPARQL queries in {int_dir / 'sparql_queries'}")
 
 
 if __name__ == "__main__":
