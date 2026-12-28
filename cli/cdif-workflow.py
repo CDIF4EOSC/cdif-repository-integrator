@@ -1810,6 +1810,7 @@ def build_star_schema_integration(
             "dqv": "http://www.w3.org/ns/dqv#",
             "did": "https://www.w3.org/ns/did/v1#",
             "sec": "https://w3id.org/security#",
+            "odrl": "http://www.w3.org/ns/odrl/2/",
             "xsd": "http://www.w3.org/2001/XMLSchema#",
         },
         "@id": f"urn:sha256:{csv_sha256}",
@@ -1821,6 +1822,22 @@ def build_star_schema_integration(
         "schema:description": f"Star-schema integrated dataset merging {len(source_aliases)} source datasets ({len(merged_rows):,} rows x {len(fieldnames)} columns).",
         "schema:dateModified": now_iso,
         "schema:license": ["https://creativecommons.org/licenses/by/4.0/"],
+        "odrl:hasPolicy": {
+            "@type": "odrl:Set",
+            "odrl:uid": f"urn:odrl:policy:{csv_sha256[:16]}",
+            "odrl:permission": [
+                {
+                    "odrl:target": f"urn:sha256:{csv_sha256}",
+                    "odrl:action": ["odrl:use", "odrl:derive", "odrl:reproduce"],
+                    "odrl:duty": [
+                        {
+                            "odrl:action": "odrl:attribute",
+                            "odrl:attributedParty": did_anchor or "https://github.com/CDIF4EOSC/cdif-repository-integrator",
+                        }
+                    ],
+                }
+            ],
+        },
         "schema:subjectOf": {
             "@id": f"urn:sha256:{csv_sha256}#catalogRecord",
             "@type": "schema:Dataset",
@@ -1847,6 +1864,17 @@ def build_star_schema_integration(
                 "url": meta["dataset"],
                 "reviewStatus": "source_verified",
                 "annotationText": f"Joined as `{alias}` ({meta['join_type']}, matched {meta['matched_rows']:,} rows, grain={meta['grain']}).",
+                "odrl:hasPolicy": {
+                    "@type": "odrl:Set",
+                    "odrl:uid": f"urn:odrl:policy:{alias}:{(meta.get('sha256') or '')[:12]}",
+                    "odrl:permission": [
+                        {
+                            "odrl:target": meta["dataset"],
+                            "odrl:action": ["odrl:use", "odrl:derive"],
+                            "odrl:duty": [{"odrl:action": "odrl:attribute", "odrl:attributedParty": meta["dataset"]}],
+                        }
+                    ],
+                },
             }
             for alias, meta in source_aliases.items()
         ],
@@ -1934,6 +1962,7 @@ def build_star_schema_integration(
             "cdif": "https://w3id.org/cdif/core#",
             "dct": "http://purl.org/dc/terms/",
             "prov": "http://www.w3.org/ns/prov#",
+            "odrl": "http://www.w3.org/ns/odrl/2/",
             "conformsTo": "dct:conformsTo",
             "dataType": {"@id": "cr:dataType", "@type": "@vocab"},
             "extract": "cr:extract",
@@ -1952,6 +1981,22 @@ def build_star_schema_integration(
         "name": f"integrated_{integrated_path.parent.name}",
         "description": f"ML-ready Semantic Croissant dataset merging {len(source_aliases)} sources ({len(merged_rows):,} rows x {len(fieldnames)} columns), anchored on canonical SSSOM foreign keys.",
         "license": "https://creativecommons.org/licenses/by/4.0/",
+        "odrl:hasPolicy": {
+            "@type": "odrl:Set",
+            "odrl:uid": f"urn:odrl:policy:{csv_sha256[:16]}",
+            "odrl:permission": [
+                {
+                    "odrl:target": integrated_path.name,
+                    "odrl:action": ["odrl:use", "odrl:derive", "odrl:reproduce"],
+                    "odrl:duty": [
+                        {
+                            "odrl:action": "odrl:attribute",
+                            "odrl:attributedParty": did_anchor or "https://github.com/CDIF4EOSC/cdif-repository-integrator",
+                        }
+                    ],
+                }
+            ],
+        },
         "datePublished": now_iso,
         "cdif:unf": unf6_str,
         **({"cdif:did": did_anchor} if did_anchor else {}),

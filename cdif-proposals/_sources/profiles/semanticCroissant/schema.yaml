@@ -81,6 +81,19 @@ properties:
       created:
         type: string
         format: date-time
+  'odrl:hasPolicy':
+    type: object
+    description: W3C ODRL 2.2 policy (odrl:Set) governing dataset usage, derivation, and attribution duties.
+    properties:
+      '@type':
+        type: string
+        const: odrl:Set
+      'odrl:uid':
+        type: string
+      'odrl:permission':
+        type: array
+        items:
+          type: object
   'cdif:sssomDimensionCrosswalk':
     type: object
     description: Canonical SSSOM dimension crosswalk (e.g. dim_geo.sssom.tsv) providing Foreign Keys.

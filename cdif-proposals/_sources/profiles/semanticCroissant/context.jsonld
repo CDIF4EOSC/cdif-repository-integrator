@@ -13,6 +13,7 @@
     "dqv": "http://www.w3.org/ns/dqv#",
     "did": "https://www.w3.org/ns/did/v1#",
     "sec": "https://w3id.org/security#",
+    "odrl": "http://www.w3.org/ns/odrl/2/",
     "xsd": "http://www.w3.org/2001/XMLSchema#"
   }
 }
