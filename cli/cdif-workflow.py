@@ -1633,6 +1633,7 @@ def export_rdf_and_sparql(
                 norm_meta[pslug] = {"name": col_name, "description": "", "unit": str(meta or "").strip()}
 
     seen_preds: set = set()
+    catalog_rows: List[Tuple[str, str, str, str]] = []  # (pred, name, unit, desc)
     # 1. All columns present in loaded_tables (ensures every cdif:var_* predicate has an rdf:Property)
     for _ds_url, cols, _rows in loaded_tables:
         for c in cols:
@@ -1647,6 +1648,7 @@ def export_rdf_and_sparql(
             if unit_txt:
                 prop_parts.append(f"schema:unitText {_ttl_escape(unit_txt)}")
             ttl_lines.append(f"cdif:var_{pslug} " + " ; ".join(prop_parts) + " .")
+            catalog_rows.append((f"cdif:var_{pslug}", c, unit_txt or "—", desc_txt))
     # 2. Any additional metadata-only variables from schema.cdif.jsonld / restored cache
     for pslug, m in norm_meta.items():
         if pslug in seen_preds:
@@ -1658,6 +1660,20 @@ def export_rdf_and_sparql(
         if m.get("unit"):
             prop_parts.append(f"schema:unitText {_ttl_escape(m['unit'])}")
         ttl_lines.append(f"cdif:var_{pslug} " + " ; ".join(prop_parts) + " .")
+        catalog_rows.append((f"cdif:var_{pslug}", m["name"], m.get("unit") or "—", m.get("description") or "—"))
+
+    # Write human-readable variables_catalog.md alongside graph.ttl
+    catalog_path = out_dir / "variables_catalog.md"
+    cat_lines = [
+        f"# CDIF Variable Catalog ({len(catalog_rows)} Variables from `graph.ttl`)\n",
+        "| # | Predicate | Variable Name | Unit | Description |",
+        "|---:|---|---|---|---|",
+    ]
+    for idx_c, (pred_s, name_s, unit_s, desc_s) in enumerate(catalog_rows, 1):
+        cat_lines.append(
+            f"| {idx_c} | `{pred_s}` | `{name_s.replace('|', '\\|')}` | `{unit_s}` | {desc_s.replace('|', '\\|')} |"
+        )
+    catalog_path.write_text("\n".join(cat_lines) + "\n", encoding="utf-8")
 
     # Emit SSSOM mappings with review status
     for idx, sr in enumerate(sssom_rows or []):
@@ -1952,6 +1968,7 @@ ORDER BY DESC(?dataset_count) DESC(?total_obs)
         "error": exec_error,
         "graph_ttl": str(ttl_path),
         "graph_sha256": sha256_file(ttl_path),
+        "variables_catalog_md": str(catalog_path),
         "query_rq": str(rq_path),
         "results_json": str(res_json_path),
         "approx_triples": triple_est,
