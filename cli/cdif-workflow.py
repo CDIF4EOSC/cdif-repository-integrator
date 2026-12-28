@@ -361,15 +361,85 @@ for _fips, _usps, _name in _US_STATES_TABLE:
     _US_STATE_TO_FIPS[_name] = f"us_state_{_fips}"
 
 
+_GEO_ALIAS_TO_CANONICAL: Dict[str, str] = {}
+for _canon, _aliases in {
+    "brazil": ["brazil", "brasil", "bra", "br"],
+    "united_kingdom": ["united kingdom", "uk", "gb", "gbr", "great britain", "großbritannien", "royaume-uni"],
+    "united_states": ["united states", "united states of america", "us", "usa", "états-unis", "estados unidos"],
+    "germany": ["germany", "deutschland", "allemagne", "alemania", "de", "deu"],
+    "france": ["france", "frankreich", "francia", "fr", "fra"],
+    "spain": ["spain", "españa", "espana", "spanien", "espagne", "es", "esp"],
+    "italy": ["italy", "italia", "italien", "italie", "it", "ita"],
+    "netherlands": ["netherlands", "the netherlands", "nederland", "holland", "pays-bas", "nl", "nld"],
+    "sweden": ["sweden", "sverige", "schweden", "suède", "se", "swe"],
+    "switzerland": ["switzerland", "schweiz", "suisse", "svizzera", "ch", "che"],
+    "slovenia": ["slovenia", "slovenija", "si", "svn"],
+    "slovakia": ["slovakia", "slovak republic", "slovensko", "sk", "svk"],
+    "poland": ["poland", "polska", "polen", "pologne", "pl", "pol"],
+    "belgium": ["belgium", "belgië", "belgie", "belgique", "belgien", "be", "bel"],
+    "austria": ["austria", "österreich", "osterreich", "autriche", "at", "aut"],
+    "norway": ["norway", "norge", "norwegen", "norvège", "no", "nor"],
+    "denmark": ["denmark", "danmark", "dänemark", "danemark", "dk", "dnk"],
+    "finland": ["finland", "suomi", "finnland", "finlande", "fi", "fin"],
+    "ireland": ["ireland", "éire", "eire", "irland", "irlande", "ie", "irl"],
+    "portugal": ["portugal", "pt", "prt"],
+    "greece": ["greece", "ελλάδα", "hellas", "griechenland", "grèce", "gr", "grc"],
+    "czechia": ["czechia", "czech republic", "česko", "tschechien", "cz", "cze"],
+    "hungary": ["hungary", "magyarország", "ungarn", "hongrie", "hu", "hun"],
+    "romania": ["romania", "românia", "rumänien", "roumanie", "ro", "rou"],
+    "bulgaria": ["bulgaria", "българия", "bulgarien", "bulgarie", "bg", "bgr"],
+    "croatia": ["croatia", "hrvatska", "kroatien", "croatie", "hr", "hrv"],
+    "serbia": ["serbia", "srbija", "serbien", "serbie", "rs", "srb"],
+    "ukraine": ["ukraine", "україна", "ukraina", "ua", "ukr"],
+    "egypt": ["egypt", "egypt, arab rep.", "egypt arab rep", "ägypten", "égypte", "eg", "egy"],
+    "russia": ["russia", "russian federation", "россия", "ru", "rus"],
+    "turkey": ["turkey", "türkiye", "turkiye", "türkei", "tr", "tur"],
+    "iran": ["iran", "iran, islamic rep.", "ir", "irn"],
+    "south_korea": ["south korea", "korea, rep.", "republic of korea", "kr", "kor"],
+    "north_korea": ["north korea", "korea, dem. people's rep.", "kp", "prk"],
+    "canada": ["canada", "kanada", "ca", "can"],
+    "japan": ["japan", "nippon", "japon", "jp", "jpn"],
+    "china": ["china", "people's republic of china", "cn", "chn"],
+    "india": ["india", "indien", "inde", "in", "ind"],
+    "australia": ["australia", "australien", "australie", "au", "aus"],
+}.items():
+    for _al in _aliases:
+        _GEO_ALIAS_TO_CANONICAL[_al.lower()] = _canon
+        _GEO_ALIAS_TO_CANONICAL[re.sub(r"[^a-z0-9_]+", "_", _al.lower()).strip("_")] = _canon
+
+
+def _detect_geo_representation(values: List[str]) -> str:
+    """Inspect observed string values to detect their actual representation
+    (iso3166_alpha3, iso3166_alpha2, numeric_geo_code, or country_or_place_name_text)
+    regardless of what the column header is named."""
+    sample = [str(v).strip() for v in values if str(v).strip() and str(v).strip().upper() not in ("NA", "NAN", "NONE", "NULL")][:500]
+    if not sample:
+        return "unknown"
+    n = len(sample)
+    if sum(1 for v in sample if re.fullmatch(r"[A-Z]{3}", v)) / n >= 0.9:
+        return "iso3166_alpha3"
+    if sum(1 for v in sample if re.fullmatch(r"[A-Z]{2}", v)) / n >= 0.9:
+        return "iso3166_alpha2"
+    if sum(1 for v in sample if re.fullmatch(r"\d{2,11}", v)) / n >= 0.9:
+        return "numeric_geo_code"
+    return "country_or_place_name_text"
+
+
 def _normalize_geo_value(col_name: str, val: Any) -> str:
-    """Normalize geographic key values using standard crosswalks (e.g. US State Name / USPS / FIPS -> us_state_<fips>)."""
+    """Normalize geographic key values using standard crosswalks:
+    - US State Name / USPS / FIPS -> us_state_<fips>
+    - ISO-2 / ISO-3 / World Bank / multilingual country names (e.g. 'Brasil', 'BRA', 'BR') -> canonical slug ('brazil')
+    """
     s = str(val if val is not None else "").strip().lower()
     if not s or s in ("na", "nan", "none", "null"):
         return ""
     if re.search(r"\bstate\b", col_name or "", re.I):
         if s in _US_STATE_TO_FIPS:
             return _US_STATE_TO_FIPS[s]
-    return re.sub(r"[^a-z0-9_]+", "_", s).strip("_")
+    if s in _GEO_ALIAS_TO_CANONICAL:
+        return _GEO_ALIAS_TO_CANONICAL[s]
+    slug = re.sub(r"[^a-z0-9_]+", "_", s).strip("_")
+    return _GEO_ALIAS_TO_CANONICAL.get(slug, slug)
 
 
 def build_sssom_dimension_crosswalk(
@@ -923,14 +993,17 @@ def preprocess_dataset_for_integration(
             dtype = "xsd:decimal"
             role = "measurement"
 
-        col_entries.append({
+        col_entry: Dict[str, Any] = {
             "column": col,
             "datatype": dtype,
             "role": role,
             "total_non_null": non_null,
             "percent_missing": round((1.0 - non_null / total_rows) * 100.0, 2) if total_rows else 0.0,
             "unique_count": uniq_cnt,
-        })
+        }
+        if is_str and (col == geo_col or re.search(r"(country|iso|state|geo|region)", col, re.I)):
+            col_entry["cdif:valueRepresentation"] = _detect_geo_representation(list(counts.keys()))
+        col_entries.append(col_entry)
 
         if is_str:
             card_ratio = round(uniq_cnt / non_null, 4) if non_null else 0.0
