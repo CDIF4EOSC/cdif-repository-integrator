@@ -517,8 +517,30 @@ def main() -> None:
         md_text = format_hub_metadata_markdown(hub_meta) + md_body
         fields, ds_name, ds_url = fetch_hf_croissant_fields(session, repo_id)
     if not fields:
-        print(f"Error: No Croissant recordSet fields found for {repo_id}", file=sys.stderr)
-        sys.exit(1)
+        # Never fail when Croissant recordSet is absent — fetch public page HTML if needed
+        # and generate dataset-level Semantic Croissant 1.1 + CDIF metadata from context.
+        if not md_text or len(md_text.strip()) < 40:
+            try:
+                pg = session.get(ds_url or args.dataset, timeout=20)
+                if pg.ok:
+                    cleaned = re.sub(r"(?is)<(script|style|noscript|svg|nav|header|footer)[^>]*>.*?</\1>", " ", pg.text)
+                    cleaned = re.sub(r"(?is)<[^>]+>", " ", cleaned)
+                    cleaned = re.sub(r"\s+", " ", cleaned).strip()
+                    md_text = f"# {ds_name}\n\nSource: {ds_url or args.dataset}\n\n{cleaned[:8000]}\n"
+            except Exception:
+                pass
+        fields = [
+            {"record_set": "dataset_metadata", "original_field": fn, "data_type": fdt, "existing_description": "", "source_dataset": ds_url or args.dataset}
+            for fn, fdt in [
+                ("dataset_name", "xsd:string"),
+                ("description", "xsd:string"),
+                ("file_format", "xsd:string"),
+                ("domain", "xsd:string"),
+                ("spatial_coverage", "xsd:string"),
+                ("temporal_coverage", "xsd:string"),
+                ("license", "xsd:string"),
+            ]
+        ]
     print(f"  Fetched README ({len(md_text):,} chars) + {len(fields)} Croissant columns in {time.perf_counter()-t0:.2f}s", flush=True)
 
     # Always keep Markdown card alongside CDIF / Semantic Croissant output (auto-derive path if omitted)
