@@ -10,8 +10,10 @@ import os
 import re
 import subprocess
 import sys
+import threading
 import time
 import xml.etree.ElementTree as ET
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from typing import Any, Dict, List
 from urllib.parse import unquote
@@ -76,6 +78,7 @@ def main() -> None:
     p.add_argument("--ollama-url", default=os.environ.get("OLLAMA_HOST", "http://10.147.18.19:11435"), help="Ollama endpoint URL (default: $OLLAMA_HOST)")
     p.add_argument("--did", default=os.environ.get("CDIF_DID", ""), help="Optional W3C DID anchor")
     p.add_argument("--overwrite", action="store_true", help="Re-process datasets even if .croissant.jsonld already exists in --output (default: skip existing)")
+    p.add_argument("--workers", "-w", type=int, default=1, help="Number of parallel worker threads (default: 1)")
     args = p.parse_args()
 
     out_dir = Path(args.output)
@@ -88,19 +91,22 @@ def main() -> None:
 
     summary: List[Dict[str, Any]] = []
     t_all = time.perf_counter()
+    print_lock = threading.Lock()
+    total = len(ds_urls)
 
-    for idx, url in enumerate(ds_urls, 1):
+    def _process_one(idx: int, url: str) -> Dict[str, Any]:
         slug = _slug_from_url(url, idx)
         cdif_out = out_dir / f"{slug}.cdif.jsonld"
         cr_out = out_dir / f"{slug}.croissant.jsonld"
         md_out = out_dir / f"{slug}.md"
 
         if (not args.overwrite) and cr_out.exists():
-            print(f"[{idx}/{len(ds_urls)}] [SKIP] {slug} (already exists)", flush=True)
-            summary.append({"url": url, "slug": slug, "status": "skipped_existing", "croissant": str(cr_out)})
-            continue
+            with print_lock:
+                print(f"[{idx}/{total}] [SKIP] {slug} (already exists)", flush=True)
+            return {"url": url, "slug": slug, "status": "skipped_existing", "croissant": str(cr_out)}
 
-        print(f"[{idx}/{len(ds_urls)}] Processing {url} -> {cr_out.name}", flush=True)
+        with print_lock:
+            print(f"[{idx}/{total}] Processing {url} -> {cr_out.name}", flush=True)
         t0 = time.perf_counter()
         cmd = [
             sys.executable, str(restore_script),
@@ -120,8 +126,9 @@ def main() -> None:
         ok = (proc.returncode == 0) and cr_out.exists()
         status = "ok" if ok else "failed"
         err_tail = (proc.stderr or proc.stdout or "").strip().splitlines()[-1] if not ok else ""
-        print(f"  -> [{status.upper()}] {slug} ({dt}s)" + (f" | {err_tail}" if err_tail else ""), flush=True)
-        summary.append({
+        with print_lock:
+            print(f"  -> [{status.upper()}] [{idx}/{total}] {slug} ({dt}s)" + (f" | {err_tail}" if err_tail else ""), flush=True)
+        return {
             "url": url,
             "slug": slug,
             "status": status,
@@ -130,7 +137,18 @@ def main() -> None:
             "cdif": str(cdif_out) if cdif_out.exists() else "",
             "markdown": str(md_out) if md_out.exists() else "",
             "error": err_tail,
-        })
+        }
+
+    workers = max(1, int(args.workers))
+    if workers == 1:
+        for idx, url in enumerate(ds_urls, 1):
+            summary.append(_process_one(idx, url))
+    else:
+        print(f"  Running with {workers} parallel workers...", flush=True)
+        with ThreadPoolExecutor(max_workers=workers) as ex:
+            futs = [ex.submit(_process_one, idx, url) for idx, url in enumerate(ds_urls, 1)]
+            for fut in as_completed(futs):
+                summary.append(fut.result())
 
     sum_path = out_dir / "batch_summary.json"
     sum_path.write_text(json.dumps({
