@@ -43,11 +43,20 @@ def fetch_sitemap_dataset_urls(sitemap_url: str, limit: int = 10) -> List[str]:
     ns_strip = lambda tag: tag.split("}", 1)[-1]
     urls: List[str] = []
 
+    def _is_dataset_url(u: str) -> bool:
+        if "dataset.xhtml" in u and "persistentId=" in u:
+            return True
+        if "openml.org/" in u and ("/d/" in u or "id=" in u or "/croissant/dataset/" in u):
+            return True
+        if "huggingface.co/datasets/" in u or "kaggle.com/datasets/" in u:
+            return True
+        return False
+
     def _collect(xml_root: ET.Element) -> None:
         for elem in xml_root.iter():
             if ns_strip(elem.tag) == "loc" and elem.text:
                 u = elem.text.strip()
-                if "dataset.xhtml" in u and "persistentId=" in u:
+                if _is_dataset_url(u):
                     urls.append(u)
                     if len(urls) >= limit:
                         return
@@ -73,7 +82,11 @@ def fetch_sitemap_dataset_urls(sitemap_url: str, limit: int = 10) -> List[str]:
 
 def _slug_from_url(url: str, idx: int) -> str:
     m = re.search(r"persistentId=([^&]+)", url, re.I)
-    raw = unquote(m.group(1)) if m else f"dataset_{idx}"
+    if m:
+        raw = unquote(m.group(1))
+    else:
+        m_oml = re.search(r"openml\.org/(?:d|croissant/dataset)/(\d+)", url, re.I) or re.search(r"openml\.org/.*?[?&]id=(\d+)", url, re.I)
+        raw = f"openml_{m_oml.group(1)}" if m_oml else f"dataset_{idx}"
     return re.sub(r"[^a-zA-Z0-9._-]+", "_", raw).strip("_") or f"dataset_{idx}"
 
 
