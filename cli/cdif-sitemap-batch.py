@@ -21,13 +21,23 @@ from urllib.parse import unquote
 import requests
 
 
+def _read_sitemap_bytes(source: str, sess: requests.Session) -> bytes:
+    """Read sitemap XML bytes from an HTTP(S) URL or a local file path (including file://)."""
+    if source.startswith(("http://", "https://")):
+        r = sess.get(source, timeout=30)
+        r.raise_for_status()
+        return r.content
+    local_path = Path(source[7:] if source.startswith("file://") else source).expanduser()
+    if not local_path.is_file():
+        raise FileNotFoundError(f"Sitemap file not found: {local_path}")
+    return local_path.read_bytes()
+
+
 def fetch_sitemap_dataset_urls(sitemap_url: str, limit: int = 10) -> List[str]:
-    """Parse a Dataverse sitemap.xml (or sitemapindex) and return up to `limit` dataset URLs."""
+    """Parse a Dataverse sitemap.xml (URL or local file, or sitemapindex) and return up to `limit` dataset URLs."""
     sess = requests.Session()
     sess.headers.update({"User-Agent": "cdif-sitemap-batch/1.0"})
-    r = sess.get(sitemap_url, timeout=30)
-    r.raise_for_status()
-    root = ET.fromstring(r.content)
+    root = ET.fromstring(_read_sitemap_bytes(sitemap_url, sess))
 
     # Handle sitemapindex -> child sitemaps if present
     ns_strip = lambda tag: tag.split("}", 1)[-1]
@@ -51,9 +61,10 @@ def fetch_sitemap_dataset_urls(sitemap_url: str, limit: int = 10) -> List[str]:
         for sm in child_sitemaps:
             if len(urls) >= limit:
                 break
-            cr = sess.get(sm, timeout=30)
-            if cr.ok:
-                _collect(ET.fromstring(cr.content))
+            try:
+                _collect(ET.fromstring(_read_sitemap_bytes(sm, sess)))
+            except Exception:
+                pass
     else:
         _collect(root)
 
@@ -70,7 +81,7 @@ def main() -> None:
     p = argparse.ArgumentParser(
         description="Batch-restore Dataverse datasets from sitemap.xml with --download into Semantic Croissant 1.1 + CDIF."
     )
-    p.add_argument("--sitemap", default="https://dataverse.nl/sitemap.xml", help="Dataverse sitemap.xml URL (default: https://dataverse.nl/sitemap.xml)")
+    p.add_argument("--sitemap", default="https://dataverse.nl/sitemap.xml", help="Dataverse sitemap.xml URL or local file path (default: https://dataverse.nl/sitemap.xml)")
     p.add_argument("--limit", "-n", type=int, default=10, help="Max datasets to process from sitemap (default: 10)")
     p.add_argument("--output", "-o", default="/tmp/1.1", help="Output directory for .croissant.jsonld, .cdif.jsonld, and .md files (default: /tmp/1.1)")
     p.add_argument("--hf-repo", default="codata/cdif-leppard", help="GNN HF repo (default: codata/cdif-leppard)")
@@ -81,7 +92,7 @@ def main() -> None:
     p.add_argument("--workers", "-w", type=int, default=1, help="Number of parallel worker threads (default: 1)")
     args = p.parse_args()
 
-    out_dir = Path(args.output)
+    out_dir = Path(args.output).expanduser()
     out_dir.mkdir(parents=True, exist_ok=True)
     restore_script = Path(__file__).resolve().parent / "cdif-hf-restore.py"
 
