@@ -643,6 +643,7 @@ def main() -> None:
     p.add_argument("--markdown-output", default="", help="Optional path to save fetched dataset Markdown card")
     p.add_argument("--cdif-output", default="", help="Optional path to save restored CDIF 1.1 JSON-LD")
     p.add_argument("--croissant-output", default="", help="Optional path to save ML-ready Semantic Croissant 1.1 JSON-LD (conformsTo croissant/1.1 + semantic_croissant/1.0)")
+    p.add_argument("--no-llm", action="store_true", help="Skip Ollama LLM calls (extract schema/metadata + QUDT units without requiring an Ollama server)")
     p.add_argument("--download", action="store_true", help="Download tabular distribution files (CSV/TSV) to extract all real column variables for Semantic Croissant 1.1")
     p.add_argument("--did", default=os.environ.get("CDIF_DID", ""), help="Optional W3C Decentralized Identifier (e.g. did:oyd:...) to anchor Semantic Croissant metadata")
     args = p.parse_args()
@@ -861,9 +862,32 @@ def main() -> None:
         print(f"  Saved Markdown card to {m_path}", flush=True)
 
     t1 = time.perf_counter()
-    print(f"[2/4] Predicting column descriptions from Markdown context via {args.model}...", flush=True)
-    design_vars = restore_descriptions_with_llm(session, args.ollama_url, args.model, ds_name, md_text, fields)
-    print(f"  Restored {len(design_vars)} column descriptions in {time.perf_counter()-t1:.2f}s", flush=True)
+    use_llm = (not args.no_llm) and bool((args.ollama_url or "").strip())
+    if use_llm:
+        print(f"[2/4] Predicting column descriptions from Markdown context via {args.model}...", flush=True)
+        try:
+            design_vars = restore_descriptions_with_llm(session, args.ollama_url, args.model, ds_name, md_text, fields)
+            print(f"  Restored {len(design_vars)} column descriptions in {time.perf_counter()-t1:.2f}s", flush=True)
+        except Exception as exc:
+            print(f"  [WARN] LLM restoration unavailable ({exc}); falling back to source metadata.", flush=True)
+            use_llm = False
+    if not use_llm:
+        print("[2/4] Skipping LLM step (--no-llm or no Ollama endpoint); preserving source Croissant/file metadata...", flush=True)
+        design_vars = []
+        for f in fields:
+            raw_name = f.get("name") or f.get("original_field") or "unknown"
+            desc_val = f.get("description") or f"Field '{raw_name}' from {ds_name}."
+            design_vars.append({
+                "original_field": raw_name,
+                "canonical_variable": raw_name.replace("_", " ").strip(),
+                "definition": desc_val,
+                "description": desc_val,
+                "data_type": f.get("data_type") or "xsd:string",
+                "unit": f.get("unit") or "",
+                "record_set": f.get("record_set") or "default",
+                "description_source": "source_metadata",
+            })
+        print(f"  Prepared {len(design_vars)} column(s) in {time.perf_counter()-t1:.2f}s", flush=True)
 
     t2 = time.perf_counter()
     print(f"[3/4] Predicting/normalizing units via GNN ({args.hf_repo or args.weights_dir})...", flush=True)
@@ -874,7 +898,7 @@ def main() -> None:
         need_gnn=False,
         need_raw=True,
     )
-    n_units = predict_units_from_hf_weights(session, H_ref_raw, ref_meta, design_vars, ollama_url=args.ollama_url)
+    n_units = predict_units_from_hf_weights(session, H_ref_raw, ref_meta, design_vars, ollama_url=args.ollama_url if use_llm else "")
     print(f"  GNN unit prediction complete ({n_units} missing unit(s) predicted) in {time.perf_counter()-t2:.2f}s", flush=True)
 
     if args.link_weights:
