@@ -113,6 +113,54 @@ properties:
         type: string
       foreign_key_column:
         type: string
+  'semantic_croissant:starSchemaMerge':
+    type: object
+    description: Audit summary of multi-table star-schema LEFT JOIN integration.
+  'semantic_croissant:sparqlIntegration':
+    type: object
+    description: Audit summary of RDF Turtle / SPARQL integration across datasets.
+  'semantic_croissant:consistencyAudit':
+    type: object
+    description: Package-level consistency audit results (cross-checking CSV, JSON-LD, SSSOM, and RDF).
+  'semantic_croissant:numberOfRows':
+    type: integer
+    minimum: 0
+    description: Total number of rows in the integrated dataset.
+  'semantic_croissant:joinCardinality':
+    type: string
+    enum:
+      - '1:1'
+      - 'N:1'
+      - '1:N'
+      - 'N:M'
+  'semantic_croissant:joinExecutionStatus':
+    type: string
+    enum:
+      - succeeded
+      - refused
+      - skipped
+  'semantic_croissant:joinOverlapCount':
+    type: integer
+    minimum: 0
+  'semantic_croissant:joinOverlapPercent':
+    type: number
+    minimum: 0
+    maximum: 100
+  'semantic_croissant:geoEntity':
+    type: string
+    description: Canonical geographic entity IRI or identifier.
+  'semantic_croissant:geoLabel':
+    type: string
+    description: Human-readable label for a canonical geographic entity.
+  'semantic_croissant:geoLevel':
+    type: string
+    description: Geographic granularity (e.g. country, region_aggregate, subnational).
+  'semantic_croissant:observationCount':
+    type: integer
+    minimum: 0
+  'semantic_croissant:observationYear':
+    type: string
+    description: Observation year (xsd:gYear).
   'schema:variableMeasured':
     type: array
     items:
@@ -139,6 +187,16 @@ properties:
           $ref: '#/$defs/CurationStatus'
         'semantic_croissant:mappingStatus':
           $ref: '#/$defs/CurationStatus'
+        'semantic_croissant:reviewStatus':
+          $ref: '#/$defs/CurationStatus'
+        'semantic_croissant:variableRole':
+          type: string
+        'semantic_croissant:sourceAlias':
+          type: string
+        'semantic_croissant:sourceColumn':
+          type: string
+        'semantic_croissant:originalColumn':
+          type: string
         'semantic_croissant:aiPrediction':
           $ref: '#/$defs/AIPrediction'
 $defs:

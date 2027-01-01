@@ -27,7 +27,9 @@ The **Semantic Croissant** profile bridges **CDIF 2.0** (interoperable, SHACL-va
 | Prefix | Namespace URI | Usage |
 |---|---|---|
 | `schema:` | `https://schema.org/` | Core Dataset, DataDownload, PropertyValue, Action, CreativeWork |
-| `cdif:` | `https://w3id.org/cdif/core#` | All CDIF camelCase properties (no underscores) |
+| `cdif:` | `https://w3id.org/cdif/core#` | Official CDIF 2.0 core properties (`PrimaryKey`, `hasPrimaryKey`, `hasForeignKey`, `isStructuredBy`, `physicalDataType`, `role`, `statistics`, `hasStatistics`, `isDescribedByStatisticsCollection`, `TextMapping`, etc.) |
+| `semantic_croissant:` | `https://w3id.org/cdif/semantic_croissant/1.0/` | Semantic Croissant extension classes & properties (AI prediction provenance, curation status, UNF-6/DID, SSSOM crosswalks, star-schema joins, workflow audit, RDF observations) |
+| `odrl:` | `http://www.w3.org/ns/odrl/2/` | W3C ODRL 2.2 policies (`odrl:hasPolicy`, `odrl:Set`, `odrl:permission`) |
 | `cdi:` | `http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/` | DDI-CDI 1.1 **classes only** (`TabularTextDataSet`, `WideDataStructure`, `InstanceVariable`, `StatisticsCollection`, `Statistics`, `ComponentPosition`) |
 | `cr:` | `http://mlcommons.org/croissant/` | `cr:Dataset`, `cr:recordSet`, `cr:field` |
 | `dcterms:` | `http://purl.org/dc/terms/` | `dcterms:conformsTo` on `schema:subjectOf` CatalogRecord |
@@ -53,7 +55,9 @@ The **Semantic Croissant** profile bridges **CDIF 2.0** (interoperable, SHACL-va
 | `semantic_croissant:sssomDimensionCrosswalk` | `schema:Dataset` | Object (`sssom_path`, `sssom_sha256`, `foreign_key_column`) | Schema-validated | Links `cdif:hasForeignKey` (`cdif_sssom_geo_fk`) to `dim_geo.sssom.tsv`. |
 | `semantic_croissant:valueRepresentation` | `cdi:InstanceVariable` | Enum (`iso3166_alpha3`, `iso3166_alpha2`, `numeric_geo_code`, `country_or_place_name_text`, `unknown`) | Schema-validated | Observed value domain independent of column header name. |
 | `semantic_croissant:descriptionStatus` / `semantic_croissant:mappingStatus` | `cdi:InstanceVariable` | 5-state `CurationStatus` enum | `CurationStatusShape` (`Violation`) | Tracks curation lifecycle of variable descriptions and ontology mappings. |
-| `semantic_croissant:aiPrediction` | `cdi:InstanceVariable` | Object requiring `semantic_croissant:modelIdentifier` + `semantic_croissant:scoreCalibrationStatus` | `AIPredictionShape` (`Violation`) | Machine-queryable GNN/LLM provenance and calibration status. |
+| `semantic_croissant:aiPrediction` | `cdi:InstanceVariable` | Object requiring `semantic_croissant:modelIdentifier` + `semantic_croissant:scoreCalibrationStatus` | `AIPredictionShape` (`Violation`) | Machine-queryable GNN/LLM provenance and calibration status (`AIPredictionMatching`, `modelVersion`, `bridgeScore`, `evaluationTimestamp`). |
+| `semantic_croissant:starSchemaMerge` / `sparqlIntegration` / `consistencyAudit` | `semantic_croissant:IntegratedDataset` / `WorkflowAudit` | Object | Schema-validated | Multi-table star-schema join audit (`joinCardinality`, `joinExecutionStatus`, `joinOverlapCount`, `joinOverlapPercent`, `numberOfRows`), SPARQL integration, and package consistency audit. |
+| `semantic_croissant:geoEntity` / `geoLabel` / `geoLevel` / `observationCount` / `observationYear` | `semantic_croissant:EntitySummary` / `Observation` | IRI / String / Integer / `xsd:gYear` | RDF/SPARQL | Canonicalized geographic entity summaries and typed observations in `graph.ttl` alongside `SSSOMMapping` and `variableRole` / `sourceAlias` / `sourceColumn` / `originalColumn`. |
 
 ---
 
@@ -76,6 +80,7 @@ The **Semantic Croissant** profile bridges **CDIF 2.0** (interoperable, SHACL-va
   "@context": {
     "schema": "https://schema.org/",
     "cdif": "https://w3id.org/cdif/core#",
+    "semantic_croissant": "https://w3id.org/cdif/semantic_croissant/1.0/",
     "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
     "cr": "http://mlcommons.org/croissant/",
     "dcterms": "http://purl.org/dc/terms/",
