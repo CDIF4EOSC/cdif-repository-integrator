@@ -157,6 +157,185 @@ def fetch_from_elasticsearch(
     return best_fields, ds_name, canon_url, md_text, src_meta, idx_name
 
 
+def _parse_xlsx_sheets(local_path: Path, max_rows: int = 50) -> List[Tuple[str, List[str], List[Dict[str, str]]]]:
+    """Stdlib-only .xlsx reader returning [(sheet_name, headers, sample_rows), ...]."""
+    import zipfile
+    import xml.etree.ElementTree as ET
+
+    out: List[Tuple[str, List[str], List[Dict[str, str]]]] = []
+    ns = {"m": "http://schemas.openxmlformats.org/spreadsheetml/2006/main"}
+    with zipfile.ZipFile(local_path, "r") as zf:
+        shared: List[str] = []
+        if "xl/sharedStrings.xml" in zf.namelist():
+            root_ss = ET.fromstring(zf.read("xl/sharedStrings.xml"))
+            for si in root_ss.findall("m:si", ns):
+                txt = "".join(t.text or "" for t in si.findall(".//m:t", ns))
+                shared.append(txt)
+
+        sheet_entries: List[Tuple[str, str]] = []
+        if "xl/workbook.xml" in zf.namelist() and "xl/_rels/workbook.xml.rels" in zf.namelist():
+            wb = ET.fromstring(zf.read("xl/workbook.xml"))
+            rels = ET.fromstring(zf.read("xl/_rels/workbook.xml.rels"))
+            rid_to_target = {}
+            for rel in rels:
+                rid = rel.attrib.get("Id")
+                tgt = rel.attrib.get("Target", "")
+                if rid and tgt:
+                    rid_to_target[rid] = tgt.lstrip("/")
+            for sh in wb.findall(".//m:sheet", ns):
+                sname = sh.attrib.get("name") or "Sheet"
+                rid = sh.attrib.get("{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id") or ""
+                tgt = rid_to_target.get(rid, "")
+                if tgt and not tgt.startswith("xl/"):
+                    tgt = f"xl/{tgt}"
+                if tgt in zf.namelist():
+                    sheet_entries.append((sname, tgt))
+        if not sheet_entries:
+            for nm in sorted(zf.namelist()):
+                if nm.startswith("xl/worksheets/sheet") and nm.endswith(".xml"):
+                    sheet_entries.append((Path(nm).stem, nm))
+
+        def _col_idx(ref: str) -> int:
+            col = "".join(ch for ch in ref if ch.isalpha()).upper()
+            idx = 0
+            for ch in col:
+                idx = idx * 26 + (ord(ch) - ord("A") + 1)
+            return max(0, idx - 1)
+
+        for sname, spath in sheet_entries:
+            root = ET.fromstring(zf.read(spath))
+            rows_raw: List[List[str]] = []
+            for row in root.findall(".//m:sheetData/m:row", ns):
+                vals: Dict[int, str] = {}
+                max_c = -1
+                for c in row.findall("m:c", ns):
+                    ci = _col_idx(c.attrib.get("r", "A1"))
+                    ctype = c.attrib.get("t", "")
+                    val = ""
+                    if ctype == "s":
+                        v_el = c.find("m:v", ns)
+                        if v_el is not None and v_el.text and v_el.text.isdigit():
+                            si = int(v_el.text)
+                            val = shared[si] if 0 <= si < len(shared) else ""
+                    elif ctype == "inlineStr":
+                        val = "".join(t.text or "" for t in c.findall(".//m:t", ns))
+                    else:
+                        v_el = c.find("m:v", ns)
+                        val = (v_el.text or "") if v_el is not None else ""
+                    val = val.strip()
+                    if val:
+                        vals[ci] = val
+                        if ci > max_c:
+                            max_c = ci
+                if max_c >= 0:
+                    rows_raw.append([vals.get(i, "") for i in range(max_c + 1)])
+                if len(rows_raw) >= max_rows + 5:
+                    break
+            if not rows_raw:
+                continue
+            # Pick the first row with >= 2 non-empty cells as header (skips single-cell title banners)
+            hdr_idx = 0
+            for i, rr in enumerate(rows_raw[:5]):
+                if sum(1 for x in rr if x) >= 2:
+                    hdr_idx = i
+                    break
+            headers = [h.strip() for h in rows_raw[hdr_idx] if h.strip()]
+            raw_hdr = rows_raw[hdr_idx]
+            sample_rows: List[Dict[str, str]] = []
+            for rr in rows_raw[hdr_idx + 1 : hdr_idx + 1 + max_rows]:
+                row_d = {}
+                for ci, h in enumerate(raw_hdr):
+                    h_clean = h.strip()
+                    if h_clean:
+                        row_d[h_clean] = rr[ci] if ci < len(rr) else ""
+                if any(row_d.values()):
+                    sample_rows.append(row_d)
+            if headers:
+                out.append((sname, headers, sample_rows))
+    return out
+
+
+def is_scidb_dataset(dataset_arg: str) -> bool:
+    s = (dataset_arg or "").lower()
+    return "scidb.cn/" in s and "datasetid=" in s
+
+
+def fetch_scidb_dataset(session: Any, raw_url: str) -> Tuple[List[Dict[str, Any]], str, str, str, Dict[str, Any]]:
+    """Fetch ScienceDB (scidb.cn) dataset metadata and file download URLs."""
+    from urllib.parse import parse_qs, unquote as _unquote
+    u = urlparse(raw_url.strip())
+    qs = parse_qs(u.query)
+    ds_id = (qs.get("dataSetId") or qs.get("datasetId") or [""])[0].strip()
+    ver = (qs.get("version") or ["V1"])[0].strip() or "V1"
+
+    content: Dict[str, Any] = {}
+    if ds_id:
+        try:
+            r = session.get(
+                f"https://www.scidb.cn/api/sdb-dataset-service/dataset/details/{ds_id}?version={ver}&mode=front",
+                timeout=20,
+            )
+            if r.ok:
+                content = ((r.json() or {}).get("data") or {}).get("Content") or {}
+        except Exception:
+            pass
+
+    ds_name = str(content.get("titleEn") or content.get("titleZh") or ds_id or "scidb_dataset").strip()
+    doi = str(content.get("doi") or "").strip()
+    canon_url = f"https://doi.org/{doi}" if doi else raw_url.strip()
+    intro = str(content.get("introductionEn") or content.get("introductionZh") or "").strip()
+    intro_clean = re.sub(r"\s+", " ", re.sub(r"(?is)<[^>]+>", " ", intro)).strip()
+    md_text = f"# {ds_name}\n\nSource: {raw_url.strip()}\n"
+    if doi:
+        md_text += f"DOI: https://doi.org/{doi}\n"
+    if intro_clean:
+        md_text += f"\n{intro_clean}\n"
+
+    dist_v: List[Dict[str, Any]] = []
+    if ds_id:
+        try:
+            rf = session.get(
+                f"https://www.scidb.cn/api/gin-sdb-filetree/getAllUrl?dataSetId={ds_id}&version={ver}",
+                timeout=20,
+            )
+            if rf.ok and rf.text.strip():
+                for line in rf.text.splitlines():
+                    furl = line.strip()
+                    if not furl.startswith(("http://", "https://")):
+                        continue
+                    fqs = parse_qs(urlparse(furl).query)
+                    fname = _unquote((fqs.get("fileName") or fqs.get("path") or [furl.rsplit("/", 1)[-1]])[0]).lstrip("/")
+                    ext = Path(fname).suffix.lower()
+                    enc = {
+                        ".csv": "text/csv",
+                        ".tsv": "text/tab-separated-values",
+                        ".tab": "text/tab-separated-values",
+                        ".xlsx": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                        ".xls": "application/vnd.ms-excel",
+                        ".docx": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+                        ".pdf": "application/pdf",
+                    }.get(ext, "application/octet-stream")
+                    dist_v.append({
+                        "@type": "cr:FileObject",
+                        "name": fname,
+                        "contentUrl": furl,
+                        "encodingFormat": enc,
+                    })
+        except Exception:
+            pass
+
+    kw = content.get("keywordEn") or content.get("keywordZh") or []
+    src_meta: Dict[str, Any] = {
+        "name": ds_name,
+        "description": intro_clean,
+        "url": canon_url,
+        "keywords": kw if isinstance(kw, list) else [],
+        "publisher": {"@type": "Organization", "name": "Science Data Bank (ScienceDB)"},
+        "distribution": dist_v,
+    }
+    return [], ds_name, canon_url, md_text, src_meta
+
+
 def is_dataverse_dataset(dataset_arg: str) -> bool:
     s = (dataset_arg or "").lower()
     return "persistentid=" in s or ("dataverse" in s and "dataset" in s)
@@ -1275,6 +1454,10 @@ def main() -> None:
         fields, ds_name, ds_url, md_text, src_meta, es_idx = es_cached
         print(f"[1/4] Loaded {len(fields)} cached variable(s) from cache.", flush=True)
         hub_meta = {"repo_id": ds_name, "provider": "cache", "source_croissant_meta": src_meta}
+    elif is_scidb_dataset(args.dataset):
+        print(f"[1/4] Fetching ScienceDB metadata & file list ({args.dataset})...", flush=True)
+        fields, ds_name, ds_url, md_text, src_meta = fetch_scidb_dataset(session, args.dataset)
+        hub_meta = {"repo_id": ds_name, "provider": "scidb", "source_croissant_meta": src_meta}
     elif is_dataverse_dataset(args.dataset):
         dv_host, dv_pid = parse_dataverse_url(args.dataset)
         print(f"[1/4] Fetching Dataverse Croissant JSON-LD ({dv_host} | {dv_pid})...", flush=True)
@@ -1492,17 +1675,41 @@ def main() -> None:
                 continue
             is_csv = ("csv" in enc) or dname.lower().endswith(".csv")
             is_tsv = ("tab-separated" in enc) or dname.lower().endswith((".tsv", ".tab"))
-            if not (is_csv or is_tsv):
+            is_xlsx = ("spreadsheetml" in enc) or dname.lower().endswith(".xlsx")
+            if not (is_csv or is_tsv or is_xlsx):
                 continue
             try:
                 key_h = _hl_dl.sha256(durl.encode("utf-8")).hexdigest()[:12]
                 safe_fn = re.sub(r"[^a-zA-Z0-9._-]+", "_", dname or f"{key_h}.csv")
                 local_f = dl_cache / f"{key_h}_{safe_fn}"
                 if not local_f.exists() or local_f.stat().st_size == 0:
-                    r_dl = session.get(durl, headers=dl_headers, timeout=45)
+                    r_dl = session.get(durl, headers=dl_headers, timeout=60)
                     if not r_dl.ok:
                         continue
                     local_f.write_bytes(r_dl.content)
+                if is_xlsx:
+                    sheets = _parse_xlsx_sheets(local_f, max_rows=50)
+                    for sname, cols, sample_rows in sheets:
+                        rs_label = f"{dname}::{sname}"
+                        for c in cols:
+                            vals = [str(sr.get(c) or "").strip() for sr in sample_rows if str(sr.get(c) or "").strip() not in ("", "NA", "NaN", "NULL", "None")]
+                            if vals and all(re.fullmatch(r"-?\d+", v) for v in vals):
+                                xsd = "xsd:integer"
+                            elif vals and all(re.fullmatch(r"-?\d+(?:\.\d+)?", v) for v in vals):
+                                xsd = "xsd:double"
+                            elif vals and all(v.lower() in ("true", "false") for v in vals):
+                                xsd = "xsd:boolean"
+                            else:
+                                xsd = "xsd:string"
+                            dl_fields.append({
+                                "record_set": rs_label,
+                                "original_field": c,
+                                "data_type": xsd,
+                                "existing_description": f"Column `{c}` from `{rs_label}`.",
+                                "source_dataset": ds_url,
+                            })
+                        print(f"  [DOWNLOAD] {rs_label} -> {len(cols)} columns extracted", flush=True)
+                    continue
                 delim = "\t" if is_tsv else ","
                 with local_f.open(encoding="utf-8-sig", errors="replace", newline="") as tf:
                     rdr = _csv.DictReader(tf, delimiter=delim)
