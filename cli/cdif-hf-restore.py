@@ -69,7 +69,77 @@ def fetch_dataverse_croissant(session: Any, base_host: str, pid: str, raw_url: s
     if dv_tok:
         headers["X-Dataverse-key"] = dv_tok
     r = session.get(cr_url, headers=headers, timeout=25)
-    cr = r.json() if r.ok else {}
+    try:
+        cr = r.json() if (r.ok and r.text.strip()) else {}
+    except Exception:
+        cr = {}
+    if not isinstance(cr, dict):
+        cr = {}
+    if not cr and pid:
+        # Fallback for older Dataverse instances without the Croissant exporter:
+        # query standard Dataverse native JSON API (/api/datasets/:persistentId/?persistentId=...)
+        nat_url = f"{base_host.rstrip('/')}/api/datasets/:persistentId/?persistentId={_quote(pid, safe='')}"
+        try:
+            rn = session.get(nat_url, headers=headers, timeout=25)
+            nd = rn.json() if (rn.ok and rn.text.strip()) else {}
+        except Exception:
+            nd = {}
+        ddata = (nd.get("data") or {}) if isinstance(nd, dict) else {}
+        lv = (ddata.get("latestVersion") or {}) if isinstance(ddata, dict) else {}
+        cit_fields = (((lv.get("metadataBlocks") or {}).get("citation") or {}).get("fields") or [])
+        title_v, desc_v, authors_v, kw_v = "", "", [], []
+        for cf in cit_fields:
+            if not isinstance(cf, dict):
+                continue
+            tn = cf.get("typeName")
+            val = cf.get("value")
+            if tn == "title" and isinstance(val, str):
+                title_v = val
+            elif tn == "dsDescription" and isinstance(val, list):
+                parts = [
+                    str((item.get("dsDescriptionValue") or {}).get("value") or "")
+                    for item in val if isinstance(item, dict)
+                ]
+                desc_v = "\n\n".join(p for p in parts if p)
+            elif tn == "author" and isinstance(val, list):
+                for item in val:
+                    if isinstance(item, dict):
+                        an = (item.get("authorName") or {}).get("value")
+                        if an:
+                            authors_v.append({"@type": "Person", "name": str(an)})
+            elif tn == "keyword" and isinstance(val, list):
+                for item in val:
+                    if isinstance(item, dict):
+                        kv = (item.get("keywordValue") or {}).get("value")
+                        if kv:
+                            kw_v.append(str(kv))
+        dist_v = []
+        for df_wrap in (lv.get("files") or []):
+            if not isinstance(df_wrap, dict):
+                continue
+            df = df_wrap.get("dataFile") or {}
+            fid = df.get("id")
+            fname = df.get("filename") or df_wrap.get("label") or f"file_{fid}"
+            dist_v.append({
+                "@type": "cr:FileObject",
+                "name": str(fname),
+                "description": str(df.get("description") or df_wrap.get("description") or ""),
+                "contentUrl": f"{base_host.rstrip('/')}/api/access/datafile/{fid}" if fid else "",
+                "encodingFormat": str(df.get("contentType") or "application/octet-stream"),
+                "contentSize": f"{df.get('filesize')} B" if df.get("filesize") is not None else "",
+            })
+        lic_obj = lv.get("license")
+        lic_uri = lic_obj.get("uri") if isinstance(lic_obj, dict) else (str(lic_obj) if lic_obj else "")
+        cr = {
+            "name": title_v or pid,
+            "description": desc_v,
+            "url": raw_url,
+            "datePublished": str(lv.get("releaseTime") or ddata.get("publicationDate") or ""),
+            "license": lic_uri,
+            "creator": authors_v,
+            "keywords": kw_v,
+            "distribution": dist_v,
+        }
     ds_name = str(cr.get("name") or pid or "dataverse_dataset").strip()
     canon_url = str(cr.get("url") or raw_url).strip()
     desc = str(cr.get("description") or "").strip()
