@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en-US">
+  <head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CDIF Semantic Croissant Classes and Properties | profile-semantic-croissant</title>
+    <meta name="description" content="Implementation guide for the CDIF Semantic Croissant Profile (CDIF 2.0 + MLCommons Croissant 1.1 + AI Provenance, ODRL 2.2, UNF-6, DID, QUDT, and SSSOM)" />
+    <style>
+      :root {
+        --fg-default: #1f2328;
+        --fg-muted: #656d76;
+        --bg-default: #ffffff;
+        --bg-subtle: #f6f8fa;
+        --border-default: #d0d7de;
+        --accent-fg: #0969da;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
+        font-size: 16px;
+        line-height: 1.6;
+        color: var(--fg-default);
+        background-color: var(--bg-default);
+      }
+      .container-lg {
+        max-width: 1012px;
+        margin: 32px auto;
+        padding: 0 24px 64px;
+      }
+      .markdown-body h1, .markdown-body h2, .markdown-body h3, .markdown-body h4 {
+        margin-top: 24px;
+        margin-bottom: 16px;
+        font-weight: 600;
+        line-height: 1.25;
+      }
+      .markdown-body h1 { font-size: 2em; padding-bottom: 0.3em; border-bottom: 1px solid var(--border-default); }
+      .markdown-body h2 { font-size: 1.5em; padding-bottom: 0.3em; border-bottom: 1px solid var(--border-default); }
+      .markdown-body h3 { font-size: 1.25em; }
+      .markdown-body a { color: var(--accent-fg); text-decoration: none; }
+      .markdown-body a:hover { text-decoration: underline; }
+      .markdown-body p, .markdown-body ul, .markdown-body ol, .markdown-body table, .markdown-body pre {
+        margin-top: 0;
+        margin-bottom: 16px;
+      }
+      .markdown-body code {
+        padding: 0.2em 0.4em;
+        margin: 0;
+        font-size: 85%;
+        background-color: var(--bg-subtle);
+        border-radius: 6px;
+        font-family: ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace;
+      }
+      .markdown-body pre {
+        padding: 16px;
+        overflow: auto;
+        font-size: 85%;
+        line-height: 1.45;
+        background-color: var(--bg-subtle);
+        border-radius: 6px;
+        border: 1px solid var(--border-default);
+      }
+      .markdown-body pre code {
+        padding: 0;
+        background: transparent;
+        font-size: 100%;
+      }
+      .markdown-body table {
+        border-spacing: 0;
+        border-collapse: collapse;
+        width: 100%;
+        display: block;
+        overflow-x: auto;
+      }
+      .markdown-body table th, .markdown-body table td {
+        padding: 8px 12px;
+        border: 1px solid var(--border-default);
+        text-align: left;
+        vertical-align: top;
+      }
+      .markdown-body table th {
+        font-weight: 600;
+        background-color: var(--bg-subtle);
+      }
+      .markdown-body table tr:nth-child(2n) {
+        background-color: #fbfcfd;
+      }
+      .markdown-body blockquote {
+        margin: 0 0 16px;
+        padding: 0 1em;
+        color: var(--fg-muted);
+        border-left: 0.25em solid var(--border-default);
+      }
+      .badge {
+        display: inline-block;
+        padding: 2px 8px;
+        font-size: 12px;
+        font-weight: 600;
+        border-radius: 12px;
+        background: #ddf4ff;
+        color: #0969da;
+        margin-right: 6px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container-lg markdown-body">
+      <h1><a href="./README.md">profile-semantic-croissant</a></h1>
+
+      <h1 id="cdif-semantic-croissant-classes-and-properties">CDIF Semantic Croissant Classes and Properties</h1>
+      <p>
+        <span class="badge">Profile v1.0</span>
+        <span class="badge">CDIF 2.0 + Croissant 1.1</span>
+        <span class="badge">Namespace: semcr:</span>
+        &nbsp;2027-01-01
+      </p>
+
+      <p>
+        This document specifies the classes, properties, namespaces, and SHACL validation rules for the
+        <strong>CDIF Semantic Croissant Profile</strong> (<code>https://w3id.org/cdif/semantic_croissant/1.0</code>),
+        modeled on the <a href="https://cross-domain-interoperability-framework.github.io/profile-core/CDIFCoreImplementationGuide.html">CDIF Core Implementation Guide</a>.
+        The profile bridges <strong>CDIF 2.0</strong> (interoperable, SHACL-validated scientific metadata and DDI-CDI 1.1 data structures) with
+        <strong>MLCommons Croissant 1.1</strong> (ML-ready dataset packaging), adding structured AI/GNN prediction provenance,
+        5-state human curation status, cryptographic content integrity (UNF-6) and identity (W3C DID), W3C ODRL 2.2 usage policies,
+        QUDT unit normalization, linked Markdown documentation cards, and SSSOM canonical dimension crosswalks.
+      </p>
+
+      <p>
+        The JSON syntax conforms to <a href="https://www.ecma-international.org/publications-and-standards/standards/ecma-404/">ECMA-404</a>,
+        and JSON-LD conforms to the <a href="https://www.w3.org/TR/json-ld11/">W3C JSON-LD 1.1 Recommendation</a>.
+        All official CDIF core properties remain in the <code>cdif:</code> namespace (<code>https://w3id.org/cdif/core#</code>),
+        while all Semantic Croissant extension classes and properties are cleanly isolated in the <code>semcr:</code> namespace
+        (<code>https://w3id.org/cdif/semantic_croissant/1.0/</code>).
+      </p>
+
+      <h1 id="table-of-contents">Table of contents</h1>
+      <ul>
+        <li><a href="#model">Model &amp; Composed Modules</a></li>
+        <li><a href="#notes-on-implementation">Notes on JSON-LD &amp; Croissant 1.1 Implementation</a>
+          <ul>
+            <li><a href="#namespace-separation">Strict <code>cdif:</code> vs. <code>semcr:</code> Namespace Separation</a></li>
+            <li><a href="#croissant-context-mappings">Complete MLCommons Croissant 1.1 <code>@context</code> Mappings</a></li>
+            <li><a href="#fileobject-integrity">Valid <code>fileObject</code> / <code>fileSet</code> References &amp; Portable Paths</a></li>
+            <li><a href="#use-of-dcatcatalogrecord">Use of <code>dcat:CatalogRecord</code> and <code>conformsTo</code></a></li>
+          </ul>
+        </li>
+        <li><a href="#namespaces">Namespaces</a></li>
+        <li><a href="#base-class-dataset">Base Class <code>sc:Dataset</code> / <code>schema:Dataset</code></a>
+          <ul>
+            <li><a href="#required-properties">Required Properties</a></li>
+            <li><a href="#optional-dataset-properties">Optional &amp; Recommended Dataset Properties</a></li>
+          </ul>
+        </li>
+        <li><a href="#semcr-ai-curation">AI Provenance &amp; Curation Lifecycle (<code>semcr:</code>)</a></li>
+        <li><a href="#semcr-identity-governance">Identity, Integrity &amp; Governance (<code>semcr:</code>, <code>odrl:</code>, <code>sec:</code>)</a></li>
+        <li><a href="#semcr-integration-workflow">Integration, SSSOM Crosswalk &amp; Workflow Audit (<code>semcr:</code>)</a></li>
+        <li><a href="#croissant-recordset-field">Croissant 1.1 <code>cr:RecordSet</code>, <code>cr:Field</code> &amp; QUDT Units</a></li>
+        <li><a href="#shacl-validation">SHACL Validation Shapes</a></li>
+        <li><a href="#complete-example">Complete Valid JSON-LD Example</a></li>
+      </ul>
+
+      <h2 id="model">Model &amp; Composed Modules</h2>
+      <p>The Semantic Croissant profile composes five CDIF 2.0 Building Blocks with MLCommons Croissant 1.1:</p>
+      <table>
+        <thead>
+          <tr><th>Module / Standard</th><th>Conformance URI</th><th>Role in Semantic Croissant</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>cdifCore</code></td><td><code>https://w3id.org/cdif/core/2.0</code></td><td>Foundational <code>schema:Dataset</code> shape, identifiers, license, agents, <code>dcat:CatalogRecord</code></td></tr>
+          <tr><td><code>cdifDataDescription</code></td><td><code>https://w3id.org/cdif/data_description/2.0</code></td><td><code>cdi:InstanceVariable</code>, <code>cdif:physicalDataType</code>, <code>cdif:statistics</code>, <code>cdif:TextMapping</code></td></tr>
+          <tr><td><code>cdifDataStructure</code></td><td><code>https://w3id.org/cdif/data_structure/2.0</code></td><td><code>cdif:isStructuredBy</code>, <code>cdif:hasPrimaryKey</code>, <code>cdif:hasForeignKey</code>, <code>cdi:ComponentPosition</code></td></tr>
+          <tr><td><code>cdifProvenance</code></td><td><code>https://w3id.org/cdif/provenance/1.0</code></td><td><code>prov:wasGeneratedBy</code>, <code>prov:wasDerivedFrom</code>, processing activity chains</td></tr>
+          <tr><td><code>MLCommons Croissant</code></td><td><code>http://mlcommons.org/croissant/1.1</code></td><td>ML-ready <code>cr:FileObject</code>, <code>cr:FileSet</code>, <code>cr:RecordSet</code>, <code>cr:Field</code></td></tr>
+          <tr><td><code>semanticCroissant</code></td><td><code>https://w3id.org/cdif/semantic_croissant/1.0</code></td><td><code>semcr:</code> AI provenance, 5-state curation, UNF-6, W3C DID, ODRL 2.2, SSSOM crosswalks, workflow audit</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="notes-on-implementation">Notes on JSON-LD &amp; Croissant 1.1 Implementation</h2>
+
+      <h3 id="namespace-separation">Strict <code>cdif:</code> vs. <code>semcr:</code> Namespace Separation</h3>
+      <p>
+        Only official terms defined in <code>Cross-Domain-Interoperability-Framework/metadataBuildingBlocks</code> use the <code>cdif:</code> prefix
+        (e.g. <code>cdif:PrimaryKey</code>, <code>cdif:hasPrimaryKey</code>, <code>cdif:hasForeignKey</code>, <code>cdif:isStructuredBy</code>,
+        <code>cdif:physicalDataType</code>, <code>cdif:role</code>, <code>cdif:statistics</code>, <code>cdif:hasStatistics</code>,
+        <code>cdif:isDescribedByStatisticsCollection</code>, <code>cdif:TextMapping</code>).
+        All AI restoration, UNF-6/DID, SSSOM, and workflow-audit extensions use the <code>semcr:</code> prefix.
+      </p>
+
+      <h3 id="croissant-context-mappings">Complete MLCommons Croissant 1.1 <code>@context</code> Mappings</h3>
+      <p>
+        In Semantic Croissant JSON-LD documents, <code>@context</code> MUST declare both <code>"sc": "https://schema.org/"</code> and
+        <code>"schema": "https://schema.org/"</code> alongside <code>"@vocab": "https://schema.org/"</code>, and MUST map all
+        Croissant 1.1 terms (<code>source</code>, <code>extract</code>, <code>column</code>, <code>fileObject</code>, <code>fileSet</code>,
+        <code>fileProperty</code>, <code>format</code>, <code>jsonPath</code>, <code>key</code>, <code>md5</code>, <code>parentField</code>,
+        <code>recordSet</code>, <code>references</code>, <code>regex</code>, <code>repeated</code>, <code>replace</code>, <code>separator</code>,
+        <code>subField</code>, <code>transform</code>, <code>data</code>, <code>examples</code>, <code>dataType</code>, <code>field</code>,
+        <code>citeAs</code>, <code>containedIn</code>, <code>includes</code>, <code>isLiveDataset</code>) to <code>cr:*</code> so that
+        JSON-LD expansion never mis-maps Croissant predicates to <code>https://schema.org/</code>.
+      </p>
+
+      <h3 id="fileobject-integrity">Valid <code>fileObject</code> / <code>fileSet</code> References &amp; Portable Paths</h3>
+      <p>
+        Every <code>field.source.fileObject.@id</code> (or <code>fileSet.@id</code>) MUST resolve to an existing <code>@id</code> in
+        <code>distribution</code> (never to the enclosing <code>cr:RecordSet</code>'s own <code>@id</code>).
+        Companion artifacts (such as <code>readme_markdown_card</code>, <code>cdif_metadata_jsonld</code>, and <code>isBasedOn</code> entries)
+        MUST use portable relative filenames (e.g. <code>restored.md</code>, <code>restored.cdif.jsonld</code>) rather than ephemeral absolute paths (<code>/tmp/...</code>).
+      </p>
+
+      <h3 id="use-of-dcatcatalogrecord">Use of <code>dcat:CatalogRecord</code> and <code>conformsTo</code></h3>
+      <p>
+        CDIF 2.0 documents declare conformance via <code>schema:subjectOf</code> typed as <code>dcat:CatalogRecord</code> with
+        <code>dcterms:conformsTo</code> containing <code>https://w3id.org/cdif/semantic_croissant/1.0</code>.
+        Standalone Croissant 1.1 documents declare <code>"conformsTo": ["http://mlcommons.org/croissant/1.1", "https://w3id.org/cdif/semantic_croissant/1.0"]</code>.
+      </p>
+
+      <h2 id="namespaces">Namespaces</h2>
+      <table>
+        <thead>
+          <tr><th>Prefix</th><th>Namespace URI</th><th>Usage</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>schema:</code> / <code>sc:</code></td><td><code>https://schema.org/</code></td><td>Core Dataset, PropertyValue, CreativeWork, <code>unitText</code>, <code>unitCode</code>, <code>alternateName</code></td></tr>
+          <tr><td><code>cr:</code></td><td><code>http://mlcommons.org/croissant/</code></td><td>MLCommons Croissant 1.1 (<code>cr:FileObject</code>, <code>cr:FileSet</code>, <code>cr:RecordSet</code>, <code>cr:Field</code>)</td></tr>
+          <tr><td><code>cdif:</code></td><td><code>https://w3id.org/cdif/core#</code></td><td>Official CDIF 2.0 core properties (<code>hasPrimaryKey</code>, <code>hasForeignKey</code>, <code>isStructuredBy</code>, <code>physicalDataType</code>, <code>statistics</code>)</td></tr>
+          <tr><td><code>cdi:</code></td><td><code>http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/</code></td><td>DDI-CDI 1.1 classes (<code>TabularTextDataSet</code>, <code>WideDataStructure</code>, <code>InstanceVariable</code>, <code>StatisticsCollection</code>)</td></tr>
+          <tr><td><code>semcr:</code></td><td><code>https://w3id.org/cdif/semantic_croissant/1.0/</code></td><td>Semantic Croissant extensions (AI provenance, curation status, UNF-6, DID, SSSOM crosswalks, workflow audit, RDF observations)</td></tr>
+          <tr><td><code>dct:</code> / <code>dcterms:</code></td><td><code>http://purl.org/dc/terms/</code></td><td><code>conformsTo</code></td></tr>
+          <tr><td><code>dcat:</code></td><td><code>http://www.w3.org/ns/dcat#</code></td><td><code>dcat:CatalogRecord</code></td></tr>
+          <tr><td><code>prov:</code></td><td><code>http://www.w3.org/ns/prov#</code></td><td><code>prov:Activity</code>, <code>prov:wasGeneratedBy</code>, <code>prov:wasDerivedFrom</code></td></tr>
+          <tr><td><code>odrl:</code></td><td><code>http://www.w3.org/ns/odrl/2/</code></td><td>W3C ODRL 2.2 usage policies (<code>odrl:hasPolicy</code>, <code>odrl:Set</code>, <code>odrl:permission</code>, <code>odrl:duty</code>)</td></tr>
+          <tr><td><code>sssom:</code></td><td><code>https://w3id.org/sssom/</code></td><td>SSSOM canonical dimension crosswalks</td></tr>
+          <tr><td><code>did:</code></td><td><code>https://www.w3.org/ns/did/v1#</code></td><td>W3C Decentralized Identifiers</td></tr>
+          <tr><td><code>sec:</code></td><td><code>https://w3id.org/security#</code></td><td>Cryptographic signature proofs (<code>sec:proof</code>)</td></tr>
+          <tr><td><code>qudt:</code></td><td><code>http://qudt.org/vocab/unit/</code></td><td>QUDT unit URIs referenced via <code>schema:unitCode</code></td></tr>
+          <tr><td><code>xsd:</code></td><td><code>http://www.w3.org/2001/XMLSchema#</code></td><td>Typed literals (<code>xsd:gYear</code>, <code>xsd:decimal</code>, <code>xsd:integer</code>, <code>xsd:dateTime</code>)</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="base-class-dataset">Base Class <code>sc:Dataset</code> / <code>schema:Dataset</code></h2>
+
+      <h3 id="required-properties">Required Properties</h3>
+      <table>
+        <thead>
+          <tr><th>Property</th><th>Expected Type</th><th>Card.</th><th>Description</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>@type</code></td><td><code>sc:Dataset</code> / <code>schema:Dataset</code></td><td>1..*</td><td>Dataset type (optionally co-typed with <code>cr:Dataset</code> or <code>semcr:IntegratedDataset</code>)</td></tr>
+          <tr><td><code>name</code> / <code>schema:name</code></td><td><code>xsd:string</code></td><td>1</td><td>Human-readable title of the dataset</td></tr>
+          <tr><td><code>description</code></td><td><code>xsd:string</code></td><td>1</td><td>Summary extracted from source metadata or Markdown card</td></tr>
+          <tr><td><code>license</code></td><td>URI or <code>CreativeWork</code></td><td>1..*</td><td>License URI (e.g. <code>https://creativecommons.org/licenses/by/4.0/</code>)</td></tr>
+          <tr><td><code>conformsTo</code></td><td>Array of URIs</td><td>1..*</td><td>Must include <code>https://w3id.org/cdif/semantic_croissant/1.0</code> (and <code>http://mlcommons.org/croissant/1.1</code> for Croissant files)</td></tr>
+          <tr><td><code>recordSet</code></td><td>Array of <code>cr:RecordSet</code></td><td>1..*</td><td>Structured table/record definitions with restored <code>cr:Field</code> columns</td></tr>
+        </tbody>
+      </table>
+
+      <h3 id="optional-dataset-properties">Optional &amp; Recommended Dataset Properties</h3>
+      <table>
+        <thead>
+          <tr><th>Property</th><th>Expected Type</th><th>Description</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>url</code>, <code>sameAs</code>, <code>citeAs</code>, <code>citation</code></td><td>URI / String</td><td>Canonical landing page, persistent identifiers (DOI), and BibTeX/text citation</td></tr>
+          <tr><td><code>creator</code>, <code>author</code>, <code>publisher</code></td><td><code>Person</code> / <code>Organization</code></td><td>Preserved from upstream Dataverse, OpenML, Hugging Face, or Kaggle metadata</td></tr>
+          <tr><td><code>dateCreated</code>, <code>datePublished</code>, <code>dateModified</code></td><td><code>xsd:dateTime</code> / <code>xsd:date</code></td><td>Lifecycle timestamps</td></tr>
+          <tr><td><code>keywords</code>, <code>inLanguage</code>, <code>temporalCoverage</code>, <code>spatialCoverage</code></td><td>String / Array</td><td>Discovery metadata preserved from source repository</td></tr>
+          <tr><td><code>distribution</code></td><td>Array of <code>cr:FileObject</code> / <code>cr:FileSet</code></td><td>Data files plus portable companion artifacts (<code>readme_markdown_card</code>, <code>cdif_metadata_jsonld</code>)</td></tr>
+          <tr><td><code>isBasedOn</code></td><td>Array of <code>CreativeWork</code></td><td>Linked Markdown cards (<code>encodingFormat: "text/markdown"</code>) and human/agent annotations (<code>annotationText</code>, <code>reviewStatus</code>)</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="semcr-ai-curation">AI Provenance &amp; Curation Lifecycle (<code>semcr:</code>)</h2>
+      <table>
+        <thead>
+          <tr><th>Class / Property</th><th>Attached To</th><th>Expected Type / Values</th><th>Description</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>semcr:aiPrediction</code></td><td><code>cr:Field</code> / <code>cdi:InstanceVariable</code></td><td><code>semcr:AIPredictionMatching</code></td><td>Container for machine-predicted description, unit, or ontology mapping provenance</td></tr>
+          <tr><td><code>semcr:AIPredictionMatching</code></td><td><code>@type</code></td><td>Class</td><td>Typed AI/GNN prediction record</td></tr>
+          <tr><td><code>semcr:modelIdentifier</code></td><td><code>semcr:aiPrediction</code></td><td><code>xsd:string</code> or Array of strings</td><td>Model(s) used (e.g. <code>["gemma4:31b-cloud", "codata/cdif-leppard"]</code>)</td></tr>
+          <tr><td><code>semcr:modelVersion</code></td><td><code>semcr:aiPrediction</code></td><td><code>xsd:string</code></td><td>Model version or checkpoint tag</td></tr>
+          <tr><td><code>semcr:bridgeScore</code></td><td><code>semcr:aiPrediction</code></td><td><code>xsd:decimal</code></td><td>Raw cosine similarity or GNN alignment score</td></tr>
+          <tr><td><code>semcr:scoreCalibrationStatus</code></td><td><code>semcr:aiPrediction</code></td><td><code>uncalibrated_cosine_similarity_not_a_probability</code> | <code>calibrated_probability</code></td><td>Prevents uncalibrated similarity scores from being misinterpreted as probabilities</td></tr>
+          <tr><td><code>semcr:evaluationTimestamp</code></td><td><code>semcr:aiPrediction</code></td><td><code>xsd:dateTime</code></td><td>UTC timestamp of AI/GNN inference</td></tr>
+          <tr><td><code>semcr:descriptionStatus</code></td><td><code>cr:Field</code> / <code>cdi:InstanceVariable</code></td><td><code>CurationStatus</code> enum</td><td>5-state curation status: <code>machine_predicted</code>, <code>source_verified</code>, <code>expert_reviewed</code>, <code>accepted</code>, <code>rejected</code></td></tr>
+          <tr><td><code>semcr:mappingStatus</code></td><td><code>cdi:InstanceVariable</code></td><td><code>CurationStatus</code> enum</td><td>Curation status of ontology / variable crosswalk mapping</td></tr>
+          <tr><td><code>semcr:reviewStatus</code></td><td><code>cdi:InstanceVariable</code> / <code>CreativeWork</code></td><td><code>CurationStatus</code> enum</td><td>Human or agent review status</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="semcr-identity-governance">Identity, Integrity &amp; Governance (<code>semcr:</code>, <code>odrl:</code>, <code>sec:</code>)</h2>
+      <table>
+        <thead>
+          <tr><th>Property</th><th>Pattern / Type</th><th>Description</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>semcr:unf</code></td><td><code>^(UNF:6:|UNF-6_)[A-Za-z0-9+/=_-]+$</code></td><td>Universal Numeric Fingerprint v6 (UNF-6) deterministic content hash</td></tr>
+          <tr><td><code>semcr:did</code></td><td><code>^did:[a-z0-9]+:[A-Za-z0-9._:%-]+$</code></td><td>W3C Decentralized Identifier (e.g. <code>did:oyd:...</code>, <code>did:web:...</code>) anchoring creator/dataset identity</td></tr>
+          <tr><td><code>sec:proof</code></td><td>Object (<code>type</code>, <code>verificationMethod</code>, <code>proofValue</code>, <code>created</code>)</td><td>Cryptographic signature binding the DID to the UNF-6 fingerprint</td></tr>
+          <tr><td><code>odrl:hasPolicy</code></td><td><code>odrl:Set</code></td><td>Machine-readable W3C ODRL 2.2 policy (<code>odrl:permission</code>: use/derive/reproduce; <code>odrl:duty</code>: attribution)</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="semcr-integration-workflow">Integration, SSSOM Crosswalk &amp; Workflow Audit (<code>semcr:</code>)</h2>
+      <table>
+        <thead>
+          <tr><th>Class / Property</th><th>Expected Type</th><th>Description</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>semcr:IntegratedDataset</code></td><td>Class</td><td>Multi-dataset star-schema integrated dataset</td></tr>
+          <tr><td><code>semcr:WorkflowAudit</code></td><td>Class</td><td>End-to-end integration audit record</td></tr>
+          <tr><td><code>semcr:SSSOMMapping</code></td><td>Class</td><td>SSSOM entity/variable alignment record</td></tr>
+          <tr><td><code>semcr:EntitySummary</code> / <code>semcr:Observation</code></td><td>Class</td><td>RDF entity summary and typed observation nodes in <code>graph.ttl</code></td></tr>
+          <tr><td><code>semcr:sssomDimensionCrosswalk</code></td><td>Object</td><td>Links <code>cdif:hasForeignKey</code> (<code>cdif_sssom_geo_fk</code>) to <code>dim_geo.sssom.tsv</code> + SHA-256</td></tr>
+          <tr><td><code>semcr:starSchemaMerge</code> / <code>semcr:sparqlIntegration</code> / <code>semcr:consistencyAudit</code></td><td>Object</td><td>Audit summaries for star-schema LEFT JOIN, SPARQL integration, and package consistency checks</td></tr>
+          <tr><td><code>semcr:joinCardinality</code> / <code>semcr:joinExecutionStatus</code> / <code>semcr:joinOverlapCount</code> / <code>semcr:joinOverlapPercent</code></td><td>Enum / Integer / Number</td><td>Join verification metrics (<code>1:1</code>, <code>N:1</code>, <code>succeeded</code>/<code>refused</code>, overlap count &amp; %)</td></tr>
+          <tr><td><code>semcr:geoEntity</code> / <code>semcr:geoLabel</code> / <code>semcr:geoLevel</code></td><td>IRI / String</td><td>Canonical geographic entity, label, and level (<code>country</code>, <code>region_aggregate</code>, etc.)</td></tr>
+          <tr><td><code>semcr:observationCount</code> / <code>semcr:observationYear</code> / <code>semcr:numberOfRows</code></td><td>Integer / <code>xsd:gYear</code></td><td>Observation counts, typed years, and integrated row counts</td></tr>
+          <tr><td><code>semcr:valueRepresentation</code></td><td>Enum</td><td>Observed column domain (<code>iso3166_alpha3</code>, <code>iso3166_alpha2</code>, <code>numeric_geo_code</code>, <code>country_or_place_name_text</code>, <code>unknown</code>)</td></tr>
+          <tr><td><code>semcr:variableRole</code> / <code>semcr:sourceAlias</code> / <code>semcr:sourceColumn</code> / <code>semcr:originalColumn</code></td><td>String</td><td>Source table alias and original column lineage in star-schema merges</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="croissant-recordset-field">Croissant 1.1 <code>cr:RecordSet</code>, <code>cr:Field</code> &amp; QUDT Units</h2>
+      <p>
+        Each <code>cr:Field</code> carries standard Croissant 1.1 properties (<code>@id</code>, <code>name</code>, <code>description</code>,
+        <code>dataType</code>, <code>source</code>) enriched with:
+      </p>
+      <ul>
+        <li><code>schema:alternateName</code> — canonical human-readable variable name</li>
+        <li><code>schema:unitText</code> — unit symbol or label (e.g. <code>"mg/L"</code>, <code>"years"</code>)</li>
+        <li><code>schema:unitCode</code> — QUDT unit URI (e.g. <code>"http://qudt.org/vocab/unit/MilliGM-PER-L"</code>)</li>
+        <li><code>semcr:aiPrediction</code> — LLM + GNN (<code>codata/cdif-leppard</code>) provenance record</li>
+      </ul>
+
+      <h2 id="shacl-validation">SHACL Validation Shapes</h2>
+      <table>
+        <thead>
+          <tr><th>SHACL Shape</th><th>Severity</th><th>Constraint</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>semcr:SemanticCroissantConformsToShape</code></td><td><code>Violation</code></td><td><code>dcterms:conformsTo</code> on <code>dcat:CatalogRecord</code> must include <code>https://w3id.org/cdif/semantic_croissant/1.0</code></td></tr>
+          <tr><td><code>semcr:AIPredictionShape</code></td><td><code>Violation</code></td><td>Every <code>semcr:aiPrediction</code> must declare <code>semcr:modelIdentifier</code> and <code>semcr:scoreCalibrationStatus</code></td></tr>
+          <tr><td><code>semcr:CurationStatusShape</code></td><td><code>Violation</code></td><td><code>semcr:descriptionStatus</code> / <code>semcr:mappingStatus</code> must belong to the 5-state <code>CurationStatus</code> enum</td></tr>
+          <tr><td><code>semcr:DIDFormatShape</code></td><td><code>Violation</code></td><td><code>semcr:did</code> must match <code>^did:[a-z0-9]+:[A-Za-z0-9._:%-]+$</code></td></tr>
+          <tr><td><code>semcr:UNF6FormatShape</code></td><td><code>Violation</code></td><td><code>semcr:unf</code> must match <code>^(UNF:6:|UNF-6_)[A-Za-z0-9+/=_-]+$</code></td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="complete-example">Complete Valid JSON-LD Example</h2>
+<pre><code>{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "sc": "https://schema.org/",
+    "schema": "https://schema.org/",
+    "cr": "http://mlcommons.org/croissant/",
+    "cdif": "https://w3id.org/cdif/core#",
+    "semcr": "https://w3id.org/cdif/semantic_croissant/1.0/",
+    "dct": "http://purl.org/dc/terms/",
+    "prov": "http://www.w3.org/ns/prov#",
+    "odrl": "http://www.w3.org/ns/odrl/2/",
+    "conformsTo": "dct:conformsTo",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "containedIn": "cr:containedIn",
+    "data": {"@id": "cr:data", "@type": "@json"},
+    "dataType": {"@id": "cr:dataType", "@type": "@vocab"},
+    "examples": {"@id": "cr:examples", "@type": "@json"},
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileObject": "cr:fileObject",
+    "fileProperty": "cr:fileProperty",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform"
+  },
+  "@type": "sc:Dataset",
+  "conformsTo": [
+    "http://mlcommons.org/croissant/1.1",
+    "https://w3id.org/cdif/semantic_croissant/1.0"
+  ],
+  "version": "1.0.0",
+  "name": "credit-g",
+  "url": "https://www.openml.org/d/31",
+  "description": "German Credit dataset classifying people described by attributes as good or bad credit risks.",
+  "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "semcr:unf": "UNF:6:Kq4bhbZB2z4Vz5lgSYzALA==",
+  "semcr:did": "did:oyd:zQmQR5ApNE16CrVVeR8JKWSqiBJMaLKmZz6PfeoB6LcLLdk",
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "data-file",
+      "name": "data-file",
+      "contentUrl": "https://www.openml.org/data/download/31/dataset_31_credit-g.arff",
+      "encodingFormat": "text/plain"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "readme_markdown_card",
+      "name": "restored.md",
+      "contentUrl": "restored.md",
+      "encodingFormat": "text/markdown"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "cdif_metadata_jsonld",
+      "name": "restored.cdif.jsonld",
+      "contentUrl": "restored.cdif.jsonld",
+      "encodingFormat": "application/ld+json"
+    }
+  ],
+  "isBasedOn": [
+    {
+      "@type": "CreativeWork",
+      "name": "restored.md",
+      "contentUrl": "restored.md",
+      "encodingFormat": "text/markdown"
+    }
+  ],
+  "odrl:hasPolicy": {
+    "@type": "odrl:Set",
+    "odrl:uid": "urn:odrl:policy:346087688dbb243c",
+    "odrl:permission": [
+      {
+        "odrl:target": "https://www.openml.org/d/31",
+        "odrl:action": ["odrl:use", "odrl:derive", "odrl:reproduce"],
+        "odrl:duty": [
+          {
+            "odrl:action": "odrl:attribute",
+            "odrl:attributedParty": "https://www.openml.org/d/31"
+          }
+        ]
+      }
+    ]
+  },
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "@id": "default",
+      "name": "default",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "default/duration",
+          "name": "duration",
+          "schema:alternateName": "Credit Duration",
+          "description": "Duration of the credit in months.",
+          "dataType": "sc:Integer",
+          "schema:unitText": "month",
+          "schema:unitCode": "http://qudt.org/vocab/unit/MO",
+          "source": {
+            "fileObject": {"@id": "data-file"},
+            "extract": {"column": "duration"}
+          },
+          "semcr:aiPrediction": {
+            "@type": "semcr:AIPredictionMatching",
+            "semcr:modelIdentifier": ["gemma4:31b-cloud", "codata/cdif-leppard"],
+            "semcr:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability",
+            "semcr:evaluationTimestamp": "2027-01-01T12:00:00Z"
+          }
+        }
+      ]
+    }
+  ]
+}</code></pre>
+    </div>
+  </body>
+</html>
