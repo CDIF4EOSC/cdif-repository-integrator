@@ -1124,7 +1124,7 @@ def main() -> None:
                 "@type": "cr:FileObject",
                 "@id": "readme_markdown_card",
                 "name": mp.name,
-                "contentUrl": str(mp),
+                "contentUrl": mp.name,
                 "encodingFormat": "text/markdown",
             })
         if args.cdif_output:
@@ -1133,7 +1133,7 @@ def main() -> None:
                 "@type": "cr:FileObject",
                 "@id": "cdif_metadata_jsonld",
                 "name": cp_link.name,
-                "contentUrl": str(cp_link),
+                "contentUrl": cp_link.name,
                 "encodingFormat": "application/ld+json",
             })
 
@@ -1195,12 +1195,37 @@ def main() -> None:
             orig_dists = [orig_dists]
         if orig_dists:
             cr_dist = list(orig_dists) + cr_dist
+        # Resolve valid distribution FileObject/FileSet @ids so field.source never dangles
+        dist_id_type: Dict[str, str] = {}
+        dist_name_to_id: Dict[str, str] = {}
+        default_data_dist_id = ""
+        for d_item in cr_dist:
+            if not isinstance(d_item, dict):
+                continue
+            d_id = str(d_item.get("@id") or "").strip()
+            d_name = str(d_item.get("name") or "").strip()
+            d_type = str(d_item.get("@type") or "cr:FileObject")
+            if d_id:
+                dist_id_type[d_id] = "fileSet" if "FileSet" in d_type else "fileObject"
+                if d_name:
+                    dist_name_to_id[d_name] = d_id
+                if not default_data_dist_id and d_id not in ("readme_markdown_card", "cdif_metadata_jsonld"):
+                    default_data_dist_id = d_id
+
         # Group fields by record_set so multi-file datasets (e.g. Dataverse --download) emit one cr:RecordSet per file
         rs_groups: Dict[str, List[Dict[str, Any]]] = {}
         for dv, fn in zip(design_vars, cr_fields):
             rs_key = str(dv.get("group") or "restored_records").strip() or "restored_records"
             fn["@id"] = f"{rs_key}/{dv['original_field']}"
-            fn["source"] = {"fileObject": {"@id": rs_key}, "extract": {"column": dv["original_field"]}}
+            target_dist_id = (
+                rs_key if rs_key in dist_id_type
+                else dist_name_to_id.get(rs_key) or default_data_dist_id
+            )
+            if target_dist_id:
+                ref_key = dist_id_type.get(target_dist_id, "fileObject")
+                fn["source"] = {ref_key: {"@id": target_dist_id}, "extract": {"column": dv["original_field"]}}
+            else:
+                fn["source"] = {"extract": {"column": dv["original_field"]}}
             rs_groups.setdefault(rs_key, []).append(fn)
 
         record_sets_out = [
@@ -1219,6 +1244,7 @@ def main() -> None:
                 "@language": "en",
                 "@vocab": "https://schema.org/",
                 "sc": "https://schema.org/",
+                "schema": "https://schema.org/",
                 "cr": "http://mlcommons.org/croissant/",
                 "cdif": "https://w3id.org/cdif/core#",
                 "semcr": "https://w3id.org/cdif/semantic_croissant/1.0/",
@@ -1227,12 +1253,32 @@ def main() -> None:
                 "odrl": "http://www.w3.org/ns/odrl/2/",
                 "conformsTo": "dct:conformsTo",
                 "citeAs": "cr:citeAs",
-                "isLiveDataset": "cr:isLiveDataset",
+                "column": "cr:column",
                 "containedIn": "cr:containedIn",
-                "includes": "cr:includes",
+                "data": {"@id": "cr:data", "@type": "@json"},
                 "dataType": {"@id": "cr:dataType", "@type": "@vocab"},
+                "examples": {"@id": "cr:examples", "@type": "@json"},
+                "extract": "cr:extract",
                 "field": "cr:field",
+                "fileObject": "cr:fileObject",
+                "fileProperty": "cr:fileProperty",
+                "fileSet": "cr:fileSet",
+                "format": "cr:format",
+                "includes": "cr:includes",
+                "isLiveDataset": "cr:isLiveDataset",
+                "jsonPath": "cr:jsonPath",
+                "key": "cr:key",
+                "md5": "cr:md5",
+                "parentField": "cr:parentField",
                 "recordSet": "cr:recordSet",
+                "references": "cr:references",
+                "regex": "cr:regex",
+                "repeated": "cr:repeated",
+                "replace": "cr:replace",
+                "separator": "cr:separator",
+                "source": "cr:source",
+                "subField": "cr:subField",
+                "transform": "cr:transform",
             },
             "@type": "sc:Dataset",
             "conformsTo": [
@@ -1264,7 +1310,7 @@ def main() -> None:
             "semcr:unf": unf6_str,
             **({"semcr:did": args.did} if args.did else {}),
             **({"distribution": cr_dist} if cr_dist else {}),
-            **({"isBasedOn": [{"@type": "CreativeWork", "name": Path(md_out_str).name, "contentUrl": str(Path(md_out_str)), "encodingFormat": "text/markdown"}]} if md_out_str else {}),
+            **({"isBasedOn": [{"@type": "CreativeWork", "name": Path(md_out_str).name, "contentUrl": Path(md_out_str).name, "encodingFormat": "text/markdown"}]} if md_out_str else {}),
             "odrl:hasPolicy": {
                 "@type": "odrl:Set",
                 "odrl:uid": f"urn:odrl:policy:{schema_digest[:16]}",
