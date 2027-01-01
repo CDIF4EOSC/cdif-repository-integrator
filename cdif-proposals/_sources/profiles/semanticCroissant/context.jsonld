@@ -2,7 +2,7 @@
   "@context": {
     "schema": "https://schema.org/",
     "cdif": "https://w3id.org/cdif/core#",
-    "semantic_croissant": "https://w3id.org/cdif/semantic_croissant/1.0/",
+    "semcr": "https://w3id.org/cdif/semantic_croissant/1.0/",
     "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
     "cr": "http://mlcommons.org/croissant/",
     "dcterms": "http://purl.org/dc/terms/",

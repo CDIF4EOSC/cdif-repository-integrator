@@ -514,7 +514,7 @@ def build_sssom_dimension_crosswalk(
                 "predicate_id": "skos:exactMatch" if (is_state and norm_v.startswith("us_state_")) else "skos:relatedMatch",
                 "object_id": obj_id,
                 "object_label": norm_v,
-                "mapping_justification": "semapv:ExactStringMatching" if (is_state and norm_v.startswith("us_state_")) else "semantic_croissant:AIPredictionMatching",
+                "mapping_justification": "semapv:ExactStringMatching" if (is_state and norm_v.startswith("us_state_")) else "semcr:AIPredictionMatching",
                 "review_status": "source_verified" if (is_state and norm_v.startswith("us_state_")) else "machine_predicted",
                 "mapping_date": today,
             })
@@ -954,7 +954,7 @@ def preprocess_dataset_for_integration(
 ) -> Dict[str, Any]:
     """Pre-process an individual harvested dataset (--verbose debug mode) BEFORE integration:
     Creates `processed/ds<N>/` containing:
-    1. `integrated_columns.json` (schema, XSD datatypes, semantic_croissant:valueRepresentation, missingness).
+    1. `integrated_columns.json` (schema, XSD datatypes, semcr:valueRepresentation, missingness).
     2. `integrated_values.json` (SQL DISTINCT unique string values, xsd:string, alternative_names, proposed keys).
     3. `integrated_dataset.csv` (dataset enriched with canonical keys prepended).
     4. `variables_catalog.md` (human-readable table of all columns, units, descriptions, distinct counts).
@@ -1034,7 +1034,7 @@ def preprocess_dataset_for_integration(
             "unique_count": uniq_cnt,
         }
         if is_str and (col == geo_col or re.search(r"(country|iso|state|geo|region)", col, re.I)):
-            col_entry["semantic_croissant:valueRepresentation"] = _detect_geo_representation(list(counts.keys()))
+            col_entry["semcr:valueRepresentation"] = _detect_geo_representation(list(counts.keys()))
         col_entries.append(col_entry)
 
         if is_str:
@@ -1133,7 +1133,7 @@ def preprocess_dataset_for_integration(
         m = norm_meta.get(pslug) or {}
         unit_s = m.get("unit") or "—"
         desc_s = (m.get("description") or f"Observed variable '{cname}'.").replace("|", "\\|")
-        rep_s = ce.get("semantic_croissant:valueRepresentation") or "—"
+        rep_s = ce.get("semcr:valueRepresentation") or "—"
         cat_lines.append(
             f"| {ci} | `cdif:var_{pslug}` | `{cname.replace('|', '\\|')}` | `{ce['datatype']}` | "
             f"`{rep_s}` | `{unit_s}` | {ce['unique_count']:,} | {ce['percent_missing']:.1f}% | {desc_s} |"
@@ -1731,11 +1731,11 @@ def build_star_schema_integration(
             **({"schema:alternateName": [orig_col_name]} if orig_col_name and orig_col_name != col_name else {}),
             "cdif:role": cdif_role,
             "cdif:physicalDataType": phys_dt,
-            "semantic_croissant:descriptionStatus": "source_verified" if col_name in ("cdif_sssom_geo_fk", "geo_label", "year") else "machine_predicted",
+            "semcr:descriptionStatus": "source_verified" if col_name in ("cdif_sssom_geo_fk", "geo_label", "year") else "machine_predicted",
             "prov:wasDerivedFrom": {
                 "@id": src_ds_url,
-                "semantic_croissant:sourceAlias": src_alias_str,
-                "semantic_croissant:originalColumn": orig_col_name,
+                "semcr:sourceAlias": src_alias_str,
+                "semcr:originalColumn": orig_col_name,
             } if src_ds_url else "",
             "cdif:isDescribedByStatisticsCollection": {
                 "@type": "cdi:StatisticsCollection",
@@ -1743,13 +1743,13 @@ def build_star_schema_integration(
             },
         }
         if phys_dt == "xsd:string" and (col_name in ("cdif_sssom_geo_fk", "geo_label") or re.search(r"(country|iso|state|geo|region)", col_name, re.I)):
-            var_node["semantic_croissant:valueRepresentation"] = _detect_geo_representation(non_null_vals)
+            var_node["semcr:valueRepresentation"] = _detect_geo_representation(non_null_vals)
         var_nodes.append(var_node)
         phys_mappings.append({
             "@type": "cdif:TextMapping",
             "cdif:index": pos_1based - 1,
             "cdif:physicalDataType": phys_dt,
-            "semantic_croissant:formats": {"@id": var_id},
+            "semcr:formats": {"@id": var_id},
         })
         comp_positions.append({
             "@type": "cdi:ComponentPosition",
@@ -1763,7 +1763,7 @@ def build_star_schema_integration(
             "@type": "cdif:PrimaryKey",
             "schema:name": "cdif_sssom_geo_fk",
             "cdif:references": sssom_dim["sssom_path"],
-            "semantic_croissant:keyColumns": ["cdif_sssom_geo_fk"],
+            "semcr:keyColumns": ["cdif_sssom_geo_fk"],
         }
     ]
     codelist_schemes: List[Dict[str, Any]] = []
@@ -1776,13 +1776,13 @@ def build_star_schema_integration(
                 "@type": "cdif:PrimaryKey",
                 "schema:name": sc["proposed_key_column"],
                 "cdif:references": scheme_id,
-                "semantic_croissant:keyColumns": [sc["output_column"]],
+                "semcr:keyColumns": [sc["output_column"]],
             })
         codelist_schemes.append({
             "@id": scheme_id,
             "@type": "skos:ConceptScheme",
             "schema:name": sc["proposed_dimension_table"],
-            "semantic_croissant:sourceColumn": sc["output_column"],
+            "semcr:sourceColumn": sc["output_column"],
             "skos:hasTopConcept": [
                 {
                     "@id": v["proposed_key"],
@@ -1799,7 +1799,7 @@ def build_star_schema_integration(
         "@context": {
             "schema": "https://schema.org/",
             "cdif": "https://w3id.org/cdif/core#",
-            "semantic_croissant": "https://w3id.org/cdif/semantic_croissant/1.0/",
+            "semcr": "https://w3id.org/cdif/semantic_croissant/1.0/",
             "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
             "cr": "http://mlcommons.org/croissant/",
             "dcterms": "http://purl.org/dc/terms/",
@@ -1817,8 +1817,8 @@ def build_star_schema_integration(
         "@id": f"urn:sha256:{csv_sha256}",
         "@type": ["schema:Dataset", "cr:Dataset"],
         "schema:identifier": f"urn:sha256:{csv_sha256}",
-        **({"semantic_croissant:did": did_anchor} if did_anchor else {}),
-        "semantic_croissant:unf": unf6_str,
+        **({"semcr:did": did_anchor} if did_anchor else {}),
+        "semcr:unf": unf6_str,
         "schema:name": integrated_path.name,
         "schema:description": f"Star-schema integrated dataset merging {len(source_aliases)} source datasets ({len(merged_rows):,} rows x {len(fieldnames)} columns).",
         "schema:dateModified": now_iso,
@@ -1852,8 +1852,8 @@ def build_star_schema_integration(
                 "https://w3id.org/cdif/semantic_croissant/1.0",
             ],
         },
-        "semantic_croissant:metadataBuildingBlocksSubmodule": str(bblocks_root) if bblocks_present else "not_initialized",
-        "semantic_croissant:sssomDimensionCrosswalk": {
+        "semcr:metadataBuildingBlocksSubmodule": str(bblocks_root) if bblocks_present else "not_initialized",
+        "semcr:sssomDimensionCrosswalk": {
             "sssom_path": sssom_dim["sssom_path"],
             "sssom_sha256": sssom_dim.get("sssom_sha256", ""),
             "foreign_key_column": "cdif_sssom_geo_fk",
@@ -1908,14 +1908,14 @@ def build_star_schema_integration(
                     "cdif:hasDataStructureComponent": comp_positions,
                     "cdif:hasPrimaryKey": {
                         "@type": "cdif:PrimaryKey",
-                        "semantic_croissant:keyColumns": pk_cols,
+                        "semcr:keyColumns": pk_cols,
                     },
                     "cdif:hasForeignKey": fk_nodes,
                 },
             }
         ],
         "schema:variableMeasured": var_nodes,
-        "semantic_croissant:codelists": codelist_schemes,
+        "semcr:codelists": codelist_schemes,
         "prov:wasGeneratedBy": [
             {
                 "@type": ["prov:Activity", "schema:Action"],
@@ -1941,7 +1941,7 @@ def build_star_schema_integration(
             "@type": "cr:Field",
             "@id": f"integrated_records/{cname}",
             "name": cname,
-            "description": f"{vn.get('cdif:role', 'Measure')} from {prov_obj.get('semantic_croissant:sourceAlias', 'integrated')} (original column: {prov_obj.get('semantic_croissant:originalColumn', cname)}).",
+            "description": f"{vn.get('cdif:role', 'Measure')} from {prov_obj.get('semcr:sourceAlias', 'integrated')} (original column: {prov_obj.get('semcr:originalColumn', cname)}).",
             "dataType": cr_dt,
             "source": {
                 "fileObject": {"@id": "integrated_csv_file"},
@@ -1949,8 +1949,8 @@ def build_star_schema_integration(
             },
             "cdif:role": vn.get("cdif:role", "Measure"),
             "cdif:physicalDataType": pdt,
-            "semantic_croissant:sourceAlias": prov_obj.get("semantic_croissant:sourceAlias", ""),
-            "semantic_croissant:originalColumn": prov_obj.get("semantic_croissant:originalColumn", cname),
+            "semcr:sourceAlias": prov_obj.get("semcr:sourceAlias", ""),
+            "semcr:originalColumn": prov_obj.get("semcr:originalColumn", cname),
             "prov:wasDerivedFrom": prov_obj.get("@id", ""),
         })
 
@@ -1961,7 +1961,7 @@ def build_star_schema_integration(
             "sc": "https://schema.org/",
             "cr": "http://mlcommons.org/croissant/",
             "cdif": "https://w3id.org/cdif/core#",
-            "semantic_croissant": "https://w3id.org/cdif/semantic_croissant/1.0/",
+            "semcr": "https://w3id.org/cdif/semantic_croissant/1.0/",
             "dct": "http://purl.org/dc/terms/",
             "prov": "http://www.w3.org/ns/prov#",
             "odrl": "http://www.w3.org/ns/odrl/2/",
@@ -2000,8 +2000,8 @@ def build_star_schema_integration(
             ],
         },
         "datePublished": now_iso,
-        "semantic_croissant:unf": unf6_str,
-        **({"semantic_croissant:did": did_anchor} if did_anchor else {}),
+        "semcr:unf": unf6_str,
+        **({"semcr:did": did_anchor} if did_anchor else {}),
         "distribution": [
             {
                 "@type": "cr:FileObject",
@@ -2083,7 +2083,7 @@ def export_rdf_and_sparql(
     generate an auditable SPARQL 1.1 integration query (integrate.rq), and execute it
     via rdflib (local) or a remote SPARQL endpoint (e.g. QLever / Fuseki).
     Emits XSD-typed literals (xsd:gYear, xsd:decimal, xsd:integer), distinguishes
-    region aggregates from countries (semantic_croissant:geoLevel), normalizes World Bank country
+    region aggregates from countries (semcr:geoLevel), normalizes World Bank country
     names, and declares QUDT units on observation predicates."""
     _geo_col_re = re.compile(r"^(country[\s_-]?name|country|entity|state[\s_-]?name|state|county|geoid|fips|census[\s_-]?tract.*id|tract|municipality)$", re.I)
     _yr_col_re = re.compile(r"^(year|yr|survey[\s_-]?year|obs[\s_-]?year)$", re.I)
@@ -2137,7 +2137,7 @@ def export_rdf_and_sparql(
 
     ttl_lines = [
         "@prefix cdif: <https://w3id.org/cdif/core#> .",
-        "@prefix semantic_croissant: <https://w3id.org/cdif/semantic_croissant/1.0/> .",
+        "@prefix semcr: <https://w3id.org/cdif/semantic_croissant/1.0/> .",
         "@prefix schema: <https://schema.org/> .",
         "@prefix prov: <http://www.w3.org/ns/prov#> .",
         "@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .",
@@ -2213,10 +2213,10 @@ def export_rdf_and_sparql(
         rev = sr.get("review_status") or "machine_predicted"
         if obj.startswith("cdif:"):
             ttl_lines.append(
-                f"obs:map_{idx} a semantic_croissant:SSSOMMapping ; "
+                f"obs:map_{idx} a semcr:SSSOMMapping ; "
                 f"schema:name {_ttl_escape(subj)} ; "
                 f"skos:relatedMatch <https://w3id.org/cdif/core#{obj.split(':', 1)[1]}> ; "
-                f"semantic_croissant:reviewStatus {_ttl_escape(rev)} ."
+                f"semcr:reviewStatus {_ttl_escape(rev)} ."
             )
 
     ds_uris: List[str] = []
@@ -2240,12 +2240,12 @@ def export_rdf_and_sparql(
         for g_slug, (g_lbl, g_lvl, g_cnt) in geo_counts.items():
             sum_id = f"obs:ds{d_i}_{g_slug}"
             ttl_lines.append(
-                f"{sum_id} a semantic_croissant:EntitySummary ; "
+                f"{sum_id} a semcr:EntitySummary ; "
                 f"prov:wasDerivedFrom <{ds_url}> ; "
-                f"semantic_croissant:geoEntity geo:{g_slug} ; "
-                f"semantic_croissant:geoLevel {_ttl_escape(g_lvl)} ; "
-                f"semantic_croissant:geoLabel {_ttl_escape(g_lbl)} ; "
-                f"semantic_croissant:observationCount {g_cnt} ."
+                f"semcr:geoEntity geo:{g_slug} ; "
+                f"semcr:geoLevel {_ttl_escape(g_lvl)} ; "
+                f"semcr:geoLabel {_ttl_escape(g_lbl)} ; "
+                f"semcr:observationCount {g_cnt} ."
             )
             triple_est += 6
 
@@ -2253,15 +2253,15 @@ def export_rdf_and_sparql(
         obs_rows = rows if sparql_all_rows else rows[:(max_rdf_rows if sparql_endpoint else min(max_rdf_rows, 100))]
         for r_i, row in enumerate(obs_rows):
             obs_id = f"obs:ds{d_i}_r{r_i}"
-            parts = [f"a semantic_croissant:Observation", f"prov:wasDerivedFrom <{ds_url}>"]
+            parts = [f"a semcr:Observation", f"prov:wasDerivedFrom <{ds_url}>"]
             if geo_col and row.get(geo_col) not in (None, "", "NA"):
                 g_slug, g_level = _canon_geo(geo_col, row[geo_col])
                 if g_slug:
-                    parts.append(f"semantic_croissant:geoEntity geo:{g_slug}")
-                    parts.append(f"semantic_croissant:geoLevel {_ttl_escape(g_level)}")
-                    parts.append(f"semantic_croissant:geoLabel {_ttl_escape(row[geo_col])}")
+                    parts.append(f"semcr:geoEntity geo:{g_slug}")
+                    parts.append(f"semcr:geoLevel {_ttl_escape(g_level)}")
+                    parts.append(f"semcr:geoLabel {_ttl_escape(row[geo_col])}")
             if yr_col and row.get(yr_col) not in (None, "", "NA"):
-                parts.append(f"semantic_croissant:observationYear {_typed_year_literal(row[yr_col])}")
+                parts.append(f"semcr:observationYear {_typed_year_literal(row[yr_col])}")
             for kc in keep_cols:
                 val = row.get(kc)
                 if val in (None, "", "NA"):
@@ -2277,7 +2277,7 @@ def export_rdf_and_sparql(
     # Generate auditable SPARQL 1.1 cross-dataset integration query
     ds_filter_comment = "\n".join(f"# Dataset {i+1}: <{u}>" for i, u in enumerate(ds_uris))
     sparql_query = f"""PREFIX cdif: <https://w3id.org/cdif/core#>
-PREFIX semantic_croissant: <https://w3id.org/cdif/semantic_croissant/1.0/>
+PREFIX semcr: <https://w3id.org/cdif/semantic_croissant/1.0/>
 PREFIX prov: <http://www.w3.org/ns/prov#>
 
 # CDIF Bridges Auditable SPARQL 1.1 Cross-Dataset Integration Query
@@ -2285,15 +2285,15 @@ PREFIX prov: <http://www.w3.org/ns/prov#>
 # Joins entity summaries from two distinct source datasets sharing a canonical geographic entity (?geoEntity).
 SELECT ?geoEntity ?location ?ds1 ?ds2 ?ds1_obs ?ds2_obs
 WHERE {{
-  ?s1 a semantic_croissant:EntitySummary ;
+  ?s1 a semcr:EntitySummary ;
       prov:wasDerivedFrom ?ds1 ;
-      semantic_croissant:geoEntity ?geoEntity ;
-      semantic_croissant:geoLabel ?location ;
-      semantic_croissant:observationCount ?ds1_obs .
-  ?s2 a semantic_croissant:EntitySummary ;
+      semcr:geoEntity ?geoEntity ;
+      semcr:geoLabel ?location ;
+      semcr:observationCount ?ds1_obs .
+  ?s2 a semcr:EntitySummary ;
       prov:wasDerivedFrom ?ds2 ;
-      semantic_croissant:geoEntity ?geoEntity ;
-      semantic_croissant:observationCount ?ds2_obs .
+      semcr:geoEntity ?geoEntity ;
+      semcr:observationCount ?ds2_obs .
   FILTER (STR(?ds1) < STR(?ds2))
 }}
 ORDER BY DESC(?ds2_obs)
@@ -2302,7 +2302,7 @@ ORDER BY DESC(?ds2_obs)
     rq_path.write_text(sparql_query, encoding="utf-8")
 
     obs_desc_query = """PREFIX cdif: <https://w3id.org/cdif/core#>
-PREFIX semantic_croissant: <https://w3id.org/cdif/semantic_croissant/1.0/>
+PREFIX semcr: <https://w3id.org/cdif/semantic_croissant/1.0/>
 PREFIX schema: <https://schema.org/>
 PREFIX prov: <http://www.w3.org/ns/prov#>
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
@@ -2310,16 +2310,16 @@ PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 # CDIF Observations + Variable Descriptions & Units Query (SPARQL 1.1)
 SELECT ?geoEntity ?geoLabel ?geoLevel ?year ?dataset ?varName ?value ?unit ?varDescription
 WHERE {
-  ?obs a semantic_croissant:Observation ;
+  ?obs a semcr:Observation ;
        prov:wasDerivedFrom ?dataset ;
-       semantic_croissant:geoEntity ?geoEntity ;
-       semantic_croissant:geoLabel ?geoLabel ;
-       semantic_croissant:geoLevel ?geoLevel ;
+       semcr:geoEntity ?geoEntity ;
+       semcr:geoLabel ?geoLabel ;
+       semcr:geoLevel ?geoLevel ;
        ?prop ?value .
   ?prop a rdf:Property ;
         schema:name ?varName ;
         schema:description ?varDescription .
-  OPTIONAL { ?obs semantic_croissant:observationYear ?year }
+  OPTIONAL { ?obs semcr:observationYear ?year }
   OPTIONAL { ?prop schema:unitText ?unit }
 }
 ORDER BY ?geoEntity ?year ?varName
@@ -2406,17 +2406,17 @@ LIMIT 200
 
     # SPARQL 1.1 Verification of Multi-Table Star-Schema Merge
     verify_query = """PREFIX cdif: <https://w3id.org/cdif/core#>
-PREFIX semantic_croissant: <https://w3id.org/cdif/semantic_croissant/1.0/>
+PREFIX semcr: <https://w3id.org/cdif/semantic_croissant/1.0/>
 PREFIX prov: <http://www.w3.org/ns/prov#>
 
 # CDIF Star-Schema Multi-Table Verification Query (SPARQL 1.1)
 # Counts how many distinct source datasets link to each canonical ?geoEntity.
 SELECT ?geoEntity (COUNT(DISTINCT ?ds) AS ?dataset_count) (SUM(?obs) AS ?total_obs)
 WHERE {
-  ?s a semantic_croissant:EntitySummary ;
+  ?s a semcr:EntitySummary ;
      prov:wasDerivedFrom ?ds ;
-     semantic_croissant:geoEntity ?geoEntity ;
-     semantic_croissant:observationCount ?obs .
+     semcr:geoEntity ?geoEntity ;
+     semcr:observationCount ?obs .
 }
 GROUP BY ?geoEntity
 HAVING (COUNT(DISTINCT ?ds) >= 2)
@@ -2576,7 +2576,7 @@ def main() -> None:
     ds_to_cols: Dict[str, List[str]] = {}
     preferred_keys: List[str] = [args.join_key] if args.join_key else []
     for v in vms:
-        if v.get("semantic_croissant:variableRole") == "join_key":
+        if v.get("semcr:variableRole") == "join_key":
             jk = str(v.get("schema:alternateName") or v.get("schema:name") or "").strip()
             if jk and jk not in preferred_keys:
                 preferred_keys.append(jk)
@@ -2823,52 +2823,52 @@ def main() -> None:
                 flush=True,
             )
 
-    # Write machine-readable JSON-LD audit (semantic_croissant:WorkflowAudit) + Markdown workflow report
+    # Write machine-readable JSON-LD audit (semcr:WorkflowAudit) + Markdown workflow report
     audit: Dict[str, Any] = {
         "@context": {
             "schema": "https://schema.org/",
             "prov": "http://www.w3.org/ns/prov#",
             "cdif": "https://w3id.org/cdif/core#",
-            "semantic_croissant": "https://w3id.org/cdif/semantic_croissant/1.0/",
+            "semcr": "https://w3id.org/cdif/semantic_croissant/1.0/",
         },
-        "@type": ["semantic_croissant:WorkflowAudit", "prov:Activity"],
-        "semantic_croissant:conformsToVocabulary": vocab_info or args.vocabulary,
+        "@type": ["semcr:WorkflowAudit", "prov:Activity"],
+        "semcr:conformsToVocabulary": vocab_info or args.vocabulary,
         "package": str(pkg["dir"]),
         "executed_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "duration_seconds": round(time.perf_counter() - t0, 2),
         "dry_run": args.dry_run,
         "harvested_datasets": [
-            {**h, "semantic_croissant:harvestStatus": h.get("status")} for h in harvest_results
+            {**h, "semcr:harvestStatus": h.get("status")} for h in harvest_results
         ],
         "join_validations": [
             {
                 **j,
-                "semantic_croissant:joinExecutionStatus": j.get("status"),
-                "semantic_croissant:joinCardinality": j.get("cardinality", ""),
-                "semantic_croissant:joinOverlapCount": j.get("overlap_count", 0),
-                "semantic_croissant:joinOverlapPercent": j.get("overlap_pct", 0.0),
+                "semcr:joinExecutionStatus": j.get("status"),
+                "semcr:joinCardinality": j.get("cardinality", ""),
+                "semcr:joinOverlapCount": j.get("overlap_count", 0),
+                "semcr:joinOverlapPercent": j.get("overlap_pct", 0.0),
             }
             for j in join_results
         ],
     }
     if sssom_dim:
-        audit["semantic_croissant:sssomDimensionCrosswalk"] = {
+        audit["semcr:sssomDimensionCrosswalk"] = {
             "sssom_path": sssom_dim["sssom_path"],
             "sssom_sha256": sssom_dim["sssom_sha256"],
             "mappings_count": sssom_dim["mappings_count"],
             "foreign_key_column": "cdif_sssom_geo_fk",
         }
     if preprocessed_datasets:
-        audit["semantic_croissant:preprocessedDatasets"] = preprocessed_datasets
+        audit["semcr:preprocessedDatasets"] = preprocessed_datasets
     if star_merge:
-        audit["semantic_croissant:starSchemaMerge"] = {
+        audit["semcr:starSchemaMerge"] = {
             k: v for k, v in star_merge.items() if k != "geo_entities"
         }
     if sparql_audit:
-        audit["semantic_croissant:sparqlIntegration"] = sparql_audit
+        audit["semcr:sparqlIntegration"] = sparql_audit
     if integrated_path:
         audit["prov:generated"] = {
-            "@type": ["semantic_croissant:IntegratedDataset", "schema:Dataset", "prov:Entity"],
+            "@type": ["semcr:IntegratedDataset", "schema:Dataset", "prov:Entity"],
             "schema:name": integrated_path.name,
             "schema:contentUrl": str(integrated_path),
             "sha256": sha256_file(integrated_path),
@@ -2931,7 +2931,7 @@ def main() -> None:
         md.append("*(Fewer than 2 tabular datasets were harvested; no cross-file join attempted.)*")
 
     if sssom_dim:
-        audit["semantic_croissant:sssomDimensionCrosswalk"] = {
+        audit["semcr:sssomDimensionCrosswalk"] = {
             "sssom_path": sssom_dim["sssom_path"],
             "sssom_sha256": sssom_dim["sssom_sha256"],
             "mappings_count": sssom_dim["mappings_count"],
@@ -3002,14 +3002,14 @@ def main() -> None:
                     "detail": f"{len(c_rows):,} rows × {len(c_cols)} cols across CSV, CDIF statistics, VariableMeasured ({vm_n}), PhysicalMapping ({pm_n}), StructureComponent ({sc_n}).",
                 })
                 vm_ids = {v.get("@id") for v in (cdif_j.get("schema:variableMeasured") or [])}
-                pm_unres = len({(m.get("semantic_croissant:formats") or {}).get("@id") for m in (dist0.get("cdif:hasPhysicalMapping") or [])} - vm_ids)
+                pm_unres = len({(m.get("semcr:formats") or {}).get("@id") for m in (dist0.get("cdif:hasPhysicalMapping") or [])} - vm_ids)
                 sc_unres = len({(c.get("cdif:indexes") or {}).get("@id") for c in (((dist0.get("cdif:isStructuredBy") or {}).get("cdif:hasDataStructureComponent")) or [])} - vm_ids)
                 consistency_checks.append({
                     "check": "CDIF 2.0 `@id` Integrity",
                     "status": "PASS" if (pm_unres == 0 and sc_unres == 0) else "FAIL",
                     "detail": f"{pm_unres} unresolved TextMapping refs, {sc_unres} unresolved ComponentPosition refs.",
                 })
-                pk_cols = (((dist0.get("cdif:isStructuredBy") or {}).get("cdif:hasPrimaryKey") or {}).get("semantic_croissant:keyColumns")) or []
+                pk_cols = (((dist0.get("cdif:isStructuredBy") or {}).get("cdif:hasPrimaryKey") or {}).get("semcr:keyColumns")) or []
                 pk_tuples = [tuple(r.get(c, "") for c in pk_cols) for r in c_rows] if all(c in c_cols for c in pk_cols) else []
                 pk_dups = len(pk_tuples) - len(set(pk_tuples))
                 consistency_checks.append({
@@ -3036,7 +3036,7 @@ def main() -> None:
             consistency_checks.append({"check": "Consistency Audit", "status": "ERROR", "detail": str(exc)})
 
     if consistency_checks:
-        audit["semantic_croissant:consistencyAudit"] = consistency_checks
+        audit["semcr:consistencyAudit"] = consistency_checks
         audit_path.write_text(json.dumps(audit, indent=2, ensure_ascii=False), encoding="utf-8")
         md.append("\n## 5. Package Consistency Audit\n")
         md.append("| Check | Result | Detail |")
@@ -3049,20 +3049,20 @@ def main() -> None:
     print(f"\nSaved workflow report to {rep_path}")
     print(f"Saved audit JSON to {audit_path}")
     if sssom_dim:
-        audit["semantic_croissant:sssomDimensionCrosswalk"] = {
+        audit["semcr:sssomDimensionCrosswalk"] = {
             "sssom_path": sssom_dim["sssom_path"],
             "sssom_sha256": sssom_dim["sssom_sha256"],
             "mappings_count": sssom_dim["mappings_count"],
             "foreign_key_column": "cdif_sssom_geo_fk",
         }
     if preprocessed_datasets:
-        audit["semantic_croissant:preprocessedDatasets"] = preprocessed_datasets
+        audit["semcr:preprocessedDatasets"] = preprocessed_datasets
     if star_merge:
-        audit["semantic_croissant:starSchemaMerge"] = {
+        audit["semcr:starSchemaMerge"] = {
             k: v for k, v in star_merge.items() if k != "geo_entities"
         }
     if sparql_audit:
-        audit["semantic_croissant:sparqlIntegration"] = sparql_audit
+        audit["semcr:sparqlIntegration"] = sparql_audit
     if integrated_path:
         print(f"Saved integrated dataset to {integrated_path}")
 

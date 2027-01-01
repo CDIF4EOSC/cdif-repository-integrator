@@ -3,7 +3,7 @@ title: Semantic Croissant Profile (CDIF 2.0 + Croissant + AI Provenance)
 description: >-
   Extends CDIF 2.0 (cdifCore, cdifDataDescription, cdifDataStructure, cdifCodelist,
   cdifProvenance) with MLCommons Croissant recordSet/field semantics, structured AI
-  prediction provenance (semantic_croissant:aiPrediction), 5-state curation status, and SSSOM
+  prediction provenance (semcr:aiPrediction), 5-state curation status, and SSSOM
   canonical dimension crosswalk linkage.
 type: object
 properties:
@@ -41,11 +41,11 @@ properties:
     description: MLCommons Croissant RecordSet definitions aligned with CDIF DataStructure.
     items:
       type: object
-  'semantic_croissant:did':
+  'semcr:did':
     type: string
     pattern: '^did:[a-z0-9]+:[A-Za-z0-9._:%-]+$'
     description: W3C Decentralized Identifier (e.g. did:oyd:...) anchoring creator or dataset identity.
-  'semantic_croissant:unf':
+  'semcr:unf':
     type: string
     pattern: '^(UNF:6:|UNF-6_)[A-Za-z0-9+/=_-]+$'
     description: Universal Numeric Fingerprint v6 (UNF-6) deterministic content hash for tabular datasets or columns.
@@ -103,7 +103,7 @@ properties:
         type: array
         items:
           type: object
-  'semantic_croissant:sssomDimensionCrosswalk':
+  'semcr:sssomDimensionCrosswalk':
     type: object
     description: Canonical SSSOM dimension crosswalk (e.g. dim_geo.sssom.tsv) providing Foreign Keys.
     properties:
@@ -113,52 +113,52 @@ properties:
         type: string
       foreign_key_column:
         type: string
-  'semantic_croissant:starSchemaMerge':
+  'semcr:starSchemaMerge':
     type: object
     description: Audit summary of multi-table star-schema LEFT JOIN integration.
-  'semantic_croissant:sparqlIntegration':
+  'semcr:sparqlIntegration':
     type: object
     description: Audit summary of RDF Turtle / SPARQL integration across datasets.
-  'semantic_croissant:consistencyAudit':
+  'semcr:consistencyAudit':
     type: object
     description: Package-level consistency audit results (cross-checking CSV, JSON-LD, SSSOM, and RDF).
-  'semantic_croissant:numberOfRows':
+  'semcr:numberOfRows':
     type: integer
     minimum: 0
     description: Total number of rows in the integrated dataset.
-  'semantic_croissant:joinCardinality':
+  'semcr:joinCardinality':
     type: string
     enum:
       - '1:1'
       - 'N:1'
       - '1:N'
       - 'N:M'
-  'semantic_croissant:joinExecutionStatus':
+  'semcr:joinExecutionStatus':
     type: string
     enum:
       - succeeded
       - refused
       - skipped
-  'semantic_croissant:joinOverlapCount':
+  'semcr:joinOverlapCount':
     type: integer
     minimum: 0
-  'semantic_croissant:joinOverlapPercent':
+  'semcr:joinOverlapPercent':
     type: number
     minimum: 0
     maximum: 100
-  'semantic_croissant:geoEntity':
+  'semcr:geoEntity':
     type: string
     description: Canonical geographic entity IRI or identifier.
-  'semantic_croissant:geoLabel':
+  'semcr:geoLabel':
     type: string
     description: Human-readable label for a canonical geographic entity.
-  'semantic_croissant:geoLevel':
+  'semcr:geoLevel':
     type: string
     description: Geographic granularity (e.g. country, region_aggregate, subnational).
-  'semantic_croissant:observationCount':
+  'semcr:observationCount':
     type: integer
     minimum: 0
-  'semantic_croissant:observationYear':
+  'semcr:observationYear':
     type: string
     description: Observation year (xsd:gYear).
   'schema:variableMeasured':
@@ -175,7 +175,7 @@ properties:
             - Dimension
             - Descriptor
             - ReferenceVariable
-        'semantic_croissant:valueRepresentation':
+        'semcr:valueRepresentation':
           type: string
           enum:
             - iso3166_alpha3
@@ -183,21 +183,21 @@ properties:
             - numeric_geo_code
             - country_or_place_name_text
             - unknown
-        'semantic_croissant:descriptionStatus':
+        'semcr:descriptionStatus':
           $ref: '#/$defs/CurationStatus'
-        'semantic_croissant:mappingStatus':
+        'semcr:mappingStatus':
           $ref: '#/$defs/CurationStatus'
-        'semantic_croissant:reviewStatus':
+        'semcr:reviewStatus':
           $ref: '#/$defs/CurationStatus'
-        'semantic_croissant:variableRole':
+        'semcr:variableRole':
           type: string
-        'semantic_croissant:sourceAlias':
+        'semcr:sourceAlias':
           type: string
-        'semantic_croissant:sourceColumn':
+        'semcr:sourceColumn':
           type: string
-        'semantic_croissant:originalColumn':
+        'semcr:originalColumn':
           type: string
-        'semantic_croissant:aiPrediction':
+        'semcr:aiPrediction':
           $ref: '#/$defs/AIPrediction'
 $defs:
   CurationStatus:
@@ -211,26 +211,26 @@ $defs:
   AIPrediction:
     type: object
     required:
-      - semantic_croissant:modelIdentifier
-      - semantic_croissant:scoreCalibrationStatus
+      - semcr:modelIdentifier
+      - semcr:scoreCalibrationStatus
     properties:
-      'semantic_croissant:modelIdentifier':
+      'semcr:modelIdentifier':
         oneOf:
           - type: string
           - type: array
             items:
               type: string
             minItems: 1
-      'semantic_croissant:modelVersion':
+      'semcr:modelVersion':
         type: string
-      'semantic_croissant:bridgeScore':
+      'semcr:bridgeScore':
         type: number
-      'semantic_croissant:scoreCalibrationStatus':
+      'semcr:scoreCalibrationStatus':
         type: string
         enum:
           - uncalibrated_cosine_similarity_not_a_probability
           - calibrated_probability
-      'semantic_croissant:evaluationTimestamp':
+      'semcr:evaluationTimestamp':
         type: string
         format: date-time
 required:

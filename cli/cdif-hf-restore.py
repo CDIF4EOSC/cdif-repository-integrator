@@ -991,10 +991,10 @@ def main() -> None:
         cdif_doc = build_cdif_jsonld({"query": ds_name, "study_design_variables": design_vars})
         for vm in (cdif_doc.get("schema:variableMeasured") or []):
             if isinstance(vm, dict):
-                vm["semantic_croissant:descriptionStatus"] = "machine_predicted"
-                vm["semantic_croissant:aiPrediction"] = {
-                    "semantic_croissant:modelIdentifier": [args.model, gnn_id_c],
-                    "semantic_croissant:evaluationTimestamp": now_iso_c,
+                vm["semcr:descriptionStatus"] = "machine_predicted"
+                vm["semcr:aiPrediction"] = {
+                    "semcr:modelIdentifier": [args.model, gnn_id_c],
+                    "semcr:evaluationTimestamp": now_iso_c,
                 }
                 if isinstance(vm.get("prov:wasDerivedFrom"), dict):
                     vm["prov:wasDerivedFrom"]["transformation"] = (
@@ -1011,7 +1011,7 @@ def main() -> None:
                 }
             ]
         if hub_meta.get("num_rows") is not None:
-            cdif_doc["semantic_croissant:numberOfRows"] = hub_meta["num_rows"]
+            cdif_doc["semcr:numberOfRows"] = hub_meta["num_rows"]
         if hub_meta.get("num_bytes") is not None:
             cdif_doc["dcat:byteSize"] = hub_meta["num_bytes"]
             cdif_doc["schema:contentSize"] = hub_meta["file_size_human"]
@@ -1100,10 +1100,10 @@ def main() -> None:
                 "schema:alternateName": [dv["canonical_variable"]] if dv.get("canonical_variable") else [],
                 **({"schema:unitText": u_txt} if u_txt else {}),
                 **({"schema:unitCode": u_uri} if u_uri else {}),
-                "semantic_croissant:descriptionStatus": "machine_predicted",
-                "semantic_croissant:aiPrediction": {
-                    "semantic_croissant:modelIdentifier": [args.model, gnn_model_id],
-                    "semantic_croissant:evaluationTimestamp": now_iso,
+                "semcr:descriptionStatus": "machine_predicted",
+                "semcr:aiPrediction": {
+                    "semcr:modelIdentifier": [args.model, gnn_model_id],
+                    "semcr:evaluationTimestamp": now_iso,
                 },
             }
             cr_fields.append(f_node)
@@ -1221,7 +1221,7 @@ def main() -> None:
                 "sc": "https://schema.org/",
                 "cr": "http://mlcommons.org/croissant/",
                 "cdif": "https://w3id.org/cdif/core#",
-                "semantic_croissant": "https://w3id.org/cdif/semantic_croissant/1.0/",
+                "semcr": "https://w3id.org/cdif/semantic_croissant/1.0/",
                 "dct": "http://purl.org/dc/terms/",
                 "prov": "http://www.w3.org/ns/prov#",
                 "odrl": "http://www.w3.org/ns/odrl/2/",
@@ -1261,8 +1261,8 @@ def main() -> None:
             **({"sameAs": src_cr_meta["sameAs"]} if src_cr_meta.get("sameAs") else {}),
             **({"inLanguage": src_cr_meta["inLanguage"]} if src_cr_meta.get("inLanguage") else {}),
             **({"isAccessibleForFree": src_cr_meta["isAccessibleForFree"]} if "isAccessibleForFree" in src_cr_meta else {}),
-            "semantic_croissant:unf": unf6_str,
-            **({"semantic_croissant:did": args.did} if args.did else {}),
+            "semcr:unf": unf6_str,
+            **({"semcr:did": args.did} if args.did else {}),
             **({"distribution": cr_dist} if cr_dist else {}),
             **({"isBasedOn": [{"@type": "CreativeWork", "name": Path(md_out_str).name, "contentUrl": str(Path(md_out_str)), "encodingFormat": "text/markdown"}]} if md_out_str else {}),
             "odrl:hasPolicy": {

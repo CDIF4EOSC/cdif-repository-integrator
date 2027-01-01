@@ -1410,7 +1410,7 @@ def build_cdif_jsonld(payload: Dict[str, Any]) -> Dict[str, Any]:
             "schema": "http://schema.org/",
             "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
             "cdif": "https://w3id.org/cdif/core/1.1/",
-            "semantic_croissant": "https://w3id.org/cdif/semantic_croissant/1.0/",
+            "semcr": "https://w3id.org/cdif/semantic_croissant/1.0/",
             "dct": "http://purl.org/dc/terms/",
             "dcat": "http://www.w3.org/ns/dcat#",
             "prov": "http://www.w3.org/ns/prov#",
