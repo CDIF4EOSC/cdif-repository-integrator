@@ -1221,6 +1221,7 @@ def main() -> None:
                 "sc": "https://schema.org/",
                 "cr": "http://mlcommons.org/croissant/",
                 "cdif": "https://w3id.org/cdif/core#",
+                "semantic_croissant": "https://w3id.org/cdif/semantic_croissant/1.0/",
                 "dct": "http://purl.org/dc/terms/",
                 "prov": "http://www.w3.org/ns/prov#",
                 "odrl": "http://www.w3.org/ns/odrl/2/",

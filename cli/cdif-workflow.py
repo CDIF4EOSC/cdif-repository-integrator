@@ -1799,6 +1799,7 @@ def build_star_schema_integration(
         "@context": {
             "schema": "https://schema.org/",
             "cdif": "https://w3id.org/cdif/core#",
+            "semantic_croissant": "https://w3id.org/cdif/semantic_croissant/1.0/",
             "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
             "cr": "http://mlcommons.org/croissant/",
             "dcterms": "http://purl.org/dc/terms/",
@@ -1960,6 +1961,7 @@ def build_star_schema_integration(
             "sc": "https://schema.org/",
             "cr": "http://mlcommons.org/croissant/",
             "cdif": "https://w3id.org/cdif/core#",
+            "semantic_croissant": "https://w3id.org/cdif/semantic_croissant/1.0/",
             "dct": "http://purl.org/dc/terms/",
             "prov": "http://www.w3.org/ns/prov#",
             "odrl": "http://www.w3.org/ns/odrl/2/",
@@ -2823,6 +2825,7 @@ def main() -> None:
             "schema": "https://schema.org/",
             "prov": "http://www.w3.org/ns/prov#",
             "cdif": "https://w3id.org/cdif/core#",
+            "semantic_croissant": "https://w3id.org/cdif/semantic_croissant/1.0/",
         },
         "@type": ["cdif:WorkflowAudit", "prov:Activity"],
         "cdif:conformsToVocabulary": vocab_info or args.vocabulary,
