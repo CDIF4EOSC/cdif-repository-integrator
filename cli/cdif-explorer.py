@@ -120,19 +120,37 @@ def embed_texts_local(
 ) -> np.ndarray:
     """Embed texts using fastembed-gpu if available, otherwise fall back to Ollama /api/embed."""
     try:
+        import subprocess
         from fastembed import TextEmbedding
         try:
             import onnxruntime as ort
             avail = set(ort.get_available_providers())
-            provs = [p for p in ("CUDAExecutionProvider", "CPUExecutionProvider") if p in avail] or ["CPUExecutionProvider"]
+            use_cuda = "CUDAExecutionProvider" in avail
+            if use_cuda:
+                try:
+                    out = subprocess.check_output(
+                        ["nvidia-smi", "--query-gpu=compute_cap", "--format=csv,noheader"],
+                        stderr=subprocess.DEVNULL,
+                        text=True,
+                        timeout=3,
+                    ).strip()
+                    if out and float(out.splitlines()[0].strip()) < 6.0:
+                        use_cuda = False
+                except Exception:
+                    pass
+            provs = ["CUDAExecutionProvider", "CPUExecutionProvider"] if use_cuda else ["CPUExecutionProvider"]
         except Exception:
             provs = ["CPUExecutionProvider"]
 
-        model = TextEmbedding(
-            model_name=embed_model,
-            providers=provs,
-        )
-        vecs = np.asarray(list(model.embed(texts, batch_size=64)), dtype=np.float32)
+        try:
+            model = TextEmbedding(model_name=embed_model, providers=provs)
+            vecs = np.asarray(list(model.embed(texts, batch_size=64)), dtype=np.float32)
+        except Exception:
+            if "CUDAExecutionProvider" in provs:
+                model = TextEmbedding(model_name=embed_model, providers=["CPUExecutionProvider"])
+                vecs = np.asarray(list(model.embed(texts, batch_size=64)), dtype=np.float32)
+            else:
+                raise
     except Exception:
         ollama_embed = "nomic-embed-text" if "nomic" in embed_model.lower() else embed_model
         all_vecs: List[List[float]] = []
