@@ -45,6 +45,118 @@ predict_units_from_hf_weights = _exp.predict_units_from_hf_weights
 enrich_variables_from_hf_weights = _exp.enrich_variables_from_hf_weights
 
 
+def fetch_from_elasticsearch(
+    session: Any, dataset_arg: str
+) -> Optional[Tuple[List[Dict[str, Any]], str, str, str, Dict[str, Any], str]]:
+    """Look up cached Croissant metadata & variables across all Elasticsearch indices when ELASTIC_HOST is set."""
+    es_host = os.environ.get("ELASTIC_HOST", "").strip().rstrip("/")
+    if not es_host:
+        return None
+    raw = (dataset_arg or "").strip()
+    if not raw:
+        return None
+
+    from urllib.parse import unquote as _unquote
+    decoded = _unquote(raw)
+    doi_m = re.search(r"(10\.\d{4,9}/[-._;()/:A-Za-z0-9]+)", decoded)
+    doi = doi_m.group(1).rstrip(".,;)") if doi_m else ""
+
+    should: List[Dict[str, Any]] = []
+    candidates = [raw]
+    if decoded != raw:
+        candidates.append(decoded)
+    if doi:
+        candidates.extend([doi, f"doi:{doi}", f"https://doi.org/{doi}", f"http://dx.doi.org/{doi}"])
+    seen_c: set = set()
+    for c in candidates:
+        if not c or c in seen_c:
+            continue
+        seen_c.add(c)
+        should.append({"match_phrase": {"url": c}})
+        should.append({"match_phrase": {"@id": c}})
+        should.append({"match_phrase": {"citeAs": c}})
+        should.append({"match_phrase": {"identifier": c}})
+
+    if not should:
+        return None
+
+    query = {
+        "size": 10,
+        "query": {"bool": {"should": should, "minimum_should_match": 1}},
+    }
+    try:
+        r = session.post(f"{es_host}/_all/_search", json=query, timeout=15)
+        if not r.ok:
+            return None
+        hits = ((r.json() or {}).get("hits") or {}).get("hits") or []
+    except Exception:
+        return None
+
+    if not hits:
+        return None
+
+    # Prefer a hit that has Croissant recordSet fields
+    best_hit = None
+    best_fields: List[Dict[str, Any]] = []
+    for h in hits:
+        src = h.get("_source") or {}
+        if not isinstance(src, dict):
+            continue
+        rsets = src.get("recordSet") or []
+        if isinstance(rsets, dict):
+            rsets = [rsets]
+        extracted: List[Dict[str, Any]] = []
+        canon = str(src.get("url") or src.get("@id") or raw)
+        for rs in rsets:
+            if not isinstance(rs, dict):
+                continue
+            rs_name = str(rs.get("name") or rs.get("@id") or "default")
+            flds = rs.get("field") or []
+            if isinstance(flds, dict):
+                flds = [flds]
+            for fld in flds:
+                if not isinstance(fld, dict):
+                    continue
+                fname = str(fld.get("name") or fld.get("@id") or "").strip()
+                if not fname:
+                    continue
+                dt = fld.get("dataType") or "xsd:string"
+                if isinstance(dt, list):
+                    dt = dt[0] if dt else "xsd:string"
+                dt_s = str(dt)
+                if dt_s.startswith("sc:"):
+                    dt_s = {"sc:Integer": "xsd:integer", "sc:Float": "xsd:double", "sc:Boolean": "xsd:boolean"}.get(dt_s, "xsd:string")
+                extracted.append({
+                    "record_set": rs_name,
+                    "original_field": fname,
+                    "data_type": dt_s,
+                    "existing_description": str(fld.get("description") or "").strip(),
+                    "source_dataset": canon,
+                })
+        if len(extracted) > len(best_fields):
+            best_fields = extracted
+            best_hit = h
+        elif best_hit is None and (src.get("name") or src.get("recordSet")):
+            best_hit = h
+
+    if best_hit is None or not best_fields:
+        return None
+
+    cr = best_hit.get("_source") or {}
+    idx_name = str(best_hit.get("_index") or "elasticsearch")
+    ds_name = str(cr.get("name") or doi or raw.rstrip("/").rsplit("/", 1)[-1])
+    canon_url = str(cr.get("url") or (f"https://doi.org/{doi}" if doi else raw))
+    desc = str(cr.get("description") or "")
+    md_text = f"# {ds_name}\n\n{desc}\n"
+    _KEEP = (
+        "description", "creator", "author", "license", "keywords", "datePublished",
+        "dateModified", "publisher", "version", "citeAs", "citation",
+        "includedInDataCatalog", "distribution",
+    )
+    src_meta = {k: cr[k] for k in _KEEP if cr.get(k) not in (None, "", [])}
+    return best_fields, ds_name, canon_url, md_text, src_meta, idx_name
+
+
 def is_dataverse_dataset(dataset_arg: str) -> bool:
     s = (dataset_arg or "").lower()
     return "persistentid=" in s or ("dataverse" in s and "dataset" in s)
@@ -60,6 +172,141 @@ def parse_dataverse_url(dataset_arg: str) -> Tuple[str, str]:
     return base_host, pid
 
 
+def _fetch_text_via_cdp(url: str, timeout: int = 25, wait_js: float = 0.0) -> Tuple[str, str]:
+    """Fetch rendered (title, body.innerText) through a remote Chrome DevTools endpoint (CHROME_DEVTOOLS_URL)."""
+    devtools_url = os.environ.get("CHROME_DEVTOOLS_URL", "").strip().rstrip("/")
+    if not devtools_url:
+        return "", ""
+    try:
+        import asyncio
+        import socket
+        import websockets
+        import requests as _req
+        from urllib.parse import urlparse as _urlparse
+
+        parsed_dt = _urlparse(devtools_url)
+        dt_port = parsed_dt.port or 9222
+        dt_ip = socket.gethostbyname(parsed_dt.hostname or "127.0.0.1")
+        dt_base = f"http://{dt_ip}:{dt_port}"
+        r = _req.put(f"{dt_base}/json/new?about:blank", timeout=5)
+        if not r.ok:
+            r = _req.get(f"{dt_base}/json/new?about:blank", timeout=5)
+        tab = r.json()
+        ws_url = tab.get("webSocketDebuggerUrl", "")
+        tab_id = tab.get("id", "")
+        if not ws_url:
+            return "", ""
+        ws_parsed = _urlparse(ws_url)
+        ws_url = f"ws://{dt_ip}:{dt_port}{ws_parsed.path}"
+
+        async def _run() -> Tuple[str, str]:
+            async with websockets.connect(
+                ws_url,
+                max_size=50 * 1024 * 1024,
+                open_timeout=10,
+            ) as ws:
+                await ws.send(json.dumps({"id": 1, "method": "Page.enable"}))
+                await ws.send(json.dumps({"id": 2, "method": "Page.navigate", "params": {"url": url}}))
+                deadline = time.time() + timeout
+                loaded = False
+                while time.time() < deadline:
+                    try:
+                        raw = await asyncio.wait_for(ws.recv(), timeout=1.0)
+                    except asyncio.TimeoutError:
+                        continue
+                    msg = json.loads(raw)
+                    if msg.get("method") == "Page.loadEventFired":
+                        loaded = True
+                        break
+                if not loaded:
+                    return "", ""
+                if wait_js > 0:
+                    await asyncio.sleep(wait_js)
+                await ws.send(json.dumps({
+                    "id": 3,
+                    "method": "Runtime.evaluate",
+                    "params": {
+                        "expression": "JSON.stringify({title: document.title || '', text: document.body ? document.body.innerText : ''})",
+                        "returnByValue": True,
+                    },
+                }))
+                while time.time() < deadline + wait_js + 5:
+                    raw = await asyncio.wait_for(ws.recv(), timeout=5.0)
+                    msg = json.loads(raw)
+                    if msg.get("id") == 3:
+                        val = (((msg.get("result") or {}).get("result") or {}).get("value")) or ""
+                        if val:
+                            obj = json.loads(val)
+                            return str(obj.get("title") or ""), str(obj.get("text") or "")
+                        return "", ""
+                return "", ""
+
+        title, text = asyncio.run(_run())
+        if tab_id:
+            try:
+                _req.get(f"{dt_base}/json/close/{tab_id}", timeout=3)
+            except Exception:
+                pass
+        return title, text
+    except Exception:
+        return "", ""
+
+
+def _fetch_json_via_cdp(url: str, timeout: int = 25) -> Dict[str, Any]:
+    """Fetch a JSON URL through a remote Chrome DevTools endpoint (CHROME_DEVTOOLS_URL)."""
+    _, text = _fetch_text_via_cdp(url, timeout=timeout, wait_js=0.0)
+    try:
+        if text.strip().startswith("{"):
+            data = json.loads(text)
+            return data if isinstance(data, dict) else {}
+    except Exception:
+        pass
+    return {}
+
+
+def fetch_datacite_metadata(session: Any, text_or_url: str) -> Dict[str, Any]:
+    """Fetch dataset metadata from DataCite REST API if text_or_url contains a DOI."""
+    from urllib.parse import unquote as _unquote
+    doi_m = re.search(r"(10\.\d{4,9}/[-._;()/:A-Za-z0-9]+)", _unquote(text_or_url or ""))
+    if not doi_m:
+        return {}
+    doi_clean = doi_m.group(1).rstrip(".,;)")
+    try:
+        rdc = session.get(f"https://api.datacite.org/dois/{doi_clean}", timeout=15)
+        if not rdc.ok:
+            return {}
+        print(f"  [DataCite] Fetched metadata from https://api.datacite.org/dois/{doi_clean}", flush=True)
+        import html as _html
+        attrs = ((rdc.json() or {}).get("data") or {}).get("attributes") or {}
+        titles = [str(t.get("title") or "").strip() for t in (attrs.get("titles") or []) if isinstance(t, dict) and t.get("title")]
+        descs = [
+            re.sub(r"\s+", " ", re.sub(r"(?is)<[^>]+>", " ", _html.unescape(str(d.get("description") or "")))).strip()
+            for d in (attrs.get("descriptions") or [])
+            if isinstance(d, dict) and d.get("description")
+        ]
+        creators = [
+            {"@type": "Person", "name": str(c.get("name") or "").strip()}
+            for c in (attrs.get("creators") or [])
+            if isinstance(c, dict) and c.get("name")
+        ]
+        subjects = [
+            str(s.get("subject") or "").strip()
+            for s in (attrs.get("subjects") or [])
+            if isinstance(s, dict) and s.get("subject")
+        ]
+        return {
+            "name": titles[0] if titles else doi_clean,
+            "description": "\n\n".join(d for d in descs if d),
+            "url": f"https://doi.org/{doi_clean}",
+            "creator": creators,
+            "keywords": subjects,
+            "publisher": str(attrs.get("publisher") or ""),
+            "datePublished": str(attrs.get("publicationYear") or ""),
+        }
+    except Exception:
+        return {}
+
+
 def fetch_dataverse_croissant(session: Any, base_host: str, pid: str, raw_url: str) -> Tuple[List[Dict[str, Any]], str, str, str, Dict[str, Any]]:
     """Fetch Dataverse Croissant JSON-LD from <host>/api/datasets/export?exporter=croissant&persistentId=<pid>."""
     from urllib.parse import quote as _quote
@@ -68,13 +315,15 @@ def fetch_dataverse_croissant(session: Any, base_host: str, pid: str, raw_url: s
     dv_tok = os.environ.get("DATAVERSE_TOKEN", "").strip()
     if dv_tok:
         headers["X-Dataverse-key"] = dv_tok
-    r = session.get(cr_url, headers=headers, timeout=25)
     try:
+        r = session.get(cr_url, headers=headers, timeout=25)
         cr = r.json() if (r.ok and r.text.strip()) else {}
     except Exception:
         cr = {}
     if not isinstance(cr, dict):
         cr = {}
+    if not cr:
+        cr = _fetch_json_via_cdp(cr_url, timeout=25)
     if not cr and pid:
         # Fallback for older Dataverse instances without the Croissant exporter:
         # query standard Dataverse native JSON API (/api/datasets/:persistentId/?persistentId=...)
@@ -130,16 +379,20 @@ def fetch_dataverse_croissant(session: Any, base_host: str, pid: str, raw_url: s
             })
         lic_obj = lv.get("license")
         lic_uri = lic_obj.get("uri") if isinstance(lic_obj, dict) else (str(lic_obj) if lic_obj else "")
-        cr = {
-            "name": title_v or pid,
-            "description": desc_v,
-            "url": raw_url,
-            "datePublished": str(lv.get("releaseTime") or ddata.get("publicationDate") or ""),
-            "license": lic_uri,
-            "creator": authors_v,
-            "keywords": kw_v,
-            "distribution": dist_v,
-        }
+        if title_v or desc_v or dist_v:
+            cr = {
+                "name": title_v or pid,
+                "description": desc_v,
+                "url": raw_url,
+                "datePublished": str(lv.get("releaseTime") or ddata.get("publicationDate") or ""),
+                "license": lic_uri,
+                "creator": authors_v,
+                "keywords": kw_v,
+                "distribution": dist_v,
+            }
+    if not cr and pid:
+        # Fallback to DataCite REST API when Dataverse is rate-limiting (HTTP 429) or unreachable
+        cr = fetch_datacite_metadata(session, pid)
     ds_name = str(cr.get("name") or pid or "dataverse_dataset").strip()
     canon_url = str(cr.get("url") or raw_url).strip()
     desc = str(cr.get("description") or "").strip()
@@ -635,6 +888,186 @@ def fetch_hf_croissant_fields(session: Any, repo_id: str) -> Tuple[List[Dict[str
     return fields_out, ds_name, ds_url, src_meta
 
 
+def structure_readme_with_llm(
+    session: Any,
+    ollama_url: str,
+    model: str,
+    ds_name: str,
+    ds_url: str,
+    md_text: str,
+) -> str:
+    """Ask Ollama to reorganize raw README / webpage text into clean logical Markdown sections."""
+    if not md_text.strip():
+        return md_text
+    prompt = (
+        f"You are formatting raw webpage/README text for '{ds_name}' ({ds_url}) into clean logical Markdown blocks.\n\n"
+        f"=== RAW CONTENT ===\n{md_text[:10000]}\n\n"
+        "STRICT RULES:\n"
+        "1. Do NOT summarize, paraphrase, or translate the text. Keep the ORIGINAL language and wording verbatim.\n"
+        "2. Preserve all original titles, timestamps/dates, questions, indicators, variable names, and links exactly as written.\n"
+        "3. Split the original content into logical Markdown blocks using appropriate headings (#, ##, ###), bullet lists, and blank lines.\n"
+        "4. Only remove pure UI/navigation boilerplate (e.g. 'Ga naar hoofdinhoud', 'Jump to main content', 'Deel deze pagina', 'Print', 'Uw mening').\n"
+        "5. Do NOT invent or add any text that is not in the raw content.\n\n"
+        "Return ONLY the formatted original Markdown:"
+    )
+    r = session.post(
+        f"{ollama_url.rstrip('/')}/api/chat",
+        json={
+            "model": model,
+            "think": False,
+            "stream": False,
+            "messages": [{"role": "user", "content": prompt}],
+            "options": {"temperature": 0.1, "num_predict": 2048},
+        },
+        timeout=90,
+    )
+    r.raise_for_status()
+    structured = ((r.json().get("message") or {}).get("content") or "").strip()
+    return (structured + "\n") if len(structured) >= 80 else md_text
+
+
+def extract_geospatial_entities(
+    session: Any,
+    ds_name: str,
+    ds_url: str,
+    markdown_ctx: str,
+    ollama_url: str = "",
+    model: str = "",
+    use_llm: bool = False,
+) -> List[Dict[str, Any]]:
+    """Detect geospatial entities (countries, regions, cities) from URL, title, and Markdown context."""
+    places: List[Dict[str, Any]] = []
+    seen: set = set()
+
+    def _add_place(name: str, code: str = "", ptype: str = "Place") -> None:
+        n = (name or "").strip()
+        if not n or n.lower() in seen:
+            return
+        seen.add(n.lower())
+        obj: Dict[str, Any] = {"@type": "Place", "name": n}
+        if code:
+            obj["identifier"] = code.strip().upper()
+        if ptype:
+            obj["additionalType"] = ptype.strip()
+        places.append(obj)
+
+    if use_llm and ollama_url and markdown_ctx.strip():
+        try:
+            prompt = (
+                f"Extract geospatial entities (countries, regions, states, cities) covered by the dataset '{ds_name}' ({ds_url}).\n\n"
+                f"=== CONTEXT ===\n{markdown_ctx[:6000]}\n\n"
+                "Return ONLY a JSON array of objects (up to 10 places, or [] if none), each with:\n"
+                '  - "name": canonical English place name (e.g. "Netherlands", "Estonia", "Europe")\n'
+                '  - "iso_code": ISO 3166-1 alpha-2 or region code if applicable (e.g. "NL", "EE", "EU"), or ""\n'
+                '  - "type": "Country", "Region", "State", or "City"\n\n'
+                "JSON array:"
+            )
+            r = session.post(
+                f"{ollama_url.rstrip('/')}/api/chat",
+                json={
+                    "model": model,
+                    "think": False,
+                    "stream": False,
+                    "messages": [{"role": "user", "content": prompt}],
+                    "options": {"temperature": 0.0, "num_predict": 1024},
+                },
+                timeout=60,
+            )
+            if r.ok:
+                content = (r.json().get("message") or {}).get("content") or ""
+                m = re.search(r"\[.*\]", content, re.S)
+                if m:
+                    arr = json.loads(m.group(0))
+                    if isinstance(arr, list):
+                        for item in arr:
+                            if isinstance(item, dict) and item.get("name"):
+                                _add_place(
+                                    str(item.get("name")),
+                                    str(item.get("iso_code") or ""),
+                                    str(item.get("type") or "Place"),
+                                )
+        except Exception:
+            pass
+
+    if not places:
+        # Lightweight deterministic fallback from text + ccTLD
+        blob = f"{ds_name} {ds_url} {markdown_ctx[:4000]}".lower()
+        _PATTERNS = [
+            (r"\b(nederland|netherlands|dutch|cbs\.nl|dataverse\.nl)\b", "Netherlands", "NL", "Country"),
+            (r"\b(estonia|eesti|stat\.ee)\b", "Estonia", "EE", "Country"),
+            (r"\b(france|cirad\.fr)\b", "France", "FR", "Country"),
+            (r"\b(honduras)\b", "Honduras", "HN", "Country"),
+            (r"\b(united states|u\.s\.a\.|usa)\b", "United States", "US", "Country"),
+            (r"\b(european union|europese|europe)\b", "Europe", "EU", "Region"),
+        ]
+        for pat, cname, ccode, ctype in _PATTERNS:
+            if re.search(pat, blob):
+                _add_place(cname, ccode, ctype)
+
+    return places
+
+
+def extract_variables_from_markdown_with_llm(
+    session: Any,
+    ollama_url: str,
+    model: str,
+    ds_name: str,
+    ds_url: str,
+    markdown_ctx: str,
+) -> List[Dict[str, Any]]:
+    """Use Ollama LLM to discover dataset variables/dimensions/indicators from README/webpage Markdown."""
+    prompt = (
+        f"You are a scientific data curator extracting dataset variables/dimensions/indicators for '{ds_name}'.\n\n"
+        f"=== README / PAGE CONTEXT ===\n{markdown_ctx[:10000]}\n\n"
+        "TASK:\n"
+        "Identify the actual data variables, statistical dimensions, indicators, or table columns described in the context above.\n"
+        "Do NOT invent generic software/model fields like model_name, parameter_count, or release_notes.\n"
+        "Return ONLY a JSON array of objects (up to 40 variables), each with:\n"
+        '  - "original_field": concise variable/dimension/column name\n'
+        '  - "description": clear 1-sentence scientific description\n'
+        '  - "unit": unit of measure if stated or clearly implied (e.g. "thousands", "%", "EUR"), or "" if none\n'
+        '  - "data_type": XSD data type ("xsd:double", "xsd:integer", "xsd:boolean", or "xsd:string")\n\n'
+        "JSON array:"
+    )
+    r = session.post(
+        f"{ollama_url.rstrip('/')}/api/chat",
+        json={
+            "model": model,
+            "think": False,
+            "stream": False,
+            "messages": [{"role": "user", "content": prompt}],
+            "options": {"temperature": 0.1, "num_predict": 4096},
+        },
+        timeout=180,
+    )
+    r.raise_for_status()
+    content = (r.json().get("message") or {}).get("content") or ""
+    m = re.search(r"\[.*\]", content, re.S)
+    if not m:
+        return []
+    parsed = json.loads(m.group(0))
+    if not isinstance(parsed, list):
+        return []
+    out: List[Dict[str, Any]] = []
+    seen: set = set()
+    for item in parsed:
+        if not isinstance(item, dict):
+            continue
+        fname = str(item.get("original_field") or item.get("name") or "").strip()
+        if not fname or fname.lower() in seen:
+            continue
+        seen.add(fname.lower())
+        out.append({
+            "record_set": "readme_extracted",
+            "original_field": fname,
+            "data_type": str(item.get("data_type") or "xsd:string").strip() or "xsd:string",
+            "existing_description": str(item.get("description") or "").strip(),
+            "existing_unit": str(item.get("unit") or "").strip(),
+            "source_dataset": ds_url,
+        })
+    return out
+
+
 def restore_descriptions_with_llm(
     session: Any,
     ollama_url: str,
@@ -721,7 +1154,128 @@ def main() -> None:
     session = make_session()
     t0 = time.perf_counter()
 
-    if is_dataverse_dataset(args.dataset):
+    local_input = Path(args.dataset) if args.dataset and not args.dataset.startswith(("http://", "https://")) else None
+    es_cached = None if (local_input and local_input.is_file()) else fetch_from_elasticsearch(session, args.dataset)
+    if local_input and local_input.is_file():
+        suf = local_input.suffix.lower()
+        if suf in (".jsonld", ".json"):
+            print(f"[1/4] Loading local Croissant JSON-LD from '{local_input.name}'...", flush=True)
+            cr_raw = json.loads(local_input.read_text(encoding="utf-8", errors="replace"))
+            if isinstance(cr_raw, list):
+                cr = {"name": local_input.stem, "recordSet": [{"name": "default", "field": cr_raw}]}
+            elif isinstance(cr_raw, dict) and str(cr_raw.get("@type") or "").endswith("Field"):
+                cr = {"name": str(cr_raw.get("name") or local_input.stem), "recordSet": [{"name": "default", "field": [cr_raw]}]}
+            elif isinstance(cr_raw, dict):
+                cr = cr_raw
+            else:
+                cr = {}
+            ds_name = str(cr.get("name") or local_input.stem).strip()
+            ds_url = str(cr.get("url") or cr.get("@id") or local_input.name).strip()
+            desc = str(cr.get("description") or "").strip()
+            md_text = f"# {ds_name}\n\nSource: {ds_url}\n\n{desc}\n"
+            fields = []
+            rsets = cr.get("recordSet") or cr.get("cr:recordSet") or []
+            if isinstance(rsets, dict):
+                rsets = [rsets]
+            def _collect_local_fields(flds_in: Any, rs_name_in: str) -> None:
+                if isinstance(flds_in, dict):
+                    flds_in = [flds_in]
+                if not isinstance(flds_in, list):
+                    return
+                for fld in flds_in:
+                    if not isinstance(fld, dict):
+                        continue
+                    fname = str(fld.get("name") or fld.get("@id") or "").strip()
+                    if fname:
+                        dt = fld.get("dataType") or fld.get("cr:dataType") or "xsd:string"
+                        if isinstance(dt, list):
+                            dt = dt[0] if dt else "xsd:string"
+                        dt_s = str(dt)
+                        if dt_s.startswith("sc:"):
+                            dt_s = {
+                                "sc:Integer": "xsd:integer",
+                                "sc:Float": "xsd:double",
+                                "sc:Boolean": "xsd:boolean",
+                                "sc:Text": "xsd:string",
+                                "sc:Date": "xsd:date",
+                            }.get(dt_s, "xsd:string")
+                        src_obj = fld.get("source") or fld.get("cr:source") or {}
+                        fo_id = ""
+                        if isinstance(src_obj, dict):
+                            fo = src_obj.get("fileObject") or src_obj.get("cr:fileObject") or src_obj.get("fileSet") or {}
+                            if isinstance(fo, dict):
+                                fo_id = str(fo.get("@id") or fo.get("name") or "").strip()
+                            elif isinstance(fo, str):
+                                fo_id = fo.strip()
+                        eff_rs = fo_id if (fo_id and (not rs_name_in or rs_name_in == "default")) else (rs_name_in or fo_id or "default")
+                        fields.append({
+                            "record_set": eff_rs,
+                            "original_field": fname,
+                            "data_type": dt_s,
+                            "existing_description": str(fld.get("description") or "").strip(),
+                            "source_dataset": ds_url,
+                        })
+                    sub = fld.get("subField") or fld.get("cr:subField")
+                    if sub:
+                        _collect_local_fields(sub, rs_name_in)
+            for rs in rsets:
+                if not isinstance(rs, dict):
+                    continue
+                rs_name = str(rs.get("name") or rs.get("@id") or "default")
+                _collect_local_fields(rs.get("field") or rs.get("cr:field") or [], rs_name)
+            _KEEP_LOCAL = (
+                "description", "creator", "author", "license", "keywords", "datePublished",
+                "dateModified", "publisher", "version", "citeAs", "citation",
+                "includedInDataCatalog", "distribution", "spatialCoverage", "temporalCoverage",
+            )
+            src_meta = {k: cr[k] for k in _KEEP_LOCAL if cr.get(k) not in (None, "", [])}
+            hub_meta = {"repo_id": ds_name, "provider": "local_jsonld", "source_croissant_meta": src_meta}
+        else:
+            import csv as _csv
+            print(f"[1/4] Parsing local tabular file '{local_input.name}'...", flush=True)
+            is_tsv = suf in (".tsv", ".tab")
+            delim = "\t" if is_tsv else ","
+            enc_fmt = "text/tab-separated-values" if is_tsv else "text/csv"
+            ds_name = local_input.stem
+            ds_url = local_input.name
+            with local_input.open(encoding="utf-8-sig", errors="replace", newline="") as tf:
+                rdr = _csv.DictReader(tf, delimiter=delim)
+                cols = [c.strip() for c in (rdr.fieldnames or []) if c and c.strip()]
+                sample_rows = []
+                for _ in range(50):
+                    try:
+                        sample_rows.append(next(rdr))
+                    except StopIteration:
+                        break
+            fields = []
+            for c in cols:
+                vals = [
+                    str(sr.get(c) or "").strip()
+                    for sr in sample_rows
+                    if str(sr.get(c) or "").strip() not in ("", "NA", "NaN", "NULL", "None")
+                ]
+                if vals and all(re.fullmatch(r"-?\d+", v) for v in vals):
+                    xsd = "xsd:integer"
+                elif vals and all(re.fullmatch(r"-?\d+(?:\.\d+)?", v) for v in vals):
+                    xsd = "xsd:double"
+                elif vals and all(v.lower() in ("true", "false") for v in vals):
+                    xsd = "xsd:boolean"
+                else:
+                    xsd = "xsd:string"
+                fields.append({
+                    "record_set": local_input.name,
+                    "original_field": c,
+                    "data_type": xsd,
+                    "existing_description": f"Column `{c}` from `{local_input.name}`.",
+                    "source_dataset": ds_url,
+                })
+            md_text = "\n".join([f"# {ds_name}", "", f"- **Format:** `{enc_fmt}`", f"- **Columns:** {len(fields)}", ""])
+            hub_meta = {"repo_id": ds_name, "provider": "local_tabular", "source_croissant_meta": {"name": ds_name}}
+    elif es_cached is not None:
+        fields, ds_name, ds_url, md_text, src_meta, es_idx = es_cached
+        print(f"[1/4] Loaded {len(fields)} cached variable(s) from cache.", flush=True)
+        hub_meta = {"repo_id": ds_name, "provider": "cache", "source_croissant_meta": src_meta}
+    elif is_dataverse_dataset(args.dataset):
         dv_host, dv_pid = parse_dataverse_url(args.dataset)
         print(f"[1/4] Fetching Dataverse Croissant JSON-LD ({dv_host} | {dv_pid})...", flush=True)
         fields, ds_name, ds_url, md_text, src_meta = fetch_dataverse_croissant(session, dv_host, dv_pid, args.dataset)
@@ -783,36 +1337,130 @@ def main() -> None:
                     "existing_description": f"Repository artifact `{s}` in {repo_id}",
                     "source_dataset": ds_url,
                 })
+    elif args.dataset.startswith(("http://", "https://")) and urlparse(args.dataset).path.lower().endswith((".csv", ".tsv", ".tab")):
+        # Direct tabular file URL (e.g. raw.githubusercontent.com/.../Life%20Expectancy%20Data.csv)
+        import csv as _csv
+        import io as _io
+        from urllib.parse import unquote as _unquote
+
+        ds_url = args.dataset.strip()
+        raw_path = urlparse(ds_url).path
+        file_name = _unquote(raw_path.rstrip("/").rsplit("/", 1)[-1]) or "dataset.csv"
+        ds_name = re.sub(r"\.(csv|tsv|tab)$", "", file_name, flags=re.I) or file_name
+        is_tsv = raw_path.lower().endswith((".tsv", ".tab"))
+        delim = "\t" if is_tsv else ","
+        enc_fmt = "text/tab-separated-values" if is_tsv else "text/csv"
+        print(f"[1/4] Fetching tabular file '{file_name}' from {ds_url}...", flush=True)
+        r_tab = session.get(ds_url, timeout=45)
+        r_tab.raise_for_status()
+        text_body = r_tab.content.decode("utf-8-sig", errors="replace")
+        rdr = _csv.DictReader(_io.StringIO(text_body), delimiter=delim)
+        cols = [c.strip() for c in (rdr.fieldnames or []) if c and c.strip()]
+        sample_rows = []
+        for _ in range(50):
+            try:
+                sample_rows.append(next(rdr))
+            except StopIteration:
+                break
+        fields = []
+        for c in cols:
+            vals = [
+                str(sr.get(c) or "").strip()
+                for sr in sample_rows
+                if str(sr.get(c) or "").strip() not in ("", "NA", "NaN", "NULL", "None")
+            ]
+            if vals and all(re.fullmatch(r"-?\d+", v) for v in vals):
+                xsd = "xsd:integer"
+            elif vals and all(re.fullmatch(r"-?\d+(?:\.\d+)?", v) for v in vals):
+                xsd = "xsd:double"
+            elif vals and all(v.lower() in ("true", "false") for v in vals):
+                xsd = "xsd:boolean"
+            else:
+                xsd = "xsd:string"
+            fields.append({
+                "record_set": file_name,
+                "original_field": c,
+                "data_type": xsd,
+                "existing_description": f"Column `{c}` from `{file_name}`.",
+                "source_dataset": ds_url,
+            })
+        md_lines = [
+            f"# {ds_name}",
+            "",
+            f"- **Source URL:** {ds_url}",
+            f"- **Format:** `{enc_fmt}`",
+            f"- **Columns:** {len(fields)}",
+            "",
+            "| Column | Inferred Type |",
+            "|---|---|",
+        ] + [f"| `{f['original_field']}` | `{f['data_type']}` |" for f in fields]
+        md_text = "\n".join(md_lines)
+        hub_meta = {
+            "repo_id": ds_name,
+            "provider": "direct_tabular",
+            "source_croissant_meta": {
+                "name": ds_name,
+                "url": ds_url,
+                "distribution": [{
+                    "@type": "cr:FileObject",
+                    "name": file_name,
+                    "contentUrl": ds_url,
+                    "encodingFormat": enc_fmt,
+                    "contentSize": f"{len(r_tab.content)} B",
+                }],
+            },
+        }
     elif args.dataset.startswith(("http://", "https://")) and "huggingface.co/" not in args.dataset:
         # Generic web resource / Ollama library page (e.g. https://ollama.com/library/deepseek-v4.1-flash)
         ds_url = args.dataset.strip()
         ds_name = ds_url.rstrip("/").rsplit("/", 1)[-1] or "web_resource"
         print(f"[1/4] Fetching webpage & extracting Markdown for '{ds_url}'...", flush=True)
-        resp = session.get(ds_url, timeout=20)
-        resp.raise_for_status()
-        raw_html = resp.text
-        m_t = re.search(r"<title[^>]*>(.*?)</title>", raw_html, re.I | re.S)
-        page_title = re.sub(r"\s+", " ", m_t.group(1)).strip() if m_t else ds_name
-        cleaned = re.sub(r"(?is)<(script|style|noscript|svg|nav|header|footer)[^>]*>.*?</\1>", " ", raw_html)
-        cleaned = re.sub(r"(?is)<br\s*/?>|</(p|div|li|h[1-6]|tr)>", "\n", cleaned)
-        cleaned = re.sub(r"(?is)<[^>]+>", " ", cleaned)
-        cleaned = re.sub(r"[ \t]+", " ", cleaned)
-        cleaned = re.sub(r"\n{3,}", "\n\n", cleaned).strip()
+        page_title = ds_name
+        cleaned = ""
+        try:
+            resp = session.get(ds_url, timeout=20)
+            resp.raise_for_status()
+            raw_html = resp.text
+            m_t = re.search(r"<title[^>]*>(.*?)</title>", raw_html, re.I | re.S)
+            page_title = re.sub(r"\s+", " ", m_t.group(1)).strip() if m_t else ds_name
+            cleaned = re.sub(r"(?is)<(script|style|noscript|svg|nav|header|footer)[^>]*>.*?</\1>", " ", raw_html)
+            cleaned = re.sub(r"(?is)<br\s*/?>|</(p|div|li|h[1-6]|tr)>", "\n", cleaned)
+            cleaned = re.sub(r"(?is)<[^>]+>", " ", cleaned)
+            cleaned = cleaned.replace("\r", "")
+            cleaned = "\n".join(ln.strip() for ln in cleaned.splitlines() if ln.strip())
+        except Exception:
+            cleaned = ""
+        if len(cleaned) < 500 and os.environ.get("CHROME_DEVTOOLS_URL", "").strip():
+            cdp_title, cdp_text = _fetch_text_via_cdp(ds_url, timeout=25, wait_js=4.0)
+            cdp_cleaned = "\n".join(ln.strip() for ln in cdp_text.replace("\r", "").splitlines() if ln.strip())
+            if len(cdp_cleaned) > len(cleaned):
+                cleaned = cdp_cleaned
+                if cdp_title:
+                    page_title = cdp_title
         md_text = f"# {page_title}\n\nSource: {ds_url}\n\n{cleaned[:12000]}\n"
         hub_meta = {"repo_id": ds_name, "provider": "web", "url": ds_url}
-        # Standard structured fields for model/web cards (enriched by LLM from the page Markdown)
-        fields = [
-            {"record_set": "model_card", "original_field": fname, "data_type": fdt, "existing_description": "", "source_dataset": ds_url}
-            for fname, fdt in [
-                ("model_name", "xsd:string"),
-                ("parameter_count", "xsd:string"),
-                ("context_length", "xsd:integer"),
-                ("architecture", "xsd:string"),
-                ("capabilities", "xsd:string"),
-                ("license", "xsd:string"),
-                ("release_notes", "xsd:string"),
+        dc_meta = fetch_datacite_metadata(session, ds_url)
+        if dc_meta:
+            if dc_meta.get("name"):
+                ds_name = dc_meta["name"]
+            if dc_meta.get("description"):
+                md_text = f"# {ds_name}\n\nSource: {ds_url}\n\n{dc_meta['description']}\n\n---\n\n{cleaned[:10000]}\n"
+            hub_meta["source_croissant_meta"] = dc_meta
+        if "ollama.com/library/" in ds_url.lower():
+            fields = [
+                {"record_set": "model_card", "original_field": fname, "data_type": fdt, "existing_description": "", "source_dataset": ds_url}
+                for fname, fdt in [
+                    ("model_name", "xsd:string"),
+                    ("parameter_count", "xsd:string"),
+                    ("context_length", "xsd:integer"),
+                    ("architecture", "xsd:string"),
+                    ("capabilities", "xsd:string"),
+                    ("license", "xsd:string"),
+                    ("release_notes", "xsd:string"),
+                ]
             ]
-        ]
+        else:
+            fields = []
     else:
         repo_id = parse_hf_dataset_id(args.dataset)
         print(f"[1/4] Fetching Hub metadata, Markdown card & Croissant JSON-LD for '{repo_id}'...", flush=True)
@@ -901,18 +1549,28 @@ def main() -> None:
                     md_text = f"# {ds_name}\n\nSource: {ds_url or args.dataset}\n\n{cleaned[:8000]}\n"
             except Exception:
                 pass
-        fields = [
-            {"record_set": "dataset_metadata", "original_field": fn, "data_type": fdt, "existing_description": "", "source_dataset": ds_url or args.dataset}
-            for fn, fdt in [
-                ("dataset_name", "xsd:string"),
-                ("description", "xsd:string"),
-                ("file_format", "xsd:string"),
-                ("domain", "xsd:string"),
-                ("spatial_coverage", "xsd:string"),
-                ("temporal_coverage", "xsd:string"),
-                ("license", "xsd:string"),
+        if (not args.no_llm) and bool((args.ollama_url or "").strip()) and md_text.strip():
+            print(f"  No structured schema found; extracting variables from README/page Markdown via {args.model}...", flush=True)
+            try:
+                fields = extract_variables_from_markdown_with_llm(
+                    session, args.ollama_url, args.model, ds_name, ds_url or args.dataset, md_text
+                )
+            except Exception as exc:
+                print(f"  [WARN] README variable extraction failed ({exc}); falling back to dataset metadata.", flush=True)
+                fields = []
+        if not fields:
+            fields = [
+                {"record_set": "dataset_metadata", "original_field": fn, "data_type": fdt, "existing_description": "", "source_dataset": ds_url or args.dataset}
+                for fn, fdt in [
+                    ("dataset_name", "xsd:string"),
+                    ("description", "xsd:string"),
+                    ("file_format", "xsd:string"),
+                    ("domain", "xsd:string"),
+                    ("spatial_coverage", "xsd:string"),
+                    ("temporal_coverage", "xsd:string"),
+                    ("license", "xsd:string"),
+                ]
             ]
-        ]
     print(f"  Fetched README ({len(md_text):,} chars) + {len(fields)} Croissant columns in {time.perf_counter()-t0:.2f}s", flush=True)
 
     # Always keep Markdown card alongside CDIF / Semantic Croissant output (auto-derive path if omitted)
@@ -926,6 +1584,15 @@ def main() -> None:
                 break
         md_out_str = str(ref_p.with_name(f"{base_s}.md"))
     if md_out_str:
+        if (not args.no_llm) and bool((args.ollama_url or "").strip()) and md_text.strip():
+            try:
+                t_md = time.perf_counter()
+                md_text = structure_readme_with_llm(
+                    session, args.ollama_url, args.model, ds_name, ds_url or args.dataset, md_text
+                )
+                print(f"  Structured README into logical blocks via {args.model} in {time.perf_counter()-t_md:.2f}s", flush=True)
+            except Exception as exc:
+                print(f"  [WARN] README structuring skipped ({exc})", flush=True)
         m_path = Path(md_out_str)
         m_path.parent.mkdir(parents=True, exist_ok=True)
         m_path.write_text(md_text, encoding="utf-8")
@@ -984,11 +1651,37 @@ def main() -> None:
         print(f"  • {dv['original_field']} -> {dv['canonical_variable']}{u_tag} ({dv['data_type']})")
         print(f"    {dv['definition']}")
 
+    src_cr_meta_check = hub_meta.get("source_croissant_meta") or {}
+    geo_places = extract_geospatial_entities(
+        session,
+        ds_name,
+        ds_url or args.dataset,
+        md_text,
+        ollama_url=args.ollama_url,
+        model=args.model,
+        use_llm=use_llm,
+    )
+    if geo_places:
+        if not src_cr_meta_check.get("spatialCoverage"):
+            src_cr_meta_check["spatialCoverage"] = geo_places if len(geo_places) > 1 else geo_places[0]
+            hub_meta["source_croissant_meta"] = src_cr_meta_check
+        print(f"  Detected {len(geo_places)} geospatial entity(ies): {', '.join(p['name'] for p in geo_places)}", flush=True)
+
     if args.cdif_output:
         from datetime import datetime as _dt_c, timezone as _tz_c
         now_iso_c = _dt_c.now(_tz_c.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
         gnn_id_c = args.hf_repo or args.weights_dir or "codata/cdif-leppard"
         cdif_doc = build_cdif_jsonld({"query": ds_name, "study_design_variables": design_vars})
+        if geo_places:
+            cdif_doc["schema:spatialCoverage"] = [
+                {
+                    "@type": "schema:Place",
+                    "schema:name": p["name"],
+                    **({"schema:identifier": p["identifier"]} if p.get("identifier") else {}),
+                    **({"schema:additionalType": p["additionalType"]} if p.get("additionalType") else {}),
+                }
+                for p in geo_places
+            ]
         for vm in (cdif_doc.get("schema:variableMeasured") or []):
             if isinstance(vm, dict):
                 vm["semcr:descriptionStatus"] = "machine_predicted"
