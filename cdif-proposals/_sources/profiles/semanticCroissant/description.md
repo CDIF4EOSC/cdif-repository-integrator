@@ -7,7 +7,7 @@
 | **Version / Maturity** | `1.0` (`draft`, `under-development`) |
 | **Building Block Register** | `cdif-building-block-register` |
 | **Composed CDIF 2.0 Modules** | `cdifCore/2.0`, `cdifDataDescription/2.0`, `cdifDataStructure/2.0`, `cdifCodelist/2.0`, `cdifProvenance/1.0` |
-| **External Standards** | MLCommons Croissant 1.1 (`cr:`), DDI-CDI 1.1 (`cdi:`), SSSOM (`sssom:`), W3C DID (`did:`), UNF-6 (`cdif:unf`), W3C Security (`sec:`) |
+| **External Standards** | MLCommons Croissant 1.1 (`cr:`), DDI-CDI 1.1 (`cdi:`), SSSOM (`sssom:`), W3C DID (`did:`), UNF-6 (`semantic_croissant:unf`), W3C Security (`sec:`) |
 
 ---
 
@@ -15,10 +15,10 @@
 
 The **Semantic Croissant** profile bridges **CDIF 2.0** (interoperable, SHACL-validated scientific metadata and DDI-CDI data structures) with **MLCommons Croissant 1.0** (ML-ready dataset packaging), adding four capabilities required for trustworthy AI-assisted scientific data integration:
 
-1. **AI & GNN Prediction Provenance (`cdif:aiPrediction`)** — Explicitly separates uncalibrated AI/GNN discovery scores from scientific evidence.
-2. **5-State Curation Lifecycle (`cdif:descriptionStatus`, `cdif:mappingStatus`)** — Tracks human review of machine-predicted descriptions and mappings.
-3. **Cryptographic Identity & Content Integrity (`cdif:did`, `sec:proof`, `cdif:unf`)** — Anchors creator/dataset identity via W3C Decentralized Identifiers (e.g. `did:oyd:...`) and deterministic **UNF-6** fingerprints.
-4. **Canonical Crosswalk & Provenance Annotations (`cdif:sssomDimensionCrosswalk`, `cdif:valueRepresentation`, `schema:isBasedOn` + `annotationText`)** — Connects star-schema foreign keys (`cdif_sssom_geo_fk`) to auditable SSSOM crosswalks and preserves user/agent notes on source `CreativeWork`s.
+1. **AI & GNN Prediction Provenance (`semantic_croissant:aiPrediction`)** — Explicitly separates uncalibrated AI/GNN discovery scores from scientific evidence.
+2. **5-State Curation Lifecycle (`semantic_croissant:descriptionStatus`, `semantic_croissant:mappingStatus`)** — Tracks human review of machine-predicted descriptions and mappings.
+3. **Cryptographic Identity & Content Integrity (`semantic_croissant:did`, `sec:proof`, `semantic_croissant:unf`)** — Anchors creator/dataset identity via W3C Decentralized Identifiers (e.g. `did:oyd:...`) and deterministic **UNF-6** fingerprints.
+4. **Canonical Crosswalk & Provenance Annotations (`semantic_croissant:sssomDimensionCrosswalk`, `semantic_croissant:valueRepresentation`, `schema:isBasedOn` + `annotationText`)** — Connects star-schema foreign keys (`cdif_sssom_geo_fk`) to auditable SSSOM crosswalks and preserves user/agent notes on source `CreativeWork`s.
 
 ---
 
@@ -46,14 +46,14 @@ The **Semantic Croissant** profile bridges **CDIF 2.0** (interoperable, SHACL-va
 | Property | Attached To | Type / Pattern | SHACL Rule | Purpose |
 |---|---|---|---|---|
 | `dcterms:conformsTo` | `schema:subjectOf` (`dcat:CatalogRecord`) | Array containing `https://w3id.org/cdif/semantic_croissant/1.0` | `SemanticCroissantConformsToShape` (`Violation`) | Declares Semantic Croissant conformance alongside CDIF 2.0 profiles. |
-| `cdif:did` | `schema:Dataset` | `^did:[a-z0-9]+:[A-Za-z0-9._:%-]+$` | `DIDFormatShape` (`Violation`) | W3C Decentralized Identifier anchoring dataset/creator identity. |
-| `cdif:unf` | `schema:Dataset` / `cdi:InstanceVariable` | `^(UNF:6:\|UNF-6_)[A-Za-z0-9+/=_-]+$` | `UNF6FormatShape` (`Violation`) | Deterministic Universal Numeric Fingerprint v6 for content integrity. |
+| `semantic_croissant:did` | `schema:Dataset` | `^did:[a-z0-9]+:[A-Za-z0-9._:%-]+$` | `DIDFormatShape` (`Violation`) | W3C Decentralized Identifier anchoring dataset/creator identity. |
+| `semantic_croissant:unf` | `schema:Dataset` / `cdi:InstanceVariable` | `^(UNF:6:\|UNF-6_)[A-Za-z0-9+/=_-]+$` | `UNF6FormatShape` (`Violation`) | Deterministic Universal Numeric Fingerprint v6 for content integrity. |
 | `sec:proof` | `schema:Dataset` | Object (`type`, `verificationMethod`, `proofValue`, `created`) | Schema-validated | Cryptographic signature tying the authenticated DID to the UNF-6 fingerprint. |
 | `schema:isBasedOn` | `schema:Dataset` | Array of `CreativeWork` (`name`, `url`/`contentUrl`, `encodingFormat: "text/markdown"`, `reviewStatus`, `annotationText`) | Schema-validated | Links source Markdown documentation cards (`README.md`), user notes, highlighted source excerpts, and AI agent task annotations. |
-| `cdif:sssomDimensionCrosswalk` | `schema:Dataset` | Object (`sssom_path`, `sssom_sha256`, `foreign_key_column`) | Schema-validated | Links `cdif:hasForeignKey` (`cdif_sssom_geo_fk`) to `dim_geo.sssom.tsv`. |
-| `cdif:valueRepresentation` | `cdi:InstanceVariable` | Enum (`iso3166_alpha3`, `iso3166_alpha2`, `numeric_geo_code`, `country_or_place_name_text`, `unknown`) | Schema-validated | Observed value domain independent of column header name. |
-| `cdif:descriptionStatus` / `cdif:mappingStatus` | `cdi:InstanceVariable` | 5-state `CurationStatus` enum | `CurationStatusShape` (`Violation`) | Tracks curation lifecycle of variable descriptions and ontology mappings. |
-| `cdif:aiPrediction` | `cdi:InstanceVariable` | Object requiring `cdif:modelIdentifier` + `cdif:scoreCalibrationStatus` | `AIPredictionShape` (`Violation`) | Machine-queryable GNN/LLM provenance and calibration status. |
+| `semantic_croissant:sssomDimensionCrosswalk` | `schema:Dataset` | Object (`sssom_path`, `sssom_sha256`, `foreign_key_column`) | Schema-validated | Links `cdif:hasForeignKey` (`cdif_sssom_geo_fk`) to `dim_geo.sssom.tsv`. |
+| `semantic_croissant:valueRepresentation` | `cdi:InstanceVariable` | Enum (`iso3166_alpha3`, `iso3166_alpha2`, `numeric_geo_code`, `country_or_place_name_text`, `unknown`) | Schema-validated | Observed value domain independent of column header name. |
+| `semantic_croissant:descriptionStatus` / `semantic_croissant:mappingStatus` | `cdi:InstanceVariable` | 5-state `CurationStatus` enum | `CurationStatusShape` (`Violation`) | Tracks curation lifecycle of variable descriptions and ontology mappings. |
+| `semantic_croissant:aiPrediction` | `cdi:InstanceVariable` | Object requiring `semantic_croissant:modelIdentifier` + `semantic_croissant:scoreCalibrationStatus` | `AIPredictionShape` (`Violation`) | Machine-queryable GNN/LLM provenance and calibration status. |
 
 ---
 
@@ -85,8 +85,8 @@ The **Semantic Croissant** profile bridges **CDIF 2.0** (interoperable, SHACL-va
   "@id": "urn:sha256:346087688dbb243c",
   "@type": ["schema:Dataset", "cr:Dataset"],
   "schema:identifier": "urn:sha256:346087688dbb243c",
-  "cdif:did": "did:oyd:zQmQR5ApNE16CrVVeR8JKWSqiBJMaLKmZz6PfeoB6LcLLdk",
-  "cdif:unf": "UNF:6:Kq4bhbZB2z4Vz5lgSYzALA==",
+  "semantic_croissant:did": "did:oyd:zQmQR5ApNE16CrVVeR8JKWSqiBJMaLKmZz6PfeoB6LcLLdk",
+  "semantic_croissant:unf": "UNF:6:Kq4bhbZB2z4Vz5lgSYzALA==",
   "schema:name": "integrated_dataset.csv",
   "schema:dateModified": "2026-12-28T12:00:00Z",
   "schema:license": ["https://creativecommons.org/licenses/by/4.0/"],

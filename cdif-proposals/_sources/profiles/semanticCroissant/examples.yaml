@@ -15,8 +15,8 @@
       "@id": "urn:sha256:example_integrated_dataset",
       "@type": ["schema:Dataset"],
       "schema:identifier": "urn:sha256:example_integrated_dataset",
-      "cdif:did": "did:oyd:zQmExampleSemanticCroissantAnchor",
-      "cdif:unf": "UNF:6:Kq4bhbZB2z4Vz5lgSYzALA==",
+      "semantic_croissant:did": "did:oyd:zQmExampleSemanticCroissantAnchor",
+      "semantic_croissant:unf": "UNF:6:Kq4bhbZB2z4Vz5lgSYzALA==",
       "schema:isBasedOn": [
         {
           "@type": "CreativeWork",
@@ -51,8 +51,8 @@
           "schema:name": "cdif_sssom_geo_fk",
           "cdif:role": "UnitIdentifier",
           "cdif:physicalDataType": "xsd:string",
-          "cdif:valueRepresentation": "country_or_place_name_text",
-          "cdif:descriptionStatus": "source_verified"
+          "semantic_croissant:valueRepresentation": "country_or_place_name_text",
+          "semantic_croissant:descriptionStatus": "source_verified"
         },
         {
           "@id": "#var_2_ds1__life_expect",
@@ -60,12 +60,12 @@
           "schema:name": "ds1__life_expect",
           "cdif:role": "Measure",
           "cdif:physicalDataType": "xsd:decimal",
-          "cdif:descriptionStatus": "machine_predicted",
-          "cdif:aiPrediction": {
-            "cdif:modelIdentifier": "codata/cdif-leppard",
-            "cdif:bridgeScore": 0.87,
-            "cdif:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability",
-            "cdif:evaluationTimestamp": "2026-12-28T12:00:00Z"
+          "semantic_croissant:descriptionStatus": "machine_predicted",
+          "semantic_croissant:aiPrediction": {
+            "semantic_croissant:modelIdentifier": "codata/cdif-leppard",
+            "semantic_croissant:bridgeScore": 0.87,
+            "semantic_croissant:scoreCalibrationStatus": "uncalibrated_cosine_similarity_not_a_probability",
+            "semantic_croissant:evaluationTimestamp": "2026-12-28T12:00:00Z"
           }
         }
       ]

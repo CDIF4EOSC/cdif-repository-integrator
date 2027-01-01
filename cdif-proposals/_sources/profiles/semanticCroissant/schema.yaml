@@ -3,7 +3,7 @@ title: Semantic Croissant Profile (CDIF 2.0 + Croissant + AI Provenance)
 description: >-
   Extends CDIF 2.0 (cdifCore, cdifDataDescription, cdifDataStructure, cdifCodelist,
   cdifProvenance) with MLCommons Croissant recordSet/field semantics, structured AI
-  prediction provenance (cdif:aiPrediction), 5-state curation status, and SSSOM
+  prediction provenance (semantic_croissant:aiPrediction), 5-state curation status, and SSSOM
   canonical dimension crosswalk linkage.
 type: object
 properties:
@@ -41,11 +41,11 @@ properties:
     description: MLCommons Croissant RecordSet definitions aligned with CDIF DataStructure.
     items:
       type: object
-  'cdif:did':
+  'semantic_croissant:did':
     type: string
     pattern: '^did:[a-z0-9]+:[A-Za-z0-9._:%-]+$'
     description: W3C Decentralized Identifier (e.g. did:oyd:...) anchoring creator or dataset identity.
-  'cdif:unf':
+  'semantic_croissant:unf':
     type: string
     pattern: '^(UNF:6:|UNF-6_)[A-Za-z0-9+/=_-]+$'
     description: Universal Numeric Fingerprint v6 (UNF-6) deterministic content hash for tabular datasets or columns.
@@ -103,7 +103,7 @@ properties:
         type: array
         items:
           type: object
-  'cdif:sssomDimensionCrosswalk':
+  'semantic_croissant:sssomDimensionCrosswalk':
     type: object
     description: Canonical SSSOM dimension crosswalk (e.g. dim_geo.sssom.tsv) providing Foreign Keys.
     properties:
@@ -127,7 +127,7 @@ properties:
             - Dimension
             - Descriptor
             - ReferenceVariable
-        'cdif:valueRepresentation':
+        'semantic_croissant:valueRepresentation':
           type: string
           enum:
             - iso3166_alpha3
@@ -135,11 +135,11 @@ properties:
             - numeric_geo_code
             - country_or_place_name_text
             - unknown
-        'cdif:descriptionStatus':
+        'semantic_croissant:descriptionStatus':
           $ref: '#/$defs/CurationStatus'
-        'cdif:mappingStatus':
+        'semantic_croissant:mappingStatus':
           $ref: '#/$defs/CurationStatus'
-        'cdif:aiPrediction':
+        'semantic_croissant:aiPrediction':
           $ref: '#/$defs/AIPrediction'
 $defs:
   CurationStatus:
@@ -153,26 +153,26 @@ $defs:
   AIPrediction:
     type: object
     required:
-      - cdif:modelIdentifier
-      - cdif:scoreCalibrationStatus
+      - semantic_croissant:modelIdentifier
+      - semantic_croissant:scoreCalibrationStatus
     properties:
-      'cdif:modelIdentifier':
+      'semantic_croissant:modelIdentifier':
         oneOf:
           - type: string
           - type: array
             items:
               type: string
             minItems: 1
-      'cdif:modelVersion':
+      'semantic_croissant:modelVersion':
         type: string
-      'cdif:bridgeScore':
+      'semantic_croissant:bridgeScore':
         type: number
-      'cdif:scoreCalibrationStatus':
+      'semantic_croissant:scoreCalibrationStatus':
         type: string
         enum:
           - uncalibrated_cosine_similarity_not_a_probability
           - calibrated_probability
-      'cdif:evaluationTimestamp':
+      'semantic_croissant:evaluationTimestamp':
         type: string
         format: date-time
 required:

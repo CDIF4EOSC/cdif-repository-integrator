@@ -1,11 +1,12 @@
 @prefix sh: <http://www.w3.org/ns/shacl#> .
 @prefix schema: <https://schema.org/> .
+@prefix semantic_croissant: <https://w3id.org/cdif/semantic_croissant/1.0/> .
 @prefix cdif: <https://w3id.org/cdif/core#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix dcat: <http://www.w3.org/ns/dcat#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-cdif:SemanticCroissantConformsToShape
+semantic_croissant:SemanticCroissantConformsToShape
     a sh:NodeShape ;
     sh:target [
         a sh:SPARQLTarget ;
@@ -26,43 +27,43 @@ cdif:SemanticCroissantConformsToShape
         sh:message "A Semantic Croissant catalog record must declare dcterms:conformsTo <https://w3id.org/cdif/semantic_croissant/1.0>." ;
     ] .
 
-cdif:AIPredictionShape
+semantic_croissant:AIPredictionShape
     a sh:NodeShape ;
-    sh:targetObjectsOf cdif:aiPrediction ;
+    sh:targetObjectsOf semantic_croissant:aiPrediction ;
     sh:property [
-        sh:path cdif:modelIdentifier ;
+        sh:path semantic_croissant:modelIdentifier ;
         sh:minCount 1 ;
         sh:datatype xsd:string ;
         sh:severity sh:Violation ;
-        sh:message "cdif:aiPrediction must declare cdif:modelIdentifier." ;
+        sh:message "semantic_croissant:aiPrediction must declare semantic_croissant:modelIdentifier." ;
     ] ;
     sh:property [
-        sh:path cdif:scoreCalibrationStatus ;
+        sh:path semantic_croissant:scoreCalibrationStatus ;
         sh:minCount 1 ;
         sh:in ( "uncalibrated_cosine_similarity_not_a_probability" "calibrated_probability" ) ;
         sh:severity sh:Violation ;
-        sh:message "cdif:aiPrediction must declare cdif:scoreCalibrationStatus." ;
+        sh:message "semantic_croissant:aiPrediction must declare semantic_croissant:scoreCalibrationStatus." ;
     ] .
 
-cdif:CurationStatusShape
+semantic_croissant:CurationStatusShape
     a sh:NodeShape ;
-    sh:targetObjectsOf cdif:descriptionStatus, cdif:mappingStatus ;
+    sh:targetObjectsOf semantic_croissant:descriptionStatus, semantic_croissant:mappingStatus ;
     sh:in ( "machine_predicted" "source_verified" "expert_reviewed" "accepted" "rejected" ) ;
     sh:severity sh:Violation ;
     sh:message "Curation status must be one of: machine_predicted, source_verified, expert_reviewed, accepted, rejected." .
 
-cdif:DIDFormatShape
+semantic_croissant:DIDFormatShape
     a sh:NodeShape ;
-    sh:targetObjectsOf cdif:did ;
+    sh:targetObjectsOf semantic_croissant:did ;
     sh:datatype xsd:string ;
     sh:pattern "^did:[a-z0-9]+:[A-Za-z0-9._:%-]+$" ;
     sh:severity sh:Violation ;
-    sh:message "cdif:did must be a valid W3C Decentralized Identifier (e.g. did:oyd:...)." .
+    sh:message "semantic_croissant:did must be a valid W3C Decentralized Identifier (e.g. did:oyd:...)." .
 
-cdif:UNF6FormatShape
+semantic_croissant:UNF6FormatShape
     a sh:NodeShape ;
-    sh:targetObjectsOf cdif:unf ;
+    sh:targetObjectsOf semantic_croissant:unf ;
     sh:datatype xsd:string ;
     sh:pattern "^(UNF:6:|UNF-6_)[A-Za-z0-9+/=_-]+$" ;
     sh:severity sh:Violation ;
-    sh:message "cdif:unf must be a valid Universal Numeric Fingerprint v6 (UNF:6:... or UNF-6_...)." .
+    sh:message "semantic_croissant:unf must be a valid Universal Numeric Fingerprint v6 (UNF:6:... or UNF-6_...)." .
